@@ -173,7 +173,7 @@ class Sim {
     this.dead = false;          // the current touch no longer moves us
     this.spent = false;         // the current touch may not sprint
     this.costs = [];            // what has drained stability, oldest first
-    this.culprit = null;        // the worst of those at the last skid
+    this.culprit = this.fallCulprit = null;   // the worst of those at the last skid, and at the last fall
     this.events = [];           // things that happened this tick, for sound and visuals
     this.skids = this.recovers = this.falls = this.swipes = 0;
   }
@@ -242,6 +242,7 @@ class Sim {
   fall(how) {
     const c = this.c, k = clamp((this.skidSpeed - c.walk_speed) / (c.run_speed[2] - c.walk_speed), 0, 1);
     this.how = how;             // 'early' or 'late'
+    this.fallCulprit = this.culprit;
     this.falls++;
     this.hp = Math.max(this.hp - (c.fall_hp[0] + (c.fall_hp[1] - c.fall_hp[0]) * k), 0);
     this.events.push('fall');
@@ -382,7 +383,7 @@ class Sim {
 
 // "Swipe 3. On ice."
 function blame(sim) {
-  const k = sim.culprit;
+  const k = sim.fallCulprit || sim.culprit;
   if (!k) return '';
   const what = k.kind === 'swipe' ? `Swipe ${k.n}.` : k.kind === 'turn' ? 'That turn.' : 'Too fast.';
   return `${what} ${k.ice ? 'On ice.' : 'On dry ground.'}`;

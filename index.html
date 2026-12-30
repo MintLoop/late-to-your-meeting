@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>You are late to your meeting</title>
-<meta name="claude:search" content="A playable first-person 3D arcade game about hurrying down one snowy city block in dress shoes to reach an office door before 9:00. Tap for small steps, hold to hurry, drag to steer, and tap in time to recover from a skid on black ice. Chunky low-resolution pixel look with snowbanks, a glowing convenience store and a countdown clock. A phone prototype of an ice-slipping commute game.">
+<meta name="claude:search" content="A playable first-person 3D arcade game about hurrying down one snowy city block in dress shoes to reach an office door before 9:00. Tap for small steps, hold to walk, swipe up to sprint, drag to turn, and tap in time to recover from a skid on black ice. Chunky low-resolution pixel look with snowbanks, a glowing convenience store and a countdown clock. A phone prototype of an ice-slipping commute game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#fff;--navy:#1d2147;--warm:#ffd27a;--hot:#ff6a2b;--snow:#dfe5ff;--px:"Press Start 2P",ui-monospace,monospace;--jp:"DotGothic16",ui-monospace,monospace}
@@ -34,16 +35,25 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #ring u,#ring s{position:absolute;inset:0;border-radius:50%}
 #ring u{border:9px solid #ffffff55}#ring s{border:4px solid #fff}
 #ring.go u{border-color:#ffe14a}
+#cue small{display:block;font:15px/1.5 var(--jp)}
+#cue.bad{color:#ff8d6b;font-size:21px}
+#pop{position:absolute;left:0;right:0;top:30%;text-align:center;font:22px/1 var(--px);text-shadow:3px 0 #000,-3px 0 #000,0 3px #000,0 -3px #000;opacity:0}
+#pop.n1{color:#fff}#pop.n2{color:#ffe14a;font-size:28px}#pop.n3{color:#ff6a4a;font-size:36px}
+#pop.on{animation:pop .55s steps(6) both}
+@keyframes pop{0%{opacity:1;transform:scale(1.5) rotate(-4deg)}25%{transform:scale(1) rotate(3deg)}70%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+.empty #spbar{animation:flash .3s steps(2) infinite}@keyframes flash{50%{border-color:#ff6a4a}}
+#redo{pointer-events:auto;width:44px;height:44px;margin:4px 0 0 -6px;background:none;border:0;padding:8px}
 #arrow{position:absolute;top:44%;font:14px/1.5 var(--px);background:#000b;padding:9px 10px;color:var(--warm)}
 #arrow.l{left:0}#arrow.r{right:0}
 </style>
 <div id="hud" hidden>
   <div id="top">
-    <div><div class="bar">HP <i><b id="hp"></b></i></div><div class="bar">SP <i><b id="sp"></b></i></div></div>
-    <div id="clock">00:30</div>
+    <div><div class="bar">HP <i><b id="hp"></b></i></div><div class="bar">SP <i id="spbar"><b id="sp"></b></i></div><button id="redo" aria-label="Start over"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="6"><path id="redoArc" d="M5 12a7 7 0 1 0 3-5.700M8 2v5h5"/><path d="M5 12a7 7 0 1 0 3-5.700M8 2v5h5" stroke="#fff" stroke-width="2.500"/></svg></button></div>
+    <div id="clock">00:12</div>
     <button id="mute" aria-label="Sound on"><svg viewBox="0 0 24 24" fill="#fff" stroke="#000" stroke-width="1.2"><path d="M3 9v6h4l6 5V4L7 9z"/><path id="wave" d="M16 8q3 4 0 8M18.500 5q5 7 0 14" fill="none" stroke="#fff" stroke-width="2"/></svg></button>
   </div>
   <div id="arrow" hidden></div>
+  <div id="pop" aria-hidden="true"></div>
   <div id="ring" hidden><u></u><s></s></div>
   <div id="cue" role="status"></div>
 </div>
@@ -53,34 +63,32 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 h1{font:clamp(24px,7.6vw,34px)/1.32 var(--px);margin:0 0 14px;text-shadow:3px 3px 0 #0b0d26;text-wrap:balance}
 .card p{margin:0 0 14px;max-width:34em}
 dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px}dt{color:var(--warm)}dd{margin:0}
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{display:grid}
 .pick button{min-height:66px;border:0;background:var(--hot);color:#1b0a02;font:13px/1.5 var(--px);box-shadow:0 5px 0 #a33a0c}
-.pick button+button{background:var(--snow);color:var(--navy);box-shadow:0 5px 0 #8f9ad0}
 .pick button:active{transform:translateY(4px);box-shadow:none}
 .pick small{display:block;font:15px/1.3 var(--jp)}
 #line{font-size:24px;line-height:1.35;margin-bottom:10px}
 #at{font:clamp(30px,10vw,44px)/1 var(--px);color:var(--warm);margin-bottom:18px;text-shadow:3px 3px 0 #0b0d26}
 #again{font:17px/1 var(--px);margin:6px 0 20px;color:#ffe14a}
-#other{align-self:flex-start;min-height:44px;background:none;border:2px solid #ffffff70;padding:6px 14px}
 </style>
 <section class="card" id="start">
   <h1>You are late to your meeting</h1>
-  <dl><dt>Tap</dt><dd>one small, safe step</dd><dt>Hold</dt><dd>walk, then hurry</dd><dt>Drag</dt><dd>turn while holding</dd><dt>Skid</dt><dd>let go, then tap as the ring closes</dd></dl>
-  <div class="pick"><button id="short" disabled>Short<small>19 seconds</small></button><button id="long" disabled>Full block<small>30 seconds</small></button></div>
+  <dl><dt>Swipe up</dt><dd>sprint. Swipe again to go faster</dd><dt>Tap</dt><dd>one small, safe step</dd><dt>Hold</dt><dd>keep going</dd><dt>Drag</dt><dd>turn</dd><dt>Skid</dt><dd>let go, then tap once as the ring closes</dd></dl>
+  <div class="pick"><button id="go" disabled>Hurry<small>The office is on the left</small></button></div>
 </section>
 <section class="card" id="end" hidden>
   <div id="at"></div><p id="line"></p><p id="stats"></p><div id="again">Tap to go again</div>
-  <button id="other"></button>
 </section>
 <section class="card" id="pause" hidden><h1>Paused</h1><p>Tap to keep walking.</p></section>
 </main>
 
 <script src="lib/three.min.js"></script>
-<script src="v1/sim_v1.js"></script>
+<script src="sim.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),stage=$('stage'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let sim=null,preset='short',mode='start',endAt=0,seed=5;
+const DAY=Late.DAYS[1];   // the one playable block for now: first ice at 9 m, more ice just before a left-hand door
+let sim=null,mode='start',endAt=0,seed=5;
 const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647, lerp=(a,b,k)=>a+(b-a)*k;
 
 // ---------- pixel textures ----------
@@ -107,34 +115,34 @@ addEventListener('resize',size);
 // ---------- world ----------
 let scene,iceTex,towerTex,snow,taxi,doors=[];
 function build(t){
- seed=5;const S=scene=new THREE.Scene(),I=t.ice_s0,E=t.block_end;S.fog=new THREE.Fog(0xb4c2f6,16,95);
+ seed=5;const S=scene=new THREE.Scene(),oa=t.door_s0-8,E=t.end;S.fog=new THREE.Fog(0xb4c2f6,16,95);
  S.background=tex(4,128,(g,w,h)=>{const k=g.createLinearGradient(0,0,0,h);k.addColorStop(0,'#6d88e2');k.addColorStop(.55,'#a9bcf8');k.addColorStop(1,'#d3dcff');g.fillStyle=k;g.fillRect(0,0,w,h)});
  S.add(new THREE.HemisphereLight(0xd5defe,0x7d83ad,.86));const sun=new THREE.DirectionalLight(0xffffff,.32);sun.position.set(6,9,5);S.add(sun);
- const L=(s,x,y,i,d)=>{const p=new THREE.PointLight(0xffb95e,i,d,1.6);p.position.set(x,y,-s);S.add(p)};L(I-9,-.9,2,.9,11);L(t.door_s0+1,-1.200,2.200,1.3,9);
+ const L=(s,x,y,i,d)=>{const p=new THREE.PointLight(0xffb95e,i,d,1.6);p.position.set(x,y,-s);S.add(p)};L(oa-7,-.9,2,.9,11);L(t.door_s0+1,-1.200,2.200,1.3,9);
  const len=E+34,mid=-(len/2-8);
  // ground
  floor(S,3,len,0,0,mid,mat(tex(48,64,(g,w,h)=>{speck('#82839a',['#8d8ea5','#77788f','#898aa0','#a9adc6'],420)(g,w,h);g.fillStyle='#6b6c84';g.fillRect(0,0,w,1);g.fillRect(w/2|0,0,1,h)},1,len/3)));
  floor(S,24,len+60,14.700,-.06,mid,mat(tex(32,32,speck('#5b5f7c',['#666a88','#545875','#7880a2'],120),6,40)));
  floor(S,8,len+60,-5.5,-.05,mid,mat(snowT(4,40)));
  // black ice: dark, with streaks that slide as you move so it reads as a reflection
- const w=t.ice_x1-t.ice_x0,d=t.ice_s1-t.ice_s0;
  iceTex=tex(64,128,(g,W,H)=>{g.fillStyle='#262c4c';g.fillRect(0,0,W,H);for(let i=0;i<150;i++){g.fillStyle=['#39436e','#4d5b90','#1d2240','#7387c4'][rnd()*4|0];g.fillRect(rnd()*W|0,rnd()*H|0,1+rnd()*3|0,4+rnd()*13|0)}
   for(let i=0;i<26;i++){g.fillStyle=['#ffd98a','#e8a955','#cbd8ff'][rnd()*3|0];g.fillRect(rnd()*W*.5|0,rnd()*H|0,2+rnd()*2|0,5+rnd()*12|0)}},1,1.4);
- floor(S,w,d,(t.ice_x0+t.ice_x1)/2,.012,-(t.ice_s0+d/2),glow(iceTex));
- floor(S,1.5-t.slush_x0,d,(1.5+t.slush_x0)/2,.02,-(t.ice_s0+d/2),mat(tex(16,64,speck('#a7aecb',['#c9d1f0','#8e95b5','#dfe5ff','#989fbf'],300),1,2)));
+ for(const p of t.ice){const d=p.s1-p.s0,z=-(p.s0+d/2),slush=mat(tex(16,64,speck('#a7aecb',['#c9d1f0','#8e95b5','#dfe5ff','#989fbf'],300),1,d/4));
+  floor(S,p.x1-p.x0,d,(p.x0+p.x1)/2,.012,z,glow(iceTex));
+  if(p.x1<1.5)floor(S,1.5-p.x1,d,(1.5+p.x1)/2,.02,z,slush);if(p.x0>-1.5)floor(S,p.x0+1.5,d,(p.x0-1.5)/2,.02,z,slush)}
  // left side: neighbours, konbini, office
  const wall=(a,b,h,col,x=-1.95)=>{const W=b-a,m=mat(tex(W*4|0||4,h*4|0,(g,w,q)=>{speck(col,['#0000000c','#ffffff0c'],220)(g,w,q);for(let y=14;y<q-8;y+=14)for(let i=5;i<w-9;i+=13){g.fillStyle=rnd()<.55?'#ffd88f':'#58648f';g.fillRect(i,q-y-8,8,7);g.fillStyle='#3b3f58';g.fillRect(i+4,q-y-8,1,7)}}));
   box(S,6,h,W,x-3,h/2,-(a+b)/2,m);box(S,6.300,.3,W+.1,x-3,h+.1,-(a+b)/2,mat(0xe6ebff))};
- const kon=I-18,cols=['#8a7f8f','#6f7793','#96889a','#7a7488'];for(let a=-14,i=0;a<kon-.5;i++){const b=Math.min(a+9+i%3*2,kon);if(b-a>1)wall(a,b,7+i*5%7,cols[i%4]);a=b}
+ const kon=oa-12,cols=['#8a7f8f','#6f7793','#96889a','#7a7488'];for(let a=-14,i=0;a<kon-.5;i++){const b=Math.min(a+9+i%3*2,kon);if(b-a>1)wall(a,b,7+i*5%7,cols[i%4]);a=b}
  for(let a=4;a<kon-3;a+=13){box(S,.7,1.9,1.1,-1.75,.95,-a,mat(0xd23b3b));plane(S,.9,1.2,-1.39,1.2,-a,Math.PI/2,glow(tex(16,24,(g)=>{g.fillStyle='#eaf3ff';g.fillRect(0,0,16,24);for(let y=2;y<20;y+=6)for(let x=1;x<15;x+=3){g.fillStyle=['#e0503a','#3a78e0','#38a860','#e8b030'][rnd()*4|0];g.fillRect(x,y,2,4)}})))}
- const kl=16,kz=-(kon+kl/2),K=-1.95;
+ const kl=12,kz=-(kon+kl/2),K=-1.95;
  box(S,6,3.900,kl,K-3.040,1.950,kz,mat(0x55586f));
  plane(S,kl-.6,2.300,K-.02,1.4,kz,Math.PI/2,glow(tex(192,32,(g,w,h)=>{g.fillStyle='#ffe7ad';g.fillRect(0,0,w,h);g.fillStyle='#fffbe8';for(let x=4;x<w;x+=30)g.fillRect(x,2,20,2);for(let y=11;y<30;y+=6){for(let x=0;x<w;x+=3){g.fillStyle=['#e2603a','#3f8f7a','#e9b23c','#f6efe0','#5a78c8','#b8443c'][rnd()*6|0];g.fillRect(x,y,2,4)}g.fillStyle='#b98d55';g.fillRect(0,y+4,w,1)}g.fillStyle='#3a3d52';for(let x=0;x<w;x+=32)g.fillRect(x,0,2,h)})));
  box(S,.5,.95,kl+.2,K+.1,3.1,kz,mat(0x2a6fb8));box(S,.54,.36,kl+.22,K+.1,3.280,kz,mat(0xf26b2c));
- plane(S,5.200,.9,K+.38,3.1,-(kon+4),Math.PI/2,glow(sign('KONBINI','#f26b2c','#fff',96,18,17)));plane(S,5.200,.9,K+.38,3.1,-(kon+12),Math.PI/2,glow(sign('KONBINI','#f26b2c','#fff',96,18,17)));
+ plane(S,5.200,.9,K+.38,3.1,-(kon+3),Math.PI/2,glow(sign('KONBINI','#f26b2c','#fff',96,18,17)));plane(S,5.200,.9,K+.38,3.1,-(kon+9),Math.PI/2,glow(sign('KONBINI','#f26b2c','#fff',96,18,17)));
  plane(S,1.4,.55,K+.8,2.950,-(kon-.12),0,glow(sign('24H','#fff','#f26b2c',40,16,13)));
  box(S,6.500,.35,kl+.3,K-2.900,3.900,kz,mat(0xe6ebff));
- const O=-1.52,d0=t.door_s0,d1=t.door_s1,oa=I-2,ob=E+2,stone=(W,h)=>mat(tex(W*8|0,h*8|0,(g,w,q)=>{speck('#73748c',['#7d7e96','#6a6b83'],w*q/14)(g,w,q);g.fillStyle='#5c5d75';for(let y=0;y<q;y+=12)g.fillRect(0,y,w,1);for(let x=0;x<w;x+=16)g.fillRect(x,0,1,q)}));
+ const O=-1.52,d0=t.door_s0,d1=t.door_s1,ob=E+2,stone=(W,h)=>mat(tex(W*8|0,h*8|0,(g,w,q)=>{speck('#73748c',['#7d7e96','#6a6b83'],w*q/14)(g,w,q);g.fillStyle='#5c5d75';for(let y=0;y<q;y+=12)g.fillRect(0,y,w,1);for(let x=0;x<w;x+=16)g.fillRect(x,0,1,q)}));
  const seg=(a,b,y0,y1,m)=>box(S,.5,y1-y0,b-a,O-.25,(y0+y1)/2,-(a+b)/2,m||stone(b-a,y1-y0));
  seg(oa,d0,0,2.7);seg(d1,ob,0,2.7);seg(oa,ob,2.7,4.500);
  for(let f=0;f<4;f++){const y=4.500+f*3;seg(oa,ob,y,y+1.8,glow(tex(96,12,(g,w,h)=>{for(let x=0;x<w;x+=8){g.fillStyle=rnd()<.7?'#ffdd96':'#6d7cb0';g.fillRect(x,0,8,h);g.fillStyle='#fff3cf';if(rnd()<.6)g.fillRect(x+1,3,6,1);g.fillStyle='#34384f';g.fillRect(x,0,1,h)}})));seg(oa,ob,y+1.8,y+3)}
@@ -152,7 +160,7 @@ function build(t){
  // snowbanks, right side and in front of the shops
  const lump=(x,z,r,h)=>{const m=new THREE.Mesh(new THREE.DodecahedronGeometry(1,0),bank);m.scale.set(r,h,r*1.3);m.position.set(x,0,z);m.rotation.y=rnd()*6;S.add(m)},bank=mat(snowT(2,2));
  for(let z=8;z>-(len-6);z-=.95)lump(2.200+rnd()*.25,z,.62+rnd()*.25,.5+rnd()*.42);
- for(let s=-8;s<I-2.5;s+=.9)if(s%13>1.8||s>kon)lump(-1.88,-s,.3+rnd()*.12,.22+rnd()*.24);
+ for(let s=-8;s<oa-.5;s+=.9)if(s%13>1.8||s>kon)lump(-1.88,-s,.3+rnd()*.12,.22+rnd()*.24);
  for(let i=0;i<16;i++)lump(-1.500+rnd()*3.400,-(E+.9+rnd()*1.8),.8+rnd()*.5,.7+rnd()*.9);
  box(S,3,.16,.1,0,1.25,-(E+.55),mat(tex(32,4,(g)=>{for(let i=0;i<8;i++){g.fillStyle=i%2?'#f7f7ff':'#e8622c';g.fillRect(i*4,0,4,4)}})));
  // rail, poles, wires, far side
@@ -176,7 +184,7 @@ function build(t){
  // falling snow
  const n=420,P=new Float32Array(n*3);for(let i=0;i<n;i++){P[i*3]=rnd()*16-8;P[i*3+1]=rnd()*9;P[i*3+2]=rnd()*-22+2}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));snow=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:.055}));snow.frustumCulled=false;S.add(snow);
- clockFace(t.clock_ticks);
+ clockFace(t.clock*60);
 }
 const story=ticks=>{const s=Math.ceil(ticks/60);return s<=0?'9:00:00':'8:59:'+String(60-s).padStart(2,'0')};
 let faceWas='';function clockFace(ticks){const v=story(ticks);if(v===faceWas&&towerTex.done)return;faceWas=v;towerTex.done=1;const c=towerTex.image,g=c.getContext('2d');g.fillStyle='#1a1430';g.fillRect(0,0,48,14);g.fillStyle='#ffb347';g.font='bold 11px monospace';g.textAlign='center';g.textBaseline='middle';g.fillText(v,24,8);towerTex.needsUpdate=true}
@@ -198,16 +206,17 @@ const arm=new THREE.Group();body.add(arm);{const c=new THREE.Mesh(new THREE.Cyli
 let pose={},walk=0;
 function pull(k,to,rate,dt){const c=pose[k]??to;return pose[k]=c+(to-c)*(1-Math.exp(-rate*dt))}
 function bodyPose(dt){
- const m=sim,st=mode==='start'?'IDLE':m.state==='SICK'?'FALL':m.state,v=m.speed,skid=st==='SKID',fall=st==='FALL'&&!(m.st>140),j=skid&&!calm?Math.sin(m.tick*.55)*.03:0;
- if(st==='MOVE')walk+=v*dt*3.500;const a=Math.sin(walk),amp=Math.min(v/1.4,1)*(st==='MOVE');
+ const m=sim,st=mode==='start'?'IDLE':m.state==='REMOTE'?'FALL':m.state,v=m.speed,skid=st==='SKID',fall=st==='FALL'&&m.st<m.c.fall_ticks-40,j=skid&&!calm?Math.sin(m.tick*.55)*.03:0;
+ if(st==='MOVE')walk+=v*dt*(3.500-v*.22);const a=Math.sin(walk),amp=Math.min(v/1.4,1)*(st==='MOVE');
  const put=(g,n,x,y,z,tilt,roll)=>{g.position.set(pull(n+'x',x,14,dt),pull(n+'y',y,14,dt),pull(n+'z',z,14,dt));g.rotation.set(pull(n+'t',tilt,14,dt),0,pull(n+'r',roll,14,dt))};
  // rotation.x tips toes away; the leg trails back under the camera
  if(fall){put(legR,'R',.13,-.18+j,-.92,.45,-.12);put(legL,'L',-.15,-.23,-.86,.5,.16)}
  else if(skid){put(legR,'R',-.03,-.16+j,-.8,.5,-.16);put(legL,'L',-.22,-.8,-.4,.5,.1)}
  else{put(legR,'R',.1,-.67+amp*.2*Math.max(a,0),-.52-.1*amp*a,.95,-.05);put(legL,'L',-.12,-.67+amp*.2*Math.max(-a,0),-.52+.1*amp*a,.95,.05)}
  const up=skid?1:fall?.5:0;
- bag.position.set(pull('bx',.2,9,dt),pull('by',(skid?-.3:-.36)+amp*Math.abs(a)*.02,9,dt),pull('bz',-.55,9,dt));bag.rotation.set(pull('ba',skid?.5:amp*a*.1,8,dt),pull('bc',skid?.55:.12,8,dt),pull('bb',skid?-.5+j*3:0,8,dt));
- arm.position.set(pull('ax',skid?.2:.21,12,dt),pull('ay',skid?-.05+j:fall?-.16:-.315,12,dt),pull('az',-.5,12,dt));arm.rotation.set(pull('ar',skid?.75:0,12,dt),pull('as',skid?.3:0,12,dt),pull('at',skid?.35:0,12,dt));arm.f.forEach((b,i)=>b.rotation.x=skid||fall?.25+i*.08:-1.1);
+ const wild=st==='MOVE'&&m.running?Math.min(m.chain,3):0,fly=wild===3,sw=[.1,.16,.42,1.15][wild]*(calm?.4:1);
+ bag.position.set(pull('bx',fly?.24:.2,9,dt),pull('by',(skid?-.3:fly?-.17:wild===2?-.31:-.36)+amp*Math.abs(a)*.02*(1+wild),9,dt),pull('bz',-.55,9,dt));bag.rotation.set(pull('ba',skid?.5:amp*a*sw,fly?14:8,dt),pull('bc',skid?.55:.12+wild*.1,8,dt),pull('bb',skid?-.5+j*3:fly?-.75+a*.25:0,8,dt));
+ arm.position.set(pull('ax',skid?.2:.21,12,dt),pull('ay',skid?-.05+j:fall?-.16:fly?-.17:-.315,12,dt),pull('az',-.5,12,dt));arm.rotation.set(pull('ar',skid?.75:0,12,dt),pull('as',skid?.3:0,12,dt),pull('at',skid?.35:0,12,dt));arm.f.forEach((b,i)=>b.rotation.x=skid||fall?.25+i*.08:-1.1);
 }
 
 // ---------- sound (all synthesised) ----------
@@ -220,61 +229,79 @@ function tone(f0,f1,vol,len,at=0,type='triangle'){if(!A)return;const o=A.createO
 const chime=()=>[[784,0],[659,.18],[523,.36],[784,.54]].forEach(([f,t])=>tone(f,f,.16,.5,t,'sine'));
 
 // ---------- input ----------
-let finger=null,x0=0,down=false,steer=0;const keys={};
-const drag=dx=>{const a=Math.abs(dx);return a<8?0:Math.max(-1,Math.min(1,dx/70))};
-stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();audio();
- if(mode==='pause'){mode='play';$('pause').hidden=true;return}
- if(mode==='end'){if(performance.now()-endAt>400)start(preset);return}
- if(mode!=='play'||finger!==null)return;finger=e.pointerId;x0=e.clientX;steer=0;down=true;try{stage.setPointerCapture(e.pointerId)}catch(_){}tapSeen=true});
-let tapSeen=false;
-stage.addEventListener('pointermove',e=>{if(e.pointerId===finger)steer=drag(e.clientX-x0)});
-const lift=e=>{if(e.pointerId===finger){finger=null;down=false;steer=0}};for(const n of['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(n,lift);
+const thumb=new Late.Gestures(),keys={};
+const resume=()=>{if(mode!=='pause')return false;mode='play';$('pause').hidden=true;return true};
+const again=()=>{if(mode!=='end')return false;if(performance.now()-endAt>400)start();return true};
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();if(resume()||again()||mode!=='play')return;   // that tap is never a step
+ if(thumb.down(e.pointerId,e.clientX,e.clientY,e.timeStamp))try{stage.setPointerCapture(e.pointerId)}catch(_){}});
+stage.addEventListener('pointermove',e=>thumb.move(e.pointerId,e.clientX,e.clientY,e.timeStamp));
+for(const n of['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(n,e=>thumb.up(e.pointerId));
+for(const n of['pointerup','touchend'])addEventListener(n,()=>audio());                     // Safari only allows sound after a finished tap
 for(const n of['touchstart','touchmove'])stage.addEventListener(n,e=>{if(!e.target.closest('button'))e.preventDefault()},{passive:false});
 stage.addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button'))return;if([' ','ArrowLeft','ArrowRight','ArrowUp'].includes(e.key))e.preventDefault();if(e.repeat)return;if(e.key===' '||e.key==='ArrowUp'){audio();if(mode==='end'){if(performance.now()-endAt>400)start(preset);return}if(mode==='pause'){mode='play';$('pause').hidden=true;return}keys.go=tapSeen=true}keys[e.key]=true});
-addEventListener('keyup',e=>{keys[e.key]=false;if(e.key===' '||e.key==='ArrowUp')keys.go=false});
-const pause=()=>{if(mode==='play'){mode='pause';$('pause').hidden=false}finger=null;down=false;steer=0;for(const k in keys)keys[k]=false;if(scrape)scrape.gain.value=0};
+// Desktop: space = touch, up = swipe, left/right = drag
+const keySteer=()=>{if(thumb.id==='key')thumb.steer=keys.ArrowLeft?-1:keys.ArrowRight?1:0};
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button'))return;if(![' ','ArrowLeft','ArrowRight','ArrowUp'].includes(e.key))return;e.preventDefault();if(e.repeat)return;audio();
+ if(resume()||again()||mode!=='play')return;keys[e.key]=true;
+ if(e.key===' '||e.key==='ArrowUp'){thumb.up('key');thumb.down('key',0,500,0);if(e.key==='ArrowUp')thumb.move('key',0,400,50)}keySteer()});
+addEventListener('keyup',e=>{keys[e.key]=false;if(!keys[' ']&&!keys.ArrowUp)thumb.up('key');keySteer()});
+const pause=()=>{if(mode==='play'){mode='pause';$('pause').hidden=false}thumb.reset();for(const k in keys)keys[k]=false;if(scrape)scrape.gain.value=0};
 document.addEventListener('visibilitychange',()=>document.hidden&&pause());addEventListener('blur',pause);
 $('mute').onclick=()=>{muted=!muted;if(out)out.gain.value=muted?0:.8;$('wave').style.opacity=muted?0:1;$('mute').setAttribute('aria-label',muted?'Sound off':'Sound on')};
 
 // ---------- run ----------
-let was={},steps=0,passed=0,chimed=false,cueUntil=0,log=[];try{log=JSON.parse(localStorage.getItem('late.runs')||'[]')}catch(e){}
-function start(p,quiet){if(p!==preset||!scene||quiet){preset=p;build({...T,...PRESETS[p]})}sim=new Sim(PRESETS[preset]);was={x:0,s:0,h:0};walk=0;steps=0;passed=0;chimed=false;cueUntil=0;pose={};acc=0;finger=null;down=false;steer=0;
+let was={},steps=0,passed=0,chimed=false,cueUntil=0,runs=[];try{runs=JSON.parse(localStorage.getItem('late.v2.runs')||'[]')}catch(e){}
+function start(quiet){if(!scene)build(DAY);sim=new Late.Sim(DAY);was={x:0,s:0,h:0};walk=steps=passed=acc=cueUntil=0;chimed=false;pose={};thumb.reset();$('pop').className='';
  if(!quiet){mode='play';$('start').hidden=$('end').hidden=true;$('hud').hidden=false;$('cue').textContent=''}}
-for(const p of['short','long'])$(p).onclick=()=>{audio();start(p)};
-$('other').onclick=()=>{audio();start(preset==='short'?'long':'short')};
-function finish(){mode='end';endAt=performance.now();if(scrape)scrape.gain.value=0;const m=sim,left=m.t.clock_ticks-m.tick,s=Math.ceil(left/60),win=m.state==='WIN';
- const key='late.best.'+preset;let best=0;try{best=+localStorage.getItem(key)||0;if(win&&left>best)localStorage.setItem(key,left);log.push({preset,result:m.state,ticks:m.tick,skids:m.skids,recovers:m.recovers,falls:m.falls,passed:m.maxS>m.t.door_s1});log=log.slice(-60);localStorage.setItem('late.runs',JSON.stringify(log))}catch(e){}
- $('at').textContent=m.state==='SICK'?'Sick leave':story(win?left:0);
- $('line').textContent=m.state==='SICK'?'He called in sick. From outside.':!win?"We started. Tanaka's presenting your slides.":s<=1?"Morning. We're waiting for Tanaka.":s<=4?"You're on time. Sit anywhere.":"Oh. You're early. The room's still booked.";
- const n=(k,w)=>k+' '+w+(k===1?'':'s'),bits=[n(m.falls,'fall'),n(m.recovers,'save')];if(m.falls&&m.why)bits.push('last one: '+m.why.toLowerCase().replace('.',''));if(m.maxS>m.t.door_s1)bits.push('went past the door');if(best||win)bits.push('best '+story(Math.max(best,win?left:0)));
- $('stats').textContent=bits.join(', ')+'.';$('other').textContent=preset==='short'?'Try the 30-second block':'Try the 19-second block';$('cue').textContent='';$('ring').hidden=$('arrow').hidden=true;$('end').hidden=false;
+$('go').onclick=()=>{audio();start()};$('redo').onclick=()=>{if(mode==='play'){audio();start()}};
+const HOW={early:'You tapped too soon.',late:'You tapped too late.'};
+function finish(){mode='end';endAt=performance.now();if(scrape)scrape.gain.value=0;const m=sim,left=m.left,s=Math.ceil(left/60),win=m.state==='WIN';
+ let best=0;try{best=+localStorage.getItem('late.v2.best')||0;if(win&&left>best)localStorage.setItem('late.v2.best',best=left);
+  runs.push({result:m.state,ticks:m.tick,swipes:m.swipes,skids:m.skids,saves:m.recovers,falls:m.falls,why:m.falls?Late.blame(m):'',s:+m.s.toFixed(1)});runs=runs.slice(-60);localStorage.setItem('late.v2.runs',JSON.stringify(runs))}catch(e){}
+ $('at').textContent=m.state==='REMOTE'?'No HP left':story(win?left:0);
+ const where=Late.distance(m);
+ $('line').textContent=win?(s<=1?"Morning. We're waiting for Tanaka.":s<=3?"You're on time. Sit anywhere.":"Oh. You're early. The room's still booked."):[m.falls?Late.blame(m):'Late.',where+'.'].join(' ');
+ const n=(k,w)=>k+' '+w+(k===1?'':'s'),bits=[n(m.swipes,'swipe'),n(m.falls,'fall'),n(m.recovers,'save')];if(best)bits.push('best '+story(best));
+ $('stats').textContent=(m.state==='REMOTE'?'Please join remotely. ':win?'':"We started. Tanaka's presenting your slides. ")+bits.join(', ')+'.';
+ $('cue').textContent='';$('ring').hidden=$('arrow').hidden=true;$('end').hidden=false;
  if(win)chime();else if(m.state==='LATE'){tone(330,311,.2,.35);tone(247,233,.2,.6,.3)}else thud()}
 const thud=()=>{hit(120,1,1.6,.28);tone(110,45,.6,.22,0,'sine')};
+// Each swipe in a chain looks and sounds worse: clean step, shoe scrape, briefcase flying.
+function swiped(n){const k=Math.min(n,3),p=$('pop');p.textContent='SWIPE '+n+'!'.repeat(k-1);p.className='';void p.offsetWidth;p.className='on n'+k;
+ hit(900,.9,.6,.08);if(k>1)hit(2300,2,.55,.2);if(k>2){for(let i=0;i<4;i++)setTimeout(()=>hit(1500+i*500,6,.8,.05),60+i*55);tone(420,160,.14,.22,0,'sawtooth')}}
 function tick(){
- const m=sim,st=m.state,d=down||!!keys.go,sv=keys.ArrowLeft?-1:keys.ArrowRight?1:steer;was={x:m.x,s:m.s,h:m.heading};
- m.update(tapSeen||d,sv);tapSeen=false;                       // a tap shorter than one tick still counts
- if(m.state!==st){if(m.state==='SKID')hit(2600,1.5,.7,.16);if(m.state==='STUMBLE'){hit(300,1,1.2,.09);tone(180,120,.3,.08)}if(m.state==='FALL'){thud();cueUntil=m.tick+110}try{if(navigator.vibrate)navigator.vibrate(m.state==='FALL'?80:18)}catch(e){}}
- if(m.state==='SKID'&&m.st===m.t.skid_open)tone(700,1300,.12,.1);
- const f=Math.floor(walk/Math.PI);if(m.state==='MOVE'&&f!==steps){steps=f;if(m.ice)hit(3400,5,.5,.06);else if(m.slush)hit(700,.8,.6,.13);else hit(900,.9,.4,.07)}
- const left=m.t.clock_ticks-m.tick;if(left>0&&left<=300&&left%60===0)tone(1100,1100,.07,.04,0,'square');
- if(m.s>m.t.door_s1){if(!chimed){chimed=true;chime()}passed++}else if(m.s<m.t.door_s0)passed=0;
+ const m=sim;was={x:m.x,s:m.s,h:m.heading};m.update(thumb.sample());
+ for(const e of m.events){
+  if(e==='swipe')swiped(m.chain);
+  if(e==='skid')hit(2600,1.5,.7,.16);
+  if(e==='window')tone(700,1300,.12,.1);
+  if(e==='recover'){hit(300,1,1.2,.09);tone(180,120,.3,.08)}
+  if(e==='winded')tone(240,150,.16,.3);
+  if(e==='fall'){thud();cueUntil=m.tick+m.c.fall_ticks+30}
+  if((e==='skid'||e==='fall')&&navigator.vibrate)try{navigator.vibrate(e==='fall'?80:18)}catch(_){}}
+ const f=Math.floor(walk/Math.PI);if(m.state==='MOVE'&&f!==steps){steps=f;if(m.ice)hit(3400,5,.5,.06);else if(m.slush)hit(700,.8,.6,.13);else hit(900,.9,.4,.07);if(m.running&&m.chain>1)hit(2300,2,.12*m.chain,.08)}
+ if(m.left>0&&m.left<=300&&m.left%60===0)tone(1100,1100,.07,.04,0,'square');
+ if(m.s>DAY.door_s1){if(!chimed){chimed=true;chime()}passed++}else if(m.s<DAY.door_s0)passed=0;
  if(m.done)finish()}
-function hud(){const m=sim,t=m.t,left=Math.max(t.clock_ticks-m.tick,0),s=Math.ceil(left/60);$('hp').style.width=m.hp+'%';$('sp').style.width=m.sp+'%';$('clock').textContent='00:'+String(s).padStart(2,'0');$('clock').classList.toggle('low',s<=5);clockFace(left);
- if(mode!=='play')return;const k=m.state==='SKID',go=k&&m.st>=t.skid_open-1,c=$('cue'),r=$('ring');r.hidden=!k;
- if(k){r.classList.toggle('go',go);r.lastChild.style.transform=`scale(${Math.max(.55,1+(39-m.st)/39*1.15)})`;c.textContent=(down||keys.go)&&m.st>9?'LET GO!':go?'TAP TO RECOVER':'WAIT...'}
- else c.textContent=m.tick<cueUntil?m.why:m.tick<100&&log.length<2?'HOLD TO WALK':'';
- c.classList.toggle('go',go);
- const a=$('arrow');a.hidden=!(passed>60&&m.state==='MOVE');if(!a.hidden){const w=Math.atan2(-1.9-m.x,t.door_s0+1-m.s),q=Math.atan2(Math.sin(w-m.heading),Math.cos(w-m.heading));a.hidden=Math.abs(q)<.3;a.className=q<0?'l':'r';a.textContent=q<0?'◀ OFFICE':'OFFICE ▶'}}
+function cue(cls,text,small){const c=$('cue'),key=cls+text+(small||'');if(c.key===key&&c.textContent)return;c.key=key;c.className=cls;c.textContent=text;if(small){const s=document.createElement('small');s.textContent=small;c.append(s)}}
+function hud(){const m=sim,s=Math.ceil(m.left/60);$('hp').style.width=m.hp+'%';$('hp').style.background=m.limping?'#ff6a4a':'';$('sp').style.width=m.sp+'%';$('hud').classList.toggle('empty',m.winded);$('clock').textContent='00:'+String(s).padStart(2,'0');$('clock').classList.toggle('low',s<=5);clockFace(m.left);
+ if(mode!=='play')return;const k=m.state==='SKID',c=m.c,go=k&&m.st>=c.skid_open-1,mid=(c.skid_open+c.skid_close)/2,r=$('ring');r.hidden=!k;
+ if(k){r.classList.toggle('go',go);r.lastChild.style.transform=`scale(${Math.max(.55,1+(mid-m.st)/mid*1.15)})`;const stuck=m.dead&&thumb.id!==null;cue(go?'go':'',stuck&&m.st>c.skid_grace_ticks?'LET GO!':go?'TAP TO RECOVER':'WAIT...')}
+ else if(m.falls&&m.tick<cueUntil)cue('bad',Late.blame(m),HOW[m.how]);
+ else if(m.winded)cue('','WINDED');
+ else cue('',m.tick<240&&!m.swipes&&runs.length<2?'SWIPE UP TO SPRINT':'');
+ const a=$('arrow');a.hidden=!(passed>30&&m.state==='MOVE');if(!a.hidden){const w=Math.atan2(-1.9-m.x,DAY.door-m.s),q=Math.atan2(Math.sin(w-m.heading),Math.cos(w-m.heading));a.hidden=Math.abs(q)<.3;a.className=q<0?'l':'r';a.textContent=q<0?'◀ OFFICE':'OFFICE ▶'}}
 
 let acc=0,last=0,time=0,roll=0;
 function draw(dt,k){
- const m=sim,st=m.state,x=lerp(was.x,m.x,k),s=lerp(was.s,m.s,k),h=lerp(was.h,m.heading,k),fallen=(st==='FALL'&&m.st<150)||st==='SICK',skid=st==='SKID';
+ const m=sim,st=m.state,x=lerp(was.x,m.x,k),s=lerp(was.s,m.s,k),h=lerp(was.h,m.heading,k),fallen=(st==='FALL'&&m.st<m.c.fall_ticks-35)||st==='REMOTE',skid=st==='SKID';
  bodyPose(dt);const bob=calm?0:Math.abs(Math.sin(walk))*.045*Math.min(m.speed/2,1)*(st==='MOVE'),side=m.skids%2?1:-1,cap=calm?.05:.21;
- const y=pull('cy',fallen?.52:skid?1.480:1.6,fallen?9:st==='FALL'?4:8,dt),pit=pull('cp',fallen?.06:skid?.05:-.13,8,dt);roll=pull('cr',skid?side*cap:fallen?-side*cap*.55:0,skid?11:12,dt);
+ const y=pull('cy',fallen?.52:skid?1.480:1.6,fallen?9:st==='FALL'?4:8,dt),pit=pull('cp',fallen?.06:skid?.05:-.13,8,dt);const run=st==='MOVE'&&m.running,shaky=run&&!calm?Math.max(1-m.stability/100-.1,0)**1.5*.13:0;   // the less stable you are, the more the world tilts
+ roll=pull('cr',skid?side*cap:fallen?-side*cap*.55:Math.sin(walk)*shaky,skid?11:12,dt);
+ const fov=pull('fov',75+(calm?0:Math.max(m.speed-1.7,0)*3.6)*(run||skid),7,dt);if(Math.abs(fov-cam.fov)>.05){cam.fov=fov;cam.updateProjectionMatrix()}
  let sx=x,sh=h;if(mode==='start'){sh=Math.sin(time*.35)*.05}
  cam.position.set(sx,y+bob,-s);cam.rotation.set(pit,-sh,roll);if(st==='WIN'){cam.position.x=pull('wx',x-.5,2,dt);cam.rotation.y=pull('wh',Math.PI/2+Math.round((-h-Math.PI/2)/(2*Math.PI))*2*Math.PI,4,dt)}else pose.wh=-h;
- const near=st==='WIN'||m.s>m.t.door_s0-3.5&&m.s<m.t.door_s1+2;doors.forEach((d,i)=>{const z=-(m.t.door_s0+1),q=i?1:-1;d.position.z=pull('d'+i,z+q*(near?1.500:.5),5,dt)});
+ const near=st==='WIN'||m.s>DAY.door_s0-3.5&&m.s<DAY.door_s1+2;doors.forEach((d,i)=>{const z=-DAY.door,q=i?1:-1;d.position.z=pull('d'+i,z+q*(near?1.500:.5),5,dt)});
  iceTex.offset.set(sx*.12,-s*.11);
  taxi.position.set(5.2,0,-(((time*7)%150)*-1+110));
  const p=snow.geometry.attributes.position,a=p.array;for(let i=0;i<a.length;i+=3){a[i+1]-=dt*(.9+i%7*.08);a[i]+=dt*.25;if(a[i+1]<0)a[i+1]+=9;if(a[i]>8)a[i]-=16}p.needsUpdate=true;snow.position.set(sx,0,-s+(Math.cos(h)<0?20:0));
@@ -282,8 +309,8 @@ function draw(dt,k){
  renderer.clear();renderer.render(scene,cam);renderer.clearDepth();if(mode!=='start')renderer.render(body,vcam)}
 function frame(now){const dt=Math.min((now-last)/1000||0,.1);last=now;time+=dt;if(mode==='play'){acc+=dt;while(acc>=1/60&&mode==='play'){acc-=1/60;tick()}}
  if(mode!=='pause')draw(dt,mode==='play'?acc*60:1);if(mode!=='start')hud();requestAnimationFrame(frame)}
-size();start('short',true);mode='start';$('short').disabled=$('long').disabled=false;requestAnimationFrame(frame);
-window.__late={start,get sim(){return sim},get mode(){return mode},tick,draw,hud,set(d,s){down=d;steer=s}};
+size();start(true);$('go').disabled=false;requestAnimationFrame(frame);
+window.__late={start,thumb,tick,draw,hud,get sim(){return sim},get mode(){return mode}};
 }
 </script>
 </body></html>
