@@ -12,6 +12,8 @@ const Late = (() => {
 const CONFIG = {
   hz: 60,
   half_width: 1.5,          // sidewalk is 3 m wide
+  door_depth: 0.7,          // this far through the doorway counts as making it
+  door_catch: 0.45,         // less than this far in and the door frame bounces you back out
 
   // Gestures (px are CSS px)
   swipe_px: 30,             // this far up...
@@ -19,11 +21,13 @@ const CONFIG = {
   steer_dead_px: 8,
   steer_full_px: 70,
 
+  wall_drag: 8,             // m/s^2 lost while rubbing along a wall or snowbank faster than a walk
+
   // Walking
   hold_ticks: 11,           // touch held this long becomes a walk
   swipe_wait_ticks: 12,     // while running, a new touch gets this long to become a swipe before it counts as a step
   step_ticks: 25,
-  step_speed: 1.15,
+  step_speed: 1.35,
   step_accel: 8,
   walk_start: 1.0,
   walk_speed: 1.7,
@@ -59,9 +63,9 @@ const CONFIG = {
   turn_free_speed: 2,
   turn_cost_ice: 2,
   ice_cost: 40,             // per second, per m/s over ice_free_speed
-  ice_free_speed: 1.3,
+  ice_free_speed: 1.4,
   regain_walk: 35,          // per second, on dry ground
-  regain_step: 45,
+  regain_step: 70,
   slip_dry: 5,              // skid when stability is below this
   slip_ice: 60,
 
@@ -69,16 +73,16 @@ const CONFIG = {
   skid_grace_ticks: 9,      // taps ignored
   skid_open: 27,            // 0.45 s
   skid_close: 51,           // 0.85 s
-  skid_decel: 0.4,
+  skid_decel: 1.2,
   recover_keep: 0.5,
   recover_stability: 80,
-  recover_ticks: 12,
+  recover_ticks: 24,
   sure_foot_ticks: 36,      // no new skid for this long after getting up
 
   // Falling
-  fall_ticks: 110,
-  fall_decel: 3,
-  fall_decel_ice: 0.7,
+  fall_ticks: 140,
+  fall_decel: 4,
+  fall_decel_ice: 1.5,
   fall_hp: [25, 50],        // at walking speed, at top speed
 
   // Stamina
@@ -92,14 +96,18 @@ const CONFIG = {
 
 // Fixed layouts. Physics never change between days. Patches run s0..s1 and x0..x1; the strip beside one is slush.
 const DAYS = [
-  { name: 'Monday',    clock: 12.0, door: 29, side: -1, ice: [[9, 11]] },
-  { name: 'Tuesday',   clock: 11.5, door: 29, side: -1, ice: [[9, 11], [23.5, 26.5]] },
-  { name: 'Wednesday', clock: 11.5, door: 30, side: -1, ice: [[9, 11.5], [18.5, 21]] },
-  { name: 'Thursday',  clock: 10.5, door: 29, side: 1,  ice: [[9, 11.5], [23.5, 26.5]] },
-  { name: 'Friday',    clock: 11.0, door: 30, side: 1,  ice: [[9, 11.5], [17, 19], [24.5, 27.5]] },
+  { name: 'Monday',    clock: 11.0, door: 29, side: -1, ice: [[9, 11]] },
+  { name: 'Tuesday',   clock: 11.5, door: 29, side: -1, ice: [[9, 11], [27, 29]] },
+  { name: 'Wednesday', clock: 12.0, door: 29, side: -1, ice: [[9, 11], [18.5, 20]] },
+  { name: 'Thursday',  clock: 10.8, door: 29, side: 1,  ice: [[9, 11], [27, 29]] },
+  { name: 'Friday',    clock: 12.0, door: 28, side: 1,  ice: [[9, 11], [18, 19], [26, 28]] },
 ].map((d, i) => ({
   ...d, index: i, door_s0: d.door - 1, door_s1: d.door + 1, end: d.door + 11,
-  ice: d.ice.map(([s0, s1], k) => k % 2 ? { s0, s1, x0: -0.7, x1: 1.5 } : { s0, s1, x0: -1.5, x1: 0.7 }),
+  // The slush strip is on the right for the first patch, then alternates. Ice at the door always covers the door side.
+  ice: d.ice.map(([s0, s1], k) => {
+    const left = s1 > d.door - 1 ? d.side < 0 : k % 2 === 0;
+    return left ? { s0, s1, x0: -1.5, x1: 0.7 } : { s0, s1, x0: -0.7, x1: 1.5 };
+  }),
 }));
 
 const toward = (v, to, d) => v < to ? Math.min(v + d, to) : Math.max(v - d, to);
@@ -307,9 +315,11 @@ class Sim {
     } else v = toward(v, 0, (ice ? c.brake_ice : c.brake) * dt);
     if (slush && v > c.slush_speed) v = Math.max(c.slush_speed, this.speed - c.brake_slush * dt);
 
-    // Momentum follows your view as fast as your shoes can grip.
+    // Momentum follows your view as fast as your shoes can grip. Facing backwards, you stop first and then go.
+    const off = wrap(this.heading - dir), backwards = Math.abs(off) > Math.PI / 2 && this.speed > 0.3;
+    if (backwards) v = Math.min(v, Math.max(this.speed - (ice ? c.brake_ice : c.brake) * dt, 0));
     const bend = (ice ? c.side_grip_ice : c.side_grip) / Math.max(v, 0.5) * dt;
-    const d = dir + clamp(wrap(this.heading - dir), -bend, bend);
+    const d = backwards ? dir : this.speed <= 0.3 ? this.heading : dir + clamp(off, -bend, bend);
     this.vx = v * Math.sin(d); this.vs = v * Math.cos(d);
 
     // Stability
@@ -351,12 +361,21 @@ class Sim {
   }
 
   travel(dt) {
-    const w = this.c.half_width, d = this.day;
+    const w = this.c.half_width, d = this.day, wasInDoorway = this.x * d.side > w;
     this.x += this.vx * dt; this.s += this.vs * dt;
     this.maxS = Math.max(this.maxS, this.s);
     // The door beats the clock, even on your back.
-    if (this.x * d.side > w && d.door_s0 <= this.s && this.s <= d.door_s1) { this.go('WIN'); return; }
-    if (Math.abs(this.x) > w) { this.x = Math.sign(this.x) * w; this.vx = 0; }   // snowbank: kills sideways speed
+    const inside = this.x * d.side - w;
+    if (wasInDoorway && inside > this.c.door_catch) { this.s = clamp(this.s, d.door_s0, d.door_s1); }   // caught by the frame
+    const doorway = inside > 0 && d.door_s0 <= this.s && this.s <= d.door_s1;
+    if (doorway && inside >= this.c.door_depth) { this.go('WIN'); return; }
+    if (!doorway && Math.abs(this.x) > w) {   // wall or snowbank
+      this.x = Math.sign(this.x) * w; this.vx = 0;
+      if (this.state === 'MOVE') {
+        const v = Math.abs(this.vs), along = v > this.c.walk_speed ? 0 : this.c.walk_speed * Math.cos(this.heading);
+        if (v > this.c.walk_speed || Math.sign(Math.sin(this.heading)) === Math.sign(this.x)) this.vs = toward(this.vs, along, this.c.wall_drag * dt);
+      }
+    }
     if (this.s < 0 || this.s > d.end) { this.s = clamp(this.s, 0, d.end); this.vs = 0; }
   }
 }

@@ -105,7 +105,7 @@ test('rule 6: a tap on an item prompt is never a step or a recovery', () => {
 test('rule 7: a good recovery plants you at walking speed or less, past the door too', () => {
   const m = skidding(5); m.s = 550; run(m, idle, 35); m.update(press);
   assert.equal(m.state, 'RECOVER'); assert.ok(m.speed <= C.walk_speed); assert.ok(m.s > 501);
-  run(m, idle, 13); assert.equal(m.state, 'MOVE');
+  run(m, idle, C.recover_ticks); assert.equal(m.state, 'MOVE');
 });
 
 test('steady walking and planted steps restore stability on dry ground, not on ice', () => {
@@ -148,8 +148,8 @@ test('out of SP: winded, no sprint until some comes back', () => {
   run(m, idle, 180); assert.equal(m.winded, false); sprint(m, 1); assert.ok(m.running);
 });
 test('door beats the clock on the last tick; carry is capped at 3 s', () => {
-  const m = new Sim(DAYS[0], { spare: 9999 }); assert.equal(m.clock, 12 * 60 + 180);
-  m.tick = m.clock - 1; m.x = -1.49; m.s = 29; m.vx = -2; m.heading = -Math.PI / 2; m.update(idle);
+  const m = new Sim(DAYS[0], { spare: 9999 }); assert.equal(m.clock, DAYS[0].clock * 60 + 180);
+  m.tick = m.clock - 1; m.x = -2.19; m.s = 29; m.vx = -2; m.heading = -Math.PI / 2; m.update(idle);
   assert.equal(m.state, 'WIN');
 });
 test('same inputs, same run', () => {
@@ -159,4 +159,19 @@ test('same inputs, same run', () => {
 test('distance line', () => {
   const m = new Sim(DAYS[0]); m.s = 27; assert.equal(distance(m), '2 metres from the door');
   m.s = 33; assert.equal(distance(m), '4 metres past the door');
+});
+test('running along the wall at full speed does not suck you through the door', () => {
+  const m = new Sim(DAYS[0]); m.s = 20; m.x = -1.5; m.vs = 5; m.chain = 3; m.running = m.sprintTouch = true; m.heading = -0.2;
+  while (m.s < 33 && !m.done) m.update(held);
+  assert.notEqual(m.state, 'WIN');
+});
+test('past the door and against the wall, turning around walks you back', () => {
+  for (const side of [-1, 1]) for (const heading of [2.8, -2.8]) {
+    const m = new Sim(DRY); m.s = 34; m.x = 1.5 * side; m.vs = 1.7; m.heading = heading;
+    m.update(press); run(m, held, 120); assert.ok(m.s < 33, `side ${side} heading ${heading}: ${m.s}`);
+  }
+});
+test('standing still facing a wall goes nowhere', () => {
+  const m = new Sim(DRY); m.s = 20; m.x = -1.5; m.heading = -Math.PI / 2; m.update(press); run(m, held, 120);
+  assert.ok(Math.abs(m.s - 20) < 0.3 && m.x === -1.5);
 });
