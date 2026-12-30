@@ -92,3 +92,74 @@ ground restore it. Skid when it drops below a threshold, and the threshold is mu
 - v1 touch was tested in a simulated phone browser only, never confirmed on a real iPhone by Claude.
 - Godot comes after v2 feels right. `v1/SPEC.md` still has useful Godot notes (environment, gate contract, iPhone details),
   but its controls, numbers and golden traces are for v1.
+
+---
+
+# Addendum: three game modes (Ben)
+
+Current mode direction. It replaces "Structure" above where the two differ. Values marked PROPOSED are playtest defaults.
+
+## Build gate
+
+Steps 1 to 5 of the handoff still apply. Stop after one playable block on Ben's iPhone. The first test is whether he
+swipes once too many, understands why he fell, and immediately wants to retry. After he approves the movement, use the
+sequence below for step 6. "Overtime" now has two homes: Classic is the endless streak mode, and Double Overtime is the
+Friday wager inside Weekend. The browser stays the target throughout. Godot comes later.
+
+## 1. Weekend: survive the work week
+
+Build this first after approval. One run starts Monday and has five short commutes, each ending at an office door.
+Crossing the threshold counts as making the meeting. Carry HP and SP through the week. Each day has a fresh timer plus
+up to 3 unused seconds from the prior day (PROPOSED). Timeout or zero HP ends the run. Retry returns to Monday in one tap.
+
+Monday gets to the first meaningful decision fast, even on attempt twenty. Put a vending machine on a route where
+grabbing coffee is a real choice. Friday is harder through tighter routes, ice placement and harder turns, with the same
+movement rules.
+
+Clearing Friday is a win. Give it a short beat, then show: "Great week. Can you come in tomorrow?"
+On that screen, show the current payout and the amount at risk before the player picks one of three choices:
+
+- **TAKE PTO / QUIT.** Submit the current run score and end the run.
+- **DOUBLE OVERTIME.** Stake the entire current run score on another, harder Monday to Friday. Clear Friday: the new
+  total is twice the staked score plus points earned that week. Fail: the run pays zero. An already-posted personal best
+  is unaffected.
+- **WEEKEND WARRIOR.** Lock the current run score. Bonus route to a restaurant or karaoke, then a harder workweek.
+  Clearing that week adds its points and any earned weekend bonus to the locked score. Failing the bonus route skips its
+  reward and still starts Monday. Failing the workweek submits the locked score. The next Friday offers all three again.
+
+PROPOSED scoring for the first test: 100 points per meeting. One restaurant route and one harder karaoke route, with
+karaoke offering the larger bonus. Keep bonus values in config. Gear and health carry by the existing run rules. Any
+weekend reward is pending until the following Friday.
+
+Example: at 500 points, PTO submits 500. Double Overtime pays 1,500 on a clear, zero on a fail. Weekend Warrior with a
+100-point bonus pays 1,100 on a clear, 500 on a failed workweek.
+
+## 2. Classic: endless meeting streak
+
+Reuse the short office routes and checkpoint transitions. Each meeting adds one to the streak. Clearing a door starts the
+next, harder commute. Carry HP, SP and capped spare time as in Weekend. Timeout or zero HP submits the streak
+automatically. Classic has its own local best. Raise difficulty through route and timer data so the same swipe and
+recovery rules stay learnable.
+
+## 3. Sleep Deprivation: endless combo run
+
+PROPOSED unlock: clear Friday once and land three perfect recoveries across any number of runs. Save unlock progress
+locally and show it on the mode card.
+
+Each attempt starts with fresh HP, SP and combo. Longer segments in one continuous route, more varied seeded layouts and
+less forgiving surfaces. The seed belongs to the run setup. The simulation stays deterministic given a route and inputs.
+
+Score clean ice crossings, perfect recoveries, and skids through marked checkpoints. Each hazard scores once per
+encounter. A fall breaks the combo and costs HP. If the player gets back up before the deadline, they can start another
+chain. A missed checkpoint deadline or zero HP ends the run and submits its highest combo to a separate local best.
+
+## Playtest checks
+
+- After the one-block approval, build the five-day week and Friday screen. Use one harder follow-up week to verify all
+  three choices end to end.
+- Check both outcomes of Double Overtime and Weekend Warrior, including a failed bonus route. A wager cannot erase a
+  posted best, and a Friday transition cannot pay out twice.
+- Test on iPhone-sized touch input. Watch whether an impatient player understands the wager, starts another week, and
+  still wants to retry after losing it.
+- Build Classic next, then Sleep Deprivation. Save each mode's best separately. Keep the handoff's dependency and
+  testing rules.
