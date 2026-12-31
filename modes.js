@@ -248,17 +248,39 @@ const BONUS_ROUTES = {
   karaoke: { name: 'Karaoke', place: 'karaoke', clock: 12, door: 30, side: -1, ice: [[8.5, 11.5], [17, 19.5], [28, 30]] },
 };
 
+// What you managed within one run, for the signature outfits. `best` holds the highest value each feat reached.
+class Feats {
+  constructor() { this.now = { closes: 0, perfects: 0, sweeps: 0, corners: 0, steady: 0, clean: 0, bonks: 0, weeks: 0, tidy: 0, doubles: 0 }; this.best = { ...this.now }; this.fell = false; }
+  set(k, v) { this.now[k] = v; this.best[k] = Math.max(this.best[k], v); }
+  add(k) { this.set(k, this.now[k] + 1); }
+  // Once per tick, with sim.events.
+  track(e) {
+    if (!e.length) return;
+    if (e.includes('close')) this.add('closes');
+    if (e.includes('bonk')) this.add('bonks');
+    if (e.includes('perfect')) this.add('perfects');
+    if (e.includes('fall')) { this.fell = true; this.now.steady = 0; }
+    if (e.includes('skid')) this.now.clean = 0;
+    if (e.includes('clean')) this.add('clean');                                       // clean crossings in a row
+    if (e.includes('corner')) { this.add('corners'); this.add('steady'); if (e.includes('sweep')) this.add('sweeps'); else this.now.sweeps = 0; }
+  }
+  monday() { this.fell = false; }
+  friday(kind) { this.add('weeks'); if (!this.fell) this.set('tidy', 1); if (kind === 'double') this.set('doubles', 1); }
+}
+
 // Bests and unlocks. `store` is localStorage or anything with getItem and setItem.
 class Save {
   constructor(store) {
     this.store = store;
-    this.data = { best: { weekend: 0, arcade: 0, classic: 0, sleep: 0 }, fridays: 0, perfects: 0, corners: 0, meetings: 0, closes: 0, outfit: 'standard', bag: 'standard', yen: MODE_CONFIG.first_pay, owned: [] };
+    this.data = { best: { weekend: 0, arcade: 0, classic: 0, sleep: 0 }, fridays: 0, perfects: 0, corners: 0, meetings: 0, closes: 0, outfit: 'standard', bag: 'standard', yen: MODE_CONFIG.first_pay, owned: [], records: {} };
     try { const d = JSON.parse(store.getItem('late.v2.save')); if (d) this.data = { ...this.data, ...d, best: { ...this.data.best, ...d.best } }; } catch (e) { /* first run, or storage is off */ }
   }
   write() { try { this.store.setItem('late.v2.save', JSON.stringify(this.data)); } catch (e) { /* storage is off */ } }
   // A posted best only ever goes up. Returns true for a new best.
   post(mode, score) { const better = score > this.data.best[mode]; if (better) { this.data.best[mode] = score; this.write(); } return better; }
   add(feat, n = 1) { if (n) { this.data[feat] += n; this.write(); } }                  // corners, meetings, closes
+  // Keeps the best of each feat over all runs.
+  record(best) { const r = { ...this.data.records }; let better = false; for (const k in best) if (best[k] > (r[k] || 0)) { r[k] = best[k]; better = true; } if (better) { this.data.records = r; this.write(); } }
   // Money only ever comes from a finished run, and only leaves through the shop.
   earn(yen) { if (yen > 0) { this.data.yen += yen; this.write(); } return yen; }
   buy(id, price) { if (!(price > 0) || this.data.yen < price || this.data.owned.includes(id)) return false; this.data.yen -= price; this.data.owned.push(id); this.write(); return true; }
@@ -267,6 +289,6 @@ class Save {
   get sleepUnlocked() { return this.data.fridays > 0 && this.data.perfects >= MODE_CONFIG.perfects_to_unlock; }
 }
 
-return { MODE_CONFIG, BONUS_ROUTES, SEGMENT, Weekend, Arcade, Classic, Sleep, Save, street, blocks, crowd, halfWidth, settle, meetingPoints, rested, payRate, toYen };
+return { MODE_CONFIG, BONUS_ROUTES, SEGMENT, Weekend, Arcade, Classic, Sleep, Feats, Save, street, blocks, crowd, halfWidth, settle, meetingPoints, rested, payRate, toYen };
 })();
 if (typeof module !== 'undefined') module.exports = Modes;

@@ -271,16 +271,27 @@ test('weekend: you rest in the meeting, longer if you were early, and saved time
   assert.equal(after(0, 120).spare, 120); assert.equal(after(0, 120).hp, 80);
 });
 
-test('wardrobe: standard issue is free, most things are bought once, and nothing else can be worn', () => {
-  const W = require('../wardrobe.js'), s = new Save(memoryStore()), d = s.data, sale = W.OUTFITS.filter(e => e.price), feat = W.OUTFITS.find(e => e.need);
+test('wardrobe: ordinary things are bought once, signature ones are earned or cost 5 to 10 times as much', () => {
+  const W = require('../wardrobe.js'), s = new Save(memoryStore()), d = s.data, sale = W.OUTFITS.filter(e => e.price && !e.signature), special = W.OUTFITS.filter(e => e.signature);
   assert.deepEqual(W.OUTFITS.filter(e => W.open(e, d)).map(e => e.id), ['standard']); assert.equal(new Set(W.OUTFITS.map(e => e.id)).size, W.OUTFITS.length);
-  assert.ok(sale.every(e => e.price % 1000 === 980)); assert.ok(sale.some(e => e.price <= MODE_CONFIG.first_pay), 'a new player can afford something');
-  const cheap = sale.sort((a, b) => a.price - b.price)[0], dear = sale[sale.length - 1];
+  assert.equal(special.length, Object.keys(W.SIGNATURE).length, 'every signature outfit is really in the game');
+  assert.ok([...sale, ...special].every(e => e.price % 1000 === 980)); assert.ok(sale.some(e => e.price <= MODE_CONFIG.first_pay), 'a new player can afford something');
+  const usual = sale.map(e => e.price).sort((a, b) => a - b)[sale.length >> 1]; for (const e of special) assert.ok(e.price >= 5 * usual && e.price <= 10.1 * usual, `${e.id} costs ${e.price}, the usual is ${usual}`);
+  const cheap = sale[0], dear = special[0];
   assert.equal(s.buy(dear.id, dear.price), false); assert.equal(d.yen, MODE_CONFIG.first_pay);
   assert.equal(W.worn('outfit', cheap.id, d).id, 'standard'); assert.equal(s.buy(cheap.id, cheap.price), true); assert.equal(d.yen, MODE_CONFIG.first_pay - cheap.price);
   assert.equal(W.worn('outfit', cheap.id, d), cheap); s.earn(1e6); assert.equal(s.buy(cheap.id, cheap.price), false, 'not twice'); assert.equal(s.buy('x', 0), false); assert.equal(s.buy('x', -5), false);
-  assert.ok(!W.open(feat, d), 'money does not open what must be earned'); assert.ok(W.open(feat, { ...d, [feat.per]: feat.need })); assert.equal(W.news(d, { ...d, [feat.per]: feat.need })[0], feat);
-  assert.equal(W.dream(1e9, d).price, Math.max(...sale.map(e => e.price))); assert.equal(W.dream(10, d), undefined);
+  assert.equal(s.buy(dear.id, dear.price), true); assert.ok(W.open(dear, d)); assert.equal(W.earned(dear, d), false, 'bought is not earned');
+  const before = { ...d }; s.record({ [dear.feat]: dear.need }); assert.ok(W.earned(dear, d)); assert.ok(W.news(before, d).includes(dear)); s.record({ [dear.feat]: 0 }); assert.ok(W.earned(dear, d), 'a worse run takes nothing away');
+  assert.equal(W.dream(10, d), undefined);
+});
+
+test('feats: count within one run, and streaks break', () => {
+  const { Feats } = require('../modes.js'), f = new Feats(), go = (...l) => l.forEach(e => f.track(e));
+  go(['corner', 'sweep'], ['corner', 'sweep'], ['corner'], ['corner', 'sweep']); assert.equal(f.best.sweeps, 2); assert.equal(f.best.corners, 4); assert.equal(f.best.steady, 4);
+  go(['fall'], ['corner']); assert.equal(f.best.steady, 4); assert.equal(f.now.steady, 1);
+  go(['clean'], ['clean'], ['skid'], ['clean']); assert.equal(f.best.clean, 2); go(['recover', 'perfect'], ['close'], ['bonk']); assert.equal(f.best.perfects, 1); assert.equal(f.best.closes, 1); assert.equal(f.best.bonks, 1);
+  f.friday('first'); assert.equal(f.best.tidy, 0, 'there was a fall'); f.monday(); f.friday('double'); assert.equal(f.best.tidy, 1); assert.equal(f.best.doubles, 1); assert.equal(f.best.weeks, 2);
 });
 
 test('money: harder weeks pay more, and a lost run pays only what is left', () => {

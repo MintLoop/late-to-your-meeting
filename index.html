@@ -98,7 +98,7 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 .money{font:clamp(30px,11vw,48px)/1.2 var(--px);color:var(--warm);text-shadow:3px 3px 0 #0b0d26;margin-bottom:14px}
 #intro{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#031a1a;transition:opacity .35s}
 #intro canvas{position:static;width:152px;height:212px;margin-bottom:26px}#intro b{font:clamp(20px,7.4vw,30px)/1.2 var(--px);color:#4ade80}#intro i{font:15px/1 var(--px);color:#d7ffe5;letter-spacing:.42em;margin:12px 0 0 .42em}#intro.out{opacity:0}
-#wear{background:linear-gradient(#1d2147c0,#1d214700 22%,#1d214700 58%,#1d2147e0 76%,#1d2147)}#shelves{margin-bottom:auto}#wallet{position:absolute;right:18px;top:calc(28px + env(safe-area-inset-top,0px));font:17px/1 var(--px);color:var(--warm);text-shadow:2px 2px 0 #0b0d26}#shelves .on{border-color:var(--warm);color:var(--warm)}#wearCount{font:12px/1.6 var(--px);opacity:.8}#wear h2{font:20px/1.35 var(--px);margin:4px 0 6px;color:var(--warm)}#wear p{min-height:3em}
+#wear{background:linear-gradient(#1d2147c0,#1d214700 22%,#1d214700 58%,#1d2147e0 76%,#1d2147)}#shelves{margin-bottom:auto}#wallet{position:absolute;right:18px;top:calc(28px + env(safe-area-inset-top,0px));font:17px/1 var(--px);color:var(--warm);text-shadow:2px 2px 0 #0b0d26}#shelves .on{border-color:var(--warm);color:var(--warm)}#wearCount{font:12px/1.6 var(--px);opacity:.8}#wear h2{font:20px/1.35 var(--px);margin:4px 0 6px;color:var(--warm)}#wear p{min-height:3em;margin-bottom:6px}#wear #wearTask{min-height:0;color:#8ff0a8}#wearTask:empty{display:none}#tag{display:inline-block;font:11px/1 var(--px);padding:5px 7px;margin-top:6px;background:#6b4bd8;color:#fff}#tag.won{background:#ffd23f;color:#2a1a10}#tag.paid{background:#4a5078}
 .card .pick{flex-wrap:nowrap;gap:8px;margin-bottom:12px}.card .pick button{margin:0;text-align:center;padding:12px 4px}.card .pick .plain{flex:0 0 52px}.pick .hot:disabled{filter:grayscale(1);opacity:.7}
 #friday{background:linear-gradient(#1d2147b0,#1d2147f0 40%,#1d2147)}
 #boss{font-size:26px;line-height:1.35;margin-bottom:auto;padding-top:14vh;text-shadow:2px 2px 0 #0b0d26}
@@ -115,7 +115,7 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 </section>
 <section class="card" id="wear" hidden>
   <div class="row" id="shelves"><button class="plain" data-shelf="OUTFITS">Outfits</button><button class="plain" data-shelf="BAGS">Bags</button></div>
-  <div id="wearCount"></div><b id="wallet"></b><h2 id="wearName"></h2><p id="wearLine"></p>
+  <div id="wearCount"></div><b id="wallet"></b><div><b id="tag" hidden></b></div><h2 id="wearName"></h2><p id="wearLine"></p><p id="wearTask"></p>
   <div class="row pick"><button class="plain" id="wearPrev" aria-label="Previous">◀</button><button class="hot" id="wearIt">WEAR IT</button><button class="plain" id="wearNext" aria-label="Next">▶</button></div>
   <div class="row"><button class="plain" id="wearDone">Done</button></div>
 </section>
@@ -262,18 +262,18 @@ function fitting(place,next='shoes'){mode='gallery';view=next;run=null;letGo();s
 function stroll(){was={x:sim.x,s:sim.s,h:sim.heading};sim.update({press:sim.tick===0,held:true,swipe:false,steer:0});if(sim.s>45){sim=new Late.Sim(day);was={x:0,s:0,h:0}}}
 
 // ---------- a run ----------
-// The wardrobe. Locked things show as a dark shape and what to do to earn them.
-const feats=()=>({...save.data}),SHADE=(c,k)=>Object.fromEntries(Object.keys(c).map((n,i)=>[n,i%2?'#1a1c30':'#10111f']));
+// The wardrobe and shop. Signature pieces can be earned with a skill check instead of paid for, and the tag remembers which.
+const feats=()=>({...save.data});
 let shelf='OUTFITS',peg=0;const money=y=>'\u00A5'+y.toLocaleString('en-US');
 function dress(){wear(Wardrobe.worn('outfit',save.data.outfit,save.data).item);shapeBag(Wardrobe.worn('bag',save.data.bag,save.data).item)}
 function browse(to){const list=Wardrobe[shelf];peg=(to+list.length)%list.length;const e=list[peg],d=save.data,has=Wardrobe.open(e,d),isBag=shelf==='BAGS',on=Wardrobe.worn(isBag?'bag':'outfit',isBag?d.bag:d.outfit,d)===e,item=e.item||{name:'Company Briefcase',line:'Comes with the job. So does the ice.',shape:'briefcase'};
  for(const b of $('shelves').children)b.className='plain'+(b.dataset.shelf===shelf?' on':'');
+ const mine=Wardrobe.earned(e,d),short=!has&&d.yen<e.price;
  $('wearCount').textContent=`${peg+1} of ${list.length}. ${list.filter(q=>Wardrobe.open(q,d)).length} yours`;$('wallet').textContent=money(d.yen);
- const forSale=!has&&e.price,seen=has||forSale;
- $('wearName').textContent=seen?item.name:'Locked';$('wearLine').textContent=seen?item.line:Wardrobe.task(e,d);
- $('wearIt').disabled=on||!has&&!(forSale&&d.yen>=e.price);$('wearIt').textContent=on?'WEARING IT':has?(isBag?'CARRY IT':'WEAR IT'):forSale?(d.yen>=e.price?'BUY ':'')+money(e.price):'LOCKED';
- if(forSale&&d.yen<e.price)$('wearLine').textContent+=` You are ${money(e.price-d.yen)} short.`;if(on&&isBag)$('wearIt').textContent='CARRYING IT';
- if(isBag){view='bag';shapeBag(e.item&&(seen?e.item:{...e.item,colors:SHADE(e.item.colors)}))}else{view='shoes';wear(seen?item:{...item,shine:0,pattern:'plain',colors:SHADE(item.colors)})}}
+ $('tag').hidden=!e.signature;$('tag').className=mine?'won':has?'paid':'';$('tag').textContent=mine?'EARNED':has?'BOUGHT':'SIGNATURE';
+ $('wearName').textContent=item.name;$('wearLine').textContent=item.line+(short&&!e.signature?` You are ${money(e.price-d.yen)} short.`:'');$('wearTask').textContent=e.signature&&!mine?(has?'Still to prove: ':'Free if you can: ')+Wardrobe.task(e,d):'';
+ $('wearIt').disabled=on||short;$('wearIt').textContent=on?(isBag?'CARRYING IT':'WEARING IT'):has?(isBag?'CARRY IT':'WEAR IT'):(short?'':'BUY ')+money(e.price);
+ if(isBag){view='bag';shapeBag(e.item)}else{view='shoes';wear(item)}}
 $('showWear').onclick=()=>{fitting();show('wear');$('hud').hidden=true;shelf='OUTFITS';browse(Math.max(Wardrobe.OUTFITS.indexOf(Wardrobe.worn('outfit',save.data.outfit,save.data)),0))};
 for(const b of $('shelves').children)b.onclick=()=>{shelf=b.dataset.shelf;dress();browse(Math.max(Wardrobe[shelf].findIndex(e=>e.id===save.data[shelf==='BAGS'?'bag':'outfit']),0))};
 $('wearPrev').onclick=()=>browse(peg-1);$('wearNext').onclick=()=>browse(peg+1);$('wearDone').onclick=()=>{dress();menu()};
@@ -285,7 +285,7 @@ const DAY_LETTERS=['M','T','W','T','F'],say=(k,n)=>{const l=LINES[k];return l[(n
 let was={},steps=0,passed=0,chimed=false,cueUntil=0,bonkLine='',plays=0;try{plays=+store.getItem('late.v2.plays')||0}catch(e){}
 function begin(kind,level){audio();
  const rules=kind==='weekend'?new Modes.Weekend():kind==='classic'?new Modes.Classic(ROUTES):kind==='arcade'?new Modes.Arcade(Date.now()%1e6|0):kind==='sleep'?new Modes.Sleep(Date.now()%1e6|0):{carry:{},route:Late.makeDay(level||run.level),phase:'commute',score:0,finish(){this.phase='over'},get over(){return this.phase==='over'}};
- run={kind,rules,start:feats(),level:level||run&&run.level,wipeouts:[],falls:0,saves:0,swipes:0};plays++;try{store.setItem('late.v2.plays',plays)}catch(e){}
+ run={kind,rules,start:feats(),feats:new Modes.Feats(),level:level||run&&run.level,wipeouts:[],falls:0,saves:0,swipes:0};plays++;try{store.setItem('late.v2.plays',plays)}catch(e){}
  commute()}
 // Which street to dress up as: weekdays have their own look, and every new week shuffles the shops.
 function themeFor(){const r=run.rules;if(run.kind==='sleep')return 7;if(day.place==='restaurant')return 5;if(day.place==='karaoke')return 6;if(run.kind==='classic')return day.theme;return day.index}
@@ -305,7 +305,8 @@ function tally(r){const p=r.last;if(!p)return null;const rate=Modes.payRate(r.we
 function arrived(){const r=run.rules,m=sim,won=m.state==='WIN',wasBonus=r.phase==='bonus',spare=m.carry.spare/60;
  run.falls+=m.falls;run.saves+=m.recovers;run.swipes+=m.swipes;r.finish(m);
  if(won)chime();if(won&&run.kind==='weekend'&&!wasBonus)save.add('meetings');
- if(r.phase==='friday'){save.addFriday();banner(say('made'),'FRIDAY. DONE.','You survived the week.',false,friday,tally(r));return}
+ if(wasBonus)run.feats.monday();
+ if(r.phase==='friday'){run.feats.friday(r.kind);run.feats.monday();save.addFriday();banner(say('made'),'FRIDAY. DONE.','You survived the week.',false,friday,tally(r));return}
  if(r.over){over(m);return}
  const saved=won?`${spare.toFixed(1)} s saved for tomorrow. SP ${Math.round(r.carry.sp)}`:'';
  if(wasBonus){const b=r.pending;banner(say(won?'bonusWon':'bonusLost'),'MONDAY',won?`+${pay(b)} if you make it to Friday`:'No bonus. Work anyway.',true,commute);return}
@@ -338,9 +339,9 @@ function over(m){mode='end';endAt=performance.now();if(scrape)scrape.gain.value=
  else if(run.kind==='arcade'){title=points(r.score);line=blame+`${n(r.corners,'corner')}, ${n(Math.round(r.metres),'metre')}.`;note=say(m.state==='REMOTE'?'remote':LINES.arcade?'arcade':'late')+' '}
  else if(run.kind==='sleep'){title=`Combo ${r.score}`;line=blame+place;note=`${say('sleepOver')} ${n(r.checks,'time check')}. `}
  else{title=m.state==='WIN'?World.story(m.left):'Late';line=m.state==='WIN'?say('made'):blame+place}
- const paid=run.paid?0:save.earn(Modes.toYen(run.kind,r.score)),lost=run.kind==='weekend'&&m&&r.kind!=='first'?dream(r.base):'',canBuy=paid&&Wardrobe.dream(save.data.yen,save.data);run.paid=true;
+ save.record(run.feats.best);const paid=run.paid?0:save.earn(Modes.toYen(run.kind,r.score)),lost=run.kind==='weekend'&&m&&r.kind!=='first'?dream(r.base):'',canBuy=paid&&Wardrobe.dream(save.data.yen,save.data);run.paid=true;
  if(lost)note+=`It could have been ${lost}. `;
- const fresh=run.start?Wardrobe.news(run.start,save.data):[];$('gift').textContent=fresh.length?`New in the wardrobe: ${fresh.map(e=>e.item.name).join(', ')}.`:'';
+ const fresh=run.start?Wardrobe.news(run.start,save.data):[];$('gift').textContent=fresh.length?`Skill check passed. ${fresh.map(e=>e.item.name).join(', ')} ${fresh.length>1?'are':'is'} yours.`:'';
  $('earned').textContent=`Paid ${cash(paid)}. You have ${cash(save.data.yen)}`+(canBuy?`, enough for ${canBuy.item.name}.`:'.');
  $('at').textContent=title;$('line').textContent=line;
  $('stats').textContent=note+[n(run.swipes,'swipe'),n(run.falls,'fall'),n(run.saves,'save')].join(', ')+'. '+(isBest?'New best.':best?`Best ${run.kind==='weekend'?pay(best):points(best)}.`:'');
@@ -358,6 +359,7 @@ function tick(){
  const m=sim,input=thumb.sample();was={x:m.x,s:m.s,h:m.heading};
  if(buying){if(nextMachine()===undefined)buying=false;else if(m.canBuy){input.buy=true;buying=false}}   // an early tap waits until you get there
  m.update(input);
+ run.feats.track(m.events);
  for(const e of m.events){
   if(e==='swipe')swiped(m.swipeNumber);
   if(e==='skid')hit(2600,1.5,.7,.16);

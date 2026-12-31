@@ -230,7 +230,8 @@ chain. A missed checkpoint deadline or zero HP ends the run and submits its high
   1,750 points or more, and Weekend Warrior with the restaurant 1,350 (these replace the 1,500 and 1,100 above).
 - **The wager is about real shopping money.** The Friday screen names the best thing the money would buy, and a lost wager names it
   again. Money already in the wallet is never at stake.
-- **Prices** rise within each set and end in 980. Unsuitable Footwear 4,980 to 45,980, colour sets 2,980 to 19,980, bags from 3,980.
-  The two-offices set is not for sale: perfect saves only. This replaces earning the other sets by corners, meetings and close calls.
+- **Two ways to get dressed (Ben, 31 Dec 2026).** 22 ordinary outfits cost 2,980 to 14,980. Ten hand-picked signature outfits each have a
+  skill check, passed within one run, that makes them free. Or pay 34,980 to 69,980, 5 to 10 times the usual price. The tag says EARNED
+  or BOUGHT, and a bought one can still be earned. The list is in wardrobe.js, and `node tools/gate_feats.js` measures each check.
 - Yen can only be earned by playing. Real money stays out, as decided above (v4 at the earliest).
 
