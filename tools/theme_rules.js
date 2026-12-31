@@ -18,4 +18,8 @@ function themeRules(t, n, check) {
   check(far(t.fog, t.skyLow) < 90, n + 'fog should be close to skyLow, or the street ends in a visible wall');
   return true;
 }
-module.exports = { rgb, lum, contrast, far, hex, colours, ranges, themeRules };
+// Nods to popular culture are welcome, other people's names and characters are not.
+const OWNED = /\b(godzilla|gundam|evangelion|pok[eé]mon|pikachu|mario|luigi|zelda|sonic|kirby|naruto|goku|dragon ball|sailor moon|totoro|ghibli|hello kitty|doraemon|ultraman|transformers|star wars|jedi|sith|star trek|batman|superman|spider-?man|iron man|avengers|marvel|disney|mickey|pixar|harry potter|hogwarts|gandalf|hobbit|matrix|terminator|ghostbusters|james bond|007|indiana jones|john wick|blade runner|back to the future|nintendo|sega|playstation|xbox|pac-?man|tetris|minecraft|fortnite|tron|barbie|lego|nasa|fbi|nba|nfl|mlb)\b/i;
+// Names and lines already used by the other sets in the same folder with the same prefix.
+function siblings(file, list) { const fs = require('fs'), path = require('path'), dir = path.dirname(file), me = path.basename(file), out = { names: new Set(), lines: new Set() }; if (!/^[A-Z]{3}-\d{3}\.json$/.test(me)) return out; for (const f of fs.readdirSync(dir)) if (f !== me && f.slice(0, 4) === me.slice(0, 4)) try { for (const q of list(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))) || []) { out.names.add(q.name.toLowerCase()); out.lines.add(q.line); } } catch (e) { /* not ours to judge */ } return out; }
+module.exports = { OWNED, siblings, rgb, lum, contrast, far, hex, colours, ranges, themeRules };

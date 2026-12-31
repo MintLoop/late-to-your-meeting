@@ -3,3 +3,4 @@ dogfood/runs/*.log
 dogfood/runs/*.prompt.md
 .DS_Store
 feedback/
+.fly/

@@ -21,4 +21,5 @@ if (set && keys(set, ['name', 'kind', 'bags'], 'the set')) {
     good.forEach((a, i) => { for (const b of good.slice(0, i)) { check(a.name.toLowerCase() !== b.name.toLowerCase() && a.line !== b.line, `${a.name}: same name or line as ${b.name}`); const d = far(a.colors.bag, b.colors.bag); check(a.shape !== b.shape || d >= 60, `${a.name}: looks too much like ${b.name} (${d.toFixed(0)}, needs 60)`); } });
   }
 }
+{ const { OWNED, siblings } = require('./theme_rules.js'), file = process.argv[2]; try { const mine = (q => q.bags)(JSON.parse(fs.readFileSync(file, 'utf8'))), used = siblings(file, q => q.bags); for (const q of mine) { check(!OWNED.test(`${q.name} ${q.line}`), `${q.name}: that name belongs to someone else, make it a nod instead`); check(!used.names.has(q.name.toLowerCase()), `${q.name}: another set already has this name`); check(!used.lines.has(q.line), `${q.name}: another set already has this line`); } } catch (e) { check(false, e.message); } }
 console.log(`RESULT: ${ok ? 'PASS' : 'FAIL'}`); process.exit(ok ? 0 : 1);

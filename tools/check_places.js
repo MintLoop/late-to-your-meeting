@@ -52,4 +52,5 @@ function run() {
   if (check(Array.isArray(p.landmark) && p.landmark.length >= 3 && p.landmark.length <= 30, 'landmark: 3 to 30 boxes') && boxes(p.landmark, 'landmark', false))
     p.landmark.forEach((b, i) => { const [x, y] = edges(b); check(x[0] >= -40 && x[1] <= 40 && y[1] <= 60 && b.size.every(v => v <= 60), `landmark box ${i}: x within -40 and 40, up to 60 m high`); });
 }
-run(); console.log(`RESULT: ${ok ? 'PASS' : 'FAIL'}`); process.exit(ok ? 0 : 1);
+run(); { const { OWNED, siblings } = require('./theme_rules.js'), file = process.argv[2]; try { const mine = (q => [q])(JSON.parse(fs.readFileSync(file, 'utf8'))), used = siblings(file, q => [q]); for (const q of mine) { check(!OWNED.test(`${q.name} ${q.line}`), `${q.name}: that name belongs to someone else, make it a nod instead`); check(!used.names.has(q.name.toLowerCase()), `${q.name}: another set already has this name`); check(!used.lines.has(q.line), `${q.name}: another set already has this line`); } } catch (e) { check(false, e.message); } }
+console.log(`RESULT: ${ok ? 'PASS' : 'FAIL'}`); process.exit(ok ? 0 : 1);

@@ -35,6 +35,8 @@ function runTicket(id) {
   const tree = path.join(root, '.worktrees', id), head = sh('git', ['rev-parse', 'HEAD']).trim();
   if (fs.existsSync(tree)) { sh('git', ['checkout', '--', '.'], tree); sh('git', ['checkout', '--detach', head], tree); } else sh('git', ['worktree', 'add', '--detach', tree]);
   const inTree = path.join(tree, spec.output);
+  // Everything made so far, committed or not, so that a new set can be checked against it.
+  for (const d of ['skins/candidates', 'places/candidates', 'obstacles/candidates', 'errands/candidates']) if (fs.existsSync(path.join(root, d))) { fs.mkdirSync(path.join(tree, d), { recursive: true }); for (const f of fs.readdirSync(path.join(root, d))) if (path.join(d, f) !== path.normalize(spec.output)) fs.copyFileSync(path.join(root, d, f), path.join(tree, d, f)); }
   const verify = () => {
     if (!fs.existsSync(inTree)) return { ok: false, out: `${spec.output} does not exist` };
     const r = spawnSync('sh', ['-c', spec.check], { cwd: tree, encoding: 'utf8', timeout: 180000 });
@@ -97,9 +99,14 @@ ${feedback}`;
   return result.ok;
 }
 
-const ids = process.argv.slice(2);
+const NIGHT = process.argv.includes('--night'), ids = process.argv.slice(2).filter(a => a !== '--night');
 if (!ids.length || ids.some(id => !/^[A-Z]{3}-\d{3}$/.test(id))) { console.error('usage: node tools/hermes_run.js LVL-001 [RTE-001 ...]'); process.exit(2); }
 let good = true; const mine = !loaded().includes(MODEL);
-for (const id of ids) { const why = room(); if (why) { console.error(`${id}: not started, ${why}`); good = false; break; } good = runTicket(id) && good; }
+// With --night it waits for room instead of giving up, and one bad ticket does not stop the rest.
+for (const id of ids) {
+  let why = room(); for (let i = 0; why && NIGHT && i < 36; i++) { console.log(`${id}: waiting, ${why}`); sh('sleep', ['300']); why = room(); }
+  if (why) { console.error(`${id}: not started, ${why}`); good = false; if (NIGHT) continue; break; }
+  try { good = runTicket(id) && good; } catch (e) { if (!NIGHT) throw e; console.error(`${id}: ${e.message.split('\n')[0]}`); good = false; }
+}
 if (mine && loaded().includes(MODEL)) sh('ollama', ['stop', MODEL]);
 process.exit(good ? 0 : 1);

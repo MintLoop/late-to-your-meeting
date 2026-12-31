@@ -63,4 +63,5 @@ all.forEach((a, i) => {
     if (a.kind !== 'colours' && b.kind !== 'colours') check(heard(a, b) >= 0.35, `${a.id}: sounds too much like ${b.id} (${heard(a, b).toFixed(2)}, needs 0.35)`);
   }
 });
+{ const { OWNED, siblings } = require('./theme_rules.js'), file = process.argv[2]; try { const mine = (q => q.skins)(JSON.parse(fs.readFileSync(file, 'utf8'))), used = siblings(file, q => q.skins); for (const q of mine) { check(!OWNED.test(`${q.name} ${q.line}`), `${q.name}: that name belongs to someone else, make it a nod instead`); check(!used.names.has(q.name.toLowerCase()), `${q.name}: another set already has this name`); check(!used.lines.has(q.line), `${q.name}: another set already has this line`); } } catch (e) { check(false, e.message); } }
 console.log(`RESULT: ${ok ? 'PASS' : 'FAIL'}`); process.exit(ok ? 0 : 1);

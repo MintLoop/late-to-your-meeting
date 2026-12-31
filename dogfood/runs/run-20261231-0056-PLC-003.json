@@ -1,0 +1,49 @@
+{
+ "run_id": "run-20261231-0056",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-003",
+  "source": "tickets/backlog/PLC-003-snow-festival.md",
+  "board_ref": "t_df1978cf"
+ },
+ "started_at": "2026-12-31T08:56:19.282Z",
+ "ended_at": "2026-12-31T09:00:09.098Z",
+ "wall_clock": {
+  "total_seconds": 230,
+  "execution_seconds": 229,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-003.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-003.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 75,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 229,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [],
+ "worker_note": "ng overhead every 9 m (also the required hanging prop), glowing ice lanterns on the snowbank, and a red wall banner on the building side.\n- Landmark: a huge snow castle at x −9, ~23 m tall, with corner towers, blue spires, a gold finial, lit windows and a dark gate — clearly left of the clock tower.\n\nUnsure about: the food stall's counter front panel sits at x 1.98, which is only ~0.4 m from the sidewalk edge — visually it should read as \"beside the road\", but I can't preview the render, so it's worth an eyeball at `/?gallery`.\n\nProblems found in the game's code:\n1. The sidewalk-clearance check in `tools/check_places.js:41` uses raw `x[0] < 1.55` with no epsilon. `2.3 - 1.5/2` computes to `1.5499999999999998` in floating point, so a box that mathematically touches the 1.55 boundary fails. This is fragile for anyone building right at the edge — a small tolerance (or rounding to ~9 decimals) would make it robust.\n2. The check message at line 41 says \"lower than 2.7 m\" but the code compares `y[0] < 2.7` where `y[0]` is the box's bottom edge — correct, but the wording plus the \"in the way\" prefix made the first failure confusing since my boxes were clearly on the road side.\n3. Minor: `check_places.js:22` builds the sky-distance loop with `let d` shadowing nothing but reuses variable `t` for both the loop theme and the earlier theme object — harmless, just slightly confusing reading.\n\nNone of these blocked the ticket; I only created the one candidate file and touched nothing else."
+}

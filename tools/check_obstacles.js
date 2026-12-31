@@ -20,4 +20,5 @@ if (set && keys(set, ['name', 'obstacles'], 'the set') && check(Array.isArray(se
   for (const k of KINDS) check(set.obstacles.filter(o => o.kind === k).length === EACH, `exactly ${EACH} of kind ${k}`);
   check(new Set(set.obstacles.map(o => o.name)).size === ALL && new Set(set.obstacles.map(o => o.line)).size === ALL, 'different names and lines');
 }
+{ const { OWNED, siblings } = require('./theme_rules.js'), file = process.argv[2]; try { const mine = (q => q.obstacles)(JSON.parse(fs.readFileSync(file, 'utf8'))), used = siblings(file, q => q.obstacles); for (const q of mine) { check(!OWNED.test(`${q.name} ${q.line}`), `${q.name}: that name belongs to someone else, make it a nod instead`); check(!used.names.has(q.name.toLowerCase()), `${q.name}: another set already has this name`); check(!used.lines.has(q.line), `${q.name}: another set already has this line`); } } catch (e) { check(false, e.message); } }
 console.log(`RESULT: ${ok ? 'PASS' : 'FAIL'}`); process.exit(ok ? 0 : 1);
