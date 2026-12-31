@@ -1,0 +1,126 @@
+{
+ "run_id": "run-20261230-1713",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "LVL-004",
+  "source": "tickets/backlog/LVL-004-the-long-home-stretch.md",
+  "board_ref": "t_634b8225"
+ },
+ "started_at": "2026-12-31T01:13:36.620Z",
+ "ended_at": "2026-12-31T01:20:12.045Z",
+ "wall_clock": {
+  "total_seconds": 395,
+  "execution_seconds": 395
+ },
+ "assignment": {
+  "capability": "level designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "levels/candidates/LVL-004.json"
+ ],
+ "verification": [
+  {
+   "check": "format",
+   "outcome": "PASS",
+   "evidence": "name (3 to 24 letters), idea, clock, door, side -1, ice [[start, end, \"left\"|\"right\"]]"
+  },
+  {
+   "check": "clock 8 to 12 s",
+   "outcome": "PASS",
+   "evidence": "11.2"
+  },
+  {
+   "check": "door 26 to 31 m",
+   "outcome": "PASS",
+   "evidence": "29"
+  },
+  {
+   "check": "first ice starts at 8 to 10 m",
+   "outcome": "PASS",
+   "evidence": "9"
+  },
+  {
+   "check": "each patch 1 to 4 m long",
+   "outcome": "PASS",
+   "evidence": "2, 2"
+  },
+  {
+   "check": "at least 2 m dry between patches, in order",
+   "outcome": "PASS",
+   "evidence": "4"
+  },
+  {
+   "check": "no ice past the doorway",
+   "outcome": "PASS",
+   "evidence": "17"
+  },
+  {
+   "check": "brief: 2 to 2 patches",
+   "outcome": "PASS",
+   "evidence": "2"
+  },
+  {
+   "check": "brief: last ice ends 8 to 13 m before the middle of the door",
+   "outcome": "PASS",
+   "evidence": "12"
+  },
+  {
+   "check": "not a copy of another level (difference 2 or more)",
+   "outcome": "PASS",
+   "evidence": "2.0 from Monday"
+  },
+  {
+   "check": "walking the whole way is late",
+   "outcome": "PASS",
+   "evidence": "LATE"
+  },
+  {
+   "check": "careful bot wins with 0.3 to 3 s left and no skid",
+   "outcome": "PASS",
+   "evidence": "WIN, 0.50 s left, 0 skids"
+  },
+  {
+   "check": "endless swiping wipes out at the first ice",
+   "outcome": "PASS",
+   "evidence": "skid at 9.1 m, LATE"
+  },
+  {
+   "check": "crashing on purpose is not faster than care",
+   "outcome": "PASS",
+   "evidence": "crash 10.82 s, care 10.70 s"
+  },
+  {
+   "check": "one wipeout is survivable",
+   "outcome": "PASS",
+   "evidence": "WIN, 0.38 s left"
+  },
+  {
+   "check": "medium: human-like bot wins 70 to 90%",
+   "outcome": "PASS",
+   "evidence": "77.7%"
+  },
+  {
+   "check": "full speed into the turn slides past the door",
+   "outcome": "PASS",
+   "evidence": "99%"
+  }
+ ],
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 395,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": []
+}

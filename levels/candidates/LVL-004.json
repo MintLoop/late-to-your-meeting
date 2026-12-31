@@ -1,0 +1,19 @@
+{
+ "name": "Home Stretch",
+ "idea": "Two early sheets, then a long dry run to the door that begs for one more swipe.",
+ "clock": 11.2,
+ "door": 29,
+ "side": -1,
+ "ice": [
+  [
+   9,
+   11,
+   "right"
+  ],
+  [
+   15,
+   17,
+   "left"
+  ]
+ ]
+}
