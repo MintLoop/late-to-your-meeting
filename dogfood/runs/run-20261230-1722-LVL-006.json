@@ -1,0 +1,116 @@
+{
+ "run_id": "run-20261230-1722",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "LVL-006",
+  "source": "tickets/backlog/LVL-006-three-in-a-row.md",
+  "board_ref": "t_68732ef6"
+ },
+ "started_at": "2026-12-31T01:22:09.525Z",
+ "ended_at": "2026-12-31T01:26:21.945Z",
+ "wall_clock": {
+  "total_seconds": 252,
+  "execution_seconds": 252
+ },
+ "assignment": {
+  "capability": "level designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "levels/candidates/LVL-006.json"
+ ],
+ "verification": [
+  {
+   "check": "format",
+   "outcome": "PASS",
+   "evidence": "name (3 to 24 letters), idea, clock, door, side -1, ice [[start, end, \"left\"|\"right\"]]"
+  },
+  {
+   "check": "clock 8 to 12 s",
+   "outcome": "PASS",
+   "evidence": "11.8"
+  },
+  {
+   "check": "door 26 to 31 m",
+   "outcome": "PASS",
+   "evidence": "28"
+  },
+  {
+   "check": "first ice starts at 8 to 10 m",
+   "outcome": "PASS",
+   "evidence": "9.5"
+  },
+  {
+   "check": "each patch 1 to 4 m long",
+   "outcome": "PASS",
+   "evidence": "1, 1, 1"
+  },
+  {
+   "check": "at least 2 m dry between patches, in order",
+   "outcome": "PASS",
+   "evidence": "3, 2.5"
+  },
+  {
+   "check": "no ice past the doorway",
+   "outcome": "PASS",
+   "evidence": "18"
+  },
+  {
+   "check": "brief: 3 to 3 patches",
+   "outcome": "PASS",
+   "evidence": "3"
+  },
+  {
+   "check": "not a copy of another level (difference 2 or more)",
+   "outcome": "PASS",
+   "evidence": "4.0 from Monday"
+  },
+  {
+   "check": "walking the whole way is late",
+   "outcome": "PASS",
+   "evidence": "LATE"
+  },
+  {
+   "check": "careful bot wins with 0.1 to 3 s left and no skid",
+   "outcome": "PASS",
+   "evidence": "WIN, 1.15 s left, 0 skids"
+  },
+  {
+   "check": "endless swiping wipes out at the first ice",
+   "outcome": "PASS",
+   "evidence": "skid at 9.6 m, REMOTE"
+  },
+  {
+   "check": "crashing on purpose is not faster than care",
+   "outcome": "PASS",
+   "evidence": "crash 11.40 s, care 10.65 s"
+  },
+  {
+   "check": "hard: human-like bot wins 40 to 70%",
+   "outcome": "PASS",
+   "evidence": "57.5%"
+  },
+  {
+   "check": "full speed into the turn slides past the door",
+   "outcome": "PASS",
+   "evidence": "99%"
+  }
+ ],
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 252,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": []
+}
