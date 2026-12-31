@@ -110,6 +110,12 @@ const CONFIG = {
 
   carry_ticks: 180,         // spare time carried to the next day
   gate_carry_ticks: 60,     // spare time kept at a time check
+
+  // Corners
+  corner_sp: 25,            // SP you get back at each one
+  corner_reach: 5,          // like door_reach, from the middle of the corner
+  sweep_speed: 2.8,         // round a corner faster than this and it is a sweep
+  bonk_speed: 2.5,          // run into the snowbank faster than this and you notice
 };
 
 // Fixed layouts. Physics never change between days. Patches run s0..s1 and x0..x1; the strip beside one is slush.
@@ -132,6 +138,12 @@ function makeDay(d, index = 0) {
   return { ...d, index, vending: [].concat(d.vending ?? []), door_s0: d.door - 1, door_s1: d.door + 1, end: d.door + 11, ice };
 }
 const DAYS = WEEK.map(makeDay);
+
+// One street of an endless run. Its far end is a corner: a doorway as wide as the sidewalk that leads to the next street.
+function makeLeg(d, index = 0) {
+  const w = CONFIG.half_width;
+  return { ...makeDay(d, index), corner: true, door_s0: d.door - w, door_s1: d.door + w, end: d.door + w - 0.05 };
+}
 
 const toward = (v, to, d) => v < to ? Math.min(v + d, to) : Math.max(v - d, to);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -189,6 +201,8 @@ class Gestures {
 class Sim {
   constructor(day, carry = {}, config) {
     const c = this.c = { ...CONFIG, ...config };
+    this.legs = day.legs || null; this.leg = 0; this.walked = 0;     // streets joined by corners, and metres on earlier ones
+    if (this.legs) day = this.legs[0];
     this.day = day;
     this.clock = Math.round(day.clock * c.hz) + Math.min(carry.spare || 0, c.carry_ticks);
     this.hp = carry.hp ?? 100; this.sp = carry.sp ?? 100; this.winded = false;
@@ -209,6 +223,7 @@ class Sim {
     this.crossing = null; this.crossedClean = true;
   }
 
+  get metres() { return this.walked + this.s; }
   get speed() { return Math.hypot(this.vx, this.vs); }
   get done() { return this.state === 'WIN' || this.state === 'LATE' || this.state === 'REMOTE'; }
   get patch() { return this.day.ice.find(p => p.s0 <= this.s && this.s <= p.s1) || null; }
@@ -264,7 +279,7 @@ class Sim {
 
   // A sideways flick. Next to the door, or past it, it turns you in. Anywhere else it moves you over one lane.
   turnTo(side) {
-    const c = this.c, d = this.day, from = d.door - c.door_reach;
+    const c = this.c, d = this.day, from = d.door - (d.corner ? c.corner_reach : c.door_reach);
     if (this.s > d.door_s1 || (this.s > from && side === d.side)) this.guide = { door: true };
     else {
       const now = this.guide && this.guide.lane !== undefined ? this.guide.lane : Math.abs(this.x) < c.lane / 2 ? 0 : Math.sign(this.x) * c.lane;
@@ -454,6 +469,19 @@ class Sim {
     this.events.push('gate'); if (this.state === 'SKID') this.events.push('gate-skid');
   }
 
+  // Into the next street. Its axis starts at the middle of the corner, so nothing jumps: only the names of the directions change.
+  turnCorner() {
+    const c = this.c, d = this.day, k = d.side, { x, s, vx, vs } = this;
+    this.walked += d.door; this.day = this.legs[++this.leg];
+    this.s = k * x; this.x = clamp(-k * (s - d.door), -c.half_width, c.half_width);
+    this.vs = k * vx; this.vx = -k * vs; this.heading = wrap(this.heading - k * Math.PI / 2);
+    this.maxS = this.s; this.crossing = null; this.lastCrossed = -1; this.bought = [];
+    if (this.guide || this.running) this.guide = { lane: Math.abs(this.x) < c.lane / 2 ? 0 : Math.sign(this.x) * c.lane };
+    this.clock = this.tick + Math.round(this.day.clock * c.hz) + Math.min(this.left, c.gate_carry_ticks);
+    this.sp = Math.min(this.sp + c.corner_sp, 100);
+    this.events.push('corner'); if (this.running && this.speed > c.sweep_speed) this.events.push('sweep');
+  }
+
   travel(dt) {
     const w = this.c.half_width, d = this.day, wasInDoorway = this.x * d.side > w;
     this.x += this.vx * dt; this.s += this.vs * dt;
@@ -464,6 +492,7 @@ class Sim {
     const inside = this.x * d.side - w;
     if (wasInDoorway && inside > this.c.door_catch) { this.s = clamp(this.s, d.door_s0, d.door_s1); }   // caught by the frame
     const doorway = inside > 0 && d.door_s0 <= this.s && this.s <= d.door_s1;
+    if (doorway && d.corner) { this.turnCorner(); return; }
     if (doorway && inside >= this.c.door_depth) { this.go('WIN'); return; }
     if (!doorway && Math.abs(this.x) > w) {   // wall or snowbank
       this.x = Math.sign(this.x) * w; this.vx = 0;
@@ -472,6 +501,7 @@ class Sim {
         if (v > this.c.walk_speed || Math.sign(Math.sin(this.heading)) === Math.sign(this.x)) this.vs = toward(this.vs, along, this.c.wall_drag * dt);
       }
     }
+    if (d.corner && this.s > d.end && this.vs > this.c.bonk_speed && this.state === 'MOVE') { this.running = false; this.chain = 0; this.events.push('bonk'); }
     if (this.s < 0 || this.s > d.end) { this.s = clamp(this.s, 0, d.end); this.vs = 0; }
   }
 }
@@ -490,6 +520,6 @@ function distance(sim) {
   return `${m} metre${m === 1 ? '' : 's'} ${sim.s > sim.day.door_s1 ? 'past' : 'from'} the door`;
 }
 
-return { CONFIG, WEEK, DAYS, makeDay, Gestures, Sim, blame, distance };
+return { CONFIG, WEEK, DAYS, makeDay, makeLeg, Gestures, Sim, blame, distance };
 })();
 if (typeof module !== 'undefined') module.exports = Late;

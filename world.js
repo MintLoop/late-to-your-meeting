@@ -1,7 +1,9 @@
 // The street: everything you see except your own body. Reads a route and a theme, never changes the game.
 //
 // World.build(route, look, variety)   makes the street for one commute, or the first part of an endless one.
+//                                     For streets joined by corners look is a list, one per district.
 //                                     look is a theme (themes.js), or a place: a theme plus its own buildings, shops and props.
+// World.turn(n)                      you rounded a corner: street n is now the one you are on.
 // World.animate(dt, view)             moves snow, doors, taxi and reflections. view = {x, s, heading, left, near, hour}
 //
 // Everything is modelled with the office on the left. For a right-hand office the whole street is mirrored.
@@ -55,15 +57,8 @@ function dispose(group) {
   group.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map && o.material.map !== iceTex) o.material.map.dispose(); if (o.material !== slushMat && o.material !== bankMat) o.material.dispose(); } });
 }
 
-function build(day, look, variety = 1) {
-  if (scene) { dispose(scene); for (const t of [iceTex, slushMat && slushMat.map, bankMat && bankMat.map]) if (t) t.dispose(); }
-  route = day; theme = look.theme || look; here = look.theme ? { ...PLAIN, ...look } : PLAIN; mirrored = day.side > 0; seed = 5 + variety * 7919; doors = []; chunks = new Map(); sparks = [];
-  scene = new THREE.Scene(); scene.fog = new THREE.Fog(theme.fog, theme.fogNear, theme.fogFar);
-  scene.background = tex(4, 128, (g, w, h) => { const k = g.createLinearGradient(0, 0, 0, h); k.addColorStop(0, theme.skyTop); k.addColorStop(0.55, theme.skyMid); k.addColorStop(1, theme.skyLow); g.fillStyle = k; g.fillRect(0, 0, w, h); });
-  scene.add(new THREE.HemisphereLight(theme.light, theme.ground, theme.lightPower));
-  const sun = new THREE.DirectionalLight(theme.sun, theme.sunPower); sun.position.set(6, 9, 5); scene.add(sun);
-  root = new THREE.Group(); if (mirrored) root.scale.x = -1; scene.add(root);
-
+// Ice, slush and snowbanks share one set of textures per street.
+function surfaces() {
   // black ice: streaks that slide as you move, so it reads as a reflection
   iceTex = tex(64, 128, (g, W, H) => {
     g.fillStyle = theme.ice; g.fillRect(0, 0, W, H);
@@ -73,12 +68,81 @@ function build(day, look, variety = 1) {
   const slush = shade(theme.snow, -0.2);
   slushMat = mat(tex(16, 64, speck(slush, grain(slush, 0.16), 300), 1, 1));
   bankMat = mat(tex(32, 32, speck(theme.snow, grain(theme.snow, 0.14), 260), 2, 2));
+  return { iceTex, slushMat, bankMat };
+}
+const wear = look => { theme = look.theme || look; here = look.theme ? { ...PLAIN, ...look } : PLAIN; };
+// Sky, fog, light and falling snow.
+function mood() {
+  if (air) { scene.remove(air); air.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); scene.background.dispose(); }
+  air = new THREE.Group(); scene.add(air);
+  scene.fog = new THREE.Fog(theme.fog, theme.fogNear, theme.fogFar);
+  scene.background = tex(4, 128, (g, w, h) => { const k = g.createLinearGradient(0, 0, 0, h); k.addColorStop(0, theme.skyTop); k.addColorStop(0.55, theme.skyMid); k.addColorStop(1, theme.skyLow); g.fillStyle = k; g.fillRect(0, 0, w, h); });
+  air.add(new THREE.HemisphereLight(theme.light, theme.ground, theme.lightPower));
+  const sun = new THREE.DirectionalLight(theme.sun, theme.sunPower); sun.position.set(6, 9, 5); air.add(sun);
+  snowfall(air);
+}
 
-  if (day.endless) { for (let k = -1; k < 3; k++) addChunk(k); }
+function build(day, look, variety = 1) {
+  if (scene) { for (const b of blocks.values()) drop(b); dispose(scene); for (const t of [iceTex, slushMat && slushMat.map, bankMat && bankMat.map]) if (t) t.dispose(); scene.background.dispose(); }
+  route = day; looks = [].concat(look); wear(looks[0]); mirrored = day.side > 0; seed = 5 + variety * 7919; doors = []; chunks = new Map(); blocks = new Map(); sparks = []; air = null;
+  scene = new THREE.Scene(); mood();
+  root = new THREE.Group(); if (mirrored && !day.legs) root.scale.x = -1; scene.add(root);
+  surfaces();
+  if (day.legs) { pivot = new THREE.Group(); pivot.matrixAutoUpdate = false; scene.add(pivot); legs = day.legs; turn(0); }
+  else if (day.endless) { for (let k = -1; k < 3; k++) addChunk(k); }
   else commute(day);
   far(day.endless ? 90 : day.end);
-  snowfall();
+  taxi.visible = !day.legs;
   faceWas = '';
+}
+
+// ---------- streets joined by corners ----------
+// Each street is built as if it turned left, with buildings close on the left and a narrow road on the right, and mirrored if
+// it turns right. `pivot` moves the whole neighbourhood so that the street you are on always starts at the origin.
+const TIGHT = 1.95, OPEN = 7, DEEP = 6;
+let legs, blocks = new Map(), pivot, looks, air;
+function drop(b) { pivot.remove(b.group); const { iceTex: i, slushMat: m, bankMat: k } = b.kit; b.group.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); i.dispose(); for (const q of [m, k]) { q.map.dispose(); q.dispose(); } }
+const lookOf = n => looks[legs[n].district % looks.length];
+function turn(n) {
+  const old = theme;
+  for (let k = n; k <= n + 2 && k < legs.length; k++) if (!blocks.has(k)) addBlock(k);
+  for (const [k, b] of blocks) if (k < n - 1) { drop(b); blocks.delete(k); }
+  route = legs[n]; mirrored = route.side > 0; wear(lookOf(n)); ({ iceTex, slushMat, bankMat } = blocks.get(n).kit);
+  pivot.matrix.copy(blocks.get(n).frame).invert(); pivot.matrixWorldNeedsUpdate = true;
+  if (n && theme !== old && legs[n].district !== legs[n - 1].district) mood();
+  if (tower && n) { tower.position.z = -(route.end + 44); faceWas = ''; }
+}
+function addBlock(k) {
+  const t = legs[k], prev = legs[k - 1], next = legs[k + 1] || t, frame = new THREE.Matrix4(), group = new THREE.Group(), p = new THREE.Group();
+  if (prev) frame.copy(blocks.get(k - 1).frame).multiply(new THREE.Matrix4().makeTranslation(0, 0, -prev.door)).multiply(new THREE.Matrix4().makeRotationY(-prev.side * Math.PI / 2));
+  group.matrixAutoUpdate = false; group.matrix.copy(frame); group.add(p); pivot.add(group);
+  mirrored = t.side > 0; p.scale.x = mirrored ? -1 : 1; wear(lookOf(k)); const kit = surfaces(); blocks.set(k, { group, frame, kit });
+
+  // Where the walls start and stop depends on how the streets on either side of this one lie.
+  const L = t.door, on = next.side === t.side, back = prev && prev.side === t.side;
+  const a1 = !prev ? -14 : back ? TIGHT + DEEP : -OPEN, a2 = !prev ? -14 : back ? -OPEN : TIGHT + DEEP, b1 = L - (on ? TIGHT : OPEN), b2 = L + (on ? OPEN : TIGHT), from = prev ? -1.5 : -14, open = prev ? 2 : -14;
+  const strip = (w, a, b, x, y, m) => floor(p, w, b - a, x, y, -(a + b) / 2, m);
+  strip(3, from, L + 1.5, 0, 0, mat(tex(48, 64, (g, w, h) => { speck(theme.pavement, grain(theme.pavement), 420)(g, w, h); g.fillStyle = shade(theme.pavement, -0.18); g.fillRect(0, 0, w, 1); g.fillRect(w / 2 | 0, 0, 1, h); }, 1, (L + 1.5 - from) / 3)));
+  strip(21, Math.min(a1, a2), L + 9, 2.5, -0.08 - k % 3 * 0.01, mat(tex(32, 32, speck(theme.snow, grain(theme.snow, 0.14), 260), 6, 10)));
+  strip(OPEN - 2.7, back || !prev ? a2 : 2.7, b2, (OPEN + 2.7) / 2, -0.05 + k % 3 * 0.005, mat(tex(32, 32, speck(theme.road, grain(theme.road, 0.08), 120), 2, L / 3)));
+  for (let s = back || !prev ? from - (prev ? 0.6 : 0) : open; s < L + 1.7; s += 0.95) lump(p, 2.2 + rnd() * 0.2, -s, 0.6 + rnd() * 0.2, 0.45 + rnd() * 0.35);
+  if (!on) for (let s = b1; s < L - 1.9; s += 0.9) lump(p, -2.1, -s, 0.45, 0.35 + rnd() * 0.2);
+
+  const machines = t.vending, room = b1 - 1, start = Math.max(a1, open), taken = [];
+  if (!here.shops.length && k % 2 === 0 && room - start > 14) { const s = Math.ceil(start + 1); if (!machines.some(v => v > s - 1 && v < s + 13)) taken.push([s, s + 12]); }
+  const own = ownShops(start, room, taken, machines), gaps = [...taken, ...own.map(q => [q.s, q.s + 6])];
+  neighbours(p, a1, b1, gaps, machines);
+  for (const q of taken) friendlyMart(p, q[0], 12); for (const q of own) shopfront(p, q.s, q.shop);
+  for (let s = a2; s < b2 - 0.5;) { const f = here.across, w = Math.min(between(f.width) * 0.7, b2 - s), h = Math.round(between(f.height) * 0.6) + 1; box(p, DEEP, h, w, OPEN + DEEP / 2, h / 2, -(s + w / 2), wallMat(w * 4, h * 4, pick(theme.walls), 11, 12, 7, 6)); box(p, DEEP + 0.3, 0.3, w, OPEN + DEEP / 2, h + 0.1, -(s + w / 2), mat(theme.snow)); s += w; }
+  roadside(p, Math.max(open, a2), L + 1.5, 15);
+  props(p, Math.max(open, 2), L - 3, room, gaps, machines, OPEN - 0.4);
+  ice(p, t.ice); for (const s of machines) machine(p, s);
+
+  // The corner: a time check, and arrows on the far side that you cannot miss.
+  timeCheck(p, L - 2.4);
+  const arrows = mirrored ? '\u25B6 \u25B6 \u25B6' : '\u25C0 \u25C0 \u25C0';
+  for (const x of [-1, 1]) box(p, 0.1, 1.6, 0.1, x, 0.8, -(L + 1.72), mat(0x2c2f47));
+  plane(p, 2.8, 0.95, 0, 1.75, -(L + 1.66), 0, glow(sign(arrows, '#ffd23f', '#c02a1a', 84, 28, 22)));
 }
 
 // ---------- one commute with a door at the end ----------
@@ -130,16 +194,27 @@ function timeCheck(p, s) {
 
 // ---------- parts of a street, from a to b metres ----------
 function street(p, a, b) {
-  const len = b - a, mid = -(a + b) / 2, night = isNight();
+  const len = b - a, mid = -(a + b) / 2;
   floor(p, 3, len, 0, 0, mid, mat(tex(48, 64, (g, w, h) => { speck(theme.pavement, grain(theme.pavement), 420)(g, w, h); g.fillStyle = shade(theme.pavement, -0.18); g.fillRect(0, 0, w, 1); g.fillRect(w / 2 | 0, 0, 1, h); }, 1, len / 3)));
   floor(p, 24, len, 14.7, -0.06, mid, mat(tex(32, 32, speck(theme.road, grain(theme.road, 0.08), 120), 6, len / 3)));
   floor(p, 8, len, -5.5, -0.05, mid, mat(tex(32, 32, speck(theme.snow, grain(theme.snow, 0.14), 260), 4, len / 3)));
   for (let s = a; s < b; s += 0.95) lump(p, 2.2 + rnd() * 0.25, -s, 0.62 + rnd() * 0.25, 0.5 + rnd() * 0.42);
 
+  roadside(p, a, b, 15);
+  const frost = mat(theme.snow);
+  for (let s = a; s < b - 1;) {                             // across the road
+    const f = here.across, w = Math.min(between(f.width), b - s), h = Math.round(between(f.height));
+    box(p, 6, h, w, 17, h / 2, -(s + w / 2), wallMat(40, h * 4, pick(theme.walls), 9, 9, 6, 5)); box(p, 6.3, 0.4, w, 17, h + 0.2, -(s + w / 2), frost);
+    s += w + 0.4;
+  }
+}
+// Fence, poles and wires, lamps at night, and trees along the kerb.
+function roadside(p, a, b, gap) {
+  const len = b - a, mid = -(a + b) / 2, night = isNight();
   const green = mat(0x2f5a52), wood = mat(0x5d566c), dark = mat(0x2c2f47), grey = mat(0x868aa4), bark = mat(0x594850), frost = mat(theme.snow);
   if (here.keep.fence) for (const y of [0.55, 0.95]) box(p, 0.07, 0.09, len, 3.05, y, mid, green);
   if (here.keep.fence) for (let s = Math.ceil(a / 2.4) * 2.4; s < b; s += 2.4) box(p, 0.12, 1.1, 0.12, 3.05, 0.55, -s, green);
-  if (here.keep.poles) for (let s = a + 3; s < b; s += 15) {
+  if (here.keep.poles) for (let s = a + 3; s < b; s += gap) {
     box(p, 0.3, 10, 0.3, 2.75, 5, -s, wood); box(p, 2.2, 0.16, 0.16, 2.75, 9, -s, wood); box(p, 1.6, 0.14, 0.14, 2.75, 8.1, -s, wood); box(p, 0.45, 0.8, 0.45, 3.1, 7.2, -s, grey);
     if (night) {                                            // street lamp and its pool of light
       box(p, 1.3, 0.1, 0.12, 2.1, 4.6, -s, wood); box(p, 0.5, 0.14, 0.3, 1.5, 4.5, -s, glow(0xfff0c0));
@@ -147,14 +222,9 @@ function street(p, a, b) {
     }
   }
   if (here.keep.poles) for (const x of [1.8, 2.75, 3.7]) box(p, 0.035, 0.035, len, x, 9.1 + x * 0.05, mid, dark);
-  if (here.keep.trees) for (let s = a + 9; s < b; s += 15) {
+  if (here.keep.trees) for (let s = a + 9; s < b; s += gap) {
     const tree = new THREE.Group(); tree.position.set(3.7, 0, -s); p.add(tree); box(tree, 0.2, 3, 0.2, 0, 1.5, 0, bark);
     for (let i = 0; i < 6; i++) { const t = box(tree, 0.09, 1.6, 0.09, -Math.sin(i) * 0.5, 3.2, Math.cos(i) * 0.5, i % 2 ? bark : frost); t.rotation.set(Math.cos(i) * 0.7, 0, Math.sin(i) * 0.8); }
-  }
-  for (let s = a; s < b - 1;) {                             // across the road
-    const f = here.across, w = Math.min(between(f.width), b - s), h = Math.round(between(f.height));
-    box(p, 6, h, w, 17, h / 2, -(s + w / 2), wallMat(40, h * 4, pick(theme.walls), 9, 9, 6, 5)); box(p, 6.3, 0.4, w, 17, h + 0.2, -(s + w / 2), frost);
-    s += w + 0.4;
   }
 }
 const between = ([lo, hi]) => lo + rnd() * (hi - lo);
@@ -233,8 +303,9 @@ function shopfront(p, s, q) {
 function model(p, boxes, s) {
   for (const b of boxes) { const c = +('0x' + b.color.slice(1)); box(p, ...b.size, b.at[0], b.at[1], b.at[2] - s, b.glow ? glow(c) : mat(c)); }
 }
-function props(p, a, b, wallEnd, shops, machines) {
+function props(p, a, b, wallEnd, shops, machines, widest = 99) {
   for (const q of here.props) {
+    if (q.boxes.some(k => k.at[0] + k.size[0] / 2 > widest)) continue;
     const left = q.boxes.some(k => k.at[0] - k.size[0] / 2 < -1.5), deep = Math.max(...q.boxes.map(k => Math.abs(k.at[2]) + k.size[2] / 2));
     for (let s = Math.ceil((a - q.first) / q.every) * q.every + q.first; s < b; s += q.every) {
       if (left && (s + deep > wallEnd || shops.some(k => s + deep > k[0] && s - deep < k[1]) || machines.some(v => Math.abs(v - s) < deep + 1))) continue;
@@ -317,11 +388,11 @@ function face(ticks, hour) {
   g.fillStyle = '#ffb347'; g.font = 'bold 11px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(v, 24, 8); towerTex.needsUpdate = true;
 }
 
-function snowfall() {
+function snowfall(p) {
   const n = Math.round(60 + 380 * theme.snowfall), a = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) { a[i * 3] = rnd() * 16 - 8; a[i * 3 + 1] = rnd() * 9; a[i * 3 + 2] = rnd() * -22 + 2; }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(a, 3));
-  snow = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 0.045 + 0.012 * theme.snowfall })); snow.frustumCulled = false; scene.add(snow);
+  snow = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 0.045 + 0.012 * theme.snowfall })); snow.frustumCulled = false; p.add(snow);
 }
 
 // ---------- every frame ----------
@@ -329,7 +400,7 @@ let time = 0; const slide = [null, null];
 function animate(dt, { x, s, heading, left, near, hour }) {
   time += dt;
   if (route.endless) { follow(s); tower.position.z = -(s + 134); if (landmark) landmark.position.z = -(s + 130); }
-  iceTex.offset.set((mirrored ? -x : x) * 0.12, -s * 0.11);
+  for (const t of route.corner ? [...blocks.values()].map(b => b.kit.iceTex) : [iceTex]) t.offset.set((mirrored ? -x : x) * 0.12, -s * 0.11);
   doors.forEach((d, i) => { const to = doorZ + (i ? 1 : -1) * (near ? 1.5 : 0.5); d.position.z += (to - d.position.z) * (1 - Math.exp(-5 * dt)); });
   taxi.position.set(5.2, 0, (time * 7) % 150 - 110 - (route.endless ? s : 0));
   sparks.forEach((l, i) => { l.visible = route.place !== 'karaoke' || (time * 3 + i) % 7 > 0.6; if (route.place === 'restaurant') l.rotation.x = Math.sin(time * 2 + i) * 0.12; });
@@ -339,5 +410,5 @@ function animate(dt, { x, s, heading, left, near, hour }) {
   face(left, hour);
 }
 
-return { build, animate, story, tex, mat, glow, box, get scene() { return scene; }, get time() { return time; } };
+return { build, turn, animate, story, tex, mat, glow, box, get scene() { return scene; }, get time() { return time; } };
 })();

@@ -1,11 +1,20 @@
-// The three game modes, as plain rules: no DOM, no graphics, no clock. Works in the browser (window.Modes) and in Node.
+// The game modes, as plain rules: no DOM, no graphics, no clock. Works in the browser (window.Modes) and in Node.
 //
 // Every mode has: phase, route (the layout to play now), carry (HP, SP and spare time to start it with), finish(sim).
 // `over` is true once the run has ended, and `score` is then the number to post.
 const Modes = (() => {
 const Rules = typeof require !== 'undefined' ? require('./sim.js') : Late;
+const PIECES = typeof require !== 'undefined' ? require('./pieces.js') : window.PIECES;
 
 const MODE_CONFIG = {
+  arcade: {
+    lead: 4, piece: 10, runway: 6,    // metres of clear street after a corner, per piece, and before the next corner
+    points: { corner: 50, sweep: 25, clean: 15, save: 10, perfect: 50 },
+    times_step: 0.25, times_max: 3,   // the multiplier grows this much per corner without a fall, up to this
+    ramp: 24,                         // corners until it is as hard as it gets
+    slack: [1.6, -2],                 // spare seconds per street, on the first and once it is that hard
+    district: 3,                      // streets before the scenery changes
+  },
   meeting: 100,                      // points per meeting made
   early: 20,                         // per second left on the clock
   style: { clean: 15, save: 10, perfect: 50, dignity: 25 },   // per clean ice crossing, save, perfect save, and a day without a fall
@@ -143,10 +152,50 @@ class Sleep {
   finish() { this.phase = 'over'; }
 }
 
+// Endless streets joined by corners, each corner with fresh time on the clock. The seed gives the streets.
+class Arcade {
+  constructor(seed, pieces = PIECES) { this.seed = seed; this.carry = {}; this.phase = 'commute'; this.points = this.corners = this.metres = 0; this.times = 1; this.route = blocks(seed, pieces); }
+  get over() { return this.phase === 'over'; }
+  get score() { return this.points + Math.floor(this.metres); }
+  // Call once per tick with the sim. Returns the points just added, 0 for none.
+  track(sim) {
+    if (this.over) return 0;
+    const c = MODE_CONFIG.arcade, p = c.points, e = sim.events; this.metres = Math.max(this.metres, sim.metres);
+    if (e.includes('fall')) { this.times = 1; return 0; }
+    let add = 0;
+    for (const k of ['corner', 'sweep', 'clean']) if (e.includes(k)) add += p[k];
+    if (e.includes('perfect')) add += p.perfect; else if (e.includes('recover')) add += p.save;
+    add = Math.round(add * this.times); this.points += add;
+    if (e.includes('corner')) { this.corners++; this.times = Math.min(this.times + c.times_step, c.times_max); }
+    return add;
+  }
+  finish() { this.phase = 'over'; }
+}
+function blocks(seed, pieces, count = 150) {
+  const c = MODE_CONFIG.arcade, rnd = dice(seed), legs = []; let last = null, side = 0, same = 0;
+  for (let k = 0; k < count; k++) {
+    const hard = Math.min(k / c.ramp, 1), n = k === 0 ? 2 : 2 + (rnd() < 0.4 ? 1 : 0), ice = [], vending = [];
+    for (let i = 0; i < n; i++) {
+      // Tiers creep up: only easy ones at first, brutal ones near the end of the ramp.
+      const top = k === 0 ? 1 : 1.6 + hard * 2.9, low = hard * 1.6, pool = pieces.filter(p => p.tier <= top && p.tier >= low && p !== last && !(k === 0 && i === 0 && p.ice.length)), p = pool[rnd() * pool.length | 0];
+      const from = c.lead + i * c.piece, flip = rnd() < 0.5; last = p;
+      for (const [a, b, strip] of p.ice) ice.push([from + a, from + b, flip ? (strip === 'left' ? 'right' : 'left') : strip]);
+      if (p.vending !== undefined) vending.push(from + p.vending);
+    }
+    const turn = same >= 2 ? -side : rnd() < 0.5 ? -1 : 1; same = turn === side ? same + 1 : 1; side = turn;   // never three the same way: that would run back into itself
+    const door = c.lead + n * c.piece + c.runway, time = door / 5 + 1.6 + ice.reduce((t, [a, b]) => t + 1.15 + (b - a) * 0.55, 0);
+    legs.push(Rules.makeLeg({ name: 'Arcade', clock: +(time + c.slack[0] + (c.slack[1] - c.slack[0]) * hard).toFixed(2), door, side: turn, ice, vending, district: Math.floor(k / c.district) }, k));
+  }
+  return { ...legs[0], legs };
+}
+
 const SEGMENT = 30;
-function street(seed, segments = 200) {
+function dice(seed) {
   let a = seed >>> 0;
-  const rnd = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+function street(seed, segments = 200) {
+  const rnd = dice(seed);
   const half = v => Math.round(v * 2) / 2, ice = [], gates = [], vending = [];
   let first = 0;
   for (let k = 0; k < segments; k++) {
@@ -174,7 +223,7 @@ const BONUS_ROUTES = {
 class Save {
   constructor(store) {
     this.store = store;
-    this.data = { best: { weekend: 0, classic: 0, sleep: 0 }, fridays: 0, perfects: 0 };
+    this.data = { best: { weekend: 0, arcade: 0, classic: 0, sleep: 0 }, fridays: 0, perfects: 0 };
     try { const d = JSON.parse(store.getItem('late.v2.save')); if (d) this.data = { ...this.data, ...d, best: { ...this.data.best, ...d.best } }; } catch (e) { /* first run, or storage is off */ }
   }
   write() { try { this.store.setItem('late.v2.save', JSON.stringify(this.data)); } catch (e) { /* storage is off */ } }
@@ -185,6 +234,6 @@ class Save {
   get sleepUnlocked() { return this.data.fridays > 0 && this.data.perfects >= MODE_CONFIG.perfects_to_unlock; }
 }
 
-return { MODE_CONFIG, BONUS_ROUTES, SEGMENT, Weekend, Classic, Sleep, Save, street, settle, meetingPoints, rested };
+return { MODE_CONFIG, BONUS_ROUTES, SEGMENT, Weekend, Arcade, Classic, Sleep, Save, street, blocks, settle, meetingPoints, rested };
 })();
 if (typeof module !== 'undefined') module.exports = Modes;

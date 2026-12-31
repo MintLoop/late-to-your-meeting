@@ -16,7 +16,7 @@
   let list = [], at = 0;
   try {
     const sets = await (await fetch('skins/candidates.json')).json();
-    for (const set of sets) for (const kind of ['skins', 'bags', 'places']) for (const skin of set[kind] || []) list.push({ id: set.id + '/' + skin.name, group: kind === 'places' ? 'PLC' : set.id, set: set.name, kind, skin });
+    for (const set of sets) for (const kind of ['skins', 'bags', 'places', 'obstacles']) for (const skin of set[kind] || []) list.push({ id: set.id + '/' + skin.name, group: kind === 'places' ? 'PLC' : set.id, set: set.name, kind, skin });
   } catch (e) { /* reported below */ }
   if (!list.length) { $('gName').textContent = 'Nothing here yet'; $('gLine').textContent = 'Open this from the test server: node tools/serve.js'; return; }
   const status = text => { $('gStatus').textContent = text; };
@@ -26,8 +26,9 @@
     $('gName').textContent = skin.name; $('gLine').textContent = (skin.pair ? `${skin.pair}, ${skin.office}. ` : '') + skin.line;
     $('gKeep').classList.toggle('on', picks[id] === 'keep'); $('gToss').classList.toggle('on', picks[id] === 'toss');
     // An outfit or bag you like stays on while you look at the rest.
-    if (kind === 'skins') { G.fitting(); G.wear(skin); } else if (kind === 'bags') { G.fitting(null, 'bag'); G.shapeBag(skin); } else G.fitting(skin, 'street');
-    G.place = kind === 'places' ? skin : null; $('gStep').hidden = $('gIce').hidden = kind !== 'skins';
+    if (kind === 'skins') { G.fitting(); G.wear(skin); } else if (kind === 'bags') { G.fitting(null, 'bag'); G.shapeBag(skin); } else if (kind === 'places') G.fitting(skin, 'street');
+    else G.fitting({ theme: G.plain, props: [{ every: 7, first: 5, boxes: skin.boxes }] }, 'street');
+    G.place = kind === 'places' ? skin : null; $('gStep').hidden = $('gIce').hidden = kind !== 'skins'; $('gPlay').hidden = kind === 'obstacles';
   }
   async function pick(verdict) {
     picks[list[at].id] = verdict; try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) { /* storage is off */ }

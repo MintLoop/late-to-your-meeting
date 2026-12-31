@@ -171,7 +171,7 @@ chain. A missed checkpoint deadline or zero HP ends the run and submits its high
 - **Panic steps slip.** On ice, steps closer than 0.23 s apart cost stability. Calm steps are free.
 - **SP comes back slowly** (8 per second), so coffee costs 0.8 s and only pays off if you have been wasteful.
 - **New weeks:** SP refills, HP does not, and every week starts with 2 s saved. Later weeks have longer ice, same clocks.
-- **Classic:** each meeting gives back 32 SP. Spare time per route shrinks until you live off what you saved.
+- **Classic (off the menu since Arcade; its 16 routes are meant for Errands):** each meeting gives back 32 SP. Spare time per route shrinks until you live off what you saved.
 - **Sleep Deprivation:** a time check every 30 m resets the clock and keeps up to 1 s. Clean crossing 1, perfect save 2,
   skidding through a time check 3.
 - **Weekend Warrior penalty (Ben's decision):** a failed workweek costs 50% of the locked score, so TAKE PTO is a real choice.
@@ -197,3 +197,14 @@ chain. A missed checkpoint deadline or zero HP ends the run and submits its high
   dry doorways. It has to clear every day with 0.3 s or more to spare.
 - **Outfit and bag are separate choices.** Bags have their own shapes and are picked apart from the outfit.
 - **Places** (places/README.md) change how a street looks, never how it plays.
+
+### Arcade, and new names (Ben, 30 Dec 2026)
+
+- **Weekend is now called Work Week.** The code still says `weekend`, and saved bests carry over.
+- **Arcade replaces Classic on the menu.** Endless streets joined by corners. A corner is a doorway as wide as the sidewalk: flick
+  towards it and you are on the next street, with new time and 25 SP. Miss it and you run into the snowbank.
+- Streets are shuffled from 10 m pieces (`pieces.js`), rated by how much time the bots lose on them. Harder pieces and less time
+  until corner 24. Never three turns the same way. The scenery changes every 3 corners.
+- **Arcade scoring:** a point per metre, 50 per corner, 25 for taking it at a run, 15 per clean crossing, 10 per save, 50 per perfect
+  save. All but the metres are multiplied: 0.25 more per corner, up to 3, back to 1 after a fall.
+- Next: obstacles, Errands with medals, a wardrobe, then a real iPhone.

@@ -1,5 +1,5 @@
-// Plays whole runs of every mode with the bots.  Run: node tools/gate_modes.js [weekend|classic|sleep]
-const { Sim } = require('../sim.js'), { Weekend, Classic, Sleep, BONUS_ROUTES } = require('../modes.js'), ROUTES = require('../routes.js'), { Bot, random } = require('./bots.js');
+// Plays whole runs of every mode with the bots.  Run: node tools/gate_modes.js [weekend|arcade|classic|sleep]
+const { Sim } = require('../sim.js'), { Weekend, Arcade, Classic, Sleep, BONUS_ROUTES } = require('../modes.js'), ROUTES = require('../routes.js'), { Bot, random } = require('./bots.js');
 let ok = true; const check = (pass, text) => { ok = ok && !!pass; console.log(`${pass ? 'PASS' : 'FAIL'}  ${text}`); };
 const pct = (a, b) => b ? (100 * a / b).toFixed(1) + '%' : 'n/a', N = 300, only = process.argv[2];
 function play(run, kind, rng, sd, limit = 1e9) {
@@ -34,6 +34,15 @@ const streaks = []; for (let i = 0; i < N; i++) { const c = new Classic(ROUTES),
 check(streaks[N >> 1] >= 3 && streaks[N >> 1] <= 12, `human-like streak: median ${streaks[N >> 1]}, best tenth ${streaks[N * 0.9 | 0]}, best ${streaks[N - 1]}`);
 const mash = new Classic(ROUTES); play(mash, 'swipe'); check(mash.score === 0, 'endless swiping loses the first route');
 
+}
+if (!only || only === 'arcade') {
+console.log('Arcade');
+const runs = (kind, sd, n) => { const out = []; for (let i = 0; i < n; i++) { const a = new Arcade(i + 1), m = new Sim(a.route), b = new Bot(kind, random(i + 1), sd); let leg = 0; while (!m.done && m.tick < 36000) { m.update(b.act(m)); a.track(m); if (m.leg !== leg) { leg = m.leg; b.errors = {}; } } out.push([a.corners, a.score]); } return k => out.map(o => o[k]).sort((x, y) => x - y); };
+const at = (list, q) => list[Math.floor((list.length - 1) * q)], shaky = runs('careful', 0.2, 60), human = runs('careful', 0.12, 40), best = runs('skilled', 0, 5);
+check(at(shaky(0), 0.5) >= 5 && at(shaky(0), 0.5) <= 15, `a shaky player: median ${at(shaky(0), 0.5)} corners, ${at(shaky(1), 0.5)} points; best tenth ${at(shaky(0), 0.9)}`);
+check(at(human(0), 0.5) >= 12 && at(human(0), 0.5) <= 35, `a steady player: median ${at(human(0), 0.5)} corners, ${at(human(1), 0.5)} points`);
+check(at(best(0), 0) >= 40, `a skilled player is never cheated: at least ${at(best(0), 0)} corners in 10 minutes`);
+for (const k of ['walk', 'swipe']) check(at(runs(k, 0, 10)(0), 1) <= 1, `${k === 'walk' ? 'walking' : 'endless swiping'} gets nowhere`);
 }
 if (!only || only === 'sleep') {
 console.log('Sleep Deprivation');

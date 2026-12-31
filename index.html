@@ -95,15 +95,18 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 #banner.night{background:#1a1030;color:#ffd9f2}
 @keyframes door{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
 .money{font:clamp(30px,11vw,48px)/1.2 var(--px);color:var(--warm);text-shadow:3px 3px 0 #0b0d26;margin-bottom:14px}
+#intro{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#031a1a;transition:opacity .35s}
+#intro canvas{position:static;width:152px;height:212px;margin-bottom:26px}#intro b{font:clamp(20px,7.4vw,30px)/1.2 var(--px);color:#4ade80}#intro i{font:15px/1 var(--px);color:#d7ffe5;letter-spacing:.42em;margin:12px 0 0 .42em}#intro.out{opacity:0}
 #friday{background:linear-gradient(#1d2147b0,#1d2147f0 40%,#1d2147)}
 #boss{font-size:26px;line-height:1.35;margin-bottom:auto;padding-top:14vh;text-shadow:2px 2px 0 #0b0d26}
 #levels{overflow-y:auto;touch-action:pan-y;padding-bottom:6px}
 @media (max-height:700px){.card button{padding:9px 12px;margin-bottom:10px}}
 </style>
+<div id="intro" aria-label="MintLoop Games" hidden><canvas width="38" height="53"></canvas><b>MINTLOOP</b><i>GAMES</i></div>
 <section class="card" id="menu">
   <h1>You are late to your meeting</h1>
-  <button class="hot" id="weekend" disabled>WEEKEND<em></em><small>Survive Monday to Friday. Then your boss has a question.</small></button>
-  <button id="classic" disabled>CLASSIC<em></em><small>One meeting after another. How long can you keep it up?</small></button>
+  <button class="hot" id="weekend" disabled>WORK WEEK<em></em><small>Survive Monday to Friday. Then your boss has a question.</small></button>
+  <button id="arcade" disabled>ARCADE<em></em><small>Street after street. Flick round the corner before time runs out.</small></button>
   <button class="night" id="sleep" disabled>SLEEP DEPRIVATION<em></em><small></small></button>
   <div class="row"><button class="plain" id="showHow">How to walk</button><button class="plain" id="muteMenu">Sound: on</button></div>
 </section>
@@ -128,6 +131,7 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 
 <script src="lib/three.min.js"></script>
 <script src="sim.js"></script>
+<script src="pieces.js"></script>
 <script src="modes.js"></script>
 <script src="routes.js"></script>
 <script src="themes.js"></script>
@@ -230,10 +234,10 @@ const save=new Modes.Save(store),screens=['menu','how','friday','end','pause','b
 let look=0;
 function menu(){mode='menu';run=null;letGo();show('menu');pose={};walk=0;
  day=Late.DAYS[look%5];sim=new Late.Sim(day);was={x:0,s:0,h:0};World.build(day,THEMES[look%THEMES.length],look+1);look+=1+(Math.random()*3|0);
- const b=save.data.best,need=Modes.MODE_CONFIG.perfects_to_unlock,best=(id,v)=>$(id).querySelector('em').textContent=v?'BEST '+v:'';best('weekend',b.weekend);best('classic',b.classic);best('sleep',b.sleep);
+ const b=save.data.best,need=Modes.MODE_CONFIG.perfects_to_unlock,best=(id,v)=>$(id).querySelector('em').textContent=v?'BEST '+v:'';best('weekend',b.weekend);best('arcade',b.arcade);best('sleep',b.sleep);
  $('sleep').setAttribute('aria-disabled',!save.sleepUnlocked);
  $('sleep').querySelector('small').textContent=save.sleepUnlocked?'3 a.m. One endless street. Chain your saves.':`Locked. Clear a Friday (${Math.min(save.data.fridays,1)}/1) and make perfect saves (${Math.min(save.data.perfects,need)}/${need}).`}
-for(const k of['weekend','classic'])$(k).onclick=()=>begin(k);
+for(const k of['weekend','arcade'])$(k).onclick=()=>begin(k);
 $('sleep').onclick=()=>{if(save.sleepUnlocked)begin('sleep')};
 $('showHow').onclick=()=>show('how');$('hideHow').onclick=()=>show('menu');$('toMenu').onclick=$('quit').onclick=menu;$('desk').hidden=!matchMedia('(pointer:fine)').matches;
 
@@ -246,16 +250,17 @@ function stroll(){was={x:sim.x,s:sim.s,h:sim.heading};sim.update({press:sim.tick
 
 // ---------- a run ----------
 const DAY_LETTERS=['M','T','W','T','F'],say=(k,n)=>{const l=LINES[k];return l[(n??Math.random()*l.length|0)%l.length]};
-let was={},steps=0,passed=0,chimed=false,cueUntil=0,plays=0;try{plays=+store.getItem('late.v2.plays')||0}catch(e){}
+let was={},steps=0,passed=0,chimed=false,cueUntil=0,bonkLine='',plays=0;try{plays=+store.getItem('late.v2.plays')||0}catch(e){}
 function begin(kind,level){audio();
- const rules=kind==='weekend'?new Modes.Weekend():kind==='classic'?new Modes.Classic(ROUTES):kind==='sleep'?new Modes.Sleep(Date.now()%1e6|0):{carry:{},route:Late.makeDay(level||run.level),phase:'commute',score:0,finish(){this.phase='over'},get over(){return this.phase==='over'}};
+ const rules=kind==='weekend'?new Modes.Weekend():kind==='classic'?new Modes.Classic(ROUTES):kind==='arcade'?new Modes.Arcade(Date.now()%1e6|0):kind==='sleep'?new Modes.Sleep(Date.now()%1e6|0):{carry:{},route:Late.makeDay(level||run.level),phase:'commute',score:0,finish(){this.phase='over'},get over(){return this.phase==='over'}};
  run={kind,rules,level:level||run&&run.level,wipeouts:[],falls:0,saves:0,swipes:0};plays++;try{store.setItem('late.v2.plays',plays)}catch(e){}
  commute()}
 // Which street to dress up as: weekdays have their own look, and every new week shuffles the shops.
 function themeFor(){const r=run.rules;if(run.kind==='sleep')return 7;if(day.place==='restaurant')return 5;if(day.place==='karaoke')return 6;if(run.kind==='classic')return day.theme;return day.index}
 function commute(){day=run.rules.route;prepare();mode='play';show(null)}
-function prepare(){World.build(day,window.__late.place||THEMES[themeFor()],run.kind==='weekend'?run.rules.week*10+run.rules.day:run.kind==='classic'?run.rules.score+1:run.rules.seed%50+1||3);
- sim=new Late.Sim(day,run.rules.carry);was={x:0,s:0,h:0};walk=steps=passed=acc=cueUntil=0;chimed=false;pose={};letGo();$('pop').className='';$('cue').textContent='';$('where').key=''}
+const DISTRICTS=[0,4,2,3,5,1,6,7].map(i=>THEMES[i]);          // Arcade's scenery, in the order you reach it
+function prepare(){World.build(day,window.__late.place||(run.kind==='arcade'?DISTRICTS:THEMES[themeFor()]),run.kind==='weekend'?run.rules.week*10+run.rules.day:run.kind==='classic'?run.rules.score+1:run.rules.seed%50+1||3);
+ sim=new Late.Sim(day,run.rules.carry);was={x:0,s:0,h:0};walk=steps=passed=acc=cueUntil=0;bonkLine='';chimed=false;pose={};letGo();$('pop').className='';$('cue').textContent='';$('where').key=''}
 
 // One line at the door, then straight on.
 let bannerDone=()=>{},bannerTimer=0;
@@ -295,6 +300,7 @@ function over(m){mode='end';endAt=performance.now();if(scrape)scrape.gain.value=
   if(!m){title=points(r.score);line=say('pto')}
   else{const made=`Made it to ${Late.WEEK[r.day].name}`,wager=r.kind!=='first';title=wager?'Unpaid overtime':made;line=(wager?made+'. ':'')+blame+place;note=r.kind==='double'?`${say('doubleLost')} ${points(r.base)} became 0. `:r.kind==='warrior'?`${say('warriorLost')} ${points(r.base)} became ${points(r.score)}. `:`${say(m.state==='REMOTE'?'remote':'late')} Score ${points(r.score)}. `}}
  else if(run.kind==='classic'){title=n(r.score,'meeting');line=blame+place;note=say(m.state==='REMOTE'?'remote':'late')+' '}
+ else if(run.kind==='arcade'){title=points(r.score);line=blame+`${n(r.corners,'corner')}, ${Math.round(r.metres)} metres.`;note=say(m.state==='REMOTE'?'remote':LINES.arcade?'arcade':'late')+' '}
  else if(run.kind==='sleep'){title=`Combo ${r.score}`;line=blame+place;note=`${say('sleepOver')} ${n(r.checks,'time check')}. `}
  else{title=m.state==='WIN'?World.story(m.left):'Late';line=m.state==='WIN'?say('made'):blame+place}
  $('at').textContent=title;$('line').textContent=line;
@@ -318,7 +324,7 @@ function tick(){
   if(e==='skid')hit(2600,1.5,.7,.16);
   if(e==='window')tone(700,1300,.12,.1);
   if(e==='recover'){hit(300,1,1.2,.09);tone(180,120,.3,.08)}
-  if(e==='perfect'){save.addPerfects(1);if(run.kind!=='sleep')pop('PERFECT +'+m.c.perfect_sp+' SP',1);tone(880,1320,.14,.16,.05)}
+  if(e==='perfect'){save.addPerfects(1);if(run.kind==='weekend')pop('PERFECT +'+m.c.perfect_sp+' SP',1);tone(880,1320,.14,.16,.05)}
   if(e==='winded')tone(240,150,.16,.3);
   if(e==='buy'){hit(500,2,.7,.1);tone(620,620,.1,.08,.1,'square')}
   if(e==='bought'){pop('+25 SP',2);hit(200,1,1,.1);tone(520,1040,.12,.18)}
@@ -327,15 +333,19 @@ function tick(){
  if(run.kind==='sleep'&&m.events.length){const had=run.rules.combo,add=run.rules.track(m.events),e=m.events;
   if(add)pop((e.includes('gate-skid')?'DRIFTED':e.includes('perfect')?'PERFECT':'CLEAN')+' +'+add,Math.min(add,3));else if(e.includes('fall')&&had)pop('COMBO LOST',3);
   if(e.includes('gate')){tone(660,990,.14,.22);if(!add)pop('MORE TIME',1)}}
+ if(run.kind==='arcade'){const a=run.rules,had=a.times,add=a.track(m),e=m.events;
+  if(e.includes('corner')){World.turn(m.leg);day=m.day;passed=0;was={x:m.x,s:m.s,h:m.heading};tone(660,990,.14,.22);if(e.includes('sweep'))pop('SWEEP +'+add,2);else pop('+'+add,1)}
+  else if(add)pop((e.includes('perfect')?'PERFECT':e.includes('recover')?'SAVED':'CLEAN')+' +'+add,e.includes('perfect')?2:1);else if(e.includes('fall')&&had>1)pop('x1',3);
+  if(e.includes('bonk')){hit(180,1,1,.16);pop('SNOWBANK',1);if(LINES.bonk){cueUntil=m.tick+70;bonkLine=say('bonk')}}}
  const f=Math.floor(walk/Math.PI);if(m.state==='MOVE'&&f!==steps){steps=f;if(m.slush&&!m.ice)hit(700,.8,.6,.13);else footstep(m.ice,f);if(m.running&&m.chain>1)hit(2300,2,.12*m.chain,.08)}
  if(m.left>0&&m.left<=300&&m.left%60===0)tone(1100,1100,.07,.04,0,'square');
  if(m.s>day.door_s1){if(!chimed){chimed=true;chime()}passed++}else if(m.s<day.door_s0)passed=0;
  if(m.done)arrived()}
 function cue(cls,text,small){const c=$('cue'),key=cls+text+(small||'');if(c.key===key&&c.textContent)return;c.key=key;c.className=cls;c.textContent=text;if(small){const s=document.createElement('small');s.textContent=small;c.append(s)}}
 function where(){const r=run.rules,w=$('where');
- const key=run.kind==='weekend'?r.phase+r.day+r.kind+r.week+'/'+r.earned:run.kind==='sleep'?r.combo+'/'+r.score:r.score;if(w.key===key)return;w.key=key;w.textContent='';
+ const key=run.kind==='weekend'?r.phase+r.day+r.kind+r.week+'/'+r.earned:run.kind==='sleep'?r.combo+'/'+r.score:run.kind==='arcade'?r.score+'/'+r.times:r.score;if(w.key===key)return;w.key=key;w.textContent='';
  if(run.kind==='weekend'&&r.phase!=='bonus'){DAY_LETTERS.forEach((l,i)=>{const b=document.createElement('b');b.textContent=l+(i<4?' ':'');b.className=i<r.day?'done':i===r.day?'now':'';w.append(b)});if(r.week===1&&r.earned){const d=document.createElement('div');d.textContent=points(r.earned);w.append(d)}if(r.week>1){const d=document.createElement('div');d.textContent=r.kind==='double'?'AT RISK '+points(r.base):'SAFE '+points(Modes.settle('warrior',false,r.base,0,0));w.append(d)}}
- else w.textContent=run.kind==='classic'?'MEETING '+(r.score+1):run.kind==='sleep'?'COMBO '+r.combo:day.name.toUpperCase()}
+ else w.textContent=run.kind==='arcade'?points(r.score)+'  x'+r.times:run.kind==='classic'?'MEETING '+(r.score+1):run.kind==='sleep'?'COMBO '+r.combo:day.name.toUpperCase()}
 function hud(){const m=sim,s=Math.ceil(m.left/60);$('hp').style.width=m.hp+'%';$('hp').style.background=m.limping?'#ff6a4a':'';$('sp').style.width=m.sp+'%';$('hud').classList.toggle('empty',m.winded);$('clock').textContent='00:'+String(s).padStart(2,'0');$('clock').classList.toggle('low',s<=5);
  if(mode!=='play')return;where();const k=m.state==='SKID',c=m.c,go=k&&m.st>=c.skid_open-1,mid=(c.skid_open+c.skid_close)/2,r=$('ring');r.hidden=!k;
  const v=nextMachine(),b=$('coffee');b.hidden=v===undefined||!(m.state==='MOVE'||m.state==='BUY')||m.sp>90;if(!b.hidden){b.className=(buying?'queued ':'')+(day.side>0?'r':'');b.lastChild.textContent=buying?'coming up':'+25 SP, 0.8 s'}
@@ -345,10 +355,11 @@ function hud(){const m=sim,s=Math.ceil(m.left/60);$('hp').style.width=m.hp+'%';$
  else if(m.winded)cue('','WINDED');
  else if(plays<=3&&m.tick<240&&!m.swipes)cue('','SWIPE UP TO SPRINT');
  else if(plays<=4&&day.ice.some(p=>p.s0-m.s<4&&p.s0>m.s))cue('','ICE. TAP TO SLOW DOWN');
+ else if(run.kind==='arcade'){if(bonkLine&&m.tick<cueUntil)cue('',bonkLine);else if(day.door-m.s<9&&!m.guide?.door)cue('',day.side<0?'\u25C0 FLICK LEFT':'FLICK RIGHT \u25B6');else cue('','')}
  else if(run.kind!=='sleep'&&m.tick<110)cue('',day.side<0?'\u25C0 OFFICE ON THE LEFT':'OFFICE ON THE RIGHT \u25B6'.replace('OFFICE',day.place?'IT IS':'OFFICE'),run.rules.carry.spare>5?`+${(run.rules.carry.spare/60).toFixed(1)} s you saved`:'');
  else if(plays<=4&&day.door-m.s<m.c.door_reach+.5&&m.s<day.door_s1&&!(m.guide&&m.guide.door))cue('',day.side<0?'\u25C0 FLICK LEFT':'FLICK RIGHT \u25B6');
  else cue('','');
- const a=$('arrow');a.hidden=!(passed>30&&m.state==='MOVE');if(!a.hidden){const w=Math.atan2(day.side*1.9-m.x,day.door-m.s),q=Math.atan2(Math.sin(w-m.heading),Math.cos(w-m.heading));a.hidden=Math.abs(q)<.3;a.className=q<0?'l':'r';a.textContent=q<0?'\u25C0 DOOR':'DOOR \u25B6'}}
+ const a=$('arrow');a.hidden=!(passed>30&&m.state==='MOVE');if(!a.hidden){const w=Math.atan2(day.side*1.9-m.x,day.door-m.s),q=Math.atan2(Math.sin(w-m.heading),Math.cos(w-m.heading));a.hidden=Math.abs(q)<.3;a.className=q<0?'l':'r';const to=day.corner?'TURN':'DOOR';a.textContent=q<0?'\u25C0 '+to:to+' \u25B6'}}
 
 // ---------- every frame ----------
 let acc=0,last=0,time=0,roll=0;
@@ -371,9 +382,71 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/10
 // /?test lists unapproved levels from levels/playtest.js. /?unlock opens Sleep Deprivation for testing.
 const query=new URLSearchParams(location.search);
 if(query.has('unlock')){save.data.fridays=Math.max(save.data.fridays,1);save.data.perfects=Math.max(save.data.perfects,3);save.write()}
-if(query.has('test')){const s=document.createElement('script');s.src='levels/playtest.js';s.onload=s.onerror=()=>{const list=document.createElement('div');list.id='levels';for(const l of Late.PLAYTEST||[]){const b=document.createElement('button'),i=document.createElement('small');b.textContent=l.name;i.textContent=l.tier+', '+l.clock+' s, '+l.id;b.append(i);b.onclick=()=>begin('test',l);list.append(b)}for(const k of['weekend','classic','sleep'])$(k).hidden=true;document.querySelector('#menu h1').after(list)};document.head.append(s)}
-size();menu();for(const k of['weekend','classic','sleep'])$(k).disabled=false;requestAnimationFrame(frame);
-window.__late={wear,shapeBag,footstep,fitting,audio,get skin(){return skin},begin,menu,next:commute,thumb,tick,draw,hud,save,get sim(){return sim},get mode(){return mode},get run(){return run}};
+if(query.has('test')){const s=document.createElement('script');s.src='levels/playtest.js';s.onload=s.onerror=()=>{const list=document.createElement('div');list.id='levels';for(const l of Late.PLAYTEST||[]){const b=document.createElement('button'),i=document.createElement('small');b.textContent=l.name;i.textContent=l.tier+', '+l.clock+' s, '+l.id;b.append(i);b.onclick=()=>begin('test',l);list.append(b)}for(const k of['weekend','arcade','sleep'])$(k).hidden=true;document.querySelector('#menu h1').after(list)};document.head.append(s)}
+// MintLoop Games, once per visit. The leaf falls into place pixel by pixel; any tap or key skips it.
+const LEAF=`..................11..................
+.................1551.....1..253......
+................155551...252.143......
+...............1554555...131..........
+...............555..555...............
+..............5551..1555...153........
+.............4551....255...154........
+............3552......25..............
+...........2553.11.111.3542....45.....
+........331554.11.32111.453....34.....
+........5555511112521111153...........
+.......355552.1112521111.2554.........
+.......55333.111125211111.355...1.....
+......355..111111252111111155...53....
+......553.111111125211111113522.32....
+.....25511111142125211111111455.......
+.....45311111145225211111111355.......
+.....5521111112553522212111115532.....
+....25411111121255522133121113555.....
+...345311112222225522353222112552.....
+...55521122222222352354222221245......
+..1554112222222223545422222221452.....
+...5421222233222235542222222213531....
+...44222222353222354222222222235441...
+...44222222245322353222222222235441...
+...45222222224542353222224322223441...
+...4532222222245435322224532222244....
+...3532222222224545322245322222244....
+...2442222222222455333453222222344....
+....442222322333345334532322222343....
+...1443222342333335345333332222442....
+...344422235333333444333333322344.....
+...244422234433333443333333332343.....
+....443222334443334333333333334442....
+....244223333444334333333333334441....
+.....4432333334433433333333333442.....
+.....144323333344443333333333343......
+......24433333334443333333333441......
+.......244333333344333333333441.......
+........2443333333433333334442........
+.........24443333343333334441.........
+..........13444333433334443...........
+............24444343344432............
+..............2344444432..............
+................244431................
+.................243..................
+.................142..................
+.................142..................
+.................142..................
+.................143..................
+..................441.................
+..................244.................
+...................23.................`.split('\n');
+function intro(){const el=$('intro'),g=el.querySelector('canvas').getContext('2d'),ink={1:'#053a22',2:'#085c30',3:'#0c8040',4:'#19b95a',5:'#4ade80'},dots=[];
+ LEAF.forEach((row,y)=>[...row].forEach((c,x)=>{if(ink[c])dots.push([x,y,ink[c],(1-y/53)*.45+((x*7+y*13)%17)/17*.25])}));el.hidden=false;
+ const t0=performance.now(),end=()=>{if(el.className)return;el.className='out';removeEventListener('pointerdown',skip,true);removeEventListener('keydown',end,true);setTimeout(()=>el.hidden=true,calm?0:350)},skip=e=>{e.stopPropagation();e.preventDefault();end()};
+ addEventListener('pointerdown',skip,true);addEventListener('keydown',end,true);
+ (function step(){const t=calm?9:(performance.now()-t0)/1000;g.clearRect(0,0,38,53);for(const[x,y,c,at]of dots){const k=Math.min(Math.max((t-at)/.3,0),1);if(k){g.fillStyle=c;g.fillRect(x,Math.round(y-(1-k)*(1-k)*30),1,1)}}if(t<1.1)requestAnimationFrame(step)})();
+ setTimeout(end,1900)}
+let seen=false;try{seen=sessionStorage.getItem('late.intro');sessionStorage.setItem('late.intro',1)}catch(e){}
+if(!seen&&!new URLSearchParams(location.search).has('gallery'))intro();
+size();menu();for(const k of['weekend','arcade','sleep'])$(k).disabled=false;requestAnimationFrame(frame);
+window.__late={plain:THEMES[0],wear,shapeBag,footstep,fitting,audio,get skin(){return skin},begin,menu,next:commute,thumb,tick,draw,hud,save,get sim(){return sim},get mode(){return mode},get run(){return run}};
 if(query.has('gallery')){const s=document.createElement('script');s.src='gallery.js';document.head.append(s)}
 }
 </script>

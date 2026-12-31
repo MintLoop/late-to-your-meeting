@@ -241,7 +241,7 @@ test('save: Sleep unlocks after one Friday and three perfect recoveries, and Sav
 
   // Storage that throws on every call: no crash, the game runs on in-memory defaults.
   const broken = new Save(brokenStore);
-  assert.deepEqual(broken.data.best, { weekend: 0, classic: 0, sleep: 0 });
+  assert.deepEqual(broken.data.best, { weekend: 0, arcade: 0, classic: 0, sleep: 0 });
   assert.equal(broken.post('classic', 7), true);
   assert.equal(broken.data.best.classic, 7);
   broken.addFriday();

@@ -1,6 +1,6 @@
 // Movement rules, one test or more per gesture rule in docs/V2_DECISIONS.md.  Run: node --test tools/test_sim.js
 const test = require('node:test'), assert = require('node:assert/strict');
-const { CONFIG: C, DAYS, Gestures, Sim, blame, distance } = require('../sim.js');
+const { CONFIG: C, DAYS, makeLeg, Gestures, Sim, blame, distance } = require('../sim.js');
 
 const DRY = { name: 'dry', clock: 60, door: 500, side: -1, vending: [], door_s0: 499, door_s1: 501, end: 600, ice: [] };
 const ICE = { ...DRY, ice: [{ s0: 0, s1: 600, x0: -1.5, x1: 1.5 }] };
@@ -243,4 +243,26 @@ test('a swipe that causes a skid on the same tick still knows its number', () =>
   m.update(press); m.update(swipe);
   assert.deepEqual(m.events.filter(e => e === 'swipe' || e === 'skid'), ['swipe', 'skid']);
   assert.equal(m.swipeNumber, 2); assert.equal(m.chain, 0); assert.equal(blame(m), 'Swipe 2. On ice.');
+});
+
+// Two streets joined by a corner to the given side.
+const block = side => { const legs = [side, -side, side].map(k => makeLeg({ name: 'leg', clock: 60, door: 30, side: k, ice: [] })); return { ...legs[0], legs }; };
+test('corner: a flick sweeps you into the next street at a run, with nothing jumping', () => {
+  for (const side of [-1, 1]) {
+    const m = new Sim(block(side)); m.s = 26.4; m.vs = C.run_speed[0]; m.chain = 1; m.running = m.sprintTouch = true; m.update({ ...held, flick: side });
+    let before = 0, metres = 0; while (m.leg === 0 && m.tick < 200) { before = m.speed; metres = m.metres; m.update(idle); }
+    assert.equal(m.leg, 1); assert.ok(m.events.includes('corner') && m.events.includes('sweep')); assert.ok(m.running);
+    assert.ok(Math.abs(m.speed - before) < 0.3); assert.ok(Math.abs(m.metres - metres) < 4); assert.ok(m.s >= 1.5 && m.s < 1.7 && Math.abs(m.x) <= 1.5);
+    run(m, idle, 120); assert.ok(Math.abs(m.heading) < 0.1, 'straightened out'); assert.ok(m.s > 5);
+  }
+});
+test('corner: gives time and SP, and the wrong way is only a lane change', () => {
+  const m = new Sim(block(1), { sp: 40 }); m.s = 27; m.vs = 1.7; m.tick = 3000; m.update({ ...press, flick: 1 }); while (m.leg === 0) m.update(idle);
+  assert.equal(m.left, 60 * 60 + C.gate_carry_ticks); assert.ok(m.sp >= 40 + C.corner_sp);
+  const w = new Sim(block(1)); w.s = 27; w.vs = 1.7; w.update({ ...press, flick: -1 }); assert.deepEqual(w.guide, { lane: -C.lane });
+});
+test('corner: run straight on and you hit the snowbank, then a flick still gets you round', () => {
+  const m = new Sim(block(-1)); m.s = 26; m.vs = 5; m.chain = 3; m.running = m.sprintTouch = true; let bonks = 0;
+  for (let i = 0; i < 90; i++) { m.update(idle); bonks += m.events.includes('bonk'); } assert.equal(bonks, 1); assert.equal(m.leg, 0); assert.equal(m.running, false);
+  m.update({ ...press, flick: -1 }); for (let i = 0; i < 240 && m.leg === 0; i++) m.update(idle); assert.equal(m.leg, 1);
 });
