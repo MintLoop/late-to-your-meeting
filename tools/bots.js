@@ -33,7 +33,7 @@ class Bot {
     }
     t.age++;
     const lift = t.kind === 'tap' ? t.age >= 4 : t.kind === 'swipe' ? (want === 'swipe' ? t.age >= 12 : want !== 'keep') : want !== 'hold';
-    if (lift) { this.touch = null; this.wait = t.kind === 'tap' ? 12 : gap; if (want === 'tap' && t.kind !== 'tap') this.wait = 2; return { press: false, held: false, swipe: false, steer: 0 }; }
+    if (lift) { this.touch = null; this.wait = t.kind === 'tap' ? (this.onIce ? 18 : 12) : gap; if (want === 'tap' && t.kind !== 'tap') this.wait = 2; return { press: false, held: false, swipe: false, steer: 0 }; }
     return { press: false, held: true, swipe: t.kind === 'swipe' && t.age === 4, steer };
   }
 
@@ -44,6 +44,8 @@ class Bot {
 
   act(m) {
     if (this.kind === 'swipe') return this.thumb('swipe');
+    this.onIce = m.ice;
+    if (m.canBuy && m.sp < (this.thirst ?? 45)) return { press: false, held: false, swipe: false, steer: 0, buy: true };
     if (m.state === 'SKID') {
       if (m.st === 1) { this.touch = null; this.wait = 0; this.skids++; this.late = m.s > m.day.door - 6; this.tapAt = Math.round(39 + this.error('skid' + this.skids) * 60); }
       const miss = this.kind === 'clumsy' && this.skids === 1;
@@ -94,15 +96,16 @@ class Bot {
   }
 }
 
-function playDay(kind, day, { rng, sd, carry, config } = {}) {
+function playDay(kind, day, { rng, sd, carry, config, thirst } = {}) {
   const m = new Sim(day, carry, config), bot = new Bot(kind, rng, sd), log = [];
-  while (!m.done) { m.update(bot.act(m)); if (m.events.length) log.push([m.tick, +m.s.toFixed(1), ...m.events]); }
+  bot.thirst = thirst;
+  while (!m.done) { m.update(bot.act(m)); if (m.turnSpeed === undefined && m.s > day.door - 3) m.turnSpeed = m.speed; if (m.events.length) log.push([m.tick, +m.s.toFixed(1), ...m.events]); }
   m.log = log;
   return m;
 }
-function playWeek(kind, { rng, sd, days = DAYS, config } = {}) {
+function playWeek(kind, { rng, sd, days = DAYS, config, thirst } = {}) {
   let carry = {}, made = 0, m;
-  for (const day of days) { m = playDay(kind, day, { rng, sd, carry, config }); if (m.state !== 'WIN') break; made++; carry = m.carry; }
+  for (const day of days) { m = playDay(kind, day, { rng, sd, carry, config, thirst }); if (m.state !== 'WIN') break; made++; carry = m.carry; }
   return { made, last: m };
 }
 module.exports = { random, Bot, playDay, playWeek };

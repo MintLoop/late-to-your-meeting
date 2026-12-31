@@ -1,0 +1,156 @@
+// The three game modes, as plain rules: no DOM, no graphics, no clock. Works in the browser (window.Modes) and in Node.
+//
+// Every mode has: phase, route (the layout to play now), carry (HP, SP and spare time to start it with), finish(sim).
+// `over` is true once the run has ended, and `score` is then the number to post.
+const Modes = (() => {
+const Rules = typeof require !== 'undefined' ? require('./sim.js') : Late;
+
+const MODE_CONFIG = {
+  meeting: 100,                      // points per meeting made
+  bonus: { restaurant: 100, karaoke: 200 },
+  week_clock: 0.15,                  // each extra week takes this many seconds off every day...
+  week_ice: 0.25,                    // ...and makes the patches between start and door this much longer, metres
+  week_max: 5,                       // weeks stop getting harder here
+  after_bonus_hp: 25,                // a disastrous night out still leaves you this much HP on Monday
+  classic_slack: [1.0, 0.05, 0.1],   // spare seconds on route 1, less per route, never below
+  perfects_to_unlock: 3,
+  combo: { clean: 1, perfect: 2, 'gate-skid': 3 },
+};
+
+// Score of a week that ends well or badly. `base` is what was staked or locked before it.
+function settle(kind, won, base, earned, bonus) {
+  if (kind === 'double') return won ? base * 2 + earned : 0;
+  if (kind === 'warrior') return won ? base + earned + bonus : base;
+  return earned;                     // first week: what you made is yours
+}
+
+class Weekend {
+  constructor(bonusRoutes = BONUS_ROUTES) {
+    this.bonusRoutes = bonusRoutes; this.carry = {};
+    this.week = 1; this.kind = 'first'; this.base = this.earned = this.pending = this.score = 0;
+    this.phase = 'commute'; this.day = 0; this.fridays = 0;
+  }
+  get over() { return this.phase === 'over'; }
+
+  get route() {
+    if (this.phase === 'bonus') return Rules.makeDay(this.bonusRoutes[this.night]);
+    const n = Math.min(this.week, MODE_CONFIG.week_max) - 1, d = Rules.WEEK[this.day];
+    return Rules.makeDay({
+      ...d, clock: d.clock - n * MODE_CONFIG.week_clock,
+      ice: d.ice.map(([a, b, strip]) => b > d.door - 1 ? [a, b, strip] : [a, b + n * MODE_CONFIG.week_ice, strip]),
+    }, this.day);
+  }
+
+  finish(sim) {
+    if (this.phase !== 'commute' && this.phase !== 'bonus') return;      // nothing pays out twice
+    const won = sim.state === 'WIN';
+    this.carry = sim.carry;
+    if (this.phase === 'bonus') {
+      this.pending = won ? MODE_CONFIG.bonus[this.night] : 0;
+      this.carry.hp = Math.max(this.carry.hp, MODE_CONFIG.after_bonus_hp);
+      this.phase = 'commute'; this.day = 0;
+      return;
+    }
+    if (!won) { this.score = settle(this.kind, false, this.base, this.earned, this.pending); this.phase = 'over'; return; }
+    this.earned += MODE_CONFIG.meeting;
+    if (++this.day < Rules.WEEK.length) return;
+    this.score = settle(this.kind, true, this.base, this.earned, this.pending);
+    this.fridays++; this.phase = 'friday';
+  }
+
+  // What the Friday screen has to show before the player picks.
+  get offers() {
+    const now = this.score, week = MODE_CONFIG.meeting * Rules.WEEK.length;
+    const night = b => ({ win: settle('warrior', true, now, week, MODE_CONFIG.bonus[b]), lose: now, risk: 0 });
+    return { pto: { win: now, lose: now, risk: 0 }, double: { win: settle('double', true, now, week, 0), lose: 0, risk: now }, restaurant: night('restaurant'), karaoke: night('karaoke') };
+  }
+
+  choose(pick) {
+    if (this.phase !== 'friday') return false;
+    if (pick === 'pto') { this.phase = 'over'; return true; }
+    if (pick !== 'double' && !(pick in MODE_CONFIG.bonus)) return false;
+    this.kind = pick === 'double' ? 'double' : 'warrior';
+    this.base = this.score; this.earned = this.pending = 0; this.week++; this.day = 0;
+    this.night = pick === 'double' ? null : pick;
+    this.phase = this.night ? 'bonus' : 'commute';
+    return true;
+  }
+}
+
+class Classic {
+  constructor(routes) { this.routes = routes; this.score = 0; this.carry = {}; this.phase = 'commute'; }
+  get over() { return this.phase === 'over'; }
+  get route() {
+    const n = this.score, r = this.routes[n % this.routes.length], [first, less, least] = MODE_CONFIG.classic_slack;
+    const flip = Math.floor(n / this.routes.length) % 2 ? -1 : 1;                   // second time round, mirrored
+    return Rules.makeDay({ ...r, side: r.side * flip, clock: +(r.par + Math.max(first - less * n, least)).toFixed(2) }, n);
+  }
+  finish(sim) {
+    if (this.over) return;
+    this.carry = sim.carry;
+    if (sim.state === 'WIN') this.score++; else this.phase = 'over';
+  }
+}
+
+// One endless street with a time check every 30 m. The seed is part of the setup, so a seed always gives the same street.
+class Sleep {
+  constructor(seed) { this.seed = seed; this.carry = {}; this.phase = 'commute'; this.combo = this.score = this.checks = 0; this.route = street(seed); }
+  get over() { return this.phase === 'over'; }
+  // Call once per tick with sim.events. Returns the points just added, 0 for none.
+  track(events) {
+    if (this.over) return 0;
+    if (events.includes('gate')) this.checks++;
+    if (events.includes('fall')) { this.combo = 0; return 0; }
+    let add = 0;
+    for (const e of events) add += MODE_CONFIG.combo[e] || 0;
+    this.combo += add; this.score = Math.max(this.score, this.combo);
+    return add;
+  }
+  finish() { this.phase = 'over'; }
+}
+
+const SEGMENT = 30;
+function street(seed, segments = 200) {
+  let a = seed >>> 0;
+  const rnd = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const half = v => Math.round(v * 2) / 2, ice = [], gates = [], vending = [];
+  let first = 0;
+  for (let k = 0; k < segments; k++) {
+    const from = k * SEGMENT, hard = Math.min(k / 12, 1);
+    // One patch in each part of the segment. The last may lie across the time check: that is the one to skid through.
+    const parts = rnd() < 0.25 + 0.35 * hard ? [[7, 9], [16, 18], [27, 28]] : [[8, 13], [22, 28]];
+    let time = SEGMENT / 5 + 0.6;
+    for (const [lo, hi] of parts) {
+      const len = half(1.5 + rnd() * (1 + hard)), s = from + half(lo + rnd() * (hi - lo));
+      ice.push([s, s + len, rnd() < 0.5 ? 'left' : 'right']); time += 1.15 + len * 0.55;
+    }
+    const clock = +(time + 1.6 - 1.2 * hard).toFixed(2);
+    if (k === 0) first = clock; else gates.push({ s: from, clock });
+    if (k % 3 === 2) vending.push(from + 14);
+  }
+  return Rules.makeDay({ name: '3 a.m.', clock: first, door: 1e6, side: -1, ice, vending, gates, endless: true });
+}
+
+const BONUS_ROUTES = {
+  restaurant: { name: 'Restaurant', place: 'restaurant', clock: 12.5, door: 30, side: 1, ice: [[9, 11], [17, 19]] },
+  karaoke: { name: 'Karaoke', place: 'karaoke', clock: 12.5, door: 30, side: -1, ice: [[8.5, 11.5], [17, 19.5], [28, 30]] },
+};
+
+// Bests and unlocks. `store` is localStorage or anything with getItem and setItem.
+class Save {
+  constructor(store) {
+    this.store = store;
+    this.data = { best: { weekend: 0, classic: 0, sleep: 0 }, fridays: 0, perfects: 0 };
+    try { const d = JSON.parse(store.getItem('late.v2.save')); if (d) this.data = { ...this.data, ...d, best: { ...this.data.best, ...d.best } }; } catch (e) { /* first run, or storage is off */ }
+  }
+  write() { try { this.store.setItem('late.v2.save', JSON.stringify(this.data)); } catch (e) { /* storage is off */ } }
+  // A posted best only ever goes up. Returns true for a new best.
+  post(mode, score) { const better = score > this.data.best[mode]; if (better) { this.data.best[mode] = score; this.write(); } return better; }
+  addFriday() { this.data.fridays++; this.write(); }
+  addPerfects(n) { if (n) { this.data.perfects += n; this.write(); } }
+  get sleepUnlocked() { return this.data.fridays > 0 && this.data.perfects >= MODE_CONFIG.perfects_to_unlock; }
+}
+
+return { MODE_CONFIG, BONUS_ROUTES, SEGMENT, Weekend, Classic, Sleep, Save, street, settle };
+})();
+if (typeof module !== 'undefined') module.exports = Modes;

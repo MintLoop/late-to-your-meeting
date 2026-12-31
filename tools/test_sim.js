@@ -2,7 +2,7 @@
 const test = require('node:test'), assert = require('node:assert/strict');
 const { CONFIG: C, DAYS, Gestures, Sim, blame, distance } = require('../sim.js');
 
-const DRY = { name: 'dry', clock: 60, door: 500, side: -1, door_s0: 499, door_s1: 501, end: 600, ice: [] };
+const DRY = { name: 'dry', clock: 60, door: 500, side: -1, vending: [], door_s0: 499, door_s1: 501, end: 600, ice: [] };
 const ICE = { ...DRY, ice: [{ s0: 0, s1: 600, x0: -1.5, x1: 1.5 }] };
 const idle = { press: false, held: false, swipe: false, steer: 0 };
 const press = { ...idle, press: true, held: true }, held = { ...idle, held: true }, swipe = { ...held, swipe: true };
@@ -145,11 +145,11 @@ test('below 50 HP you limp', () => {
 test('out of SP: winded, no sprint until some comes back', () => {
   const m = sprint(new Sim(DRY, { sp: 7 }), 30); assert.ok(m.winded); assert.equal(m.running, false);
   sprint(m, 1); assert.equal(m.running, false);
-  run(m, idle, 180); assert.equal(m.winded, false); sprint(m, 1); assert.ok(m.running);
+  run(m, idle, 200); assert.equal(m.winded, false); sprint(m, 1); assert.ok(m.running);
 });
 test('door beats the clock on the last tick; carry is capped at 3 s', () => {
   const m = new Sim(DAYS[0], { spare: 9999 }); assert.equal(m.clock, DAYS[0].clock * 60 + 180);
-  m.tick = m.clock - 1; m.x = -2.19; m.s = 29; m.vx = -2; m.heading = -Math.PI / 2; m.update(idle);
+  m.tick = m.clock - 1; m.x = -2.19; m.s = 28; m.vx = -2; m.heading = -Math.PI / 2; m.update(idle);
   assert.equal(m.state, 'WIN');
 });
 test('same inputs, same run', () => {
@@ -157,8 +157,8 @@ test('same inputs, same run', () => {
   assert.equal(play(), play());
 });
 test('distance line', () => {
-  const m = new Sim(DAYS[0]); m.s = 27; assert.equal(distance(m), '2 metres from the door');
-  m.s = 33; assert.equal(distance(m), '4 metres past the door');
+  const m = new Sim(DAYS[0]); m.s = 27; assert.equal(distance(m), '1 metre from the door');
+  m.s = 32; assert.equal(distance(m), '4 metres past the door');
 });
 test('running along the wall at full speed does not suck you through the door', () => {
   const m = new Sim(DAYS[0]); m.s = 20; m.x = -1.5; m.vs = 5; m.chain = 3; m.running = m.sprintTouch = true; m.heading = -0.2;
@@ -174,4 +174,29 @@ test('past the door and against the wall, turning around walks you back', () => 
 test('standing still facing a wall goes nowhere', () => {
   const m = new Sim(DRY); m.s = 20; m.x = -1.5; m.heading = -Math.PI / 2; m.update(press); run(m, held, 120);
   assert.ok(Math.abs(m.s - 20) < 0.3 && m.x === -1.5);
+});
+
+test('ice: calm steps are free, panic steps cost stability and get named', () => {
+  const calm = new Sim(ICE), panic = new Sim(ICE);
+  for (let i = 0; i < 240; i++) { calm.update(i % 25 ? idle : press); if (panic.state === 'MOVE') panic.update(i % 8 ? idle : press); }
+  assert.equal(calm.skids, 0); assert.ok(panic.skids > 0); assert.equal(blame(panic), 'Panic steps. On ice.');
+});
+test('coffee: only in reach, once, stops you for 0.8 s, gives 25 SP', () => {
+  const m = new Sim({ ...DRY, vending: [5] }, { sp: 40 }); m.update({ ...idle, buy: true }); assert.equal(m.state, 'MOVE');
+  m.s = 5; m.vs = 3; m.update({ ...idle, buy: true }); assert.equal(m.state, 'BUY');
+  run(m, idle, C.buy_ticks); assert.equal(m.state, 'MOVE'); assert.ok(m.sp >= 65 && m.sp < 72); assert.equal(m.canBuy, false);
+});
+test('time check: resets the clock and keeps at most 1 s; missing it is late', () => {
+  const day = { ...DRY, clock: 5, gates: [{ s: 10, clock: 6 }] }, m = new Sim(day); m.s = 10.1; m.update(idle);
+  assert.ok(m.events.includes('gate')); assert.equal(m.left, 6 * 60 + 60);
+  const slow = run(new Sim(day), idle, 301); assert.equal(slow.state, 'LATE');
+});
+test('clean crossings count once per patch, and not after a skid', () => {
+  const day = { ...DRY, ice: [{ s0: 2, s1: 3, x0: -1.5, x1: 1.5 }] }, m = new Sim(day); let clean = 0;
+  const go = n => { for (let i = 0; i < n; i++) { m.update(i % 25 ? idle : press); clean += m.events.includes('clean'); } };
+  go(260); assert.equal(clean, 1); m.s = 1.5; go(200); assert.equal(clean, 1);
+});
+test('perfect recovery is a tap in the middle of the window', () => {
+  const at = n => { const m = skidding(); run(m, idle, n - 1); m.update(press); return m.perfects; };
+  assert.equal(at(39), 1); assert.equal(at(28), 0);
 });

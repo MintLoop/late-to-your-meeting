@@ -1,0 +1,35 @@
+// Checks Classic mode's routes.js.  Run: node tools/check_routes.js
+const R = require('../routes.js'), { makeDay } = require('../sim.js'), { Classic } = require('../modes.js'), { random, playDay } = require('./bots.js');
+let ok = true; const check = (pass, text) => { ok = ok && !!pass; console.log(`${pass ? 'PASS' : 'FAIL'}  ${text}`); };
+check(Array.isArray(R) && R.length === 16, `16 routes (${R.length})`);
+const mask = r => { const o = []; for (let s = 0.25; s < 34; s += 0.5) for (const x of [-1, 1]) o.push(makeDay({ clock: 9, ...r }).ice.some(p => p.s0 <= s && s <= p.s1 && p.x0 <= x && x <= p.x1) ? 1 : 0); return o; };
+const masks = [], human = [];
+R.forEach((r, i) => {
+  const bad = [], t = `${i} ${r.name}`, len = r.ice.map(p => p[1] - p[0]);
+  if (typeof r.name !== 'string' || r.name.length < 3 || r.name.length > 24) bad.push('name 3 to 24 letters');
+  if (![-1, 1].includes(r.side)) bad.push('side');
+  if (!(r.door >= 24 && r.door <= 32)) bad.push('door 24 to 32');
+  if (!(Number.isInteger(r.theme) && r.theme >= 0 && r.theme <= 7) || (i && R[i - 1].theme === r.theme)) bad.push('theme 0 to 7, not the same as the one before');
+  if (!(r.ice.length >= 1 && r.ice.length <= 3 && r.ice[0][0] >= 5 && r.ice[0][0] <= 13)) bad.push('1 to 3 patches, first starts at 5 to 13 m');
+  if (len.some(l => l < 1 || l > 4) || r.ice.some((p, k) => k && p[0] - r.ice[k - 1][1] < 2)) bad.push('patches 1 to 4 m long, 2 m apart, in order');
+  if (r.ice[r.ice.length - 1][1] > r.door + 1) bad.push('ice past the doorway');
+  if (r.vending !== undefined && (r.vending < 3 || r.vending > r.door - 4 || r.ice.some(p => r.vending > p[0] - 1 && r.vending < p[1] + 1))) bad.push('vending machine on dry ground, 1 m clear of ice');
+  if (bad.length) return check(false, `${t}: ${bad.join('; ')}`);
+  const slow = makeDay({ ...r, clock: 40 }), care = playDay('careful', slow), crash = playDay('clumsy', slow), par = Math.round(care.tick / 6) / 10;
+  if (care.state !== 'WIN' || care.skids) bad.push('the careful bot skids here');
+  if (Math.abs(r.par - par) > 0.051) bad.push(`par should be ${par}`);
+  if (crash.tick < care.tick) bad.push(`crashing is faster than care (${(crash.tick / 60).toFixed(1)} s against ${(care.tick / 60).toFixed(1)} s)`);
+  const m = mask(r), near = masks.map((o, k) => [o.reduce((n, v, q) => n + (v !== m[q]) * 0.5, 0) + Math.abs(R[k].door - r.door), k]).sort((a, b) => a[0] - b[0])[0]; masks.push(m);
+  if (near && near[0] < 3) bad.push(`too much like route ${near[1]}`);
+  let w = 0; for (let k = 0; k < 300; k++) w += playDay('careful', makeDay({ ...r, clock: par + 0.4 }), { rng: random(k + 1), sd: 0.12 }).state === 'WIN'; human.push(w / 3);
+  check(!bad.length, `${t}: ${bad.join('; ') || `par ${par}, bot wins ${(w / 3).toFixed(0)}% with 0.4 s to spare`}`);
+});
+const count = f => R.filter(f).length;
+check(count(r => r.side < 0) >= 6 && count(r => r.side > 0) >= 6, 'each side at least 6 times');
+check(count(r => r.vending !== undefined) >= 4 && count(r => r.vending !== undefined) <= 7, '4 to 7 vending machines');
+check(new Set(R.map(r => r.ice[0][0])).size >= 7, `at least 7 different first-ice distances (${new Set(R.map(r => r.ice[0][0])).size})`);
+check(new Set(R.map(r => r.door)).size >= 5, `at least 5 different door distances (${new Set(R.map(r => r.door)).size})`);
+check(new Set(R.map(r => r.name)).size === 16, '16 different names');
+const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+if (human.length === 16) check(avg(human.slice(0, 5)) > avg(human.slice(11)) + 5, `gets harder: bot wins ${avg(human.slice(0, 5)).toFixed(0)}% on the first five, ${avg(human.slice(11)).toFixed(0)}% on the last five (needs a gap over 5)`);
+console.log(`RESULT: ${ok ? 'PASS' : 'FAIL'}`); process.exit(ok ? 0 : 1);

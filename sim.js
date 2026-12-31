@@ -66,6 +66,8 @@ const CONFIG = {
   ice_free_speed: 1.4,
   regain_walk: 35,          // per second, on dry ground
   regain_step: 70,
+  mash_ticks: 14,           // on ice, steps closer together than this (0.23 s)...
+  mash_cost: 14,            // ...cost this much each. Calm steps are free
   slip_dry: 5,              // skid when stability is below this
   slip_ice: 60,
 
@@ -88,19 +90,28 @@ const CONFIG = {
   // Stamina
   sp_drain: 5,              // per second at a run
   sp_swipe: 6,
-  sp_regen: 12,
+  sp_regen: 8,
   sp_ready: 25,             // winded until SP is back to here
 
+  // Vending machine
+  buy_reach: 1.4,           // metres either side of the machine
+  buy_ticks: 48,            // 0.8 s standing still
+  buy_sp: 25,
+
+  // Recovery taps this close to the middle of the window are perfect
+  perfect_ticks: 4,
+
   carry_ticks: 180,         // spare time carried to the next day
+  gate_carry_ticks: 60,     // spare time kept at a time check
 };
 
 // Fixed layouts. Physics never change between days. Patches run s0..s1 and x0..x1; the strip beside one is slush.
 const WEEK = [
-  { name: 'Monday',    clock: 11.0, door: 29, side: -1, ice: [[9, 11]] },
-  { name: 'Tuesday',   clock: 11.5, door: 29, side: -1, ice: [[9, 11], [27, 29]] },
-  { name: 'Wednesday', clock: 12.0, door: 29, side: -1, ice: [[9, 11], [18.5, 20]] },
-  { name: 'Thursday',  clock: 10.8, door: 29, side: 1,  ice: [[9, 11], [27, 29]] },
-  { name: 'Friday',    clock: 12.0, door: 28, side: 1,  ice: [[9, 11], [18, 19], [26, 28]] },
+  { name: 'Monday',    clock: 9.7, door: 28, side: -1, ice: [[9, 11]] },
+  { name: 'Tuesday',   clock: 10.2, door: 29, side: -1, ice: [[9, 11], [27, 29]] },
+  { name: 'Wednesday', clock: 12.4, door: 30, side: -1, ice: [[9, 11.5], [19, 21.5]], vending: 14.5 },
+  { name: 'Thursday',  clock: 11.7, door: 29, side: 1,  ice: [[9, 11.5], [27, 29]] },
+  { name: 'Friday',    clock: 12.5, door: 30, side: 1,  ice: [[9, 11], [17, 19], [28.5, 30.5]] },
 ];
 
 // A layout as written by hand (or in levels/) -> what the simulation needs.
@@ -111,7 +122,7 @@ function makeDay(d, index = 0) {
     const right = s1 > d.door - 1 ? d.side < 0 : strip ? strip === 'right' : k % 2 === 0;
     return right ? { s0, s1, x0: -1.5, x1: 0.7 } : { s0, s1, x0: -0.7, x1: 1.5 };
   });
-  return { ...d, index, door_s0: d.door - 1, door_s1: d.door + 1, end: d.door + 11, ice };
+  return { ...d, index, vending: [].concat(d.vending ?? []), door_s0: d.door - 1, door_s1: d.door + 1, end: d.door + 11, ice };
 }
 const DAYS = WEEK.map(makeDay);
 
@@ -180,7 +191,9 @@ class Sim {
     this.costs = [];            // what has drained stability, oldest first
     this.culprit = this.fallCulprit = null;   // the worst of those at the last skid, and at the last fall
     this.events = [];           // things that happened this tick, for sound and visuals
-    this.skids = this.recovers = this.falls = this.swipes = 0;
+    this.skids = this.recovers = this.perfects = this.falls = this.swipes = 0;
+    this.lastStep = -99; this.bought = []; this.gate = 0;
+    this.crossing = null; this.crossedClean = true;
   }
 
   get speed() { return Math.hypot(this.vx, this.vs); }
@@ -194,6 +207,10 @@ class Sim {
 
   go(state) { this.state = state; this.st = 0; }
   setSpeed(v) { const now = this.speed, k = now > 1e-9 ? v / now : 0; this.vx *= k; this.vs *= k; }
+
+  // The vending machine within reach, or undefined. Each one sells once.
+  get machine() { return this.day.vending.find(s => Math.abs(this.s - s) <= this.c.buy_reach && !this.bought.includes(s)); }
+  get canBuy() { return this.state === 'MOVE' && this.machine !== undefined; }
 
   topSpeed() {
     const v = this.c.run_speed[Math.min(this.chain, this.c.run_speed.length) - 1];
@@ -259,12 +276,20 @@ class Sim {
     const c = this.c, dt = 1 / c.hz;
     this.tick++; this.st++; this.events = [];
     if (input.press) { this.dead = this.spent = false; this.hold = 0; }
+    if (input.buy && this.canBuy) {
+      this.bought.push(this.machine); this.running = false; this.dead = this.spent = true; this.step = 0;
+      this.events.push('buy'); this.go('BUY');
+    }
     const held = input.held && !this.dead;
     this.hold = held ? this.hold + 1 : 0;
 
     if (this.state === 'MOVE') this.move(input, held, dt);
     else if (this.state === 'SKID') this.slide(input, dt);
     else if (this.state === 'RECOVER') { if (this.st >= c.recover_ticks) this.stand(); }
+    else if (this.state === 'BUY') {
+      this.setSpeed(Math.max(this.speed - c.brake_step * 2 * dt, 0));
+      if (this.st >= c.buy_ticks) { this.sp = Math.min(this.sp + c.buy_sp, 100); this.winded = false; this.chain = 0; this.events.push('bought'); this.go('MOVE'); }
+    }
     else if (this.state === 'FALL') {
       if (input.press) this.spent = true;
       this.setSpeed(Math.max(this.speed - (this.ice ? c.fall_decel_ice : c.fall_decel) * dt, 0));
@@ -286,7 +311,11 @@ class Sim {
   move(input, held, dt) {
     const c = this.c, ice = this.ice, slush = this.slush;
     let v = this.speed;
-    if (input.press) { this.step = c.step_ticks; this.sprintTouch = false; this.events.push('step'); }
+    if (input.press) {
+      if (ice && this.tick - this.lastStep < c.mash_ticks) this.drain({ kind: 'mash' }, c.mash_cost);
+      this.lastStep = this.tick;
+      this.step = c.step_ticks; this.sprintTouch = false; this.events.push('step');
+    }
     if (input.swipe && !this.spent) this.kick(ice);
 
     // Is a sprint still carrying us?
@@ -350,6 +379,7 @@ class Sim {
         this.setSpeed(Math.min(this.speed * c.recover_keep, c.walk_speed));
         this.heading = wrap(this.heading);
         this.recovers++; this.events.push('recover');
+        if (Math.abs(this.st - (c.skid_open + c.skid_close) / 2) <= c.perfect_ticks) { this.perfects++; this.events.push('perfect'); }
         return this.go('RECOVER');
       }
     }
@@ -366,10 +396,33 @@ class Sim {
     if (this.winded && this.sp >= c.sp_ready) this.winded = false;
   }
 
+  // Crossing a whole patch without a skid is a clean crossing. Each patch counts once.
+  watchIce() {
+    const p = this.patch;
+    if (p && this.crossing !== p) { this.crossing = p; this.crossedClean = true; }
+    if (this.crossing && (this.state === 'SKID' || this.state === 'FALL')) this.crossedClean = false;
+    if (this.crossing && this.s > this.crossing.s1) {
+      const n = this.day.ice.indexOf(this.crossing);
+      if (this.crossedClean && n > (this.lastCrossed ?? -1)) this.events.push('clean');
+      this.lastCrossed = Math.max(n, this.lastCrossed ?? -1); this.crossing = null;
+    }
+  }
+
+  // Time checks along the street (Sleep Deprivation): reach each one before the clock runs out to get more time.
+  checkTime() {
+    const g = this.day.gates && this.day.gates[this.gate];
+    if (!g || this.s < g.s) return;
+    this.clock = this.tick + Math.round(g.clock * this.c.hz) + Math.min(this.left, this.c.gate_carry_ticks);
+    this.gate++;
+    this.events.push('gate'); if (this.state === 'SKID') this.events.push('gate-skid');
+  }
+
   travel(dt) {
     const w = this.c.half_width, d = this.day, wasInDoorway = this.x * d.side > w;
     this.x += this.vx * dt; this.s += this.vs * dt;
     this.maxS = Math.max(this.maxS, this.s);
+    this.watchIce();
+    this.checkTime();
     // The door beats the clock, even on your back.
     const inside = this.x * d.side - w;
     if (wasInDoorway && inside > this.c.door_catch) { this.s = clamp(this.s, d.door_s0, d.door_s1); }   // caught by the frame
@@ -390,7 +443,7 @@ class Sim {
 function blame(sim) {
   const k = sim.fallCulprit || sim.culprit;
   if (!k) return '';
-  const what = k.kind === 'swipe' ? `Swipe ${k.n}.` : k.kind === 'turn' ? 'That turn.' : 'Too fast.';
+  const what = k.kind === 'swipe' ? `Swipe ${k.n}.` : k.kind === 'turn' ? 'That turn.' : k.kind === 'mash' ? 'Panic steps.' : 'Too fast.';
   return `${what} ${k.ice ? 'On ice.' : 'On dry ground.'}`;
 }
 
@@ -400,6 +453,6 @@ function distance(sim) {
   return `${m} metre${m === 1 ? '' : 's'} ${sim.s > sim.day.door_s1 ? 'past' : 'from'} the door`;
 }
 
-return { CONFIG, DAYS, makeDay, Gestures, Sim, blame, distance };
+return { CONFIG, WEEK, DAYS, makeDay, Gestures, Sim, blame, distance };
 })();
 if (typeof module !== 'undefined') module.exports = Late;

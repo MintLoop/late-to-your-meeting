@@ -1,78 +1,85 @@
-// Sends one level ticket to Qwen 4 through Hermes, checks what comes back, and files the receipt.
-// Run: node tools/hermes_run.js LVL-001      One at a time: the Menta rules allow a single worker.
+// Sends tickets to Qwen 4 through Hermes, checks what comes back, and files the receipts.
+// Run: node tools/hermes_run.js LVL-001 [RTE-001 ...]      One worker at a time: that is a Menta rule.
 //
-// The worker runs in its own git worktree. Only its one JSON file is brought back, and it is checked here with this
-// repo's checker, so nothing else the worker changes can reach the game. Nothing is committed.
+// A ticket's ```json block names its one output file and the command that checks it. The worker runs in its own git
+// worktree. Afterwards every tracked file there is restored, the check runs again, and only the output file is brought
+// back, so nothing else the worker changes can reach the game. Nothing is committed.
 const fs = require('fs'), path = require('path'), { spawnSync, execFileSync } = require('child_process');
-const { check, readBrief } = require('./check_level.js');
-const root = path.join(__dirname, '..'), id = process.argv[2];
-const MODEL = 'qwen4:35b-a3b', PROVIDER = 'ollama-core', BOARD = 'late-to-your-meeting', WORKER = 'late-to-your-meeting-level-designer';
-const TRIES = 3, BUDGET = 600;
-if (!/^LVL-\d{3}$/.test(id || '')) { console.error('usage: node tools/hermes_run.js LVL-001'); process.exit(2); }
+const root = path.join(__dirname, '..');
+const MODEL = 'qwen4:35b-a3b', PROVIDER = 'ollama-core', PROJECT = 'late-to-your-meeting', TRIES = 3, BUDGET = 1200;
+const sh = (cmd, args, cwd = root) => execFileSync(cmd, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+const kanban = (...args) => sh('hermes', ['kanban', '--board', PROJECT, ...args]);
+const pad = v => String(v).padStart(2, '0');
 
-const ticketFile = 'tickets/backlog/' + fs.readdirSync(root + '/tickets/backlog').find(f => f.startsWith(id + '-'));
-const ticket = fs.readFileSync(path.join(root, ticketFile), 'utf8'), brief = readBrief(id), title = ticket.match(/^# (.*)/)[1];
-const kanban = (...args) => execFileSync('hermes', ['kanban', '--board', BOARD, ...args], { encoding: 'utf8' });
-const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' });
+function runTicket(id) {
+  const ticketFile = 'tickets/backlog/' + fs.readdirSync(root + '/tickets/backlog').find(f => f.startsWith(id + '-'));
+  const ticket = fs.readFileSync(path.join(root, ticketFile), 'utf8'), title = ticket.match(/^# (.*)/)[1];
+  const spec = { output: `levels/candidates/${id}.json`, check: `node tools/check_level.js levels/candidates/${id}.json`, type: 'PRODUCT', capability: 'level designer', ...JSON.parse(ticket.match(/```json\n([\s\S]*?)```/)[1]) };
+  const worker = `${PROJECT}-${spec.capability.replace(/\W+/g, '-')}`;
 
-if (!execFileSync('hermes', ['kanban', 'boards', 'list'], { encoding: 'utf8' }).includes(BOARD))
-  execFileSync('hermes', ['kanban', 'boards', 'create', BOARD, '--name', 'Late to Your Meeting']);
-const card = kanban('create', title, '--body-file', path.join(root, ticketFile), '--assignee', WORKER, '--idempotency-key', id,
-  '--model', MODEL, '--provider', PROVIDER, '--created-by', 'claude-code').match(/t_[0-9a-f]+/)[0];
+  if (!sh('hermes', ['kanban', 'boards', 'list']).includes(PROJECT)) sh('hermes', ['kanban', 'boards', 'create', PROJECT, '--name', 'Late to Your Meeting']);
+  const card = kanban('create', title, '--body-file', path.join(root, ticketFile), '--assignee', worker, '--idempotency-key', id,
+    '--model', MODEL, '--provider', PROVIDER, '--created-by', 'claude-code').match(/t_[0-9a-f]+/)[0];
 
-const tree = path.join(root, '.worktrees', id), rel = `levels/candidates/${id}.json`;
-if (!fs.existsSync(tree)) git('worktree', 'add', '--detach', tree);
-const mine = path.join(root, 'levels/candidates');
-const others = fs.readdirSync(mine).filter(f => f.endsWith('.json') && f !== id + '.json');
-for (const f of others) fs.copyFileSync(path.join(mine, f), path.join(tree, 'levels/candidates', f));
+  const tree = path.join(root, '.worktrees', id), head = sh('git', ['rev-parse', 'HEAD']).trim();
+  if (fs.existsSync(tree)) { sh('git', ['checkout', '--', '.'], tree); sh('git', ['checkout', '--detach', head], tree); } else sh('git', ['worktree', 'add', '--detach', tree]);
+  const inTree = path.join(tree, spec.output);
+  const verify = () => {
+    if (!fs.existsSync(inTree)) return { ok: false, out: `${spec.output} does not exist` };
+    const r = spawnSync('sh', ['-c', spec.check], { cwd: tree, encoding: 'utf8', timeout: 180000 });
+    return { ok: r.status === 0, out: (r.stdout + r.stderr).trim() };
+  };
 
-const started = new Date(), stamp = started.toISOString().replace(/[-:T]/g, '').slice(0, 14), attempts = [];
-let level = null, result = null, feedback = '', blocked = '';
-for (let n = 1; n <= TRIES && !(result && result.ok); n++) {
-  const prompt = `You are the level designer for a browser game about hurrying over icy sidewalks to a meeting.
-Work in the current directory. Read levels/README.md for the file format. Do this one ticket:
+  const started = new Date(), stamp = started.toISOString().replace(/[-:T]/g, '').slice(0, 14), attempts = [], stray = new Set();
+  let result = { ok: false, out: '' }, blocked = '', note = '', feedback = '', checking = 0;
+  for (let n = 1; n <= TRIES && !result.ok; n++) {
+    const prompt = `You are a specialist on a small browser game about hurrying over icy Sapporo sidewalks to a meeting.
+Work in the current directory. README notes are in levels/README.md, the rules of movement in sim.js. Do this one ticket:
 
 ${ticket}
-Create or edit only ${rel}. Then run: node tools/check_level.js ${rel}
-Read every FAIL line, change the numbers, and run it again until it prints RESULT: PASS.
-Hints: more time makes the bot win more often. Move the clock in steps of 0.1 to 0.3 once everything else passes.
-Patches close together let a falling player slide across both, which the checker rejects.
-Do not edit any other file, do not use git, and do not use the network. When it passes, reply with the final JSON and stop.
+Create or edit only ${spec.output}. Check your work with: ${spec.check}
+Read every FAIL line, fix it, and run the check again until it prints RESULT: PASS.
+Do not edit any other file in this directory, do not use git, and do not use the network. When it passes, reply with a
+short note: what you made, anything you are unsure about, and any problem you found in the game's code.
 ${feedback}`;
-  const file = path.join(root, 'dogfood/runs', `${id}-${stamp}-try${n}.prompt.md`); fs.writeFileSync(file, prompt);
-  const t0 = Date.now();
-  const r = spawnSync('hermes', ['chat', '--query-file', file, '--oneshot', '-Q', '--in', tree, '-m', MODEL, '--provider', PROVIDER,
-    '-t', 'file,terminal', '--max-turns', '40', '--run-budget', String(BUDGET)],
-    { cwd: tree, encoding: 'utf8', timeout: (BUDGET + 60) * 1000, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 26 });
-  fs.writeFileSync(file.replace('.prompt.md', '.log'), `exit ${r.status} ${r.signal || ''}\n${r.stdout}\n--- stderr\n${r.stderr}`);
-  const seconds = Math.round((Date.now() - t0) / 1000);
-  if (r.status !== 0 && !fs.existsSync(path.join(tree, rel))) {        // never reached the model: not the worker's fault
-    blocked = r.stdout.trim().replace(/\s+/g, ' ') || r.stderr.trim() || `exit ${r.status}`; attempts.push({ try: n, seconds, exit: r.status, blocked });
-    result = { ok: false, checks: [] }; console.log(`${id} BLOCKED: ${blocked}`); break;
+    const file = path.join(root, 'dogfood/runs', `${id}-${stamp}-try${n}.prompt.md`); fs.writeFileSync(file, prompt);
+    const t0 = Date.now();
+    const r = spawnSync('hermes', ['chat', '--query-file', file, '--oneshot', '-Q', '--in', tree, '-m', MODEL, '--provider', PROVIDER,
+      '-t', 'file,terminal', '--max-turns', '80', '--run-budget', String(BUDGET)],
+      { cwd: tree, encoding: 'utf8', timeout: (BUDGET + 60) * 1000, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 26 });
+    fs.writeFileSync(file.replace('.prompt.md', '.log'), `exit ${r.status} ${r.signal || ''}\n${r.stdout}\n--- stderr\n${r.stderr}`);
+    const seconds = Math.round((Date.now() - t0) / 1000);
+    if (r.status !== 0 && !fs.existsSync(inTree)) {        // never got going: not the worker's fault
+      blocked = (r.stdout.trim().replace(/\s+/g, ' ') || r.stderr.trim() || `exit ${r.status}`).slice(-400);
+      attempts.push({ try: n, seconds, exit: r.status, blocked }); break;
+    }
+    for (const l of sh('git', ['status', '--porcelain'], tree).split('\n')) if (l && !l.endsWith(spec.output)) stray.add(l.trim());
+    sh('git', ['checkout', '--', '.'], tree);
+    const t1 = Date.now(); result = verify(); checking += (Date.now() - t1) / 1000;
+    note = r.stdout.trim().slice(-1500);
+    attempts.push({ try: n, seconds, exit: r.status, ok: result.ok, fails: result.out.split('\n').filter(l => /FAIL|Error|does not exist/.test(l)).slice(0, 20) });
+    console.log(`${id} try ${n}: ${result.ok ? 'PASS' : 'FAIL'} in ${seconds} s`);
+    feedback = `\nYour previous attempt is still in ${spec.output}. It was rejected:\n${result.out.slice(-3000)}\n`;
   }
-  try { level = JSON.parse(fs.readFileSync(path.join(tree, rel), 'utf8')); result = check(level, brief, { others: others.map(f => JSON.parse(fs.readFileSync(path.join(mine, f), 'utf8'))) }); }
-  catch (e) { level = null; result = { ok: false, checks: [{ ok: false, name: 'file', detail: e.message }] }; }
-  const fails = result.checks.filter(c => !c.ok).map(c => `${c.name}: ${c.detail}`);
-  attempts.push({ try: n, seconds, exit: r.status, ok: result.ok, fails });
-  console.log(`${id} try ${n}: ${result.ok ? 'PASS' : 'FAIL'} in ${seconds} s${fails.length ? ' | ' + fails.join(' | ') : ''}`);
-  feedback = `\nYour previous attempt was rejected. The file held ${JSON.stringify(level)} and failed:\n- ${fails.join('\n- ')}\n`;
+
+  if (result.ok) fs.copyFileSync(inTree, path.join(root, spec.output));
+  const verdict = blocked ? 'BLOCKED' : result.ok ? 'PASS' : 'FAIL', ended = new Date();
+  const runId = `run-${started.getFullYear()}${pad(started.getMonth() + 1)}${pad(started.getDate())}-${pad(started.getHours())}${pad(started.getMinutes())}`;
+  const record = `dogfood/runs/${runId}-${id}.json`;
+  fs.writeFileSync(path.join(root, record), JSON.stringify({
+    run_id: runId, project: PROJECT, ticket: { id, source: ticketFile, board_ref: card },
+    started_at: started.toISOString(), ended_at: ended.toISOString(),
+    wall_clock: { total_seconds: Math.round((ended - started) / 1000), execution_seconds: attempts.reduce((a, b) => a + b.seconds, 0), verification_seconds: Math.round(checking) },
+    assignment: { capability: spec.capability, supervisor: 'claude-code', worker_model: MODEL, tools_used: ['file', 'terminal'] },
+    task_type: spec.type, outputs: result.ok ? [spec.output] : [],
+    verification: [{ check: spec.check, outcome: blocked ? 'SKIP' : result.ok ? 'PASS' : 'FAIL', evidence: result.out.slice(-1500) }],
+    result: verdict, attempts, stray_edits: [...stray], worker_note: note,
+  }, null, 1) + '\n');
+  kanban('comment', card, `${verdict}${blocked ? ': ' + blocked : ''}. Waiting for review. Record: ${record}`, '--author', 'claude-code');
+  console.log(`${id}: ${verdict}, card ${card}${stray.size ? ', also touched (ignored): ' + [...stray].join(', ') : ''}`);
+  return result.ok;
 }
 
-const stray = execFileSync('git', ['status', '--porcelain'], { cwd: tree, encoding: 'utf8' }).split('\n').filter(l => l && !l.includes('levels/candidates/'));
-if (result.ok) fs.writeFileSync(path.join(root, rel), JSON.stringify(level, null, 1) + '\n');
-const ended = new Date(), pad = v => String(v).padStart(2, '0');
-const runId = `run-${started.getFullYear()}${pad(started.getMonth() + 1)}${pad(started.getDate())}-${pad(started.getHours())}${pad(started.getMinutes())}`;
-const record = path.join(root, 'dogfood/runs', `${runId}-${id}.json`);
-fs.writeFileSync(record, JSON.stringify({
-  run_id: runId, project: 'late-to-your-meeting', ticket: { id, source: ticketFile, board_ref: card },
-  started_at: started.toISOString(), ended_at: ended.toISOString(),
-  wall_clock: { total_seconds: Math.round((ended - started) / 1000), execution_seconds: attempts.reduce((a, b) => a + b.seconds, 0) },
-  assignment: { capability: 'level designer', supervisor: 'claude-code', worker_model: MODEL, tools_used: ['file', 'terminal'] },
-  task_type: 'PRODUCT', outputs: result.ok ? [rel] : [],
-  verification: result.checks.map(c => ({ check: c.name, outcome: c.ok ? 'PASS' : 'FAIL', evidence: String(c.detail) })),
-  result: blocked ? 'BLOCKED' : result.ok ? 'PASS' : 'FAIL', attempts, stray_edits: stray,
-}, null, 1) + '\n');
-kanban('comment', card, `${blocked ? 'BLOCKED: ' + blocked : result.ok ? 'Passes the checker, waiting for bulk test and Ben' : 'Failed after ' + TRIES + ' tries'}. Record: ${path.relative(root, record)}`, '--author', 'claude-code');
-if (stray.length) console.log('worker also touched (ignored):', stray.join(', '));
-console.log(`${id}: ${blocked ? 'BLOCKED' : result.ok ? 'PASS' : 'FAIL'}, card ${card}`);
-process.exit(result.ok ? 0 : 1);
+const ids = process.argv.slice(2);
+if (!ids.length || ids.some(id => !/^[A-Z]{3}-\d{3}$/.test(id))) { console.error('usage: node tools/hermes_run.js LVL-001 [RTE-001 ...]'); process.exit(2); }
+process.exit(ids.map(id => runTicket(id)).every(Boolean) ? 0 : 1);
