@@ -10,7 +10,7 @@ walls of paperwork), "Vegetal Boots" (proud, spiky, leek green), "Bat Hours" (bl
 (a meeting that will not end). Mix two sources in one idea when you can. Never use the real name of a character, film, game, show, band, city or
 company from fiction, never a logo or catchphrase, and never rebuild an exact costume: one hint is a nod, five are a copy. The checker refuses names.
 
-Go as far as you like with colour and ideas.
+Read `tickets/IDEAS.md` for a recipe and lists to mix from. Its examples are taken, so make new ones. Go as far as you like with colour and ideas.
 Animals are never hurt, they look offended.
 Three of each `kind`:
 
