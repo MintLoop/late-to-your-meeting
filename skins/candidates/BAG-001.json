@@ -1,0 +1,30 @@
+{
+  "name": "Sensible to Desperate",
+  "kind": "bags",
+  "bags": [
+    { "name": "Company Property", "line": "Signed out in a hurry. Returned by no one.", "shape": "briefcase",
+      "colors": { "bag": "#1a1a1f", "trim": "#33333a", "buckle": "#d6a748" } },
+    { "name": "Second Hand", "line": "Old leather. Someone else's pens still inside.", "shape": "briefcase",
+      "colors": { "bag": "#6b4a2e", "trim": "#3d2a1a", "buckle": "#c9b458" } },
+    { "name": "Carry On", "line": "Wheels help on the ice. The ice disagrees.", "shape": "suitcase",
+      "colors": { "bag": "#4a6b8a", "trim": "#b8c8d8", "buckle": "#e8b04a" } },
+    { "name": "Quiet Beige", "line": "Beige enough to forget. It still weighs this much.", "shape": "suitcase",
+      "colors": { "bag": "#e6ddc8", "trim": "#8a7f6a", "buckle": "#b03a2e" } },
+    { "name": "Groceries Later", "line": "Meant for groceries. Right now it holds a laptop.", "shape": "tote",
+      "colors": { "bag": "#2f4038", "trim": "#d8cfae", "buckle": "#e05a4e" } },
+    { "name": "Loud Pink", "line": "The print says HAVE A NICE DAY. It is a lie.", "shape": "tote",
+      "colors": { "bag": "#d94f8c", "trim": "#2b2b33", "buckle": "#f2e335" } },
+    { "name": "Department Store", "line": "From the hotel gift shop. Holds one spare pen.", "shape": "paper",
+      "colors": { "bag": "#f0a83c", "trim": "#4a3320", "buckle": "#226a8f" } },
+    { "name": "Birthday Bag", "line": "Someone's birthday. The present is a stapler.", "shape": "paper",
+      "colors": { "bag": "#5b3a6e", "trim": "#cbb8d8", "buckle": "#e8d44a" } },
+    { "name": "Gym Duffel", "line": "Gym kit for a meeting that will run long.", "shape": "duffel",
+      "colors": { "bag": "#333a44", "trim": "#c9a24b", "buckle": "#e33b3b" } },
+    { "name": "Wrapped Lunch", "line": "Bentou in cloth. It sloshes when you run.", "shape": "bundle",
+      "colors": { "bag": "#7d8a5c", "trim": "#e8e0cf", "buckle": "#b03a3a" } },
+    { "name": "Desk in a Box", "line": "Everything from the desk, in one careful trip.", "shape": "box",
+      "colors": { "bag": "#b58a5a", "trim": "#e8e2d4", "buckle": "#4a7a3a" } },
+    { "name": "Fragile Upright", "line": "The side says fragile. The side is lying.", "shape": "box",
+      "colors": { "bag": "#6e4f33", "trim": "#d9d2c0", "buckle": "#1f6b4a" } }
+  ]
+}
