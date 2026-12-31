@@ -275,3 +275,8 @@ chain. A missed checkpoint deadline or zero HP ends the run and submits its high
   counts pay without raises, so that everyone is compared fairly.
 - **Absurd luxury:** five pieces from 1,000,000 to 3,776,000,000 yen, the deed to Mount Fuji at a million a metre. In reach only by doubling again
   and again. Ben wants a shop where people can spend billions.
+
+## Who gets credit
+
+Ben directs and is the author. Commits name whoever did the work: Menta (`Menta (Qwen4 35B) <menta@localhost>`) on anything Menta
+made, Claude on anything Claude wrote. A commit with Menta's work in it always names Menta. ChatGPT helped with the spec.
