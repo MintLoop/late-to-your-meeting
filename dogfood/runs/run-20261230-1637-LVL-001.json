@@ -1,0 +1,59 @@
+{
+ "run_id": "run-20261230-1637",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "LVL-001",
+  "source": "tickets/backlog/LVL-001-one-long-patch.md",
+  "board_ref": "t_def9cd37"
+ },
+ "started_at": "2026-12-31T00:37:27.906Z",
+ "ended_at": "2026-12-31T00:37:32.753Z",
+ "wall_clock": {
+  "total_seconds": 5,
+  "execution_seconds": 6
+ },
+ "assignment": {
+  "capability": "level designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [],
+ "verification": [],
+ "result": "BLOCKED",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 2,
+   "exit": 1,
+   "ok": false,
+   "fails": [
+    "file: ENOENT: no such file or directory, open '/Users/ben/Desktop/Mintloop/Projects/late-to-your-meeting/.worktrees/LVL-001/levels/candidates/LVL-001.json'"
+   ]
+  },
+  {
+   "try": 2,
+   "seconds": 2,
+   "exit": 1,
+   "ok": false,
+   "fails": [
+    "file: ENOENT: no such file or directory, open '/Users/ben/Desktop/Mintloop/Projects/late-to-your-meeting/.worktrees/LVL-001/levels/candidates/LVL-001.json'"
+   ]
+  },
+  {
+   "try": 3,
+   "seconds": 2,
+   "exit": 1,
+   "ok": false,
+   "fails": [
+    "file: ENOENT: no such file or directory, open '/Users/ben/Desktop/Mintloop/Projects/late-to-your-meeting/.worktrees/LVL-001/levels/candidates/LVL-001.json'"
+   ]
+  }
+ ],
+ "stray_edits": [],
+ "notes": "Hermes rejected --source dogfood before the model was called. Qwen did no work. Runner fixed."
+}

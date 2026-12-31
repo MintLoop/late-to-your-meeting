@@ -1,0 +1,14 @@
+{
+ "name": "It's just ice",
+ "idea": "One long sheet of ice, then clear sidewalk: small steps cross it, sprints fall.",
+ "clock": 11,
+ "door": 28,
+ "side": -1,
+ "ice": [
+  [
+   9.5,
+   12.5,
+   "right"
+  ]
+ ]
+}
