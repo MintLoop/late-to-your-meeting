@@ -200,3 +200,9 @@ test('perfect recovery is a tap in the middle of the window', () => {
   const at = n => { const m = skidding(); run(m, idle, n - 1); m.update(press); return m.perfects; };
   assert.equal(at(39), 1); assert.equal(at(28), 0);
 });
+test('a swipe that causes a skid on the same tick still knows its number', () => {
+  const m = new Sim(ICE); m.vs = 4; m.stability = 70; m.chain = 1; m.running = m.sprintTouch = true;
+  m.update(press); m.update(swipe);
+  assert.deepEqual(m.events.filter(e => e === 'swipe' || e === 'skid'), ['swipe', 'skid']);
+  assert.equal(m.swipeNumber, 2); assert.equal(m.chain, 0); assert.equal(blame(m), 'Swipe 2. On ice.');
+});

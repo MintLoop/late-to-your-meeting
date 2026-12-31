@@ -273,7 +273,7 @@ function over(m){mode='end';endAt=performance.now();if(scrape)scrape.gain.value=
  let title,line,note='';
  if(run.kind==='weekend'){
   if(!m){title=points(r.score);line=say('pto')}
-  else{title=`Made it to ${Late.WEEK[r.day].name}`;line=blame+place;note=r.kind==='double'?`${say('doubleLost')} ${points(r.base)} became 0. `:r.kind==='warrior'?`${say('warriorLost')} ${points(r.base)} became ${points(r.score)}. `:`${say(m.state==='REMOTE'?'remote':'late')} Score ${points(r.score)}. `}}
+  else{const made=`Made it to ${Late.WEEK[r.day].name}`,wager=r.kind!=='first';title=wager?'Unpaid overtime':made;line=(wager?made+'. ':'')+blame+place;note=r.kind==='double'?`${say('doubleLost')} ${points(r.base)} became 0. `:r.kind==='warrior'?`${say('warriorLost')} ${points(r.base)} became ${points(r.score)}. `:`${say(m.state==='REMOTE'?'remote':'late')} Score ${points(r.score)}. `}}
  else if(run.kind==='classic'){title=n(r.score,'meeting');line=blame+place;note=say(m.state==='REMOTE'?'remote':'late')+' '}
  else if(run.kind==='sleep'){title=`Combo ${r.score}`;line=blame+place;note=`${say('sleepOver')} ${n(r.checks,'time check')}. `}
  else{title=m.state==='WIN'?World.story(m.left):'Late';line=m.state==='WIN'?say('made'):blame+place}
@@ -294,7 +294,7 @@ function tick(){
  if(buying){if(nextMachine()===undefined)buying=false;else if(m.canBuy){input.buy=true;buying=false}}   // an early tap waits until you get there
  m.update(input);
  for(const e of m.events){
-  if(e==='swipe')swiped(m.chain);
+  if(e==='swipe')swiped(m.swipeNumber);
   if(e==='skid')hit(2600,1.5,.7,.16);
   if(e==='window')tone(700,1300,.12,.1);
   if(e==='recover'){hit(300,1,1.2,.09);tone(180,120,.3,.08)}
@@ -343,8 +343,8 @@ function draw(dt,k){
  World.animate(dt,{x,s,heading:h,left:m.left,hour:run&&run.kind==='sleep'?2:8,near:st==='WIN'||m.s>day.door_s0-3.5&&m.s<day.door_s1+2});
  if(scrape&&mode==='play'){const on=skid||st==='FALL'&&m.speed>.2;scrape.gain.setTargetAtTime(on?(skid?.5:.18):0,A.currentTime,.03);scrape.f.frequency.value=skid?1500+m.speed*350:600}
  renderer.clear();renderer.render(World.scene,cam);renderer.clearDepth();if(!idle&&mode!=='friday')renderer.render(body,vcam)}
-function frame(now){const dt=Math.min((now-last)/1000||0,.1);last=now;time+=dt;if(mode==='play'){acc+=dt;while(acc>=1/60&&mode==='play'){acc-=1/60;tick()}}
- if(mode!=='pause'&&mode!=='banner')draw(dt,mode==='play'?acc*60:1);if(mode==='play'||mode==='end')hud();requestAnimationFrame(frame)}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000||0,.1);last=now;time+=dt;if(mode==='play'){acc+=dt;while(acc>=1/60&&mode==='play'){acc-=1/60;tick()}}
+ if(mode!=='pause'&&mode!=='banner')draw(dt,mode==='play'?acc*60:1);if(mode==='play'||mode==='end')hud()}
 
 // /?test lists unapproved levels from levels/playtest.js. /?unlock opens Sleep Deprivation for testing.
 const query=new URLSearchParams(location.search);

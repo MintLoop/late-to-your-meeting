@@ -240,6 +240,7 @@ class Sim {
     const c = this.c;
     if (this.winded) { this.events.push('winded'); return; }
     this.chain++; this.swipes++;
+    this.swipeNumber = this.chain;                        // a skid on this same tick resets the chain, so remember it
     this.running = this.sprintTouch = true;
     this.coast = c.coast_ticks; this.step = 0;
     this.sp = Math.max(this.sp - c.sp_swipe, 0);
