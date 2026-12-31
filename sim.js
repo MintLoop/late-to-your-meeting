@@ -3,7 +3,7 @@
 // Plain JS at a fixed 60 ticks/s. No DOM, no Three.js, no randomness, no wall-clock time.
 // Runs in the browser (window.Late) and in Node (require('./sim.js')).
 //
-//   Gestures  raw touches -> one input per tick {press, held, swipe, steer}
+//   Gestures  raw touches -> one input per tick {press, held, swipe, flick, steer}
 //   Sim       one input per tick -> the world
 //
 // Units: metres, seconds, degrees. `s` is forward along the street, `x` is right. *_ticks are 1/60 s.
@@ -18,6 +18,7 @@ const CONFIG = {
   // Gestures (px are CSS px)
   swipe_px: 30,             // this far up...
   swipe_ms: 200,            // ...within this long
+  flick_px: 40,             // this far sideways within swipe_ms is a flick: change lane, or turn into the door
   steer_dead_px: 8,
   steer_full_px: 70,
 
@@ -36,7 +37,6 @@ const CONFIG = {
   // Running
   run_speed: [3.2, 4.2, 5.0],   // after 1, 2, 3+ swipes
   run_accel: 12,
-  coast_ticks: 15,          // speed is held this long after lifting, so swipes can chain
   chain_reset_speed: 2.2,   // slow below this and the next swipe is swipe 1 again
   limp_hp: 50,              // below this HP...
   limp_speed: 3.4,          // ...this is the top speed
@@ -54,6 +54,12 @@ const CONFIG = {
   turn_fast: 110,           // deg/s at top speed
   side_grip: 5,             // how hard shoes can bend your momentum, m/s^2
   side_grip_ice: 1,
+
+  // Flicks steer for you
+  lane: 1.1,                // the side lanes, metres from the middle. Slush strips start at 0.7
+  lane_ahead: 0.6,          // seconds of travel to look ahead when changing lane...
+  lane_ahead_min: 1.4,      // ...and at least this many metres
+  door_reach: 4,            // from this far before the door, a flick towards it turns you in
 
   // Stability, 0 to 100
   swipe_cost: [14, 24, 34], // 1st, 2nd, 3rd+ swipe in a chain
@@ -100,6 +106,7 @@ const CONFIG = {
 
   // Recovery taps this close to the middle of the window are perfect
   perfect_ticks: 4,
+  perfect_sp: 20,           // and give this much SP back
 
   carry_ticks: 180,         // spare time carried to the next day
   gate_carry_ticks: 60,     // spare time kept at a time check
@@ -107,11 +114,11 @@ const CONFIG = {
 
 // Fixed layouts. Physics never change between days. Patches run s0..s1 and x0..x1; the strip beside one is slush.
 const WEEK = [
-  { name: 'Monday',    clock: 9.7, door: 28, side: -1, ice: [[9, 11]] },
-  { name: 'Tuesday',   clock: 10.2, door: 29, side: -1, ice: [[9, 11], [27, 29]] },
-  { name: 'Wednesday', clock: 12.4, door: 30, side: -1, ice: [[9, 11.5], [19, 21.5]], vending: 14.5 },
-  { name: 'Thursday',  clock: 11.7, door: 29, side: 1,  ice: [[9, 11.5], [27, 29]] },
-  { name: 'Friday',    clock: 12.5, door: 30, side: 1,  ice: [[9, 11], [17, 19], [28.5, 30.5]] },
+  { name: 'Monday',    clock: 10.2, door: 28, side: -1, ice: [[9, 11]] },
+  { name: 'Tuesday',   clock: 10, door: 29, side: -1, ice: [[9, 11], [27, 29]] },
+  { name: 'Wednesday', clock: 11.6, door: 30, side: -1, ice: [[9, 11.5], [19, 21.5]], vending: 14.5 },
+  { name: 'Thursday',  clock: 10.6, door: 29, side: 1,  ice: [[9, 11.5], [27, 29]] },
+  { name: 'Friday',    clock: 11.6, door: 30, side: 1,  ice: [[9, 11], [17, 19], [28.5, 30.5]] },
 ];
 
 // A layout as written by hand (or in levels/) -> what the simulation needs.
@@ -137,12 +144,12 @@ const RAD = Math.PI / 180;
 class Gestures {
   constructor(config) { this.c = { ...CONFIG, ...config }; this.reset(); }
 
-  reset() { this.id = null; this.edge = this.kick = this.fired = false; this.steer = 0; this.trail = []; }
+  reset() { this.id = null; this.edge = this.kick = this.fired = this.flicked = false; this.steer = this.flick = 0; this.trail = []; }
 
   // onPrompt: the touch landed on an item prompt, so it is never a step or a recovery.
   down(id, x, y, ms, onPrompt = false) {
     if (onPrompt || this.id !== null) return false;       // first finger only
-    this.id = id; this.edge = true; this.fired = false; this.steer = 0;
+    this.id = id; this.edge = true; this.fired = this.flicked = false; this.steer = 0;
     this.originX = x; this.trail = [{ x, y, ms }];
     return true;
   }
@@ -157,6 +164,11 @@ class Gestures {
       this.fired = this.kick = true;
       this.originX = x;                                   // or every sprint would also turn you
     }
+    const side = this.trail.reduce((best, p) => Math.abs(p.x - x) > Math.abs(best.x - x) ? p : best), over = x - side.x;
+    if (!this.flicked && Math.abs(over) >= this.c.flick_px && Math.abs(over) > 1.5 * Math.abs(y - side.y)) {
+      this.flicked = true; this.flick = Math.sign(over);
+      this.originX = x;                                   // the flick does the turning
+    }
     const dx = x - this.originX, a = Math.abs(dx);
     const swiping = !this.fired && up > this.c.steer_dead_px && up > across;
     this.steer = swiping || a < this.c.steer_dead_px ? 0 : clamp(dx / this.c.steer_full_px, -1, 1);
@@ -165,8 +177,8 @@ class Gestures {
   up(id) { if (id === this.id) { this.id = null; this.steer = 0; } }
 
   sample() {
-    const input = { press: this.edge, held: this.id !== null, swipe: this.kick, steer: this.steer };
-    this.edge = this.kick = false;
+    const input = { press: this.edge, held: this.id !== null, swipe: this.kick, flick: this.flick, steer: this.steer };
+    this.edge = this.kick = false; this.flick = 0;
     return input;
   }
 }
@@ -183,15 +195,16 @@ class Sim {
     this.x = this.s = this.vx = this.vs = this.heading = this.maxS = 0;
     this.state = 'MOVE'; this.st = this.tick = 0;
     this.stability = 100; this.sure = 0;
-    this.hold = this.step = this.coast = this.chain = 0;
-    this.running = false;       // a swipe is carrying us
-    this.sprintTouch = false;   // the current touch is the one that swiped
+    this.hold = this.step = this.chain = 0;
+    this.guide = null;          // where a flick is steering us: {lane: x} or {door: true}
+    this.running = false;       // a swipe is carrying us, thumb down or not, until a tap or a hold
+    this.sprintTouch = false;   // the current touch swiped, flicked or steered, so it is not a braking step
     this.dead = false;          // the current touch no longer moves us
     this.spent = false;         // the current touch may not sprint
     this.costs = [];            // what has drained stability, oldest first
     this.culprit = this.fallCulprit = null;   // the worst of those at the last skid, and at the last fall
     this.events = [];           // things that happened this tick, for sound and visuals
-    this.skids = this.recovers = this.perfects = this.falls = this.swipes = 0;
+    this.skids = this.recovers = this.perfects = this.falls = this.swipes = this.cleans = 0;
     this.lastStep = -99; this.bought = []; this.gate = 0;
     this.crossing = null; this.crossedClean = true;
   }
@@ -242,11 +255,34 @@ class Sim {
     this.chain++; this.swipes++;
     this.swipeNumber = this.chain;                        // a skid on this same tick resets the chain, so remember it
     this.running = this.sprintTouch = true;
-    this.coast = c.coast_ticks; this.step = 0;
+    this.step = 0;
     this.sp = Math.max(this.sp - c.sp_swipe, 0);
     const cost = c.swipe_cost[Math.min(this.chain, c.swipe_cost.length) - 1] * (onIce ? c.swipe_cost_ice : 1);
     this.drain({ kind: 'swipe', n: this.chain }, cost, onIce ? 0 : c.swipe_floor);
     this.events.push('swipe');
+  }
+
+  // A sideways flick. Next to the door, or past it, it turns you in. Anywhere else it moves you over one lane.
+  turnTo(side) {
+    const c = this.c, d = this.day, from = d.door - c.door_reach;
+    if (this.s > d.door_s1 || (this.s > from && side === d.side)) this.guide = { door: true };
+    else {
+      const now = this.guide && this.guide.lane !== undefined ? this.guide.lane : Math.abs(this.x) < c.lane / 2 ? 0 : Math.sign(this.x) * c.lane;
+      this.guide = { lane: clamp(now + side * c.lane, -c.lane, c.lane) };
+    }
+    if (this.running) this.sprintTouch = true;
+    this.events.push('flick');
+  }
+
+  get inFront() { return this.day.door_s0 + 0.2 <= this.s && this.s <= this.day.door_s1 - 0.2; }
+
+  // The way to face to follow the guide.
+  get aim() {
+    const c = this.c, d = this.day;
+    if (this.guide.door) {
+      return Math.atan2(d.side * (c.half_width + (this.inFront ? 1 : 0)) - this.x, d.door - this.s);
+    }
+    return Math.atan2(this.guide.lane - this.x, Math.max(c.lane_ahead_min, this.speed * c.lane_ahead));
   }
 
   skid(onIce) {
@@ -257,7 +293,7 @@ class Sim {
     this.skidSpeed = this.speed;
     this.skids++; this.step = 0; this.chain = 0;
     this.running = this.sprintTouch = false;
-    this.dead = this.spent = true;
+    this.dead = this.spent = true; this.guide = null;
     this.events.push('skid');
     this.go('SKID');
   }
@@ -318,30 +354,30 @@ class Sim {
       this.step = c.step_ticks; this.sprintTouch = false; this.events.push('step');
     }
     if (input.swipe && !this.spent) this.kick(ice);
+    if (input.flick && !this.spent) this.turnTo(input.flick);
 
     // Is a sprint still carrying us?
     if (this.running) {
-      if (this.sprintTouch) {
-        if (held) this.coast = c.coast_ticks;
-        else if (--this.coast <= 0) this.running = false;
-      } else if (!held || this.hold > c.swipe_wait_ticks) this.running = false;   // it was a step or a walk after all
+      if (held && input.steer) this.sprintTouch = true;
+      if (!this.sprintTouch && (!held || this.hold > c.swipe_wait_ticks)) this.running = false;   // it was a step or a walk after all
     }
+    // Turned in and missed: you stop running and walk back to the door.
+    if (this.guide && this.guide.door && (this.s > this.day.door_s1 || Math.abs(this.x) >= c.half_width && !this.inFront)) this.running = false;
     if (this.winded) this.running = false;
     if (!this.running && v <= c.chain_reset_speed) this.chain = 0;
 
     // Your view turns at once.
     let turned = 0;
-    if (held && input.steer) {
-      const rate = c.turn_slow + (c.turn_fast - c.turn_slow) * Math.min(v / c.run_speed[2], 1);
-      turned = rate * RAD * input.steer * dt;
-      this.heading += turned;
-    }
+    const rate = (c.turn_slow + (c.turn_fast - c.turn_slow) * Math.min(v / c.run_speed[2], 1)) * RAD * dt;
+    if (held && input.steer) { this.guide = null; turned = rate * input.steer; }
+    else if (this.guide) turned = clamp(wrap(this.aim - this.heading), -rate, rate);
+    this.heading += turned;
 
     // Speed
     const dir = v > 0.05 ? Math.atan2(this.vx, this.vs) : this.heading;
     let walking = false;
     if (this.running) v = toward(v, this.topSpeed(), (v < this.topSpeed() ? c.run_accel : c.brake) * dt);
-    else if (held && this.hold > c.hold_ticks) {
+    else if ((held && this.hold > c.hold_ticks) || (this.guide && this.guide.door)) {   // a flick at the door also walks you in
       walking = true; this.step = 0;
       v = Math.max(v, Math.min(c.walk_start, c.walk_speed));
       v = toward(v, c.walk_speed, (v < c.walk_speed ? c.walk_accel : ice ? c.brake_ice : c.brake) * dt);
@@ -380,7 +416,7 @@ class Sim {
         this.setSpeed(Math.min(this.speed * c.recover_keep, c.walk_speed));
         this.heading = wrap(this.heading);
         this.recovers++; this.events.push('recover');
-        if (Math.abs(this.st - (c.skid_open + c.skid_close) / 2) <= c.perfect_ticks) { this.perfects++; this.events.push('perfect'); }
+        if (Math.abs(this.st - (c.skid_open + c.skid_close) / 2) <= c.perfect_ticks) { this.perfects++; this.sp = Math.min(this.sp + c.perfect_sp, 100); this.events.push('perfect'); }
         return this.go('RECOVER');
       }
     }
@@ -404,7 +440,7 @@ class Sim {
     if (this.crossing && (this.state === 'SKID' || this.state === 'FALL')) this.crossedClean = false;
     if (this.crossing && this.s > this.crossing.s1) {
       const n = this.day.ice.indexOf(this.crossing);
-      if (this.crossedClean && n > (this.lastCrossed ?? -1)) this.events.push('clean');
+      if (this.crossedClean && n > (this.lastCrossed ?? -1)) { this.cleans++; this.events.push('clean'); }
       this.lastCrossed = Math.max(n, this.lastCrossed ?? -1); this.crossing = null;
     }
   }

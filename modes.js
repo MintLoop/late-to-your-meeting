@@ -7,14 +7,18 @@ const Rules = typeof require !== 'undefined' ? require('./sim.js') : Late;
 
 const MODE_CONFIG = {
   meeting: 100,                      // points per meeting made
+  early: 20,                         // per second left on the clock
+  style: { clean: 15, save: 10, perfect: 50, dignity: 25 },   // per clean ice crossing, save, perfect save, and a day without a fall
+  streak: [1, 1.25, 1.5, 1.75, 2],   // multiplies early and style points: 1st, 2nd... meeting in a row without a fall
+  rest: { base: 12, early: 10 },     // SP you get back in a weekday meeting, and per saved second. Early means a chair
   bonus: { restaurant: 100, karaoke: 200 },
   warrior_penalty: 0.5,              // a failed Weekend Warrior week costs this share of the locked score
-  week_ice: 0.25,                    // each extra week makes the patches between start and door this much longer, metres
-  week_spare: 60,                    // every new week, and every night out, starts with exactly this much time saved, ticks
+  week_ice: 0.2,                     // each extra week makes the patches between start and door this much longer, metres
+  week_spare: 88,                    // every new week, and every night out, starts with exactly this much time saved, ticks
   week_max: 5,                       // weeks stop getting harder here
   after_bonus_hp: 25,                // a disastrous night out still leaves you this much HP on Monday
-  classic_rest: 30,                  // SP you get back sitting in each meeting. Weekend meetings are not restful
-  classic_slack: [0.6, 0.07, -0.1],  // spare seconds on route 1, less per route, never below. Below 0 you live off saved time
+  classic_rest: 32,                  // Classic's meetings give back this much SP
+  classic_slack: [0.4, 0.08, -0.06],  // spare seconds on route 1, less per route, never below. Below 0 you live off saved time
   perfects_to_unlock: 3,
   combo: { clean: 1, perfect: 2, 'gate-skid': 3 },
 };
@@ -26,11 +30,31 @@ function settle(kind, won, base, earned, bonus) {
   return earned;                     // first week: what you made is yours
 }
 
+// Points for one meeting made, as rows to show and a total. `streak` is how many in a row without a fall, this one included.
+function meetingPoints(sim, streak) {
+  const c = MODE_CONFIG, st = c.style, perfect = sim.perfects || 0, rows = [];
+  const add = (label, points) => { if (points > 0) rows.push([label, points]); };
+  add('Early', Math.round((sim.left || 0) / 60 * c.early));
+  add('Clean ice', (sim.cleans || 0) * st.clean);
+  add('Perfect save', perfect * st.perfect);
+  add('Save', ((sim.recovers || 0) - perfect) * st.save);
+  if (sim.falls === 0) add('Dignity', st.dignity);
+  const times = c.streak[Math.min(Math.max(streak, 1), c.streak.length) - 1], extra = rows.reduce((sum, r) => sum + r[1], 0);
+  return { rows: [['Meeting', c.meeting], ...rows], times, total: c.meeting + Math.round(extra * times) };
+}
+
+// You sit down in the meeting. The earlier you arrive, the longer you sit.
+function rested(carry) {
+  const { base, early } = MODE_CONFIG.rest;
+  return { ...carry, sp: Math.min(carry.sp + base + early * carry.spare / 60, 100) };
+}
+
 class Weekend {
   constructor(bonusRoutes = BONUS_ROUTES) {
     this.bonusRoutes = bonusRoutes; this.carry = {};
     this.week = 1; this.kind = 'first'; this.base = this.earned = this.pending = this.score = 0;
     this.phase = 'commute'; this.day = 0; this.fridays = 0;
+    this.streak = 0; this.last = null;   // meetings in a row without a fall, and the points of the latest one
   }
   get over() { return this.phase === 'over'; }
 
@@ -54,7 +78,10 @@ class Weekend {
       return;
     }
     if (!won) { this.score = settle(this.kind, false, this.base, this.earned, this.pending); this.phase = 'over'; return; }
-    this.earned += MODE_CONFIG.meeting;
+    this.streak = sim.falls ? 0 : this.streak + 1;
+    this.last = meetingPoints(sim, this.streak);
+    this.earned += this.last.total;
+    this.carry = rested(this.carry);
     if (++this.day < Rules.WEEK.length) return;
     this.score = settle(this.kind, true, this.base, this.earned, this.pending);
     this.fridays++; this.phase = 'friday';
@@ -131,7 +158,7 @@ function street(seed, segments = 200) {
       const len = half(1.5 + rnd() * (1 + hard)), s = from + half(lo + rnd() * (hi - lo));
       ice.push([s, s + len, rnd() < 0.5 ? 'left' : 'right']); time += 1.15 + len * 0.55;
     }
-    const clock = +(time + 1.6 - 1.2 * hard).toFixed(2);
+    const clock = +(time + 1.25 - 1.2 * hard).toFixed(2);
     if (k === 0) first = clock; else gates.push({ s: from, clock });
     if (k % 3 === 2) vending.push(from + 14);
   }
@@ -139,8 +166,8 @@ function street(seed, segments = 200) {
 }
 
 const BONUS_ROUTES = {
-  restaurant: { name: 'Restaurant', place: 'restaurant', clock: 10.4, door: 30, side: 1, ice: [[9, 11], [17, 19]] },
-  karaoke: { name: 'Karaoke', place: 'karaoke', clock: 13.5, door: 30, side: -1, ice: [[8.5, 11.5], [17, 19.5], [28, 30]] },
+  restaurant: { name: 'Restaurant', place: 'restaurant', clock: 10.7, door: 30, side: 1, ice: [[9, 11], [17, 19]] },
+  karaoke: { name: 'Karaoke', place: 'karaoke', clock: 12.5, door: 30, side: -1, ice: [[8.5, 11.5], [17, 19.5], [28, 30]] },
 };
 
 // Bests and unlocks. `store` is localStorage or anything with getItem and setItem.
@@ -158,6 +185,6 @@ class Save {
   get sleepUnlocked() { return this.data.fridays > 0 && this.data.perfects >= MODE_CONFIG.perfects_to_unlock; }
 }
 
-return { MODE_CONFIG, BONUS_ROUTES, SEGMENT, Weekend, Classic, Sleep, Save, street, settle };
+return { MODE_CONFIG, BONUS_ROUTES, SEGMENT, Weekend, Classic, Sleep, Save, street, settle, meetingPoints, rested };
 })();
 if (typeof module !== 'undefined') module.exports = Modes;

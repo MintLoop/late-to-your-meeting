@@ -1,5 +1,5 @@
 // Balance gate from docs/V2_DECISIONS.md.  Run: node tools/gate.js
-const { DAYS } = require('../sim.js'), { random, playDay, playWeek } = require('./bots.js');
+const { DAYS } = require('../sim.js'), { random, playDay, playWeek } = require('./bots.js'), { rested } = require('../modes.js');
 const SD = 0.12, N = 2000;
 let ok = true;
 const check = (pass, text) => { ok = ok && pass; console.log(`${pass ? 'PASS' : 'FAIL'}  ${text}`); };
@@ -7,7 +7,7 @@ const secs = m => (m.left / 60).toFixed(1), pct = (n, d) => (100 * n / d).toFixe
 const spare = { spare: 180 };
 // Later clocks lean on time banked earlier in the week, so checks 2 and 4 start each day with what the careful bot
 // really brings to it. Monday starts with nothing.
-const morning = []; { let c = {}; for (const d of DAYS) { morning.push(c); c = playDay('careful', d, { carry: c }).carry; } }
+const morning = []; { let c = {}; for (const d of DAYS) { morning.push(c); c = rested(playDay('careful', d, { carry: c }).carry); } }
 
 console.log('\n1. Walking the whole block is late, even with 3 s carried over');
 for (const d of DAYS) { const m = playDay('walk', d, { carry: spare }); check(m.state === 'LATE', `${d.name}: ${m.state} at ${m.s.toFixed(1)} m of ${d.door}`); }

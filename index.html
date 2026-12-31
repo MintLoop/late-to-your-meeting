@@ -84,13 +84,14 @@ h1{font:clamp(22px,7vw,32px)/1.34 var(--px);margin:0 0 14px;text-shadow:3px 3px 
 .row{display:flex;flex-wrap:wrap;gap:4px}
 #menu{background:linear-gradient(#1d214700 22%,#1d2147a8 58%,#1d2147e8)}
 #menu h1{margin-bottom:auto}
-#how{background:#1d2147f2}
+#how{background:#1d2147f2;overflow-y:auto}#how h1{margin-top:auto}
 dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px}dt{color:var(--warm)}dd{margin:0}
 #line{font-size:24px;line-height:1.35;margin-bottom:10px}
 #at{font:clamp(24px,8vw,38px)/1.25 var(--px);color:var(--warm);margin-bottom:14px;text-shadow:3px 3px 0 #0b0d26}
 #again{font:17px/1 var(--px);margin:8px 0 20px;color:#ffe14a}
 #banner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 24px;background:#ffdf9f;color:#2a1a10;animation:door .18s steps(4)}
 #banner b{font:clamp(26px,9vw,40px)/1.3 var(--px)}#banner p{font-size:23px;line-height:1.35;margin:0 0 26px}#banner i{font-style:normal;font-size:19px;margin-top:12px}
+#banner i table{border-spacing:0;font-size:18px;line-height:1.3;margin-bottom:8px}#banner i td+td{text-align:right;padding-left:22px}#banner i tr:last-child{font-weight:700}
 #banner.night{background:#1a1030;color:#ffd9f2}
 @keyframes door{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
 .money{font:clamp(30px,11vw,48px)/1.2 var(--px);color:var(--warm);text-shadow:3px 3px 0 #0b0d26;margin-bottom:14px}
@@ -108,8 +109,8 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 </section>
 <section class="card" id="how" hidden>
   <h1>How to walk</h1>
-  <dl><dt>Swipe up</dt><dd>sprint. Swipe again to go faster, and wobblier</dd><dt>Tap</dt><dd>one planted step. Calm steps cross ice, panic steps do not</dd><dt>Hold</dt><dd>keep going</dd><dt>Drag</dt><dd>turn, while holding</dd><dt>Skid</dt><dd>let go, then tap once as the ring closes</dd><dt>Coffee</dt><dd>tap the button near a vending machine for 25 SP. The clock keeps running</dd></dl>
-  <dl id="desk" hidden><dt>Up arrow</dt><dd>swipe</dd><dt>Space</dt><dd>tap, or hold to walk</dd><dt>Left, Right</dt><dd>turn while holding Space or Up</dd><dt>E</dt><dd>coffee</dd></dl>
+  <dl><dt>Swipe up</dt><dd>run, and keep running. Swipe again to go faster, and wobblier</dd><dt>Tap</dt><dd>slow down to one planted step. Calm steps cross ice, panic steps do not</dd><dt>Flick sideways</dt><dd>change lane. At the door, turn in</dd><dt>Hold</dt><dd>walk. Drag to steer by hand</dd><dt>Skid</dt><dd>tap once as the ring closes. A perfect save gives back SP</dd><dt>Coffee</dt><dd>tap the button near a vending machine for 25 SP. The clock keeps running</dd><dt>Be early</dt><dd>saved time carries over, rests you and scores</dd></dl>
+  <dl id="desk" hidden><dt>Up arrow</dt><dd>swipe</dd><dt>Left, Right</dt><dd>flick, or steer while holding Space</dd><dt>Space</dt><dd>tap, or hold to walk</dd><dt>E</dt><dd>coffee</dd></dl>
   <button class="hot" id="hideHow">Got it</button>
 </section>
 <section class="card" id="friday" hidden>
@@ -206,10 +207,11 @@ stage.addEventListener('contextmenu',e=>e.preventDefault());
 // Coffee is bought the moment the finger lands, and that touch is never a step
 $('coffee').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();buying=true});
 // Desktop: space = touch, up = swipe, left/right = drag, E = coffee
-const keySteer=()=>{if(thumb.id==='key')thumb.steer=keys.ArrowLeft?-1:keys.ArrowRight?1:0};
+const keySteer=()=>{if(thumb.id==='key')thumb.steer=!keys[' ']?0:keys.ArrowLeft?-1:keys.ArrowRight?1:0};
 addEventListener('keydown',e=>{if(mode!=='play'&&e.target.closest&&e.target.closest('button'))return;if(![' ','ArrowLeft','ArrowRight','ArrowUp','e','E','Escape'].includes(e.key))return;e.preventDefault();if(e.repeat)return;audio();
  if(e.key==='Escape'){if(!resume())pause();return}
  if(resume()||again()||skip()||mode!=='play')return;if(e.key==='e'||e.key==='E'){buying=!$('coffee').hidden;return}keys[e.key]=true;
+ if(e.key!==' '&&e.key!=='ArrowUp'&&!keys[' ']){thumb.up('key');thumb.down('key',0,500,0);thumb.flick=e.key==='ArrowLeft'?-1:1;thumb.up('key');return}
  if(e.key===' '||e.key==='ArrowUp'){thumb.up('key');thumb.down('key',0,500,0);if(e.key==='ArrowUp')thumb.move('key',0,400,50)}keySteer()});
 addEventListener('keyup',e=>{keys[e.key]=false;if(!keys[' ']&&!keys.ArrowUp)thumb.up('key');keySteer()});
 const letGo=()=>{thumb.reset();for(const k in keys)keys[k]=false;buying=false;if(scrape)scrape.gain.value=0};
@@ -251,28 +253,31 @@ function prepare(){World.build(day,THEMES[themeFor()],run.kind==='weekend'?run.r
 
 // One line at the door, then straight on.
 let bannerDone=()=>{},bannerTimer=0;
-function banner(line,title,note,night,then){mode='banner';endAt=performance.now();if(scrape)scrape.gain.value=0;const b=$('banner');b.className=night?'night':'';b.innerHTML='<p></p><b></b><i></i>';b.children[0].textContent=line;b.children[1].textContent=title;b.children[2].textContent=note||'';
- clearTimeout(bannerTimer);bannerDone=()=>{clearTimeout(bannerTimer);bannerDone=()=>{};then()};bannerTimer=setTimeout(()=>{if(mode==='banner')bannerDone()},1700);show('banner')}
+function banner(line,title,note,night,then,rows){mode='banner';endAt=performance.now();if(scrape)scrape.gain.value=0;const b=$('banner');b.className=night?'night':'';b.innerHTML='<p></p><b></b><i></i>';b.children[0].textContent=line;b.children[1].textContent=title;b.children[2].textContent=note||'';
+ if(rows){const t=document.createElement('table');for(const row of rows){const tr=t.insertRow();for(const v of row)tr.insertCell().textContent=v}b.children[2].prepend(t)}
+ clearTimeout(bannerTimer);bannerDone=()=>{clearTimeout(bannerTimer);bannerDone=()=>{};then()};bannerTimer=setTimeout(()=>{if(mode==='banner')bannerDone()},rows?3200:1700);show('banner')}
 
+// What the last meeting paid, line by line.
+function tally(r){const p=r.last;if(!p)return null;return[...p.rows.map(([k,v])=>[k,'+'+v]),...(p.times>1?[[`No falls, ${r.streak} in a row`,'x'+p.times]]:[]),['Total','+'+points(p.total)]]}
 function arrived(){const r=run.rules,m=sim,won=m.state==='WIN',wasBonus=r.phase==='bonus',spare=m.carry.spare/60;
  run.falls+=m.falls;run.saves+=m.recovers;run.swipes+=m.swipes;r.finish(m);
  if(won)chime();
- if(r.phase==='friday'){save.addFriday();banner(say('made'),'FRIDAY. DONE.','You survived the week.',false,friday);return}
+ if(r.phase==='friday'){save.addFriday();banner(say('made'),'FRIDAY. DONE.','You survived the week.',false,friday,tally(r));return}
  if(r.over){over(m);return}
- const saved=won?`${spare.toFixed(1)} s saved for later`:'';
+ const saved=won?`${spare.toFixed(1)} s saved for tomorrow. SP ${Math.round(r.carry.sp)}`:'';
  if(wasBonus){const b=r.pending;banner(say(won?'bonusWon':'bonusLost'),'MONDAY',won?`+${b} if you make it to Friday`:'No bonus. Work anyway.',true,commute);return}
- banner(say(won&&spare<1?'madeLate':'made'),run.kind==='classic'?`MEETING ${r.score+1}`:Late.WEEK[r.day].name.toUpperCase(),saved,false,commute)}
+ banner(say(won&&spare<1?'madeLate':'made'),run.kind==='classic'?`MEETING ${r.score+1}`:Late.WEEK[r.day].name.toUpperCase(),saved,false,commute,wasBonus?null:tally(r))}
 
 // ---------- Friday: the wager ----------
 const points=n=>n.toLocaleString('en-US');
 function offer(cls,title,text,pick){const b=document.createElement('button'),s=document.createElement('small');b.className=cls;b.textContent=title;s.textContent=text;b.append(s);b.onclick=()=>{if(performance.now()-endAt>500)pick()};$('offers').append(b)}
 function friday(){mode='friday';endAt=performance.now();show('friday');const r=run.rules,o=r.offers;$('payout').textContent=points(r.score);$('boss').textContent='Great week. Can you come in tomorrow?';$('offers').textContent='';
  offer('','TAKE PTO',`Go home with ${points(o.pto.win)}.`,()=>{r.choose('pto');over(null)});
- offer('risk','DOUBLE OVERTIME',`Risk all ${points(o.double.risk)} on a harder week. Clear it: ${points(o.double.win)}. Fail: 0.`,()=>{r.choose('double');banner('The office thanks you. Quietly.','MONDAY',`${points(r.base)} at risk`,false,commute)});
- offer('hot','WEEKEND WARRIOR',`Risk ${points(o.karaoke.risk)}. A night out, then a harder week. Clear it: up to ${points(o.karaoke.win)}. Fail: ${points(o.karaoke.lose)}.`,nightOut)}
+ offer('risk','DOUBLE OVERTIME',`Risk all ${points(o.double.risk)} on a harder week. Clear it: ${points(o.double.win)} or more. Fail: 0.`,()=>{r.choose('double');banner('The office thanks you. Quietly.','MONDAY',`${points(r.base)} at risk`,false,commute)});
+ offer('hot','WEEKEND WARRIOR',`Risk ${points(o.karaoke.risk)}. A night out, then a harder week. Clear it: ${points(o.karaoke.win)} or more. Fail: ${points(o.karaoke.lose)}.`,nightOut)}
 function nightOut(){endAt=performance.now();const r=run.rules,o=r.offers,c=Modes.MODE_CONFIG.bonus;$('boss').textContent='Your team is going out. Where to?';$('offers').textContent='';
  const go=k=>()=>{r.choose(k);banner('Work is over. Hurry anyway.','FRIDAY NIGHT',`${points(o.karaoke.risk)} at risk, ${points(o.karaoke.lose)} safe`,true,commute)};
- offer('','RESTAURANT',`Easier. +${c.restaurant} bonus, ${points(o.restaurant.win)} if you clear the week.`,go('restaurant'));offer('night','KARAOKE',`Harder. +${c.karaoke} bonus, ${points(o.karaoke.win)} if you clear the week.`,go('karaoke'));offer('plain','Back','',friday)}
+ offer('','RESTAURANT',`Easier. +${c.restaurant} bonus, ${points(o.restaurant.win)} or more if you clear the week.`,go('restaurant'));offer('night','KARAOKE',`Harder. +${c.karaoke} bonus, ${points(o.karaoke.win)} or more if you clear the week.`,go('karaoke'));offer('plain','Back','',friday)}
 
 // ---------- the end ----------
 const HOW={early:'You tapped too soon.',late:'You tapped too late.'};
@@ -307,7 +312,7 @@ function tick(){
   if(e==='skid')hit(2600,1.5,.7,.16);
   if(e==='window')tone(700,1300,.12,.1);
   if(e==='recover'){hit(300,1,1.2,.09);tone(180,120,.3,.08)}
-  if(e==='perfect'){save.addPerfects(1);if(run.kind!=='sleep')pop('PERFECT',1);tone(880,1320,.14,.16,.05)}
+  if(e==='perfect'){save.addPerfects(1);if(run.kind!=='sleep')pop('PERFECT +'+m.c.perfect_sp+' SP',1);tone(880,1320,.14,.16,.05)}
   if(e==='winded')tone(240,150,.16,.3);
   if(e==='buy'){hit(500,2,.7,.1);tone(620,620,.1,.08,.1,'square')}
   if(e==='bought'){pop('+25 SP',2);hit(200,1,1,.1);tone(520,1040,.12,.18)}
@@ -322,8 +327,8 @@ function tick(){
  if(m.done)arrived()}
 function cue(cls,text,small){const c=$('cue'),key=cls+text+(small||'');if(c.key===key&&c.textContent)return;c.key=key;c.className=cls;c.textContent=text;if(small){const s=document.createElement('small');s.textContent=small;c.append(s)}}
 function where(){const r=run.rules,w=$('where');
- const key=run.kind==='weekend'?r.phase+r.day+r.kind+r.week:run.kind==='sleep'?r.combo+'/'+r.score:r.score;if(w.key===key)return;w.key=key;w.textContent='';
- if(run.kind==='weekend'&&r.phase!=='bonus'){DAY_LETTERS.forEach((l,i)=>{const b=document.createElement('b');b.textContent=l+(i<4?' ':'');b.className=i<r.day?'done':i===r.day?'now':'';w.append(b)});if(r.week>1){const d=document.createElement('div');d.textContent=r.kind==='double'?'AT RISK '+points(r.base):'SAFE '+points(Modes.settle('warrior',false,r.base,0,0));w.append(d)}}
+ const key=run.kind==='weekend'?r.phase+r.day+r.kind+r.week+'/'+r.earned:run.kind==='sleep'?r.combo+'/'+r.score:r.score;if(w.key===key)return;w.key=key;w.textContent='';
+ if(run.kind==='weekend'&&r.phase!=='bonus'){DAY_LETTERS.forEach((l,i)=>{const b=document.createElement('b');b.textContent=l+(i<4?' ':'');b.className=i<r.day?'done':i===r.day?'now':'';w.append(b)});if(r.week===1&&r.earned){const d=document.createElement('div');d.textContent=points(r.earned);w.append(d)}if(r.week>1){const d=document.createElement('div');d.textContent=r.kind==='double'?'AT RISK '+points(r.base):'SAFE '+points(Modes.settle('warrior',false,r.base,0,0));w.append(d)}}
  else w.textContent=run.kind==='classic'?'MEETING '+(r.score+1):run.kind==='sleep'?'COMBO '+r.combo:day.name.toUpperCase()}
 function hud(){const m=sim,s=Math.ceil(m.left/60);$('hp').style.width=m.hp+'%';$('hp').style.background=m.limping?'#ff6a4a':'';$('sp').style.width=m.sp+'%';$('hud').classList.toggle('empty',m.winded);$('clock').textContent='00:'+String(s).padStart(2,'0');$('clock').classList.toggle('low',s<=5);
  if(mode!=='play')return;where();const k=m.state==='SKID',c=m.c,go=k&&m.st>=c.skid_open-1,mid=(c.skid_open+c.skid_close)/2,r=$('ring');r.hidden=!k;
@@ -333,8 +338,9 @@ function hud(){const m=sim,s=Math.ceil(m.left/60);$('hp').style.width=m.hp+'%';$
  else if(m.state==='BUY')cue('','GULP');
  else if(m.winded)cue('','WINDED');
  else if(plays<=3&&m.tick<240&&!m.swipes)cue('','SWIPE UP TO SPRINT');
- else if(plays<=4&&day.ice.some(p=>p.s0-m.s<4&&p.s0>m.s))cue('','ICE. LET GO, THEN TAP');
- else if(run.kind!=='sleep'&&m.tick<110)cue('',day.side<0?'\u25C0 OFFICE ON THE LEFT':'OFFICE ON THE RIGHT \u25B6'.replace('OFFICE',day.place?'IT IS':'OFFICE'));
+ else if(plays<=4&&day.ice.some(p=>p.s0-m.s<4&&p.s0>m.s))cue('','ICE. TAP TO SLOW DOWN');
+ else if(run.kind!=='sleep'&&m.tick<110)cue('',day.side<0?'\u25C0 OFFICE ON THE LEFT':'OFFICE ON THE RIGHT \u25B6'.replace('OFFICE',day.place?'IT IS':'OFFICE'),run.rules.carry.spare>5?`+${(run.rules.carry.spare/60).toFixed(1)} s you saved`:'');
+ else if(plays<=4&&day.door-m.s<m.c.door_reach+.5&&m.s<day.door_s1&&!(m.guide&&m.guide.door))cue('',day.side<0?'\u25C0 FLICK LEFT':'FLICK RIGHT \u25B6');
  else cue('','');
  const a=$('arrow');a.hidden=!(passed>30&&m.state==='MOVE');if(!a.hidden){const w=Math.atan2(day.side*1.9-m.x,day.door-m.s),q=Math.atan2(Math.sin(w-m.heading),Math.cos(w-m.heading));a.hidden=Math.abs(q)<.3;a.className=q<0?'l':'r';a.textContent=q<0?'\u25C0 DOOR':'DOOR \u25B6'}}
 

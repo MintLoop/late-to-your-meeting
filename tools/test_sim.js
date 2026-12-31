@@ -4,7 +4,7 @@ const { CONFIG: C, DAYS, Gestures, Sim, blame, distance } = require('../sim.js')
 
 const DRY = { name: 'dry', clock: 60, door: 500, side: -1, vending: [], door_s0: 499, door_s1: 501, end: 600, ice: [] };
 const ICE = { ...DRY, ice: [{ s0: 0, s1: 600, x0: -1.5, x1: 1.5 }] };
-const idle = { press: false, held: false, swipe: false, steer: 0 };
+const idle = { press: false, held: false, swipe: false, flick: 0, steer: 0 };
 const press = { ...idle, press: true, held: true }, held = { ...idle, held: true }, swipe = { ...held, swipe: true };
 const run = (m, input, n) => { for (let i = 0; i < n; i++) m.update(input); return m; };
 // Touch down, flick up 3 ticks later, keep holding for n more.
@@ -46,12 +46,12 @@ test('rule 2: fires once per touch', () => {
 });
 test('rule 2: a tap that starts and ends between two ticks still counts', () => {
   const g = new Gestures(); g.down(1, 0, 0, 0); g.up(1);
-  assert.deepEqual(g.sample(), { press: true, held: false, swipe: false, steer: 0 });
+  assert.deepEqual(g.sample(), { ...idle, press: true });
   assert.equal(g.sample().press, false);
 });
 test('rule 2: second finger is ignored', () => {
   const g = new Gestures(); g.down(1, 0, 500, 0); g.sample(); g.down(2, 0, 500, 10); g.move(2, 0, 400, 30);
-  assert.deepEqual(g.sample(), { press: false, held: true, swipe: false, steer: 0 });
+  assert.deepEqual(g.sample(), held);
 });
 
 test('rule 3: steering origin resets after a swipe', () => {
@@ -62,10 +62,47 @@ test('rule 3: steering origin resets after a swipe', () => {
   g.move(1, 160, 430, 500); assert.equal(g.sample().steer, 0.5, 'measured from where the thumb was when it fired');
 });
 
-test('rule 4: speed holds for 0.25 s after lifting, then brakes', () => {
-  const m = sprint(new Sim(DRY), 60), v = m.speed;
-  run(m, idle, 14); assert.equal(m.speed, v);
-  run(m, idle, 10); assert.ok(m.speed < v);
+test('rule 4: a swipe keeps you running with the thumb off the screen; a tap or a hold ends it', () => {
+  const go = () => run(sprint(new Sim(DRY), 5), idle, 180), v = C.run_speed[0];
+  assert.equal(go().speed, v);
+  const tap = go(); tap.update(press); run(tap, idle, 20); assert.equal(tap.running, false); assert.ok(tap.speed < v);
+  const hold = go(); hold.update(press); run(hold, held, 60); assert.equal(hold.running, false); assert.ok(Math.abs(hold.speed - C.walk_speed) < 0.01);
+  const drag = go(); drag.update(press); run(drag, { ...held, steer: 0.3 }, 60); assert.ok(drag.running, 'steering does not slow you down');
+});
+test('flick: 40 px sideways and quick, once per touch; a slow drag steers instead', () => {
+  const g = new Gestures(); g.down(1, 200, 500, 0); g.move(1, 155, 495, 80); assert.equal(g.sample().flick, -1);
+  g.move(1, 100, 495, 120); assert.equal(g.sample().flick, 0);
+  const slow = new Gestures(); slow.down(1, 200, 500, 0);
+  for (let i = 1; i <= 20; i++) { slow.move(1, 200 + i * 3, 500, i * 40); assert.equal(slow.sample().flick, 0); }
+  assert.ok(slow.steer > 0.5);
+  const up = new Gestures(); up.down(1, 200, 500, 0); up.move(1, 230, 440, 80); const i = up.sample(); assert.equal(i.swipe, true); assert.equal(i.flick, 0);
+});
+test('flick: mid-street it moves you over one lane and straightens you out, at any speed', () => {
+  for (const n of [0, 1, 3]) for (const side of [-1, 1]) {
+    const m = new Sim(DRY); m.update(press); for (let i = 0; i < n; i++) { sprint(m, 6); run(m, idle, 4); }
+    const flick = { ...held, flick: side }; if (!n) run(m, held, 60); else run(m, idle, 60);
+    m.update(flick); run(m, n ? idle : held, 240);
+    assert.ok(Math.abs(m.x - side * C.lane) < 0.12, `swipes ${n}: x ${m.x}`); assert.ok(Math.abs(m.heading) < 0.1); assert.equal(m.skids, 0);
+  }
+});
+test('flick: one flick near the door walks you in, from before it, beside it or past it', () => {
+  for (const side of [-1, 1]) for (const from of [-3, -2, -1, 0, 1, 3, 6, 9]) for (const x of [-1.1, 0, 1.1]) {
+    const m = new Sim({ ...DRY, side, door: 100, door_s0: 99, door_s1: 101, end: 111 }); m.s = 100 + from; m.x = x; m.vs = C.walk_speed;
+    m.update({ ...press, flick: side }); run(m, idle, 720);
+    assert.equal(m.state, 'WIN', `side ${side}, ${from} m, x ${x}: stopped at ${m.x.toFixed(2)}, ${m.s.toFixed(2)}`);
+  }
+});
+test('flick: at full speed it does not save you from sliding past the door', () => {
+  const m = new Sim({ ...DRY, door: 100, door_s0: 99, door_s1: 101, end: 111 }); m.s = 99; m.vs = 5; m.chain = 3; m.running = m.sprintTouch = true;
+  m.update({ ...held, flick: -1 }); while (!m.done && m.tick < 60) m.update(idle); assert.ok(m.maxS > 101);
+  while (!m.done && m.tick < 600) m.update(m.state === 'SKID' && m.st === 39 ? press : idle);
+  assert.equal(m.state, 'WIN', 'but you do walk back');
+});
+test('flick: at a jog, flicking 1.2 to 3.6 m early sweeps you straight in', () => {
+  for (let back = 3.6; back > 1.2; back -= 0.4) {
+    const m = new Sim({ ...DRY, door: 100, door_s0: 99, door_s1: 101, end: 111 }); m.s = 100 - back; m.vs = C.run_speed[0]; m.chain = 1; m.running = m.sprintTouch = true;
+    m.update({ ...held, flick: -1 }); while (!m.done && m.tick < 120) m.update(idle); assert.equal(m.state, 'WIN', `${back} m`); assert.ok(m.maxS < 101);
+  }
 });
 test('rule 4: swipes chain through 3.2, 4.2 and 5.0 m/s and get less stable', () => {
   const m = new Sim(DRY), seen = [];
@@ -199,6 +236,7 @@ test('clean crossings count once per patch, and not after a skid', () => {
 test('perfect recovery is a tap in the middle of the window', () => {
   const at = n => { const m = skidding(); run(m, idle, n - 1); m.update(press); return m.perfects; };
   assert.equal(at(39), 1); assert.equal(at(28), 0);
+  const m = skidding(); m.sp = 30; run(m, idle, 38); m.update(press); assert.ok(m.sp >= 30 + C.perfect_sp, 'and it gives SP back');
 });
 test('a swipe that causes a skid on the same tick still knows its number', () => {
   const m = new Sim(ICE); m.vs = 4; m.stability = 70; m.chain = 1; m.running = m.sprintTouch = true;

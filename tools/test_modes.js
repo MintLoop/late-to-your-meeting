@@ -1,7 +1,7 @@
 // The three game modes, one test or more per rule in docs/V2_DECISIONS.md ("Addendum: three game modes").
 // Written from the rules, not from modes.js.  Run: node --test tools/test_modes.js
 const test = require('node:test'), assert = require('node:assert/strict');
-const { MODE_CONFIG, Weekend, Classic, Sleep, Save, street } = require('../modes.js');
+const { MODE_CONFIG, meetingPoints, Weekend, Classic, Sleep, Save, street } = require('../modes.js');
 const { WEEK } = require('../sim.js');
 
 // A finished commute can be faked: the state it ended in, plus what the sim carried out.
@@ -252,4 +252,21 @@ test('save: Sleep unlocks after one Friday and three perfect recoveries, and Sav
   const garbage = new Save({ getItem: () => 'not json{', setItem: () => {} });
   assert.equal(garbage.data.best.weekend, 0);
   assert.equal(garbage.sleepUnlocked, false);
+});
+
+test('points: early arrival, clean ice, saves and a day without a fall pay extra, and staying up multiplies it', () => {
+  const day = { left: 90, cleans: 2, recovers: 2, perfects: 1, falls: 0 };
+  assert.equal(meetingPoints(day, 1).total, 100 + 30 + 30 + 50 + 10 + 25);
+  assert.equal(meetingPoints(day, 5).total, 100 + 2 * 145);
+  assert.equal(meetingPoints(day, 50).total, 100 + 2 * 145);     // the multiplier stops at 2
+  assert.equal(meetingPoints({ ...day, falls: 1 }, 0).total, 100 + 120);
+  const w = new Weekend(), made = falls => ({ ...win(), left: 0, cleans: 1, falls });
+  w.finish(made(0)); w.finish(made(0)); assert.equal(w.last.times, 1.25);
+  w.finish(made(1)); assert.equal(w.last.times, 1); assert.equal(w.streak, 0);
+});
+
+test('weekend: you rest in the meeting, longer if you were early, and saved time comes with you', () => {
+  const after = (sp, spare) => { const w = new Weekend(); w.finish({ state: 'WIN', carry: { hp: 80, sp, spare } }); return w.carry; };
+  assert.equal(after(0, 0).sp, 12); assert.equal(after(0, 120).sp, 32); assert.equal(after(95, 120).sp, 100);
+  assert.equal(after(0, 120).spare, 120); assert.equal(after(0, 120).hp, 80);
 });

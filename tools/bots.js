@@ -1,6 +1,6 @@
 // Scripted players for the balance gate. They see the sim and answer with one input per tick, like a thumb would.
 // All randomness lives here (seeded), never in sim.js.
-const { DAYS, Sim, CONFIG: C } = require('../sim.js');
+const { DAYS, Sim, CONFIG: C } = require('../sim.js'), { rested } = require('../modes.js');
 
 function random(seed) {                         // mulberry32
   let a = seed >>> 0;
@@ -105,7 +105,7 @@ function playDay(kind, day, { rng, sd, carry, config, thirst } = {}) {
 }
 function playWeek(kind, { rng, sd, days = DAYS, config, thirst } = {}) {
   let carry = {}, made = 0, m;
-  for (const day of days) { m = playDay(kind, day, { rng, sd, carry, config, thirst }); if (m.state !== 'WIN') break; made++; carry = m.carry; }
+  for (const day of days) { m = playDay(kind, day, { rng, sd, carry, config, thirst }); if (m.state !== 'WIN') break; made++; carry = rested(m.carry); }
   return { made, last: m };
 }
 module.exports = { random, Bot, playDay, playWeek };
