@@ -2,7 +2,8 @@
 //   node tools/qwen_status.js watch N   waits until N more tickets are finished, or something looks wrong, then says which
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), root = path.join(__dirname, '..'), runs = path.join(root, 'dogfood/runs');
 function status() {
-  const last = {};                                          // the LVL tickets and their records live on levels/batch-1 for (const f of fs.readdirSync(runs).filter(f => f.endsWith('.json')).sort()) try { const r = JSON.parse(fs.readFileSync(path.join(runs, f), 'utf8')); last[r.ticket.id] = { result: r.result, ended: Date.parse(r.ended_at), minutes: Math.round(r.wall_clock.total_seconds / 6) / 10 }; } catch (e) { /* being written */ }
+  // The LVL tickets and their records live on levels/batch-1.
+  const last = {}; for (const f of fs.readdirSync(runs).filter(f => f.endsWith('.json')).sort()) try { const r = JSON.parse(fs.readFileSync(path.join(runs, f), 'utf8')); last[r.ticket.id] = { result: r.result, ended: Date.parse(r.ended_at), minutes: Math.round(r.wall_clock.total_seconds / 6) / 10 }; } catch (e) { /* being written */ }
   const tickets = fs.readdirSync(path.join(root, 'tickets/backlog')).filter(f => /^[A-Z]{3}-\d{3}-/.test(f) && !f.startsWith('LVL')).map(f => ({ id: f.slice(0, 7), title: fs.readFileSync(path.join(root, 'tickets/backlog', f), 'utf8').split('\n')[0].replace(/^# \S+ /, '') }));
   const tries = fs.readdirSync(runs).filter(f => f.endsWith('.prompt.md')).map(f => ({ id: f.slice(0, 7), n: +f.match(/try(\d)/)[1], at: fs.statSync(path.join(runs, f)).mtimeMs })).sort((a, b) => b.at - a.at)[0];
   let runner = false; try { runner = !!execFileSync('pgrep', ['-f', '^node tools/hermes_run'], { encoding: 'utf8' }); } catch (e) { /* none */ }
