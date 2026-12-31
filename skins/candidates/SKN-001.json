@@ -1,0 +1,246 @@
+{
+  "name": "Unsuitable Footwear",
+  "kind": "variety",
+  "skins": [
+    {
+      "name": "Freshly Polished",
+      "line": "Polished at midnight. Grip is a rumour.",
+      "shape": "oxford",
+      "shine": 100,
+      "colors": {
+        "shoe": "#5a3a20",
+        "sole": "#b98a4e",
+        "accent": "#1e1a17",
+        "trousers": "#262a33",
+        "stripe": "#262a33",
+        "glove": "#24262e",
+        "cuff": "#e8e6df",
+        "bag": "#4a3325",
+        "trim": "#2e2018",
+        "buckle": "#c9a24a"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 700, "ring": 1.2, "volume": 0.35, "length": 0.08 },
+        "ice": { "pitch": 3000, "ring": 4, "volume": 0.5, "length": 0.05 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Restroom Slippers",
+      "line": "Kept for swollen feet. Worn all the way home.",
+      "shape": "slipper",
+      "shine": 5,
+      "colors": {
+        "shoe": "#8fa6c9",
+        "sole": "#6b7280",
+        "accent": "#d8dee9",
+        "trousers": "#4a4d55",
+        "stripe": "#4a4d55",
+        "glove": "#33353d",
+        "cuff": "#cfd8e8",
+        "bag": "#3d3a45",
+        "trim": "#26242c",
+        "buckle": "#9aa0ad"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 300, "ring": 0.6, "volume": 0.25, "length": 0.12 },
+        "ice": { "pitch": 2400, "ring": 1.5, "volume": 0.35, "length": 0.05 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Hot Spring Return",
+      "line": "Straight from the bath. The street is less warm.",
+      "shape": "geta",
+      "shine": 20,
+      "colors": {
+        "shoe": "#a87c4f",
+        "sole": "#6e4a2c",
+        "accent": "#b04a3e",
+        "trousers": "#35424e",
+        "stripe": "#35424e",
+        "glove": "#2c2e36",
+        "cuff": "#e9e4d8",
+        "bag": "#46392e",
+        "trim": "#2b2119",
+        "buckle": "#c2b280"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 1500, "ring": 6, "volume": 0.45, "length": 0.05 },
+        "ice": { "pitch": 4200, "ring": 9, "volume": 0.5, "length": 0.05 },
+        "extra": { "from": 400, "to": 260, "volume": 0.04, "length": 0.1, "every": 3, "wave": "triangle" }
+      }
+    },
+    {
+      "name": "Station Boots",
+      "line": "Bought in the station lobby. No time to think.",
+      "shape": "boot",
+      "shine": 30,
+      "colors": {
+        "shoe": "#4c3b2e",
+        "sole": "#23201d",
+        "accent": "#d9d2c4",
+        "trousers": "#1f232b",
+        "stripe": "#1f232b",
+        "glove": "#26282f",
+        "cuff": "#e2ddd2",
+        "bag": "#38302a",
+        "trim": "#221d19",
+        "buckle": "#b8b3a6"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 260, "ring": 0.8, "volume": 0.5, "length": 0.15 },
+        "ice": { "pitch": 2600, "ring": 3, "volume": 0.4, "length": 0.07 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Gym Bag Plan",
+      "line": "Packed as a backup. The ice chose anyway.",
+      "shape": "sneaker",
+      "shine": 15,
+      "colors": {
+        "shoe": "#cfd0d6",
+        "sole": "#8f93a3",
+        "accent": "#444a63",
+        "trousers": "#2c3150",
+        "stripe": "#2c3150",
+        "glove": "#2b2d34",
+        "cuff": "#eceef2",
+        "bag": "#4b4340",
+        "trim": "#2f2926",
+        "buckle": "#9fb4c8"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 1300, "ring": 0.7, "volume": 0.35, "length": 0.06 },
+        "ice": { "pitch": 4800, "ring": 6, "volume": 0.45, "length": 0.05 },
+        "extra": { "from": 2200, "to": 2400, "volume": 0.03, "length": 0.07, "every": 4, "wave": "sine" }
+      }
+    },
+    {
+      "name": "Drugstore Loafers",
+      "line": "Sold beside the band aids. Size almost right.",
+      "shape": "loafer",
+      "shine": 40,
+      "colors": {
+        "shoe": "#6d4526",
+        "sole": "#3b2a1c",
+        "accent": "#33241a",
+        "trousers": "#34384a",
+        "stripe": "#34384a",
+        "glove": "#2e3038",
+        "cuff": "#dfe2ea",
+        "bag": "#453a33",
+        "trim": "#29211c",
+        "buckle": "#c8c2b4"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 1050, "ring": 1.0, "volume": 0.38, "length": 0.05 },
+        "ice": { "pitch": 4400, "ring": 5, "volume": 0.5, "length": 0.05 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Charity Geta",
+      "line": "Secondhand geta. Previous owner unknown.",
+      "shape": "geta",
+      "shine": 10,
+      "colors": {
+        "shoe": "#5f4632",
+        "sole": "#3a2b1e",
+        "accent": "#4a5a78",
+        "trousers": "#2e3138",
+        "stripe": "#2e3138",
+        "glove": "#2a2c33",
+        "cuff": "#d9d4c6",
+        "bag": "#4d4237",
+        "trim": "#2c251e",
+        "buckle": "#8f9a7a"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 1200, "ring": 7, "volume": 0.42, "length": 0.06 },
+        "ice": { "pitch": 4000, "ring": 8, "volume": 0.5, "length": 0.05 },
+        "extra": { "from": 1800, "to": 1500, "volume": 0.03, "length": 0.12, "every": 4, "wave": "sine" }
+      }
+    },
+    {
+      "name": "The Wrong Rack",
+      "line": "Wrong shoes in the dark. Nobody spoke up.",
+      "shape": "oxford",
+      "shine": 60,
+      "colors": {
+        "shoe": "#1e2329",
+        "sole": "#6a4f2e",
+        "accent": "#2e3540",
+        "trousers": "#4a4034",
+        "stripe": "#6d5c40",
+        "glove": "#2a2c33",
+        "cuff": "#e3e0d8",
+        "bag": "#57452f",
+        "trim": "#2e2620",
+        "buckle": "#b98f45"
+      },
+      "pattern": "pinstripe",
+      "sound": {
+        "step": { "pitch": 820, "ring": 0.8, "volume": 0.36, "length": 0.045 },
+        "ice": { "pitch": 3200, "ring": 4, "volume": 0.5, "length": 0.05 },
+        "extra": { "from": 600, "to": 900, "volume": 0.03, "length": 0.06, "every": 3, "wave": "sine" }
+      }
+    },
+    {
+      "name": "Grandpa's Boots",
+      "line": "His boots, my feet. A size too generous.",
+      "shape": "boot",
+      "shine": 25,
+      "colors": {
+        "shoe": "#46505a",
+        "sole": "#201d1b",
+        "accent": "#7a5c3e",
+        "trousers": "#262b3a",
+        "stripe": "#262b3a",
+        "glove": "#2c2e35",
+        "cuff": "#dcd8ce",
+        "bag": "#3f3a34",
+        "trim": "#27221d",
+        "buckle": "#a89a7c"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 180, "ring": 1.0, "volume": 0.55, "length": 0.16 },
+        "ice": { "pitch": 2600, "ring": 3, "volume": 0.4, "length": 0.07 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Casual Friday",
+      "line": "Dressed down for Friday. Today is Wednesday.",
+      "shape": "sneaker",
+      "shine": 5,
+      "colors": {
+        "shoe": "#4f5d43",
+        "sole": "#2a2c26",
+        "accent": "#c9c2ae",
+        "trousers": "#2b3040",
+        "stripe": "#565a68",
+        "glove": "#2f3138",
+        "cuff": "#e0e2e6",
+        "bag": "#47403a",
+        "trim": "#2a2521",
+        "buckle": "#86a06f"
+      },
+      "pattern": "check",
+      "sound": {
+        "step": { "pitch": 1600, "ring": 0.7, "volume": 0.33, "length": 0.065 },
+        "ice": { "pitch": 4600, "ring": 5, "volume": 0.45, "length": 0.05 },
+        "extra": null
+      }
+    }
+  ]
+}
