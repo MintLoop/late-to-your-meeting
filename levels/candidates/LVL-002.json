@@ -1,0 +1,19 @@
+{
+ "name": "Still Here",
+ "idea": "Cross the first sheet and relax: a second patch further on is still waiting.",
+ "clock": 12,
+ "door": 28,
+ "side": -1,
+ "ice": [
+  [
+   9,
+   11,
+   "right"
+  ],
+  [
+   15.5,
+   17.5,
+   "left"
+  ]
+ ]
+}

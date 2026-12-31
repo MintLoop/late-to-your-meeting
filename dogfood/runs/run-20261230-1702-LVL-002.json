@@ -1,0 +1,126 @@
+{
+ "run_id": "run-20261230-1702",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "LVL-002",
+  "source": "tickets/backlog/LVL-002-two-small-warnings.md",
+  "board_ref": "t_ef99cfe4"
+ },
+ "started_at": "2026-12-31T01:02:39.286Z",
+ "ended_at": "2026-12-31T01:10:53.814Z",
+ "wall_clock": {
+  "total_seconds": 495,
+  "execution_seconds": 494
+ },
+ "assignment": {
+  "capability": "level designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "levels/candidates/LVL-002.json"
+ ],
+ "verification": [
+  {
+   "check": "format",
+   "outcome": "PASS",
+   "evidence": "name (3 to 24 letters), idea, clock, door, side -1, ice [[start, end, \"left\"|\"right\"]]"
+  },
+  {
+   "check": "clock 8 to 12 s",
+   "outcome": "PASS",
+   "evidence": "12"
+  },
+  {
+   "check": "door 26 to 31 m",
+   "outcome": "PASS",
+   "evidence": "28"
+  },
+  {
+   "check": "first ice starts at 8 to 10 m",
+   "outcome": "PASS",
+   "evidence": "9"
+  },
+  {
+   "check": "each patch 1 to 4 m long",
+   "outcome": "PASS",
+   "evidence": "2, 2"
+  },
+  {
+   "check": "at least 2 m dry between patches, in order",
+   "outcome": "PASS",
+   "evidence": "4.5"
+  },
+  {
+   "check": "no ice past the doorway",
+   "outcome": "PASS",
+   "evidence": "17.5"
+  },
+  {
+   "check": "brief: 2 to 2 patches",
+   "outcome": "PASS",
+   "evidence": "2"
+  },
+  {
+   "check": "brief: longest patch 1 to 2 m",
+   "outcome": "PASS",
+   "evidence": "2"
+  },
+  {
+   "check": "not a copy of another level (difference 2 or more)",
+   "outcome": "PASS",
+   "evidence": "3.0 from Monday"
+  },
+  {
+   "check": "walking the whole way is late",
+   "outcome": "PASS",
+   "evidence": "LATE"
+  },
+  {
+   "check": "careful bot wins with 0.3 to 3 s left and no skid",
+   "outcome": "PASS",
+   "evidence": "WIN, 1.35 s left, 0 skids"
+  },
+  {
+   "check": "endless swiping wipes out at the first ice",
+   "outcome": "PASS",
+   "evidence": "skid at 9.1 m, REMOTE"
+  },
+  {
+   "check": "crashing on purpose is not faster than care",
+   "outcome": "PASS",
+   "evidence": "crash 10.97 s, care 10.65 s"
+  },
+  {
+   "check": "one wipeout is survivable",
+   "outcome": "PASS",
+   "evidence": "WIN, 1.03 s left"
+  },
+  {
+   "check": "easy: human-like bot wins 90 to 100%",
+   "outcome": "PASS",
+   "evidence": "98.8%"
+  },
+  {
+   "check": "full speed into the turn slides past the door",
+   "outcome": "PASS",
+   "evidence": "100%"
+  }
+ ],
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 494,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": []
+}
