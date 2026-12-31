@@ -8,7 +8,7 @@ const Rules = typeof require !== 'undefined' ? require('./sim.js') : Late;
 const MODE_CONFIG = {
   meeting: 100,                      // points per meeting made
   bonus: { restaurant: 100, karaoke: 200 },
-  warrior_penalty: 0.2,              // a failed Weekend Warrior week costs this share of the locked score
+  warrior_penalty: 0.5,              // a failed Weekend Warrior week costs this share of the locked score
   week_ice: 0.25,                    // each extra week makes the patches between start and door this much longer, metres
   week_spare: 60,                    // every new week, and every night out, starts with exactly this much time saved, ticks
   week_max: 5,                       // weeks stop getting harder here

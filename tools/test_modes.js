@@ -65,7 +65,7 @@ test('weekend: Double Overtime from 500 pays 1500 on a clear and 0 on a fail', (
   }
 });
 
-test('weekend: Weekend Warrior from 500 with the restaurant pays 1100 on a clear and 400 on a failed workweek', () => {
+test('weekend: Weekend Warrior from 500 with the restaurant pays 1100 on a clear and 250 on a failed workweek', () => {
   const w = new Weekend();
   clearWeek(w);
   assert.equal(w.choose('restaurant'), true);
@@ -81,14 +81,14 @@ test('weekend: Weekend Warrior from 500 with the restaurant pays 1100 on a clear
   clearWeek(f); f.choose('restaurant'); f.finish(win());
   for (let d = 0; d < 3; d++) f.finish(win());
   f.finish(late());
-  assert.equal(f.score, 400);                         // a failed workweek costs 20% of the locked score
+  assert.equal(f.score, 250);                         // a failed workweek costs half of the locked score
   assert.ok(f.over);
 
   const h = new Weekend();                            // the penalty is on the locked score, whatever its size
   clearWeek(h); h.choose('restaurant'); h.finish(win()); clearWeek(h);
-  for (const pick of ['restaurant', 'karaoke']) { assert.equal(h.offers[pick].lose, 880); assert.equal(h.offers[pick].risk, 220); }
+  for (const pick of ['restaurant', 'karaoke']) { assert.equal(h.offers[pick].lose, 550); assert.equal(h.offers[pick].risk, 550); }
   h.choose('karaoke'); h.finish(late()); h.finish(late());
-  assert.equal(h.score, 880);
+  assert.equal(h.score, 550);
 
   const g = new Weekend();                            // karaoke is the harder route, larger bonus
   assert.ok(g.offers.karaoke.win > g.offers.restaurant.win);

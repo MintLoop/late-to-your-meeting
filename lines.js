@@ -42,10 +42,10 @@ const LINES = {
     'The number is gone. Nobody asked where.',
   ],
   warriorLost: [
-    'The week failed. Most of the score stayed.',
-    'A small deduction. You will not feel it. Yes you will.',
+    'The week failed. Half of the score stayed.',
+    'A small deduction. Half is a kind of small.',
     'The week failed quietly. There is a fee.',
-    'The office keeps a fifth. That was the deal.',
+    'The office keeps half. That was the deal.',
   ],
   bonusWon: [
     'They saved you a seat. It is by the door.',
