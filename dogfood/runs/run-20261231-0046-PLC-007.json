@@ -1,0 +1,49 @@
+{
+ "run_id": "run-20261231-0046",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-007",
+  "source": "tickets/backlog/PLC-007-spring.md",
+  "board_ref": "t_1d6eb8f6"
+ },
+ "started_at": "2026-12-31T08:46:13.865Z",
+ "ended_at": "2026-12-31T08:49:12.937Z",
+ "wall_clock": {
+  "total_seconds": 179,
+  "execution_seconds": 178,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-007.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-007.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 178,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [],
+ "worker_note": "al heaps along the kerb — kept clearly lighter than the wet grey pavement (#6e6c72). `ice` is near-black (#1b2029) so it stands out hard against the pavement (contrast ~4.5). `snowfall: 2` makes the drifting specks read as petals.\n- `keep.trees: false` (bare trees off), `keep.poles: true`.\n- Shops: SAKURA / JUICE / CAFE, pink board with bright magenta accent, fresh goods colours — none reused from the example or PLC-001.\n- Props (all within x −2.6…6.6 for the Arcade district): a blossom cherry tree built as trunk → branch → three pink canopy boxes; petal heaps along the kerb; a glowing pink lantern string hanging over the sidewalk at 2.9 m+; a picnic sheet with bento and flask; a bench with petals on the seat.\n- Landmark: a giant blossom tree at x −9, trunk to a pink crown topped by one bright #ff5e96 box.\n- Line: \"The blossoms are beautiful. The slush is not.\" (46 chars, dry, no exclamation).\n\nUnsure about: whether `snowfall: 2` renders as visibly \"petal-ish\" specks or just lighter snow specks — I can't see the renderer from here.\n\nProblems found in the game code: none blocking, but two small notes. The checker allows prop boxes out to x 12 while the ticket restricts this place to x 6.6, so the 6.6 rule is only enforced by convention, not by `tools/check_places.js` — a future Arcade pass would need its own check. Also, the box budget uses `Math.ceil(82 / every)` for a street that `sim.js` says ends at door + 11 (well under 82 m); harmless, just a slightly generous allowance."
+}

@@ -1,0 +1,49 @@
+{
+ "run_id": "run-20261231-0049",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-008",
+  "source": "tickets/backlog/PLC-008-summer-festival.md",
+  "board_ref": "t_052425e8"
+ },
+ "started_at": "2026-12-31T08:49:14.596Z",
+ "ended_at": "2026-12-31T08:53:02.308Z",
+ "wall_clock": {
+  "total_seconds": 228,
+  "execution_seconds": 227,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-008.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-008.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 75,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 227,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [],
+ "worker_note": "ze\": [0.12, 0.12, 0.12],\r\n│ -     \"at\": [2.9, 1.36, 0],\r\n│ +     \"at\": [3.2, 1.36, 0],\r\n│       \"color\": \"#ffc36a\",\r\n│       \"glow\": true\r\n│      }\r\nDone. `places/candidates/PLC-008.json` passes: `RESULT: PASS`.\n\nWhat I made: a summer festival night place — \"Festival Night\". Deep indigo-to-violet evening sky with warm lantern light (clearly not winter), pale confetti as the `snow` field (lighter than the pavement, as required), and dark glossy `ice` for spilled shaved ice. Three shopfronts (YAKI, KINGYO, CIDER) with warm boards and a gold accent. Five props: a lantern row strung across the street (the required hanging overhead thing, all boxes within x -2.6 to 6.6), a yakitori stall on the building side, a glowing goldfish tank and a taiko drum on the kerb side, and a wind chime by the wall. The landmark is a firework burst — a glowing core with radial streaks and sparks — placed left of the clock tower at x -9, about 30 m up. Total box count is well under the 700 budget.\n\nUnsure about: the wind chime glass at x -1.81 to -1.59 sits only 4 cm clear of the -1.55 sidewalk clearance line; it passes, but a slightly wider wall mount could push it over if anything shifts.\n\nProblem found in the game's code: none blocking. One observation: `tools/check_places.js` allows props out to x 12, while this ticket caps them at 6.6 for the Arcade district — the checker doesn't enforce the narrower Arcade bound, so an out-of-range prop would pass here and only get clipped or left out in Arcade."
+}

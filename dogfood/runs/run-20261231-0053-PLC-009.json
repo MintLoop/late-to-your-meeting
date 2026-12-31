@@ -1,0 +1,49 @@
+{
+ "run_id": "run-20261231-0053",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-009",
+  "source": "tickets/backlog/PLC-009-autumn.md",
+  "board_ref": "t_07c83a29"
+ },
+ "started_at": "2026-12-31T08:53:03.983Z",
+ "ended_at": "2026-12-31T08:56:09.969Z",
+ "wall_clock": {
+  "total_seconds": 186,
+  "execution_seconds": 185,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-009.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-009.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 75,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 185,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [],
+ "worker_note": "m amber sky and fog, wet dark brown ice (`#241a10`) that reads strongly against the grey-brown pavement, and `snow` set to a pale leaf yellow (`#e8d494`) that is still clearly lighter than the pavement, with snowfall 1 for drifting specks. Bare trees are switched off (`keep.trees: false`) and replaced by two coloured tree props built from boxes: a red maple and a yellow ginkgo, alternating down the building side. Other props: a yaki-imo truck with a glowing oven box and a warm sign board, a string of glowing orange/gold lanterns over the sidewalk (the required hanging element), and pale leaf heaps along the kerb. Three shops (YAKI-IMO, KOHI, SOBA) in warm brick/moss/gold colours with bright accent signs. The landmark is a five-storey pagoda-style tower in red and dark timber with a gold spire, left of the clock tower at x -10. All props stay within x -2.6 to 6.6 for the narrower Arcade district, and the truck keeps clear of the taxi lane.\n\nUnsure about: the leaf heaps sit at x 1.75–2.65, which overlaps where the snowbank is drawn (1.6–2.8); the checker doesn't care, but visually they may clip into the bank — that seems acceptable since in this season the \"snow\" is leaves anyway.\n\nProblems found in the game's code: none that affect this ticket. One observation: `check_places.js` allows prop boxes up to x 12, while the ticket's district rule is x 6.6 — the checker won't catch a violation of the narrower Arcade limit, so that constraint is only enforced by care, not by the tool."
+}
