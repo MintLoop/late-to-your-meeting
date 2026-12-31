@@ -4,12 +4,23 @@
 // A ticket's ```json block names its one output file and the command that checks it. The worker runs in its own git
 // worktree. Afterwards every tracked file there is restored, the check runs again, and only the output file is brought
 // back, so nothing else the worker changes can reach the game. Nothing is committed.
+//
+// Memory: refuses to start with under half the memory free or with another model loaded, and unloads the model afterwards.
+// Each try shows up in Hermes as a normal session named after the ticket. Its card is on the late-to-your-meeting board.
 const fs = require('fs'), path = require('path'), { spawnSync, execFileSync } = require('child_process');
 const root = path.join(__dirname, '..');
 const MODEL = 'qwen4:35b-a3b', PROVIDER = 'ollama-core', PROJECT = 'late-to-your-meeting', TRIES = 3, BUDGET = 1200;
 const sh = (cmd, args, cwd = root) => execFileSync(cmd, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 const kanban = (...args) => sh('hermes', ['kanban', '--board', PROJECT, ...args]);
 const pad = v => String(v).padStart(2, '0');
+
+const loaded = () => sh('ollama', ['ps']).split('\n').slice(1).map(l => l.split(/\s+/)[0]).filter(Boolean);
+const freeMemory = () => +(sh('memory_pressure', ['-Q']).match(/free percentage: (\d+)/) || [0, 0])[1];
+function room() {                                          // why not to start, or '' if there is room
+  const others = loaded().filter(m => m !== MODEL), free = freeMemory();
+  if (others.length) return `another model is loaded: ${others.join(', ')}`;
+  return !loaded().length && free < 50 ? `only ${free}% of memory is free, needs 50%` : '';
+}
 
 function runTicket(id) {
   const ticketFile = 'tickets/backlog/' + fs.readdirSync(root + '/tickets/backlog').find(f => f.startsWith(id + '-'));
@@ -31,7 +42,7 @@ function runTicket(id) {
   };
 
   const started = new Date(), stamp = started.toISOString().replace(/[-:T]/g, '').slice(0, 14), attempts = [], stray = new Set();
-  let result = { ok: false, out: '' }, blocked = '', note = '', feedback = '', checking = 0;
+  let result = { ok: false, out: '' }, blocked = '', note = '', feedback = '', checking = 0, lowest = 100;
   for (let n = 1; n <= TRIES && !result.ok; n++) {
     const prompt = `You are a specialist on a small browser game about hurrying over icy Sapporo sidewalks to a meeting.
 Work in the current directory. README notes are in levels/README.md, the rules of movement in sim.js. Do this one ticket:
@@ -45,10 +56,12 @@ ${feedback}`;
     const file = path.join(root, 'dogfood/runs', `${id}-${stamp}-try${n}.prompt.md`); fs.writeFileSync(file, prompt);
     const t0 = Date.now();
     const r = spawnSync('hermes', ['chat', '--query-file', file, '--oneshot', '-Q', '--in', tree, '-m', MODEL, '--provider', PROVIDER,
-      '-t', 'file,terminal', '--max-turns', '80', '--run-budget', String(BUDGET)],
+      '-t', 'file,terminal', '--max-turns', '80', '--run-budget', String(BUDGET), '--source', 'cli'],
       { cwd: tree, encoding: 'utf8', timeout: (BUDGET + 60) * 1000, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 26 });
     fs.writeFileSync(file.replace('.prompt.md', '.log'), `exit ${r.status} ${r.signal || ''}\n${r.stdout}\n--- stderr\n${r.stderr}`);
-    const seconds = Math.round((Date.now() - t0) / 1000);
+    const seconds = Math.round((Date.now() - t0) / 1000), session = (r.stderr + r.stdout).match(/session_id: (\S+)/);
+    lowest = Math.min(lowest, freeMemory());
+    if (session) try { sh('hermes', ['sessions', 'rename', session[1], `${title} (${stamp.slice(4, 12)}, try ${n})`]); } catch (e) { console.log('could not name the session: ' + e.message.split('\n')[0]); }
     if (r.status !== 0 && !fs.existsSync(inTree)) {        // never got going: not the worker's fault
       blocked = (r.stdout.trim().replace(/\s+/g, ' ') || r.stderr.trim() || `exit ${r.status}`).slice(-400);
       attempts.push({ try: n, seconds, exit: r.status, blocked }); break;
@@ -73,6 +86,7 @@ ${feedback}`;
     assignment: { capability: spec.capability, supervisor: 'claude-code', worker_model: MODEL, tools_used: ['file', 'terminal'] },
     task_type: spec.type, outputs: result.ok ? [spec.output] : [],
     verification: [{ check: spec.check, outcome: blocked ? 'SKIP' : result.ok ? 'PASS' : 'FAIL', evidence: result.out.slice(-1500) }],
+    free_memory_after_tries_percent: lowest,
     result: verdict, attempts, stray_edits: [...stray], worker_note: note,
   }, null, 1) + '\n');
   kanban('comment', card, `${verdict}${blocked ? ': ' + blocked : ''}. Waiting for review. Record: ${record}`, '--author', 'claude-code');
@@ -82,4 +96,7 @@ ${feedback}`;
 
 const ids = process.argv.slice(2);
 if (!ids.length || ids.some(id => !/^[A-Z]{3}-\d{3}$/.test(id))) { console.error('usage: node tools/hermes_run.js LVL-001 [RTE-001 ...]'); process.exit(2); }
-process.exit(ids.map(id => runTicket(id)).every(Boolean) ? 0 : 1);
+let good = true; const mine = !loaded().includes(MODEL);
+for (const id of ids) { const why = room(); if (why) { console.error(`${id}: not started, ${why}`); good = false; break; } good = runTicket(id) && good; }
+if (mine && loaded().includes(MODEL)) sh('ollama', ['stop', MODEL]);
+process.exit(good ? 0 : 1);

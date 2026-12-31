@@ -132,6 +132,7 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 <script src="themes.js"></script>
 <script src="lines.js"></script>
 <script src="world.js"></script>
+<script src="skins.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),stage=$('stage'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -150,32 +151,33 @@ addEventListener('resize',size);
 
 // ---------- your body ----------
 const body=new THREE.Scene();body.add(new THREE.HemisphereLight(0xdfe6ff,0x6d6f9a,.95));{const l=new THREE.DirectionalLight(0xffe9c8,.55);l.position.set(-3,5,2);body.add(l)}
-const M={pant:mat(0x2d3060),shoe:new THREE.MeshPhongMaterial({color:0x17151c,shininess:90,specular:0xcfd6ff,flatShading:true}),sole:mat(0x8a5f38),glove:mat(0x2b2a33),cuff:mat(0xeff1ff),bag:mat(0x3a2f31),bagD:mat(0x282123),gold:mat(0xd6a748)};
+const M={pant:mat(0x2d3060),shoe:new THREE.MeshPhongMaterial({color:0x17151c,shininess:90,specular:0xcfd6ff,flatShading:true}),sole:mat(0x8a5f38),accent:mat(0x17151c),glove:mat(0x2b2a33),cuff:mat(0xeff1ff),bag:mat(0x3a2f31),bagD:mat(0x282123),gold:mat(0xd6a748)};
 function leg(){const g=new THREE.Group(),cyl=(a,b,h,m,n=7)=>new THREE.Mesh(new THREE.CylinderGeometry(a,b,h,n),m);
  const shin=cyl(.082,.125,.62,M.pant);shin.rotation.x=-Math.PI/2;shin.position.z=.42;shin.material.flatShading=true;g.add(shin);          // shin runs back toward the viewer
  const f=new THREE.Group();g.add(f);g.foot=f;                                                                                                // foot points up from the ankle (y+ = toes)
- const pts=[[-.050,-.05],[.05,-.05],[.062,.09],[.058,.18],[.03,.25],[-.02,.255],[-.055,.19],[-.06,.08]],sh=new THREE.Shape(pts.map(p=>new THREE.Vector2(...p)));
- const s=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.055,bevelEnabled:true,bevelSize:.012,bevelThickness:.02,bevelSegments:1}),M.shoe);f.add(s);
- const so=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.018,bevelEnabled:true,bevelSize:.02,bevelThickness:.004,bevelSegments:1}),M.sole);so.position.z=-.045;f.add(so);
- const an=cyl(.05,.066,.1,M.shoe);an.rotation.x=Math.PI/2;an.position.set(0,0,.1);f.add(an);body.add(g);return g}
+ body.add(g);return g}
 const legR=leg(),legL=leg();
+let skin=Skins.DEFAULT;
+function wear(next){skin=next;Skins.paint(M,skin);Skins.foot(legR.foot,skin.shape,M);Skins.foot(legL.foot,skin.shape,M)}
 const bag=new THREE.Group();body.add(bag);box(bag,.15,.3,.44,0,-.2,0,M.bag);box(bag,.156,.13,.445,0,-.09,0,M.bagD);box(bag,.02,.07,.05,-.08,-.15,.05,M.gold);for(const z of[-.08,.08])box(bag,.025,.07,.025,0,-.02,z,M.bagD);box(bag,.03,.025,.19,0,.02,0,M.bagD);
 const arm=new THREE.Group();body.add(arm);{const c=new THREE.Mesh(new THREE.CylinderGeometry(.05,.085,.5,7),M.pant);c.rotation.x=Math.PI/2-.2;c.position.set(.03,-.03,.34);arm.add(c);box(arm,.1,.1,.05,.005,.005,.08,M.cuff);box(arm,.09,.055,.1,0,.015,0,M.glove);
  arm.f=[-.036,-.012,.012,.036].map(x=>{const b=box(arm,.02,.024,.1,x,.02,-.085,M.glove);return b});const th=box(arm,.022,.025,.08,-.058,0,-.03,M.glove);th.rotation.y=.7}
+wear(skin);
 let pose={},walk=0;
 function pull(k,to,rate,dt){const c=pose[k]??to;return pose[k]=c+(to-c)*(1-Math.exp(-rate*dt))}
 function bodyPose(dt){
- const m=sim,st=mode==='menu'?'IDLE':m.state==='REMOTE'?'FALL':m.state,v=m.speed,skid=st==='SKID',fall=st==='FALL'&&m.st<m.c.fall_ticks-40,j=skid&&!calm?Math.sin(m.tick*.55)*.03:0;
+ const m=sim,trying=mode==='gallery',st=mode==='menu'?'IDLE':m.state==='REMOTE'?'FALL':m.state,v=m.speed,skid=st==='SKID',fall=st==='FALL'&&m.st<m.c.fall_ticks-40,j=skid&&!calm?Math.sin(m.tick*.55)*.03:0;
  if(st==='MOVE')walk+=v*dt*(3.500-v*.22);const a=Math.sin(walk),amp=Math.min(v/1.4,1)*(st==='MOVE');
  const put=(g,n,x,y,z,tilt,roll)=>{g.position.set(pull(n+'x',x,14,dt),pull(n+'y',y,14,dt),pull(n+'z',z,14,dt));g.rotation.set(pull(n+'t',tilt,14,dt),0,pull(n+'r',roll,14,dt))};
  // rotation.x tips toes away; the leg trails back under the camera
- if(fall){put(legR,'R',.13,-.18+j,-.92,.45,-.12);put(legL,'L',-.15,-.23,-.86,.5,.16)}
+ if(trying){put(legR,'R',.1,-.1+.05*a,-.95,.5,-.1);put(legL,'L',-.19,-.1-.05*a,-.95,.5,.12)}   // feet up, so you see the shoes
+ else if(fall){put(legR,'R',.13,-.18+j,-.92,.45,-.12);put(legL,'L',-.15,-.23,-.86,.5,.16)}
  else if(skid){put(legR,'R',-.03,-.16+j,-.8,.5,-.16);put(legL,'L',-.22,-.8,-.4,.5,.1)}
  else{put(legR,'R',.1,-.67+amp*.2*Math.max(a,0),-.52-.1*amp*a,.95,-.05);put(legL,'L',-.12,-.67+amp*.2*Math.max(-a,0),-.52+.1*amp*a,.95,.05)}
  const up=skid?1:fall?.5:0;
  const wild=st==='MOVE'&&m.running?Math.min(m.chain,3):0,fly=wild===3,sw=[.1,.16,.42,1.15][wild]*(calm?.4:1);
- bag.position.set(pull('bx',fly?.24:.2,9,dt),pull('by',(skid?-.3:fly?-.17:wild===2?-.31:-.36)+amp*Math.abs(a)*.02*(1+wild),9,dt),pull('bz',-.55,9,dt));bag.rotation.set(pull('ba',skid?.5:amp*a*sw,fly?14:8,dt),pull('bc',skid?.55:.12+wild*.1,8,dt),pull('bb',skid?-.5+j*3:fly?-.75+a*.25:0,8,dt));
- arm.position.set(pull('ax',skid?.2:.21,12,dt),pull('ay',skid?-.05+j:fall?-.16:fly?-.17:-.315,12,dt),pull('az',-.5,12,dt));arm.rotation.set(pull('ar',skid?.75:0,12,dt),pull('as',skid?.3:0,12,dt),pull('at',skid?.35:0,12,dt));arm.f.forEach((b,i)=>b.rotation.x=skid||fall?.25+i*.08:-1.1);
+ bag.position.set(pull('bx',trying?.31:fly?.24:.2,9,dt),pull('by',(skid?-.3:fly?-.17:wild===2?-.31:-.36)+amp*Math.abs(a)*.02*(1+wild),9,dt),pull('bz',-.55,9,dt));bag.rotation.set(pull('ba',skid?.5:amp*a*sw,fly?14:8,dt),pull('bc',skid?.55:.12+wild*.1,8,dt),pull('bb',skid?-.5+j*3:fly?-.75+a*.25:0,8,dt));
+ arm.position.set(pull('ax',trying?.32:skid?.2:.21,12,dt),pull('ay',skid?-.05+j:fall?-.16:fly?-.17:-.315,12,dt),pull('az',-.5,12,dt));arm.rotation.set(pull('ar',skid?.75:0,12,dt),pull('as',skid?.3:0,12,dt),pull('at',skid?.35:0,12,dt));arm.f.forEach((b,i)=>b.rotation.x=skid||fall?.25+i*.08:-1.1);
 }
 
 // ---------- sound (all synthesised) ----------
@@ -186,6 +188,8 @@ function audio(){if(A)return A.resume&&A.resume();try{A=new(window.AudioContext|
 function hit(freq,q,vol,len){if(!A)return;const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain(),n=A.currentTime;s.buffer=noise;f.type='bandpass';f.frequency.value=freq;f.Q.value=q;g.gain.setValueAtTime(vol,n);g.gain.exponentialRampToValueAtTime(.001,n+len);s.connect(f).connect(g).connect(out);s.start(n,Math.random()*.5,len)}
 function tone(f0,f1,vol,len,at=0,type='triangle'){if(!A)return;const o=A.createOscillator(),g=A.createGain(),n=A.currentTime+at;o.type=type;o.frequency.setValueAtTime(f0,n);o.frequency.exponentialRampToValueAtTime(f1,n+len);g.gain.setValueAtTime(vol,n);g.gain.exponentialRampToValueAtTime(.001,n+len);o.connect(g).connect(out);o.start(n);o.stop(n+len)}
 const chime=()=>[[784,0],[659,.18],[523,.36],[784,.54]].forEach(([f,t])=>tone(f,f,.16,.5,t,'sine'));
+
+const footstep=(ice,n)=>Skins.step(skin,ice,n,hit,tone);
 
 // ---------- input ----------
 const thumb=new Late.Gestures(),keys={};let buying=false;
@@ -226,6 +230,11 @@ function menu(){mode='menu';run=null;letGo();show('menu');pose={};walk=0;
 for(const k of['weekend','classic'])$(k).onclick=()=>begin(k);
 $('sleep').onclick=()=>{if(save.sleepUnlocked)begin('sleep')};
 $('showHow').onclick=()=>show('how');$('hideHow').onclick=()=>show('menu');$('toMenu').onclick=$('quit').onclick=menu;$('desk').hidden=!matchMedia('(pointer:fine)').matches;
+
+// The fitting room, for /?gallery: walk down an empty street for ever, without a clock.
+const EMPTY=Late.makeDay({name:'Fitting room',clock:99,door:60,side:-1,ice:[]});
+function fitting(){mode='gallery';run=null;letGo();show(null);$('hud').hidden=true;pose={};walk=acc=0;day=EMPTY;sim=new Late.Sim(day);was={x:0,s:0,h:0};World.build(day,THEMES[0],3)}
+function stroll(){was={x:sim.x,s:sim.s,h:sim.heading};sim.update({press:sim.tick===0,held:true,swipe:false,steer:0});if(sim.s>45){sim=new Late.Sim(day);was={x:0,s:0,h:0}}}
 
 // ---------- a run ----------
 const DAY_LETTERS=['M','T','W','T','F'],say=(k,n)=>{const l=LINES[k];return l[(n??Math.random()*l.length|0)%l.length]};
@@ -307,7 +316,7 @@ function tick(){
  if(run.kind==='sleep'&&m.events.length){const had=run.rules.combo,add=run.rules.track(m.events),e=m.events;
   if(add)pop((e.includes('gate-skid')?'DRIFTED':e.includes('perfect')?'PERFECT':'CLEAN')+' +'+add,Math.min(add,3));else if(e.includes('fall')&&had)pop('COMBO LOST',3);
   if(e.includes('gate')){tone(660,990,.14,.22);if(!add)pop('MORE TIME',1)}}
- const f=Math.floor(walk/Math.PI);if(m.state==='MOVE'&&f!==steps){steps=f;if(m.ice)hit(3400,5,.5,.06);else if(m.slush)hit(700,.8,.6,.13);else hit(900,.9,.4,.07);if(m.running&&m.chain>1)hit(2300,2,.12*m.chain,.08)}
+ const f=Math.floor(walk/Math.PI);if(m.state==='MOVE'&&f!==steps){steps=f;if(m.slush&&!m.ice)hit(700,.8,.6,.13);else footstep(m.ice,f);if(m.running&&m.chain>1)hit(2300,2,.12*m.chain,.08)}
  if(m.left>0&&m.left<=300&&m.left%60===0)tone(1100,1100,.07,.04,0,'square');
  if(m.s>day.door_s1){if(!chimed){chimed=true;chime()}passed++}else if(m.s<day.door_s0)passed=0;
  if(m.done)arrived()}
@@ -344,14 +353,16 @@ function draw(dt,k){
  if(scrape&&mode==='play'){const on=skid||st==='FALL'&&m.speed>.2;scrape.gain.setTargetAtTime(on?(skid?.5:.18):0,A.currentTime,.03);scrape.f.frequency.value=skid?1500+m.speed*350:600}
  renderer.clear();renderer.render(World.scene,cam);renderer.clearDepth();if(!idle&&mode!=='friday')renderer.render(body,vcam)}
 function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000||0,.1);last=now;time+=dt;if(mode==='play'){acc+=dt;while(acc>=1/60&&mode==='play'){acc-=1/60;tick()}}
- if(mode!=='pause'&&mode!=='banner')draw(dt,mode==='play'?acc*60:1);if(mode==='play'||mode==='end')hud()}
+ if(mode==='gallery'){acc+=dt;while(acc>=1/60){acc-=1/60;stroll()}}
+ if(mode!=='pause'&&mode!=='banner')draw(dt,mode==='play'||mode==='gallery'?acc*60:1);if(mode==='play'||mode==='end')hud()}
 
 // /?test lists unapproved levels from levels/playtest.js. /?unlock opens Sleep Deprivation for testing.
 const query=new URLSearchParams(location.search);
 if(query.has('unlock')){save.data.fridays=Math.max(save.data.fridays,1);save.data.perfects=Math.max(save.data.perfects,3);save.write()}
 if(query.has('test')){const s=document.createElement('script');s.src='levels/playtest.js';s.onload=s.onerror=()=>{const list=document.createElement('div');list.id='levels';for(const l of Late.PLAYTEST||[]){const b=document.createElement('button'),i=document.createElement('small');b.textContent=l.name;i.textContent=l.tier+', '+l.clock+' s, '+l.id;b.append(i);b.onclick=()=>begin('test',l);list.append(b)}for(const k of['weekend','classic','sleep'])$(k).hidden=true;document.querySelector('#menu h1').after(list)};document.head.append(s)}
 size();menu();for(const k of['weekend','classic','sleep'])$(k).disabled=false;requestAnimationFrame(frame);
-window.__late={begin,menu,next:commute,thumb,tick,draw,hud,save,get sim(){return sim},get mode(){return mode},get run(){return run}};
+window.__late={wear,footstep,fitting,audio,get skin(){return skin},begin,menu,next:commute,thumb,tick,draw,hud,save,get sim(){return sim},get mode(){return mode},get run(){return run}};
+if(query.has('gallery')){const s=document.createElement('script');s.src='gallery.js';document.head.append(s)}
 }
 </script>
 </body></html>
