@@ -24,7 +24,7 @@ Write one JSON file in this exact shape. `skins` holds 10 of these objects, each
       "glove": "#2b2a33", "cuff": "#eff1ff", "bag": "#3a2f31", "trim": "#282123", "buckle": "#d6a748" },
     "pattern": "plain",
     "sound": { "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
-      "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 }, "extra": null } }
+      "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 }, "extra": null }, "tier": "low", "charm": null }
 ] }
 ```
 
@@ -35,7 +35,13 @@ legs, a sleeve with a cuff and glove, and a briefcase.
   nobody is cruel, everyone is tired. No exclamation marks, emoji, long dashes, swearing or real brands.
 - `shape`: oxford, loafer, sneaker, boot, geta or slipper. `accent` is the strap, laces, boot collar or slipper trim. In
   geta and slippers the sock shows, and it uses the `cuff` colour. In geta, `shoe` is the wooden board.
-- `pattern`: plain, pinstripe or check, drawn on trousers and sleeve in the `stripe` colour. `shine`: 0 cloth, 100 polished.
+- `pattern` is drawn on trousers and sleeve in the `stripe` colour: plain, pinstripe, check, dots, camo, waves (sea waves), hemp (star shaped
+  hemp leaf), arrows (feathered arrows), flames or stars.
+- **`tier` and `charm`: add these two fields to every skin.** The tier sets the price in the shop, so what you get must match it.
+  Exactly 2 `low` (a good looking colour swap: no charm), 3 `medium` (a pattern or an unusual shoe, no charm), 3 `high` (a pattern
+  and an extra sound, charm if you like) and 2 `extra` (the stars of the set: pattern, extra sound and a charm that belongs to the idea).
+  `charm` is null, or a little thing that swings from the bag: cat, fuji, daruma, bell, fox, star, fish, leaf, moon, bolt, lantern or bear.
+- `shine`: 0 cloth, 100 polished.
 - `sound` is made from filtered noise. Low `pitch` is a heavy thud, high is a light click. High `ring` sounds hollow or
   metallic, low sounds dull. `extra` is null or a short second note that slides, such as a rubber squeak, a wooden clack
   or a tiny bell: `{ "from": 700, "to": 1300, "volume": 0.05, "length": 0.08, "every": 2, "wave": "sine" }`. `every` 2

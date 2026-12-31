@@ -18,7 +18,7 @@ Write one JSON file in this exact shape, with exactly 12 bags:
 ```
 { "name": "Set title", "kind": "bags", "bags": [
   { "name": "Standard Issue", "line": "Holds one laptop and no hope.", "shape": "briefcase",
-    "colors": { "bag": "#3a2f31", "trim": "#282123", "buckle": "#d6a748" } }
+    "colors": { "bag": "#3a2f31", "trim": "#282123", "buckle": "#d6a748" }, "tier": "low", "charm": null }
 ] }
 ```
 
@@ -28,6 +28,9 @@ That example is the standard bag. Do not include it.
   briefcase; suitcase (a cabin case with wheels, `buckle` is the zip line); tote (cloth, `buckle` is the print on its side);
   paper (a gift shop carrier bag, `buckle` is the label); duffel; bundle (a lunch box wrapped in cloth, `trim` is the band);
   box (a cardboard box with your desk in it, `trim` is the tape, `buckle` is the plant pot).
+- **`tier` and `charm`: add these two fields to every bag.** Exactly 3 of each tier. The tier sets the price in the shop: `low` (plain and good),
+  `medium` (more special colours or shape), `high` and `extra` (the stars, each with a charm). `charm` is null for low and medium, and for the
+  others a little thing that swings from the bag: cat, fuji, daruma, bell, fox, star, fish, leaf, moon, bolt, lantern or bear.
 - The colours must suit the thing: cardboard is brown, a gift bag may be loud. `trim` and `buckle` must stand out from `bag`.
 - `name`: 3 to 20 characters. `line`: one dry sentence or two short ones, at most 58 characters, a different joke each time.
   Deadpan: nobody is cruel, everyone is tired. No exclamation marks, emoji, long dashes, swearing or real brands.

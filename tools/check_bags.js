@@ -9,8 +9,10 @@ let set = null; try { set = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (
 if (set && keys(set, ['name', 'kind', 'bags'], 'the set')) {
   text(set.name, 24, 'set name'); check(set.kind === 'bags', 'kind must be "bags"');
   if (check(Array.isArray(set.bags) && set.bags.length >= 8 && set.bags.length <= 14, '8 to 14 bags')) {
+    const tiered = +(file.match(/BAG-(\d+)/) || [0, 0])[1] >= 10;
+    if (tiered) { for (const t of Skins.TIERS) check(set.bags.filter(b => b.tier === t).length === 3, `exactly 3 of tier ${t} (${set.bags.filter(b => b.tier === t).length})`); for (const b of set.bags) { check(b.charm === null || Skins.CHARMS.includes(b.charm), `${b.name}: charm must be null or one of ${Skins.CHARMS.join(', ')}`); check(['high', 'extra'].includes(b.tier) === (b.charm !== null), `${b.name}: high and extra bags have a charm, low and medium ones do not`); } }
     const good = set.bags.filter((b, i) => {
-      const n = `${i} ${b && b.name}`; if (!keys(b, ['name', 'line', 'shape', 'colors'], n) || !keys(b.colors, ['bag', 'trim', 'buckle'], n + ' colors')) return false;
+      const n = `${i} ${b && b.name}`; if (!keys(b, ['name', 'line', 'shape', 'colors', ...(tiered ? ['tier', 'charm'] : [])], n) || !keys(b.colors, ['bag', 'trim', 'buckle'], n + ' colors')) return false;
       text(b.name, 20, n + ' name'); text(b.line, 58, n + ' line'); const c = b.colors;
       if (!check(Object.values(c).every(hex), `${n}: colours must be 6-digit hex`) || !check(Skins.BAG_SHAPES.includes(b.shape), `${n}: shape must be one of ${Skins.BAG_SHAPES.join(', ')}`)) return false;
       check(far(c.bag, c.trim) >= 35, `${n}: bag and trim are too alike (${far(c.bag, c.trim).toFixed(0)}, needs 35)`); check(far(c.bag, c.buckle) >= 60, `${n}: bag and buckle are too alike (${far(c.bag, c.buckle).toFixed(0)}, needs 60)`);

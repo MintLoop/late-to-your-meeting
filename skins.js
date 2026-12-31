@@ -3,7 +3,8 @@
 // Works in Node (the checker) and in the browser, where foot() and paint() need THREE.
 // Skins.DEFAULT is the standard issue. Every other skin has the same fields.
 const Skins = (() => {
-const SHAPES = ['oxford', 'loafer', 'sneaker', 'boot', 'geta', 'slipper'], PATTERNS = ['plain', 'pinstripe', 'check'], WAVES = ['sine', 'triangle', 'square', 'sawtooth'];
+const SHAPES = ['oxford', 'loafer', 'sneaker', 'boot', 'geta', 'slipper'], PATTERNS = ['plain', 'pinstripe', 'check', 'dots', 'camo', 'waves', 'hemp', 'arrows', 'flames', 'stars'],
+  TIERS = ['low', 'medium', 'high', 'extra'], CHARMS = ['cat', 'fuji', 'daruma', 'bell', 'fox', 'star', 'fish', 'leaf', 'moon', 'bolt', 'lantern', 'bear'], WAVES = ['sine', 'triangle', 'square', 'sawtooth'];
 
 const BAG_SHAPES = ['briefcase', 'suitcase', 'tote', 'paper', 'duffel', 'bundle', 'box'];
 
@@ -30,10 +31,22 @@ function step(skin, onIce, count, hit, tone) {
 
 // ---------- drawing (browser only) ----------
 const hex = c => parseInt(c.slice(1), 16);
+// Woven patterns, 8 by 8. '#' is the stripe colour, 'o' the same but softer.
+const ART = {
+  dots: ['........', '.##.....', '.##.....', '........', '........', '.....##.', '.....##.', '........'],
+  camo: ['##..oo..', '###.ooo.', '.##..oo#', '.....o##', 'oo....##', 'ooo#....', '.o###..o', '...##..o'],
+  waves: ['..####..', '.#oooo#.', '#o.##.o#', '#.#..#.#', '##....##', 'o#....#o', '.o#..#o.', '#.o##o.#'],
+  hemp: ['#..##..#', '.#.##.#.', '..####..', '########', '########', '..####..', '.#.##.#.', '#..##..#'],
+  arrows: ['#...#...', '##..##..', '.##..##.', '..##..##', '..##..##', '.##..##.', '##..##..', '#...#...'],
+  flames: ['...#....', '..##...#', '.###..##', '.##o.##o', '##oo###o', '#oo##oo#', 'oooooooo', '########'],
+  stars: ['...#....', '...#....', '.#####..', '..###...', '..#.#...', '......#.', '.....###', '......#.'],
+};
 function cloth(skin) {
   if (skin.pattern === 'plain') return null;
   const c = document.createElement('canvas'), g = c.getContext('2d'), n = 16; c.width = c.height = n;
-  g.fillStyle = skin.colors.trousers; g.fillRect(0, 0, n, n); g.fillStyle = skin.colors.stripe; g.fillRect(3, 0, 2, n);
+  g.fillStyle = skin.colors.trousers; g.fillRect(0, 0, n, n); g.fillStyle = skin.colors.stripe;
+  if (ART[skin.pattern]) ART[skin.pattern].forEach((row, y) => [...row].forEach((c, x) => { if (c !== '.') { g.globalAlpha = c === 'o' ? 0.55 : 1; g.fillRect(x * 2, y * 2, 2, 2); } }));
+  else g.fillRect(3, 0, 2, n);
   if (skin.pattern === 'check') { g.globalAlpha = 0.6; g.fillRect(0, 3, n, 2); g.fillRect(11, 0, 1, n); g.fillRect(0, 11, n, 1); }
   const t = new THREE.CanvasTexture(c); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false;
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(5, 4); return t;
@@ -83,6 +96,26 @@ function bag(f, shape, M) {
     for (const z of [-.08, .08]) box(.025, .07, .025, 0, -.02, z, M.bagD); box(.03, .025, .19, 0, .02, 0, M.bagD);
   }
 }
+// A small thing on a string, hanging from the bag. Every charm is a few boxes in its own colours.
+const CHARM = {
+  cat: [[.05, .045, .03, 0, 0, 0, '#f7f7ff'], [.015, .02, .02, -.017, .03, 0, '#f7f7ff'], [.015, .02, .02, .017, .03, 0, '#f7f7ff'], [.05, .012, .034, 0, -.022, 0, '#d23b3b'], [.014, .035, .02, .032, .012, 0, '#f7f7ff']],
+  fuji: [[.075, .02, .03, 0, -.025, 0, '#3f5fa8'], [.055, .02, .03, 0, -.005, 0, '#4a6cb8'], [.034, .018, .03, 0, .014, 0, '#f7f7ff'], [.016, .012, .03, 0, .029, 0, '#f7f7ff']],
+  daruma: [[.055, .055, .04, 0, 0, 0, '#d2302a'], [.036, .026, .044, 0, .006, 0, '#ffe2c0'], [.009, .009, .048, -.009, .008, 0, '#17151c'], [.02, .006, .046, 0, -.018, 0, '#ffd23f']],
+  bell: [[.045, .035, .045, 0, 0, 0, '#ffd23f'], [.055, .01, .055, 0, -.02, 0, '#e0a820'], [.012, .012, .012, 0, -.03, 0, '#17151c']],
+  fox: [[.05, .04, .03, 0, 0, 0, '#f7f7ff'], [.014, .026, .02, -.018, .03, 0, '#e8622c'], [.014, .026, .02, .018, .03, 0, '#e8622c'], [.012, .012, .036, 0, -.008, 0, '#d2302a']],
+  star: [[.07, .02, .02, 0, .004, 0, '#ffd23f'], [.02, .07, .02, 0, .004, 0, '#ffd23f'], [.042, .042, .024, 0, .002, 0, '#ffe680']],
+  fish: [[.07, .036, .025, 0, 0, 0, '#e0923a'], [.02, .05, .02, .044, 0, 0, '#c87828'], [.008, .008, .03, -.022, .008, 0, '#17151c']],
+  leaf: [[.03, .055, .012, 0, 0, 0, '#e0502a'], [.06, .025, .012, 0, .006, 0, '#e0502a'], [.006, .03, .014, 0, -.035, 0, '#7a4a20']],
+  moon: [[.05, .05, .016, 0, 0, 0, '#ffe9a0'], [.016, .02, .022, -.006, .004, 0, '#e8c860'], [.01, .01, .022, .012, -.01, 0, '#e8c860']],
+  bolt: [[.022, .035, .016, .01, .02, 0, '#ffe14a'], [.045, .014, .016, 0, 0, 0, '#ffe14a'], [.02, .035, .016, -.01, -.02, 0, '#ffe14a']],
+  lantern: [[.045, .05, .045, 0, 0, 0, '#ff5a3c'], [.03, .01, .03, 0, .03, 0, '#17151c'], [.03, .01, .03, 0, -.03, 0, '#17151c'], [.047, .008, .047, 0, 0, 0, '#ffd9a0']],
+  bear: [[.05, .045, .035, 0, 0, 0, '#7a4a2a'], [.018, .018, .02, -.02, .028, 0, '#7a4a2a'], [.018, .018, .02, .02, .028, 0, '#7a4a2a'], [.024, .018, .042, 0, -.008, 0, '#d8a878']],
+};
+function charm(f, name) {
+  while (f.children.length) { const o = f.children[0]; f.remove(o); o.geometry.dispose(); o.material.dispose(); }
+  if (!CHARM[name]) return; const add = (w, h, d, x, y, z, c) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: hex(c) })); o.position.set(x, y, z); f.add(o); };
+  add(.006, .07, .006, 0, .075, 0, '#eff1ff'); for (const [w, h, d, x, y, z, c] of CHARM[name]) add(w * 1.5, h * 1.5, d * 1.5, x * 1.5, y * 1.5 + .005, z * 1.5, c);
+}
 // Fills group f with one shoe. y points to the toes, z up out of the shoe towards you.
 function foot(f, shape, M) {
   empty(f);
@@ -111,6 +144,6 @@ function foot(f, shape, M) {
   }
 }
 
-return { DEFAULT, SHAPES, BAG_SHAPES, PATTERNS, WAVES, RANGES, step, paint, foot, bag, paintBag };
+return { DEFAULT, SHAPES, BAG_SHAPES, TIERS, CHARMS, charm, PATTERNS, WAVES, RANGES, step, paint, foot, bag, paintBag };
 })();
 if (typeof module !== 'undefined') module.exports = Skins;

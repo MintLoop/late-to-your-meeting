@@ -80,7 +80,7 @@ ${feedback}`;
     feedback = `\nYour previous attempt is still in ${spec.output}. It was rejected:\n${result.out.slice(-3000)}\n`;
   }
 
-  if (result.ok) fs.copyFileSync(inTree, path.join(root, spec.output));
+  if (result.ok) { fs.mkdirSync(path.dirname(path.join(root, spec.output)), { recursive: true }); fs.copyFileSync(inTree, path.join(root, spec.output)); }
   const verdict = blocked ? 'BLOCKED' : result.ok ? 'PASS' : 'FAIL', ended = new Date();
   const runId = `run-${started.getFullYear()}${pad(started.getMonth() + 1)}${pad(started.getDate())}-${pad(started.getHours())}${pad(started.getMinutes())}`;
   const record = `dogfood/runs/${runId}-${id}.json`;

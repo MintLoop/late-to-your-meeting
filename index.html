@@ -190,14 +190,16 @@ function leg(){const g=new THREE.Group(),cyl=(a,b,h,m,n=7)=>new THREE.Mesh(new T
  body.add(g);return g}
 const legR=leg(),legL=leg();
 let skin=Skins.DEFAULT,ownBag=null;   // no bag of your own: the outfit's briefcase
-function wear(next){skin=next;Skins.paint(M,skin);Skins.foot(legR.foot,skin.shape,M);Skins.foot(legL.foot,skin.shape,M);if(ownBag)Skins.paintBag(M,ownBag.colors)}
+function wear(next){skin=next;Skins.paint(M,skin);Skins.foot(legR.foot,skin.shape,M);Skins.foot(legL.foot,skin.shape,M);if(ownBag)Skins.paintBag(M,ownBag.colors);hang()}
+// The bag's own charm, or else the outfit's.
+function hang(){Skins.charm(trinket,ownBag&&ownBag.charm||skin.charm)}
 function carry(next){ownBag=next;Skins.paintBag(M,(next||skin).colors)}
 const bag=new THREE.Group();body.add(bag);
-Skins.bag(bag,'briefcase',M);
+const shell=new THREE.Group(),trinket=new THREE.Group();bag.add(shell,trinket);trinket.position.set(-.17,-.05,-.16);Skins.bag(shell,'briefcase',M);
 const arm=new THREE.Group();body.add(arm);{const c=new THREE.Mesh(new THREE.CylinderGeometry(.05,.085,.5,7),M.pant);c.rotation.x=Math.PI/2-.2;c.position.set(.03,-.03,.34);arm.add(c);box(arm,.1,.1,.05,.005,.005,.08,M.cuff);box(arm,.09,.055,.1,0,.015,0,M.glove);
  arm.f=[-.036,-.012,.012,.036].map(x=>{const b=box(arm,.02,.024,.1,x,.02,-.085,M.glove);return b});const th=box(arm,.022,.025,.08,-.058,0,-.03,M.glove);th.rotation.y=.7}
-wear(skin);
-const shapeBag=next=>{carry(next);Skins.bag(bag,next?next.shape:'briefcase',M)};
+Skins.paint(M,skin);Skins.foot(legR.foot,skin.shape,M);Skins.foot(legL.foot,skin.shape,M);
+const shapeBag=next=>{carry(next);Skins.bag(shell,next?next.shape:'briefcase',M);hang()};
 let pose={},walk=0;
 function pull(k,to,rate,dt){const c=pose[k]??to;return pose[k]=c+(to-c)*(1-Math.exp(-rate*dt))}
 function bodyPose(dt){
@@ -213,6 +215,7 @@ function bodyPose(dt){
  const wild=st==='MOVE'&&m.running?Math.min(m.chain,3):0,fly=wild===3,sw=[.1,.16,.42,1.15][wild]*(calm?.4:1);
  if(showing){bag.position.set(pull('bx',0,9,dt),pull('by',.13,9,dt),pull('bz',-.95,9,dt));bag.rotation.set(.12,time*.9,0);arm.position.set(9,0,0);legR.position.x=legL.position.x=9;return}
  bag.position.set(pull('bx',trying?.31:fly?.24:.2,9,dt),pull('by',(skid?-.3:fly?-.17:wild===2?-.31:-.36)+amp*Math.abs(a)*.02*(1+wild),9,dt),pull('bz',-.55,9,dt));bag.rotation.set(pull('ba',skid?.5:amp*a*sw,fly?14:8,dt),pull('bc',skid?.55:.12+wild*.1,8,dt),pull('bb',skid?-.5+j*3:fly?-.75+a*.25:0,8,dt));
+ trinket.rotation.set(Math.sin(time*5)*.25*(calm?.3:1)-bag.rotation.x,0,Math.sin(time*3.7)*.2-bag.rotation.z);
  arm.position.set(pull('ax',trying?.32:skid?.2:.21,12,dt),pull('ay',skid?-.05+j:fall?-.16:fly?-.17:-.315,12,dt),pull('az',-.5,12,dt));arm.rotation.set(pull('ar',skid?.75:0,12,dt),pull('as',skid?.3:0,12,dt),pull('at',skid?.35:0,12,dt));arm.f.forEach((b,i)=>b.rotation.x=skid||fall?.25+i*.08:-1.1);
 }
 
@@ -284,7 +287,7 @@ function browse(to){const list=Wardrobe[shelf];peg=(to+list.length)%list.length;
  for(const b of $('shelves').children)b.className='plain'+(b.dataset.shelf===shelf?' on':'');
  const mine=Wardrobe.earned(e,d),both=mine&&d.owned.includes(e.id),short=!has&&d.yen<e.price;
  $('wearCount').textContent=`${peg+1} of ${list.length}. ${list.filter(q=>Wardrobe.open(q,d)).length} yours`;$('wallet').textContent=money(d.yen);
- $('tag').hidden=!e.signature;$('tag').className=both?'both':mine?'won':has?'paid':'';$('tag').textContent=both?'EARNED + BOUGHT':mine?'EARNED':has?'BOUGHT':'SIGNATURE';
+ $('tag').hidden=!e.signature&&!(item.tier==='extra'||item.tier==='high');$('tag').className=!e.signature?'paid':both?'both':mine?'won':has?'paid':'';$('tag').textContent=!e.signature?(item.tier==='extra'?'LIMITED':'SPECIAL'):both?'EARNED + BOUGHT':mine?'EARNED':has?'BOUGHT':'SIGNATURE';
  $('wearName').textContent=item.name;$('wearLine').textContent=item.line+(short&&!e.signature?` You are ${money(e.price-d.yen)} short.`:'');$('wearTask').textContent=e.signature&&!mine?(has?'Still to prove: ':'Free if you can: ')+Wardrobe.task(e,d):'';
  $('wearIt').disabled=on||short;$('wearIt').textContent=on?(isBag?'CARRYING IT':'WEARING IT'):has?(isBag?'CARRY IT':'WEAR IT'):(short?'':'BUY ')+money(e.price);
  $('buyToo').hidden=!mine||both||d.yen<e.price;$('buyToo').textContent='Buy it too, '+money(e.price||0);

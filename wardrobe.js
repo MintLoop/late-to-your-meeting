@@ -18,10 +18,13 @@ const SIGNATURE = {
   'SKN-003/Hoodie Vote': { feat: 'weeks', need: 3, price: 69980, task: 'Clear 3 work weeks in one run' },
 };
 const price = (from, grow, n) => Math.round((from + 20) * Math.pow(grow, n) / 1000) * 1000 - 20;      // shop prices: they all end in 980
+// Newer pieces say how special they are, and cost accordingly. Within a tier the price climbs a little from piece to piece.
+const TIER = { low: [1980, 2980, 3980], medium: [5980, 7980, 9980], high: [14980, 19980, 24980], extra: [39980, 49980, 64980] };
 function shelf(items, kind) {
   const seen = {};
   const all = items.map(item => {
     const id = `${item.set}/${item.name}`; if (SIGNATURE[id]) return { id, kind, item, signature: true, ...SIGNATURE[id] };
+    if (TIER[item.tier]) { const n = seen[item.tier] = (seen[item.tier] ?? -1) + 1; return { id, kind, item, price: TIER[item.tier][n % 3] }; }
     const set = kind === 'bag' ? 'bags' : item.set in SETS ? item.set : 'other', n = seen[set] = (seen[set] ?? -1) + 1;
     return { id, kind, item, price: price(SETS[set].from, SETS[set].grow, n) };
   });

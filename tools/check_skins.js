@@ -24,8 +24,14 @@ for (const file of files) {
   if (!check(Array.isArray(set.skins) && set.skins.length >= 8 && set.skins.length <= 12, `${id} needs 8 to 12 skins`)) continue;
   const good = [];
   set.skins.forEach((s, i) => {
-    const n = `${id} ${i} ${s && s.name}`, want = Object.keys(D).concat(set.kind === 'pairs' ? ['pair', 'office'] : []);
+    const n = `${id} ${i} ${s && s.name}`, tiered = +id.slice(4) >= 10, want = Object.keys(D).concat(set.kind === 'pairs' ? ['pair', 'office'] : [], tiered ? ['tier', 'charm'] : []);
     if (!keys(s, want, n)) return;
+    if (tiered) {
+      const dressed = s.pattern !== 'plain', charmed = s.charm !== null, own = s.sound && s.sound.extra;
+      check(Skins.TIERS.includes(s.tier), `${n}: tier must be one of ${Skins.TIERS.join(', ')}`); check(s.charm === null || Skins.CHARMS.includes(s.charm), `${n}: charm must be null or one of ${Skins.CHARMS.join(', ')}`);
+      if (s.tier === 'low') check(!charmed, `${n}: a low piece has no charm`); if (s.tier === 'medium') check((dressed || s.shape !== 'oxford') && !charmed, `${n}: a medium piece has a pattern or another shoe shape, and no charm`);
+      if (s.tier === 'high') check(dressed && own, `${n}: a high piece has a pattern and an extra sound`); if (s.tier === 'extra') check(dressed && own && charmed, `${n}: an extra piece has a pattern, an extra sound and a charm`);
+    }
     text(s.name, 20, n + ' name'); text(s.line, 58, n + ' line');
     const a = check(Skins.SHAPES.includes(s.shape), `${n}: shape must be one of ${Skins.SHAPES.join(', ')}`), b = check(Skins.PATTERNS.includes(s.pattern), `${n}: pattern must be one of ${Skins.PATTERNS.join(', ')}`);
     check(typeof s.shine === 'number' && s.shine >= 0 && s.shine <= 100, `${n}: shine must be 0 to 100`);
@@ -49,6 +55,8 @@ for (const file of files) {
     check(good.filter(s => s.sound.extra).length >= 4, `${id}: at least 4 skins need an extra sound`);
     check(good.filter(s => !s.sound.extra).length >= 2, `${id}: at least 2 skins should have no extra sound`);
   }
+  if (set.kind === 'variety' && +id.slice(4) >= 10) for (const [t, k] of [['low', 2], ['medium', 3], ['high', 3], ['extra', 2]]) check(set.skins.filter(s => s.tier === t).length === k, `${id}: exactly ${k} of tier ${t} (${set.skins.filter(s => s.tier === t).length})`);
+  if (set.kind === 'colours' && +id.slice(4) >= 10) check(set.skins.every(s => s.tier === 'low' || s.tier === 'medium'), `${id}: colour sets are tier low, or medium with a pattern`);
   if (set.kind === 'pairs') {
     const p = {}; for (const s of good) { text(s.pair, 24, s.id + ' pair'); (p[s.pair] = p[s.pair] || []).push(s.office); }
     for (const k in p) check(p[k].sort().join() === 'Japan,US', `${id}: pair "${k}" needs exactly one skin with office "Japan" and one with "US"`);
@@ -60,7 +68,7 @@ all.forEach((a, i) => {
   for (const b of all.slice(0, i)) {
     check(a.name.toLowerCase() !== b.name.toLowerCase(), `${a.id}: same name as ${b.id}`);
     check(look(a, b) >= 70, `${a.id}: looks too much like ${b.id} (${look(a, b).toFixed(0)}, needs 70)`);
-    if (a.kind !== 'colours' && b.kind !== 'colours') check(heard(a, b) >= 0.35, `${a.id}: sounds too much like ${b.id} (${heard(a, b).toFixed(2)}, needs 0.35)`);
+    if (a.kind !== 'colours' && b.kind !== 'colours' && a.tier !== 'low' && b.tier !== 'low') check(heard(a, b) >= 0.35, `${a.id}: sounds too much like ${b.id} (${heard(a, b).toFixed(2)}, needs 0.35)`);
   }
 });
 { const { OWNED, siblings } = require('./theme_rules.js'), file = process.argv[2]; try { const mine = (q => q.skins)(JSON.parse(fs.readFileSync(file, 'utf8'))), used = siblings(file, q => q.skins); for (const q of mine) { check(!OWNED.test(`${q.name} ${q.line}`), `${q.name}: that name belongs to someone else, make it a nod instead`); check(!used.names.has(q.name.toLowerCase()), `${q.name}: another set already has this name`); check(!used.lines.has(q.line), `${q.name}: another set already has this line`); } } catch (e) { check(false, e.message); } }
