@@ -316,3 +316,14 @@ test('scenery: every day and district has a look, and the plain ones come first'
   for (let w = 1; w <= 60; w++) for (let d = 0; d < 5; d++) assert.ok(S.workday(w, d));
   assert.ok(S.arcade().length >= 8 && S.arcade().every(Boolean)); assert.equal(S.arcade()[0], T[0]);
 });
+
+test('errands: medals, prizes and versions', () => {
+  const { Errand, medalFor, errandOpen, course } = require('../modes.js'), E = require('../errands.js'), P = MODE_CONFIG.errands.prize;
+  assert.deepEqual([9, 10, 10.01, 12, 14.9, 15, 15.1, null].map(t => medalFor(t, [10, 12, 15])), [3, 3, 2, 2, 1, 1, 0, 0]);
+  assert.equal(new Set(E.map(e => e.id)).size, E.length); for (const e of E) for (const [k, r] of Object.entries(e.routes)) { assert.ok(r.medals[0] < r.medals[1] && r.medals[1] < r.medals[2]); const c = course(e, k); assert.equal(c.legs.length, r.legs.length); assert.ok(!c.legs[c.legs.length - 1].corner); assert.ok(c.clock > r.medals[2]); }
+  const e = E.find(q => q.routes.B), run = new Errand(e, 'B'); assert.deepEqual(run.medals, e.routes.B.medals); run.finish({ state: 'WIN', tick: Math.floor(run.medals[0] * 60) }); assert.equal(run.medal, 3); assert.ok(run.over); run.finish({ state: 'WIN', tick: 1 }); assert.equal(run.medal, 3);
+  const lost = new Errand(e); lost.finish({ state: 'LATE', tick: 60 }); assert.equal(lost.time, null); assert.equal(lost.medal, 0);
+  const s = new Save(memoryStore()), y = s.data.yen; assert.equal(s.postErrand('x', null, 0), 0); assert.equal(s.postErrand('x', 12, 1), P[1]); assert.equal(s.postErrand('x', 9, 3), P[3] - P[1]); assert.equal(s.postErrand('x', 13, 1), MODE_CONFIG.errands.again);
+  assert.deepEqual(s.data.errands.x, { medal: 3, time: 9 }); assert.equal(s.data.yen, y + P[3] + MODE_CONFIG.errands.again); assert.equal(s.medalCount, 1); assert.ok(errandOpen(MODE_CONFIG.errands.open, 1) && !errandOpen(MODE_CONFIG.errands.open, 0));
+  const first = s.version(e, 0.9); assert.equal(first, 'B'); assert.equal(s.version(e, 0.1), 'B', 'decided once'); assert.equal(s.version({ id: 'one', routes: { A: {} } }, 0.9), 'A');
+});

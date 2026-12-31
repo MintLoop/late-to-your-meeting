@@ -15,6 +15,8 @@ const workday = (week, day) => {
   if (week >= 2 && streets.length && (week + day) % 3 === 0) return streets[(week * 5 + day) % streets.length];
   return Looks[day];
 };
-return { arcade, workday };
+// An errand names its street: a theme number, or the id of a kept place.
+const street = look => typeof look === 'number' ? Looks[look] : Kept.places.find(p => p.id === look) || Looks[0];
+return { arcade, workday, street };
 })();
 if (typeof module !== 'undefined') module.exports = Scenery;

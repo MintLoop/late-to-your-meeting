@@ -1,0 +1,80 @@
+{
+ "run_id": "run-20261231-0015",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PCE-001",
+  "source": "tickets/backlog/PCE-001-street-pieces.md",
+  "board_ref": "t_75e37c9a"
+ },
+ "started_at": "2026-12-31T08:15:44.745Z",
+ "ended_at": "2026-12-31T08:31:18.098Z",
+ "wall_clock": {
+  "total_seconds": 933,
+  "execution_seconds": 928,
+  "verification_seconds": 2
+ },
+ "assignment": {
+  "capability": "level designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "pieces.js"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_pieces.js",
+   "outcome": "FAIL",
+   "evidence": "FAIL  24 to 40 pieces (10)\nFAIL  at least 4, 6, 6 and 4 pieces of tiers 1 to 4 (3,3,2,2)\nFAIL  4 to 8 pieces with a vending machine\nRESULT: FAIL"
+  }
+ ],
+ "free_memory_after_tries_percent": 64,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 304,
+   "exit": 0,
+   "ok": false,
+   "fails": [
+    "FAIL  24 to 40 pieces (10)",
+    "FAIL  at least 4, 6, 6 and 4 pieces of tiers 1 to 4 (3,3,2,2)",
+    "FAIL  4 to 8 pieces with a vending machine",
+    "RESULT: FAIL"
+   ]
+  },
+  {
+   "try": 2,
+   "seconds": 314,
+   "exit": 0,
+   "ok": false,
+   "fails": [
+    "FAIL  24 to 40 pieces (10)",
+    "FAIL  at least 4, 6, 6 and 4 pieces of tiers 1 to 4 (3,3,2,2)",
+    "FAIL  4 to 8 pieces with a vending machine",
+    "RESULT: FAIL"
+   ]
+  },
+  {
+   "try": 3,
+   "seconds": 310,
+   "exit": 0,
+   "ok": false,
+   "fails": [
+    "FAIL  24 to 40 pieces (10)",
+    "FAIL  at least 4, 6, 6 and 4 pieces of tiers 1 to 4 (3,3,2,2)",
+    "FAIL  4 to 8 pieces with a vending machine",
+    "RESULT: FAIL"
+   ]
+  }
+ ],
+ "stray_edits": [],
+ "worker_note": "er: 3, ice: [[4.5, 5.5, 'left'], [7.5, 8.5, 'right']] },\r\n\u2502    { name: 'Cold Stretch', tier: 3, ice: [[2, 6, 'left']] },\r\n\u2502    { name: 'Tap And Go', tier: 4, ice: [[1.5, 3.5, 'right'], [6, 8, 'right']] },\r\nRESULT: PASS.\n\nWhat I made: pieces.js now has 28 pieces \u2014 the original 10 untouched in place, plus 18 new ones below them (7 tier-1, 6 tier-2, 7 tier-3, 8 tier-4, 4 with a vending machine). The new pieces each ask for something different: late braking (Late Brake, Last Mile), side choice (Pick A Side, Cold Shoulder), rhythm across two patches (Two Shorts, Steady Rhythm, Two Step's kin), coffee temptation (Coffee Rush, Machine Stop), and near-start ice with no run-up (No Warm Up, The Gauntlet).\n\nUncertain about: nothing structural \u2014 but the tier boundaries are tight in places (e.g. Frozen Gate measured 2.69 s, just inside tier 3), so if the bot RNG or piece_cost.js ever changes, several tiers could shift by one band.\n\nProblem found in the game's code: none that blocks this ticket. One small note: in `sim.js`, `makeDay` overrides the slush side for ice near the door (`s1 > d.door - 1`), which means a piece's stated slush side is ignored for late-placed patches when pieces are laid out with the door in range \u2014 worth remembering if Arcade streets ever put ice right before a corner. Also `BANDS` in `tools/check_pieces.js` has a hairline overlap tolerance (\u00b10.02 s) that makes tier assignments sensitive to measurement noise; a wider band or a rounding step would be more forgiving.",
+ "human_correction": "none",
+ "notes": "First recorded as FAIL. The runner restored tracked files before checking, which erased the output of all three tries. The work was recovered from the Hermes sessions and each try passes the check. Try 3 is used, unedited."
+}

@@ -98,7 +98,11 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 .money{font:clamp(30px,11vw,48px)/1.2 var(--px);color:var(--warm);text-shadow:3px 3px 0 #0b0d26;margin-bottom:14px}
 #intro{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#031a1a;transition:opacity .35s}
 #intro canvas{position:static;width:152px;height:212px;margin-bottom:26px}#intro b{font:clamp(20px,7.4vw,30px)/1.2 var(--px);color:#4ade80}#intro i{font:15px/1 var(--px);color:#d7ffe5;letter-spacing:.42em;margin:12px 0 0 .42em}#intro.out{opacity:0}
-#wear{background:linear-gradient(#1d2147c0,#1d214700 22%,#1d214700 58%,#1d2147e0 76%,#1d2147)}#shelves{margin-bottom:auto}#wallet{position:absolute;right:18px;top:calc(28px + env(safe-area-inset-top,0px));font:17px/1 var(--px);color:var(--warm);text-shadow:2px 2px 0 #0b0d26}#shelves .on{border-color:var(--warm);color:var(--warm)}#wearCount{font:12px/1.6 var(--px);opacity:.8}#wear h2{font:20px/1.35 var(--px);margin:4px 0 6px;color:var(--warm)}#wear p{min-height:3em;margin-bottom:6px}#wear #wearTask{min-height:0;color:#8ff0a8}#wearTask:empty{display:none}#tag{display:inline-block;font:11px/1 var(--px);padding:5px 7px;margin-top:6px;background:#6b4bd8;color:#fff}#tag.won{background:#ffd23f;color:#2a1a10}#tag.paid{background:#4a5078}
+#build{font-size:14px;opacity:.6;margin-top:6px}#build:empty{display:none}
+#trips{background:#1d2147f2;justify-content:flex-start}#tripList{flex:1;overflow-y:auto;touch-action:pan-y;margin:0 -6px 12px;padding:0 6px 6px}.card #tripList button{display:grid;grid-template-columns:34px 1fr;gap:2px 12px;align-items:center;padding:10px 12px;margin-bottom:12px}#tripList button u{grid-row:1/3;width:30px;height:30px;border-radius:50%;border:3px solid #8f9ad0;background:#c3cbf0}
+.m1{background:#c07a44!important;border-color:#7e4a22!important}.m2{background:#d5dbe8!important;border-color:#8a93a8!important}.m3{background:#ffd23f!important;border-color:#b8860b!important}#tripList button[aria-disabled=true]{opacity:.55}
+#vote{display:flex;gap:8px;align-items:center;margin:0 0 14px;font-size:16px}.card #vote button{width:auto;margin:0;padding:8px 12px;font:16px/1.3 var(--jp);text-align:center}.card #vote button.on{background:#74d13a;color:#10240a;border-color:#74d13a}
+#wear{background:linear-gradient(#1d2147c0,#1d214700 22%,#1d214700 58%,#1d2147e0 76%,#1d2147)}#shelves{margin-bottom:auto}#wallet{position:absolute;right:18px;top:calc(28px + env(safe-area-inset-top,0px));font:17px/1 var(--px);color:var(--warm);text-shadow:2px 2px 0 #0b0d26}#shelves .on{border-color:var(--warm);color:var(--warm)}#wearCount{font:12px/1.6 var(--px);opacity:.8}#wear h2{font:20px/1.35 var(--px);margin:4px 0 6px;color:var(--warm)}#wear p{min-height:3em;margin-bottom:6px}#wear #wearTask{min-height:0;color:#8ff0a8}#wearTask:empty{display:none}#tag{display:inline-block;font:11px/1 var(--px);padding:5px 7px;margin-top:6px;background:#6b4bd8;color:#fff}#tag.won{background:#ffd23f;color:#2a1a10}#tag.both{background:linear-gradient(90deg,#ffd23f 50%,#8ff0a8 50%);color:#1a1406;box-shadow:0 0 0 2px #fff}#tag.paid{background:#4a5078}
 .card .pick{flex-wrap:nowrap;gap:8px;margin-bottom:12px}.card .pick button{margin:0;text-align:center;padding:12px 4px}.card .pick .plain{flex:0 0 52px}.pick .hot:disabled{filter:grayscale(1);opacity:.7}
 #friday{background:linear-gradient(#1d2147b0,#1d2147f0 40%,#1d2147)}
 #boss{font-size:26px;line-height:1.35;margin-bottom:auto;padding-top:14vh;text-shadow:2px 2px 0 #0b0d26}
@@ -110,15 +114,17 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
   <h1>You are late to your meeting</h1>
   <button class="hot" id="weekend" disabled>WORK WEEK<em></em><small>Survive Monday to Friday. Then your boss has a question.</small></button>
   <button id="arcade" disabled>ARCADE<em></em><small>Street after street. Flick round the corner before time runs out.</small></button>
+  <button id="errand" disabled>ERRANDS<em></em><small>Short trips, medals, no meetings. Still late.</small></button>
   <button class="night" id="sleep" disabled>SLEEP DEPRIVATION<em></em><small></small></button>
-  <div class="row"><button class="plain" id="showWear">Wardrobe <span id="purse"></span></button><button class="plain" id="showHow">How to walk</button><button class="plain" id="muteMenu">Sound: on</button></div>
+  <div class="row"><button class="plain" id="showWear">Wardrobe <span id="purse"></span></button><button class="plain" id="showHow">How to walk</button><button class="plain" id="muteMenu">Sound: on</button></div><div id="build"></div>
 </section>
 <section class="card" id="wear" hidden>
   <div class="row" id="shelves"><button class="plain" data-shelf="OUTFITS">Outfits</button><button class="plain" data-shelf="BAGS">Bags</button></div>
   <div id="wearCount"></div><b id="wallet"></b><div><b id="tag" hidden></b></div><h2 id="wearName"></h2><p id="wearLine"></p><p id="wearTask"></p>
   <div class="row pick"><button class="plain" id="wearPrev" aria-label="Previous">◀</button><button class="hot" id="wearIt">WEAR IT</button><button class="plain" id="wearNext" aria-label="Next">▶</button></div>
-  <div class="row"><button class="plain" id="wearDone">Done</button></div>
+  <div class="row"><button class="plain" id="wearDone">Done</button><button class="plain" id="buyToo" hidden></button></div>
 </section>
+<section class="card" id="trips" hidden><h1>Errands</h1><div id="tripList"></div><div class="row"><button class="plain" id="tripsBack">Back</button></div></section>
 <section class="card" id="how" hidden>
   <h1>How to walk</h1>
   <dl><dt>Swipe up</dt><dd>run, and keep running. Swipe again to go faster, and wobblier</dd><dt>Tap</dt><dd>slow down to one planted step. Calm steps cross ice, panic steps do not</dd><dt>Flick sideways</dt><dd>change lane. At the door, turn in</dd><dt>Hold</dt><dd>walk. Drag to steer by hand</dd><dt>Skid</dt><dd>tap once as the ring closes. A perfect save gives back SP</dd><dt>Coffee</dt><dd>tap the button near a vending machine for 25 SP. The clock keeps running</dd><dt>Be early</dt><dd>saved time carries over, rests you and scores</dd></dl>
@@ -131,7 +137,7 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
   <div id="offers"></div>
 </section>
 <section class="card" id="end" hidden>
-  <div id="at"></div><p id="line"></p><p id="stats"></p><p id="earned"></p><p id="gift"></p><div id="again">Tap to go again</div>
+  <div id="at"></div><p id="line"></p><p id="stats"></p><p id="earned"></p><p id="gift"></p><div id="vote" hidden><span id="voteText"></span><button class="plain" id="yes">Like</button><button class="plain" id="no">Not for me</button></div><div id="again">Tap to go again</div>
   <div class="row"><button class="plain" id="toMenu">Other modes</button></div>
 </section>
 <section class="card" id="pause" hidden><h1>Paused</h1><p>The meeting has not.</p><button class="hot" id="resume">Keep walking</button><div class="row"><button class="plain" id="quit">Leave this run</button></div></section>
@@ -143,6 +149,7 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 <script src="pieces.js"></script>
 <script src="kept.js"></script>
 <script src="obstacles.js"></script>
+<script src="errands.js"></script>
 <script src="modes.js"></script>
 <script src="routes.js"></script>
 <script src="themes.js"></script>
@@ -243,16 +250,16 @@ $('mute').onclick=$('muteMenu').onclick=mute;$('hold').onclick=pause;$('resume')
 
 // ---------- menu ----------
 let store;try{store=localStorage}catch(e){store={getItem:()=>null,setItem(){}}}
-const save=new Modes.Save(store),screens=['menu','how','wear','friday','end','pause','banner'],show=id=>{for(const s of screens)$(s).hidden=s!==id;$('hud').hidden=id==='menu'||id==='how'||id==='friday'};
+const save=new Modes.Save(store),screens=['menu','how','wear','trips','friday','end','pause','banner'],show=id=>{for(const s of screens)$(s).hidden=s!==id;$('hud').hidden=id==='menu'||id==='how'||id==='friday'||id==='trips'};
 let look=0;
 function menu(){mode='menu';run=null;letGo();show('menu');pose={};walk=0;
  day=Late.DAYS[look%5];sim=new Late.Sim(day);was={x:0,s:0,h:0};World.build(day,THEMES[look%THEMES.length],look+1);look+=1+(Math.random()*3|0);
- const b=save.data.best,need=Modes.MODE_CONFIG.perfects_to_unlock,best=(id,v)=>$(id).querySelector('em').textContent=v?'BEST '+v:'';for(const id of['weekend'])$(id).querySelector('em').textContent=b[id]?'BEST '+cash(Modes.toYen(id,b[id])):'';$('purse').textContent=cash(save.data.yen);best('arcade',b.arcade);best('sleep',b.sleep);
+ const b=save.data.best,need=Modes.MODE_CONFIG.perfects_to_unlock,best=(id,v)=>$(id).querySelector('em').textContent=v?'BEST '+v:'';for(const id of['weekend'])$(id).querySelector('em').textContent=b[id]?'BEST '+cash(Modes.toYen(id,b[id])):'';$('purse').textContent=cash(save.data.yen);best('arcade',b.arcade);$('errand').querySelector('em').textContent=save.medalCount?save.medalCount+' MEDAL'+(save.medalCount>1?'S':''):'';best('sleep',b.sleep);
  $('sleep').setAttribute('aria-disabled',!save.sleepUnlocked);
  $('sleep').querySelector('small').textContent=save.sleepUnlocked?'3 a.m. One endless street. Chain your saves.':`Locked. Clear a Friday (${Math.min(save.data.fridays,1)}/1) and make perfect saves (${Math.min(save.data.perfects,need)}/${need}).`}
 for(const k of['weekend','arcade'])$(k).onclick=()=>begin(k);
 $('sleep').onclick=()=>{if(save.sleepUnlocked)begin('sleep')};
-$('showHow').onclick=()=>show('how');$('hideHow').onclick=()=>show('menu');$('toMenu').onclick=$('quit').onclick=menu;$('desk').hidden=!matchMedia('(pointer:fine)').matches;
+$('showHow').onclick=()=>show('how');$('hideHow').onclick=()=>show('menu');$('toMenu').onclick=$('quit').onclick=()=>run&&run.kind==='errand'?trips():menu();$('errand').onclick=()=>trips();$('tripsBack').onclick=()=>menu();$('desk').hidden=!matchMedia('(pointer:fine)').matches;
 
 // The fitting room, for /?gallery: walk down an empty street for ever, without a clock.
 const EMPTY=Late.makeDay({name:'Fitting room',clock:99,door:60,side:-1,ice:[]});
@@ -268,29 +275,48 @@ let shelf='OUTFITS',peg=0;const money=y=>'\u00A5'+y.toLocaleString('en-US');
 function dress(){wear(Wardrobe.worn('outfit',save.data.outfit,save.data).item);shapeBag(Wardrobe.worn('bag',save.data.bag,save.data).item)}
 function browse(to){const list=Wardrobe[shelf];peg=(to+list.length)%list.length;const e=list[peg],d=save.data,has=Wardrobe.open(e,d),isBag=shelf==='BAGS',on=Wardrobe.worn(isBag?'bag':'outfit',isBag?d.bag:d.outfit,d)===e,item=e.item||{name:'Company Briefcase',line:'Comes with the job. So does the ice.',shape:'briefcase'};
  for(const b of $('shelves').children)b.className='plain'+(b.dataset.shelf===shelf?' on':'');
- const mine=Wardrobe.earned(e,d),short=!has&&d.yen<e.price;
+ const mine=Wardrobe.earned(e,d),both=mine&&d.owned.includes(e.id),short=!has&&d.yen<e.price;
  $('wearCount').textContent=`${peg+1} of ${list.length}. ${list.filter(q=>Wardrobe.open(q,d)).length} yours`;$('wallet').textContent=money(d.yen);
- $('tag').hidden=!e.signature;$('tag').className=mine?'won':has?'paid':'';$('tag').textContent=mine?'EARNED':has?'BOUGHT':'SIGNATURE';
+ $('tag').hidden=!e.signature;$('tag').className=both?'both':mine?'won':has?'paid':'';$('tag').textContent=both?'EARNED + BOUGHT':mine?'EARNED':has?'BOUGHT':'SIGNATURE';
  $('wearName').textContent=item.name;$('wearLine').textContent=item.line+(short&&!e.signature?` You are ${money(e.price-d.yen)} short.`:'');$('wearTask').textContent=e.signature&&!mine?(has?'Still to prove: ':'Free if you can: ')+Wardrobe.task(e,d):'';
  $('wearIt').disabled=on||short;$('wearIt').textContent=on?(isBag?'CARRYING IT':'WEARING IT'):has?(isBag?'CARRY IT':'WEAR IT'):(short?'':'BUY ')+money(e.price);
+ $('buyToo').hidden=!mine||both||d.yen<e.price;$('buyToo').textContent='Buy it too, '+money(e.price||0);
  if(isBag){view='bag';shapeBag(e.item)}else{view='shoes';wear(item)}}
 $('showWear').onclick=()=>{fitting();show('wear');$('hud').hidden=true;shelf='OUTFITS';browse(Math.max(Wardrobe.OUTFITS.indexOf(Wardrobe.worn('outfit',save.data.outfit,save.data)),0))};
 for(const b of $('shelves').children)b.onclick=()=>{shelf=b.dataset.shelf;dress();browse(Math.max(Wardrobe[shelf].findIndex(e=>e.id===save.data[shelf==='BAGS'?'bag':'outfit']),0))};
 $('wearPrev').onclick=()=>browse(peg-1);$('wearNext').onclick=()=>browse(peg+1);$('wearDone').onclick=()=>{dress();menu()};
+$('buyToo').onclick=()=>{const e=Wardrobe[shelf][peg];if(save.buy(e.id,e.price)){audio();tone(990,990,.12,.07,0,'square');tone(1320,1320,.12,.22,.08,'square');browse(peg)}};
 $('wearIt').onclick=()=>{const e=Wardrobe[shelf][peg];if(!Wardrobe.open(e,save.data)){if(!save.buy(e.id,e.price))return;audio();tone(990,990,.12,.07,0,'square');tone(1320,1320,.12,.22,.08,'square')}save.data[shelf==='BAGS'?'bag':'outfit']=e.id;save.write();browse(peg);if(shelf==='OUTFITS'){audio();for(let i=0;i<4;i++)setTimeout(()=>footstep(false,i),i*300)}};
 dress();
 
 const points=n=>n.toLocaleString('en-US'),cash=y=>'\u00A5'+points(Math.round(y)),pay=n=>cash(Modes.toYen('weekend',n));   // Work Week is counted in yen from start to end
+// ---------- errands ----------
+const MEDALS=['No medal','Bronze','Silver','Gold'],PLACE_NAMES={bus:'bus stop',tour:'tour bus',station:'station',office:'office',mart:'FriendlyMart',cafe:'cafe',home:'home',restaurant:'restaurant',karaoke:'karaoke'};
+// ?ab=A or ?ab=B shows one version of everything, for testing
+const versionOf=e=>{const force=new URLSearchParams(location.search).get('ab');return force&&e.routes[force]?force:save.version(e,Math.random())};
+function trips(){letGo();mode='menu';run=null;show('trips');const L=$('tripList');L.textContent='';
+ ERRANDS.forEach((e,i)=>{const open=Modes.errandOpen(i,save.medalCount),done=save.data.errands[e.id],b=document.createElement('button'),u=document.createElement('u'),t=document.createElement('span'),s=document.createElement('small');
+  u.className='m'+(done?done.medal:0);t.textContent=open?e.name:'Locked';s.textContent=open?`${e.from} to ${PLACE_NAMES[e.to]}. ${done?`Best ${done.time.toFixed(2)} s`:'Not tried yet'}`:'Win one more medal';b.setAttribute('aria-disabled',!open);if(open)b.onclick=()=>begin('errand',e);b.append(u,t,s);L.append(b)})}
+
+// ---------- like or not ----------
+// A vote is sent only when the player taps it: what was played, which version, the result, and the vote. No name, no device, no tracking.
+// Votes that cannot be sent yet wait on the device.
+let polls={};try{polls=JSON.parse(store.getItem('late.v2.votes'))||{}}catch(e){}
+const keepPolls=()=>{try{store.setItem('late.v2.votes',JSON.stringify(polls))}catch(e){}};
+async function sendPolls(){for(const k in polls)if(!polls[k].sent)try{const{sent,...v}=polls[k],r=await fetch('feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)});if(r.ok){polls[k].sent=true;keepPolls()}}catch(e){return}}
+function ask(item,version,result){const key=item+'/'+version,v=$('vote');v.hidden=false;const mark=()=>{const p=polls[key];for(const[id,n]of[['yes',1],['no',-1]]){$(id).className='plain'+(p&&p.vote===n?' on':'');$(id).setAttribute('aria-pressed',!!(p&&p.vote===n))}$('voteText').textContent=p?'Noted.':run.kind==='errand'?'This trip?':'This mode?'};mark();
+ for(const[id,n]of[['yes',1],['no',-1]])$(id).onclick=()=>{polls[key]={item,version,vote:n,result,sent:false};keepPolls();mark();sendPolls()}}
+
 const DAY_LETTERS=['M','T','W','T','F'],say=(k,n)=>{const l=LINES[k];return l[(n??Math.random()*l.length|0)%l.length]};
 let was={},steps=0,passed=0,chimed=false,cueUntil=0,bonkLine='',plays=0;try{plays=+store.getItem('late.v2.plays')||0}catch(e){}
 function begin(kind,level){audio();
- const rules=kind==='weekend'?new Modes.Weekend():kind==='classic'?new Modes.Classic(ROUTES):kind==='arcade'?new Modes.Arcade(Date.now()%1e6|0):kind==='sleep'?new Modes.Sleep(Date.now()%1e6|0):{carry:{},route:Late.makeDay(level||run.level),phase:'commute',score:0,finish(){this.phase='over'},get over(){return this.phase==='over'}};
+ const rules=kind==='weekend'?new Modes.Weekend():kind==='classic'?new Modes.Classic(ROUTES):kind==='errand'?new Modes.Errand(level||run.level,versionOf(level||run.level)):kind==='arcade'?new Modes.Arcade(Date.now()%1e6|0):kind==='sleep'?new Modes.Sleep(Date.now()%1e6|0):{carry:{},route:Late.makeDay(level||run.level),phase:'commute',score:0,finish(){this.phase='over'},get over(){return this.phase==='over'}};
  run={kind,rules,start:feats(),feats:new Modes.Feats(),level:level||run&&run.level,wipeouts:[],falls:0,saves:0,swipes:0};plays++;try{store.setItem('late.v2.plays',plays)}catch(e){}
  commute()}
 // Which street to dress up as: weekdays have their own look, and every new week shuffles the shops.
 function themeFor(){const r=run.rules;if(run.kind==='sleep')return 7;if(day.place==='restaurant')return 5;if(day.place==='karaoke')return 6;if(run.kind==='classic')return day.theme;return day.index}
 function commute(){day=run.rules.route;prepare();mode='play';show(null)}
-function lookFor(){const r=run.rules;return window.__late.place||(run.kind==='arcade'?Scenery.arcade():run.kind==='weekend'&&!day.place?Scenery.workday(r.week,r.day):THEMES[themeFor()])}
+function lookFor(){const r=run.rules;return window.__late.place||(run.kind==='arcade'?Scenery.arcade():run.kind==='errand'?Scenery.street(r.errand.look):run.kind==='weekend'&&!day.place?Scenery.workday(r.week,r.day):THEMES[themeFor()])}
 function prepare(){World.build(day,lookFor(),run.kind==='weekend'?run.rules.week*10+run.rules.day:run.kind==='classic'?run.rules.score+1:run.rules.seed%50+1||3);
  sim=new Late.Sim(day,run.rules.carry);was={x:0,s:0,h:0};walk=steps=passed=acc=cueUntil=0;bonkLine='';chimed=false;pose={};letGo();$('pop').className='';$('cue').textContent='';$('where').key=''}
 
@@ -337,12 +363,15 @@ function over(m){mode='end';endAt=performance.now();if(scrape)scrape.gain.value=
   else{const made=`Made it to ${Late.WEEK[r.day].name}`,wager=r.kind!=='first';title=wager?'Unpaid overtime':made;line=(wager?made+'. ':'')+blame+place;note=r.kind==='double'?`${say('doubleLost')} ${pay(r.base)} became ${pay(0)}. `:r.kind==='warrior'?`${say('warriorLost')} ${pay(r.base)} became ${pay(r.score)}. `:`${say(m.state==='REMOTE'?'remote':'late')} `}}
  else if(run.kind==='classic'){title=n(r.score,'meeting');line=blame+place;note=say(m.state==='REMOTE'?'remote':'late')+' '}
  else if(run.kind==='arcade'){title=points(r.score);line=blame+`${n(r.corners,'corner')}, ${n(Math.round(r.metres),'metre')}.`;note=say(m.state==='REMOTE'?'remote':LINES.arcade?'arcade':'late')+' '}
+ else if(run.kind==='errand'){const e=r.errand,[g,sv,br]=r.medals,old=save.data.errands[e.id];title=r.time===null?'Missed it':`${r.medal?MEDALS[r.medal]+' ':''}${r.time.toFixed(2)} s`;line=r.time===null?blame+(m.state==='REMOTE'?say('remote'):`${e.from} to ${PLACE_NAMES[e.to]}. Not today.`):e.line;
+  const next=r.medal===3?null:r.medal===2?['Gold',g]:r.medal===1?['Silver',sv]:['Bronze',br];note=(next?`${next[0]} is ${next[1].toFixed(1)} s. `:'')+(r.time!==null&&old&&r.time<old.time?'New best. ':old?`Best ${old.time.toFixed(2)} s. `:'')}
  else if(run.kind==='sleep'){title=`Combo ${r.score}`;line=blame+place;note=`${say('sleepOver')} ${n(r.checks,'time check')}. `}
  else{title=m.state==='WIN'?World.story(m.left):'Late';line=m.state==='WIN'?say('made'):blame+place}
- save.record(run.feats.best);const paid=run.paid?0:save.earn(Modes.toYen(run.kind,r.score)),lost=run.kind==='weekend'&&m&&r.kind!=='first'?dream(r.base):'',canBuy=paid&&Wardrobe.dream(save.data.yen,save.data);run.paid=true;
+ save.record(run.feats.best);const paid=run.paid?0:run.kind==='errand'?save.postErrand(r.errand.id,r.time,r.medal):save.earn(Modes.toYen(run.kind,r.score)),lost=run.kind==='weekend'&&m&&r.kind!=='first'?dream(r.base):'',canBuy=paid&&Wardrobe.dream(save.data.yen,save.data);run.paid=true;
  if(lost)note+=`It could have been ${lost}. `;
  const fresh=run.start?Wardrobe.news(run.start,save.data):[];$('gift').textContent=fresh.length?`Skill check passed. ${fresh.map(e=>e.item.name).join(', ')} ${fresh.length>1?'are':'is'} yours.`:'';
  $('earned').textContent=`Paid ${cash(paid)}. You have ${cash(save.data.yen)}`+(canBuy?`, enough for ${canBuy.item.name}.`:'.');
+ $('vote').hidden=true;if(run.kind==='errand')ask(r.errand.id,r.version,r.time===null?'missed':MEDALS[r.medal].toLowerCase());else if(['weekend','arcade','sleep'].includes(run.kind))ask(run.kind,'A',run.kind==='errand'?'':String(r.score));
  $('at').textContent=title;$('line').textContent=line;
  $('stats').textContent=note+[n(run.swipes,'swipe'),n(run.falls,'fall'),n(run.saves,'save')].join(', ')+'. '+(isBest?'New best.':best?`Best ${run.kind==='weekend'?pay(best):points(best)}.`:'');
  $('cue').textContent='';$('ring').hidden=$('arrow').hidden=$('coffee').hidden=true;
@@ -365,7 +394,7 @@ function tick(){
   if(e==='skid')hit(2600,1.5,.7,.16);
   if(e==='window')tone(700,1300,.12,.1);
   if(e==='recover'){hit(300,1,1.2,.09);tone(180,120,.3,.08)}
-  if(e==='perfect'){save.addPerfects(1);if(run.kind==='weekend')pop('PERFECT +'+m.c.perfect_sp+' SP',1);tone(880,1320,.14,.16,.05)}
+  if(e==='perfect'){save.addPerfects(1);if(run.kind==='weekend'||run.kind==='errand')pop('PERFECT +'+m.c.perfect_sp+' SP',1);tone(880,1320,.14,.16,.05)}
   if(e==='coming')tone(520,390,.1,.12,0,'square');
   if(e==='photo')tone(1800,2400,.08,.06,0,'square');
   if(e==='bump'){hit(420,1,1.1,.12);bonkLine=OBSTACLES.find(q=>q.name===m.bumped.name).line;cueUntil=m.tick+110}
@@ -378,6 +407,8 @@ function tick(){
  if(run.kind==='sleep'&&m.events.length){const had=run.rules.combo,add=run.rules.track(m.events),e=m.events;
   if(add)pop((e.includes('gate-skid')?'DRIFTED':e.includes('perfect')?'PERFECT':'CLEAN')+' +'+add,Math.min(add,3));else if(e.includes('fall')&&had)pop('COMBO LOST',3);
   if(e.includes('gate')){tone(660,990,.14,.22);if(!add)pop('MORE TIME',1)}}
+ if(run.kind==='errand'&&m.events.includes('corner')){World.turn(m.leg);day=m.day;passed=0;was={x:m.x,s:m.s,h:m.heading};tone(660,990,.1,.16);if(m.events.includes('sweep'))pop('SWEEP',2)}
+ if(run.kind==='errand'&&m.events.includes('close'))pop('CLOSE CALL',1);
  if(run.kind==='arcade'){const a=run.rules,had=a.times,add=a.track(m),e=m.events;
   if(e.includes('corner'))save.add('corners');
     if(e.includes('corner')){World.turn(m.leg);day=m.day;passed=0;was={x:m.x,s:m.s,h:m.heading};tone(660,990,.14,.22);if(e.includes('sweep'))pop('SWEEP +'+add,2);else pop('+'+add,1)}
@@ -389,9 +420,9 @@ function tick(){
  if(m.done)arrived()}
 function cue(cls,text,small){const c=$('cue'),key=cls+text+(small||'');if(c.key===key&&c.textContent)return;c.key=key;c.className=cls;c.textContent=text;if(small){const s=document.createElement('small');s.textContent=small;c.append(s)}}
 function where(){const r=run.rules,w=$('where');
- const key=run.kind==='weekend'?r.phase+r.day+r.kind+r.week+'/'+r.earned:run.kind==='sleep'?r.combo+'/'+r.score:run.kind==='arcade'?r.score+'/'+r.times:r.score;if(w.key===key)return;w.key=key;w.textContent='';
+ const key=run.kind==='weekend'?r.phase+r.day+r.kind+r.week+'/'+r.earned:run.kind==='sleep'?r.combo+'/'+r.score:run.kind==='arcade'?r.score+'/'+r.times:run.kind==='errand'?r.errand.id:r.score;if(w.key===key)return;w.key=key;w.textContent='';
  if(run.kind==='weekend'&&r.phase!=='bonus'){DAY_LETTERS.forEach((l,i)=>{const b=document.createElement('b');b.textContent=l+(i<4?' ':'');b.className=i<r.day?'done':i===r.day?'now':'';w.append(b)});if(r.week===1&&r.earned){const d=document.createElement('div');d.textContent=pay(r.earned);w.append(d)}if(r.week>1){const d=document.createElement('div');d.textContent=r.kind==='double'?'AT RISK '+pay(r.base):'SAFE '+pay(Modes.settle('warrior',false,r.base,0,0));w.append(d)}}
- else w.textContent=run.kind==='arcade'?points(r.score)+'  x'+r.times:run.kind==='classic'?'MEETING '+(r.score+1):run.kind==='sleep'?'COMBO '+r.combo:day.name.toUpperCase()}
+ else w.textContent=run.kind==='errand'?r.errand.name:run.kind==='arcade'?points(r.score)+'  x'+r.times:run.kind==='classic'?'MEETING '+(r.score+1):run.kind==='sleep'?'COMBO '+r.combo:day.name.toUpperCase()}
 function hud(){const m=sim,s=Math.ceil(m.left/60);$('hp').style.width=m.hp+'%';$('hp').style.background=m.limping?'#ff6a4a':'';$('sp').style.width=m.sp+'%';$('hud').classList.toggle('empty',m.winded);$('clock').textContent='00:'+String(s).padStart(2,'0');$('clock').classList.toggle('low',s<=5);
  if(mode!=='play')return;where();const k=m.state==='SKID',c=m.c,go=k&&m.st>=c.skid_open-1,mid=(c.skid_open+c.skid_close)/2,r=$('ring');r.hidden=!k;
  const v=nextMachine(),b=$('coffee');b.hidden=v===undefined||!(m.state==='MOVE'||m.state==='BUY')||m.sp>90;if(!b.hidden){b.className=(buying?'queued ':'')+(day.side>0?'r':'');b.lastChild.textContent=buying?'coming up':'+25 SP, 0.8 s'}
@@ -402,8 +433,8 @@ function hud(){const m=sim,s=Math.ceil(m.left/60);$('hp').style.width=m.hp+'%';$
  else if(plays<=3&&m.tick<240&&!m.swipes)cue('','SWIPE UP TO SPRINT');
  else if(plays<=4&&day.ice.some(p=>p.s0-m.s<4&&p.s0>m.s))cue('','ICE. TAP TO SLOW DOWN');
  else if(bonkLine&&m.tick<cueUntil)cue('',bonkLine);
- else if(run.kind==='arcade'){if(day.door-m.s<9&&!m.guide?.door)cue('',day.side<0?'\u25C0 FLICK LEFT':'FLICK RIGHT \u25B6');else cue('','')}
- else if(run.kind!=='sleep'&&m.tick<110)cue('',day.side<0?'\u25C0 OFFICE ON THE LEFT':'OFFICE ON THE RIGHT \u25B6'.replace('OFFICE',day.place?'IT IS':'OFFICE'),run.rules.carry.spare>5?`+${(run.rules.carry.spare/60).toFixed(1)} s you saved`:'');
+ else if(run.kind==='arcade'||run.kind==='errand'&&day.corner){if(day.door-m.s<9&&!m.guide?.door)cue('',day.side<0?'\u25C0 FLICK LEFT':'FLICK RIGHT \u25B6');else cue('','')}
+ else if(run.kind!=='sleep'&&m.tick-(run.kind==='errand'?m.legAt||0:0)<110)cue('',day.side<0?'\u25C0 OFFICE ON THE LEFT'.replace('OFFICE',run.kind==='errand'?PLACE_NAMES[day.place].toUpperCase():day.place?'IT IS':'OFFICE'):'OFFICE ON THE RIGHT \u25B6'.replace('OFFICE',run.kind==='errand'?PLACE_NAMES[day.place].toUpperCase():day.place?'IT IS':'OFFICE'),run.rules.carry.spare>5?`+${(run.rules.carry.spare/60).toFixed(1)} s you saved`:'');
  else if(plays<=4&&day.door-m.s<m.c.door_reach+.5&&m.s<day.door_s1&&!(m.guide&&m.guide.door))cue('',day.side<0?'\u25C0 FLICK LEFT':'FLICK RIGHT \u25B6');
  else cue('','');
  const a=$('arrow');a.hidden=!(passed>30&&m.state==='MOVE');if(!a.hidden){const w=Math.atan2(day.side*1.9-m.x,day.door-m.s),q=Math.atan2(Math.sin(w-m.heading),Math.cos(w-m.heading));a.hidden=Math.abs(q)<.3;a.className=q<0?'l':'r';const to=day.corner?'TURN':'DOOR';a.textContent=q<0?'\u25C0 '+to:to+' \u25B6'}}
@@ -429,7 +460,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/10
 // /?test lists unapproved levels from levels/playtest.js. /?unlock opens Sleep Deprivation for testing.
 const query=new URLSearchParams(location.search);
 if(query.has('unlock')){save.data.fridays=Math.max(save.data.fridays,1);save.data.perfects=Math.max(save.data.perfects,3);save.write()}
-if(query.has('test')){const s=document.createElement('script');s.src='levels/playtest.js';s.onload=s.onerror=()=>{const list=document.createElement('div');list.id='levels';for(const l of Late.PLAYTEST||[]){const b=document.createElement('button'),i=document.createElement('small');b.textContent=l.name;i.textContent=l.tier+', '+l.clock+' s, '+l.id;b.append(i);b.onclick=()=>begin('test',l);list.append(b)}for(const k of['weekend','arcade','sleep'])$(k).hidden=true;document.querySelector('#menu h1').after(list)};document.head.append(s)}
+if(query.has('test')){const s=document.createElement('script');s.src='levels/playtest.js';s.onload=s.onerror=()=>{const list=document.createElement('div');list.id='levels';for(const l of Late.PLAYTEST||[]){const b=document.createElement('button'),i=document.createElement('small');b.textContent=l.name;i.textContent=l.tier+', '+l.clock+' s, '+l.id;b.append(i);b.onclick=()=>begin('test',l);list.append(b)}for(const k of['weekend','arcade','errand','sleep'])$(k).hidden=true;document.querySelector('#menu h1').after(list)};document.head.append(s)}
 // MintLoop Games, once per visit. The leaf falls into place pixel by pixel; any tap or key skips it.
 const LEAF=`..................11..................
 .................1551.....1..253......
@@ -492,7 +523,9 @@ function intro(){const el=$('intro'),g=el.querySelector('canvas').getContext('2d
  setTimeout(end,1900)}
 let seen=false;try{seen=sessionStorage.getItem('late.intro');sessionStorage.setItem('late.intro',1)}catch(e){}
 if(!seen&&!new URLSearchParams(location.search).has('gallery'))intro();
-size();menu();for(const k of['weekend','arcade','sleep'])$(k).disabled=false;requestAnimationFrame(frame);
+sendPolls();
+fetch('version').then(r=>r.ok?r.text():'').then(t=>{if(t.length<60)$('build').textContent=t}).catch(()=>{});
+size();menu();for(const k of['weekend','arcade','errand','sleep'])$(k).disabled=false;requestAnimationFrame(frame);
 window.__late={plain:THEMES[0],wear,shapeBag,footstep,fitting,audio,get skin(){return skin},begin,menu,next:commute,thumb,tick,draw,hud,save,get sim(){return sim},get mode(){return mode},get run(){return run}};
 if(query.has('gallery')){const s=document.createElement('script');s.src='gallery.js';document.head.append(s)}
 }

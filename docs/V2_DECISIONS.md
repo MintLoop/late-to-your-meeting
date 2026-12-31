@@ -235,3 +235,15 @@ chain. A missed checkpoint deadline or zero HP ends the run and submits its high
   or BOUGHT, and a bought one can still be earned. The list is in wardrobe.js, and `node tools/gate_feats.js` measures each check.
 - Yen can only be earned by playing. Real money stays out, as decided above (v4 at the earliest).
 
+### Errands, votes and builds (Ben, 31 Dec 2026)
+
+- **Errands:** short trips from somewhere to somewhere, one clock for the whole way. Gold is a skilled run, silver a careful run without a
+  mistake, bronze has room for a fall. `node tools/medals.js write` measures the times. Three are open at first, and every medal opens
+  one more. First medals pay 500, 1,500 and 4,000 yen; a better one pays the difference; doing it again pays 200.
+- **A and B:** some errands exist as a straight dash and as a winding route. A player is given one at random and keeps it. Add `?ab=A` or
+  `?ab=B` to the address to choose. `node tools/feedback.js` compares the votes, and says so when there are too few to decide.
+- **Like or not:** asked at the end of a run. Only a tap sends anything: what was played, A or B, the result and the vote. No name, no
+  device, no tracking. The test server keeps votes in feedback/, which stays off GitHub. A public version needs its own place to send them.
+- **EARNED + BOUGHT:** a signature outfit you earned can also be bought, for the double badge.
+- **Two addresses:** port 8642 plays the last finished build, port 8643 the work in progress. `node tools/release.js` moves 8642 on.
+  The menu shows which build it is.

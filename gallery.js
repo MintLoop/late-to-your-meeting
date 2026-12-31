@@ -17,7 +17,7 @@
   let list = [], at = 0;
   try {
     const sets = await (await fetch('skins/candidates.json')).json();
-    for (const set of sets) for (const kind of ['skins', 'bags', 'places', 'obstacles']) for (const skin of set[kind] || []) list.push({ id: set.id + '/' + skin.name, group: kind === 'places' ? 'PLC' : set.id, set: set.name, kind, skin });
+    for (const set of sets) for (const kind of ['skins', 'bags', 'places', 'obstacles', 'errands']) for (const skin of set[kind] || []) list.push({ id: set.id + '/' + skin.name, group: kind === 'places' ? 'PLC' : set.id, set: set.name, kind, skin });
   } catch (e) { /* reported below */ }
   if (!list.length) { $('gName').textContent = 'Nothing here yet'; $('gLine').textContent = 'Open this from the test server: node tools/serve.js'; return; }
   const status = text => { $('gStatus').textContent = text; };
@@ -28,6 +28,7 @@
     $('gKeep').classList.toggle('on', picks[id] === 'keep'); $('gToss').classList.toggle('on', picks[id] === 'toss');
     // An outfit or bag you like stays on while you look at the rest.
     if (kind === 'skins') { G.fitting(); G.wear(skin); } else if (kind === 'bags') { G.fitting(null, 'bag'); G.shapeBag(skin); } else if (kind === 'places') G.fitting(skin, 'street');
+    else if (kind === 'errands') G.fitting(Scenery.street(skin.look), 'street');
     else G.fitting({ theme: G.plain, props: [{ every: 7, first: 5, boxes: skin.boxes }] }, 'street');
     G.place = kind === 'places' ? skin : null; $('gStep').hidden = $('gIce').hidden = kind !== 'skins'; $('gPlay').hidden = kind === 'obstacles';
   }
@@ -39,7 +40,7 @@
   const steps = ice => { G.audio(); for (let i = 0; i < 4; i++) setTimeout(() => G.footstep(ice, i), i * 330); };
   $('gStep').onclick = () => steps(false); $('gIce').onclick = () => steps(true);
   $('gKeep').onclick = () => pick('keep'); $('gToss').onclick = () => pick('toss'); $('gPrev').onclick = () => show(at - 1); $('gNext').onclick = () => show(at + 1);
-  $('gPlay').onclick = () => { root.hidden = true; G.begin('classic'); };
+  $('gPlay').onclick = () => { root.hidden = true; const { kind, skin } = list[at]; if (kind === 'errands') G.begin('errand', { ...skin, routes: Object.fromEntries(Object.entries(skin.routes).map(([k, r]) => [k, { ...r, medals: r.medals || [30, 40, 60] }])) }); else G.begin('classic'); };
   $('gSet').onclick = () => { let i = at; do i = (i + 1) % list.length; while (i !== at && list[i].group === list[at].group); while (i && list[i - 1].group === list[i].group) i--; show(i); };
   // Leaving a run comes back here instead of the main menu.
   const open = () => { root.hidden = false; show(at); };

@@ -73,5 +73,24 @@ const LINES = {
     'You are home. The ice is gone.',
     'The run ends. The meeting never did.',
   ],
+  arcade: [
+    'The run ends here. The city does not notice.',
+    'Time ran out. The office stopped expecting you.',
+    'The map has run out of patience with you.',
+    'Somewhere ahead, a street is still waiting.',
+    'The meeting closed its eyes. You did not.',
+    'Your shoes have given their statement.',
+    'The corner was there. The corner is always there.',
+    'You are late in every direction at once.',
+    'The city absorbed another runner. Politely.',
+    'The street goes on without you. It always did.',
+  ],
+  bonk: [
+    'The snowbank says no.',
+    'Snow: one. You: none.',
+    'The corner won that one.',
+    'You chose the snowbank.',
+    'The bank kept its place.',
+  ],
 };
 if (typeof module !== 'undefined') module.exports = LINES;

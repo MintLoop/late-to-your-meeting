@@ -43,6 +43,9 @@ const KEPT = {
   obstacles: [
 
   ],
+  errands: [
+
+  ],
 };
 if (typeof window !== 'undefined') window.KEPT = KEPT;
 if (typeof module !== 'undefined') module.exports = KEPT;

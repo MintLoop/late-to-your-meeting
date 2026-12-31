@@ -84,7 +84,7 @@ function mood() {
 
 function build(day, look, variety = 1) {
   if (scene) { for (const b of blocks.values()) drop(b); dispose(scene); for (const t of [iceTex, slushMat && slushMat.map, bankMat && bankMat.map]) if (t) t.dispose(); scene.background.dispose(); }
-  route = day; looks = [].concat(look); wear(looks[0]); mirrored = day.side > 0; seed = 5 + variety * 7919; doors = []; chunks = new Map(); blocks = new Map(); sparks = []; air = null;
+  route = day; joined = !!day.legs; looks = [].concat(look); wear(looks[0]); mirrored = day.side > 0; seed = 5 + variety * 7919; doors = []; chunks = new Map(); blocks = new Map(); sparks = []; air = null;
   scene = new THREE.Scene(); mood();
   root = new THREE.Group(); if (mirrored && !day.legs) root.scale.x = -1; scene.add(root);
   surfaces();
@@ -92,7 +92,7 @@ function build(day, look, variety = 1) {
   else if (day.endless) { for (let k = -1; k < 3; k++) addChunk(k); }
   else commute(day);
   far(day.endless ? 90 : day.end);
-  taxi.visible = !day.legs;
+  taxi.visible = !joined;
   faceWas = '';
 }
 
@@ -100,7 +100,7 @@ function build(day, look, variety = 1) {
 // Each street is built as if it turned left, with buildings close on the left and a narrow road on the right, and mirrored if
 // it turns right. `pivot` moves the whole neighbourhood so that the street you are on always starts at the origin.
 const TIGHT = 1.95, OPEN = 7, DEEP = 6;
-let street_things = [], legs, blocks = new Map(), pivot, looks, air;
+let joined = false, street_things = [], legs, blocks = new Map(), pivot, looks, air;
 function drop(b) { pivot.remove(b.group); const { iceTex: i, slushMat: m, bankMat: k } = b.kit; b.group.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); i.dispose(); for (const q of [m, k]) { q.map.dispose(); q.dispose(); } }
 const lookOf = n => looks[legs[n].district % looks.length];
 function turn(n) {
@@ -119,14 +119,15 @@ function addBlock(k) {
   mirrored = t.side > 0; p.scale.x = mirrored ? -1 : 1; wear(lookOf(k)); const kit = surfaces(); const movers = []; blocks.set(k, { group, frame, kit, movers });
 
   // Where the walls start and stop depends on how the streets on either side of this one lie.
-  const L = t.door, on = next.side === t.side, back = prev && prev.side === t.side;
-  const a1 = !prev ? -14 : back ? TIGHT + DEEP : -OPEN, a2 = !prev ? -14 : back ? -OPEN : TIGHT + DEEP, b1 = L - (on ? TIGHT : OPEN), b2 = L + (on ? OPEN : TIGHT), from = prev ? -1.5 : -14, open = prev ? 2 : -14;
+  const last = !t.corner, wall = t.door_s0 - 8;            // the last street of an errand ends at a door instead of a corner
+  const L = last ? t.end : t.door, on = next.side === t.side, back = prev && prev.side === t.side;
+  let a1 = !prev ? -14 : back ? TIGHT + DEEP : -OPEN, a2 = !prev ? -14 : back ? -OPEN : TIGHT + DEEP; const b1 = last ? Math.max(wall, a1 + 1) : L - (on ? TIGHT : OPEN), b2 = last ? L + 12 : L + (on ? OPEN : TIGHT), from = prev ? -1.5 : -14, open = prev ? 2 : -14;
   const strip = (w, a, b, x, y, m) => floor(p, w, b - a, x, y, -(a + b) / 2, m);
-  strip(3, from, L + 1.5, 0, 0, mat(tex(48, 64, (g, w, h) => { speck(theme.pavement, grain(theme.pavement), 420)(g, w, h); g.fillStyle = shade(theme.pavement, -0.18); g.fillRect(0, 0, w, 1); g.fillRect(w / 2 | 0, 0, 1, h); }, 1, (L + 1.5 - from) / 3)));
+  strip(3, from, last ? L + 4 : L + 1.5, 0, 0, mat(tex(48, 64, (g, w, h) => { speck(theme.pavement, grain(theme.pavement), 420)(g, w, h); g.fillStyle = shade(theme.pavement, -0.18); g.fillRect(0, 0, w, 1); g.fillRect(w / 2 | 0, 0, 1, h); }, 1, (L + 1.5 - from) / 3)));
   strip(21, Math.min(a1, a2), L + 9, 2.5, -0.08 - k % 3 * 0.01, mat(tex(32, 32, speck(theme.snow, grain(theme.snow, 0.14), 260), 6, 10)));
   strip(OPEN - 2.7, back || !prev ? a2 : 2.7, b2, (OPEN + 2.7) / 2, -0.05 + k % 3 * 0.005, mat(tex(32, 32, speck(theme.road, grain(theme.road, 0.08), 120), 2, L / 3)));
   for (let s = back || !prev ? from - (prev ? 0.6 : 0) : open; s < L + 1.7; s += 0.95) lump(p, 2.2 + rnd() * 0.2, -s, 0.6 + rnd() * 0.2, 0.45 + rnd() * 0.35);
-  if (!on) for (let s = b1; s < L - 1.9; s += 0.9) lump(p, -2.1, -s, 0.45, 0.35 + rnd() * 0.2);
+  if (!on && !last) for (let s = b1; s < L - 1.9; s += 0.9) lump(p, -2.1, -s, 0.45, 0.35 + rnd() * 0.2);
 
   const machines = t.vending, room = b1 - 1, start = Math.max(a1, open), taken = [];
   if (!here.shops.length && k % 2 === 0 && room - start > 14) { const s = Math.ceil(start + 1); if (!machines.some(v => v > s - 1 && v < s + 13)) taken.push([s, s + 12]); }
@@ -139,8 +140,11 @@ function addBlock(k) {
   ice(p, t.ice); for (const s of machines) machine(p, s);
   stand(p, t.obstacles, movers);
 
+  if (last) {
+    destination(p, t, b1); closed(p, t.end); return;
+  }
   // The corner: a time check, and arrows on the far side that you cannot miss.
-  timeCheck(p, L - 2.4);
+  if (next.clock) timeCheck(p, L - 2.4);
   const arrows = mirrored ? '\u25B6 \u25B6 \u25B6' : '\u25C0 \u25C0 \u25C0';
   for (const x of [-1, 1]) box(p, 0.1, 1.6, 0.1, x, 0.8, -(L + 1.72), mat(0x2c2f47));
   plane(p, 2.8, 0.95, 0, 1.75, -(L + 1.66), 0, glow(sign(arrows, '#ffd23f', '#c02a1a', 84, 28, 22)));
@@ -160,9 +164,13 @@ function commute(day) {
   destination(root, day, wallStart);
   for (const s of day.vending) machine(root, s);
   street_things = []; stand(root, day.obstacles, street_things);
-  // the street is closed after the door
-  for (let i = 0; i < 16; i++) lump(root, -1.5 + rnd() * 3.4, -(day.end + 0.9 + rnd() * 1.8), 0.8 + rnd() * 0.5, 0.7 + rnd() * 0.9);
-  box(root, 3, 0.16, 0.1, 0, 1.25, -(day.end + 0.55), mat(tex(32, 4, g => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#f7f7ff' : '#e8622c'; g.fillRect(i * 4, 0, 4, 4); } })));
+  closed(root, day.end);
+}
+
+// The street is closed after the door.
+function closed(p, end) {
+  for (let i = 0; i < 16; i++) lump(p, -1.5 + rnd() * 3.4, -(end + 0.9 + rnd() * 1.8), 0.8 + rnd() * 0.5, 0.7 + rnd() * 0.9);
+  box(p, 3, 0.16, 0.1, 0, 1.25, -(end + 0.55), mat(tex(32, 4, g => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#f7f7ff' : '#e8622c'; g.fillRect(i * 4, 0, 4, 4); } })));
 }
 
 // ---------- an endless street, 30 m at a time ----------
@@ -329,6 +337,12 @@ function machine(p, s) {
 // ---------- where you are going ----------
 const PLACES = {
   office: { sign: ['OFFICE', '#20264a', '#ffdf9a'], light: 0xffb95e, awning: 0x85869e, floors: 4 },
+  bus: { sign: ['BUS STOP', '#1f5f9a', '#ffffff'], light: 0xbfe0ff, awning: 0x2f5f8a, floors: 0, wall: '#7f93a8' },
+  tour: { sign: ['TOUR BUS', '#f0c020', '#2a1a10'], light: 0xffe08a, awning: 0xd8502a, floors: 0, wall: '#d8604a' },
+  station: { sign: ['STATION', '#1a4a3a', '#ffffff'], light: 0xfff0c8, awning: 0x4a6a5a, floors: 2, wall: '#9a9488' },
+  mart: { sign: ['MART', '#f26b2c', '#ffffff'], light: 0xffe7ad, awning: 0x2a6fb8, floors: 0, wall: '#8a8ea8' },
+  cafe: { sign: ['COFFEE', '#4a2c1a', '#ffe2a8'], light: 0xffc88a, awning: 0x6b4630, floors: 1, wall: '#8a6a50' },
+  home: { sign: ['HOME', '#3a3d52', '#ffdf9a'], light: 0xffc070, awning: 0x5a4a44, floors: 3, wall: '#8a7f78' },
   restaurant: { sign: ['IZAKAYA', '#7a1f1a', '#ffe2a8'], light: 0xff8a4a, awning: 0x5a3424, floors: 1, wall: '#6b4a38' },
   karaoke: { sign: ['KARAOKE', '#1b0f3a', '#ff5fd0'], light: 0xff5fd0, awning: 0x2a1a55, floors: 5, wall: '#4a4168' },
 };
@@ -386,7 +400,7 @@ const story = (ticks, hour = 8) => { const s = Math.ceil(ticks / 60); return s <
 function face(ticks, hour) {
   const v = story(ticks, hour); if (v === faceWas) return; faceWas = v;
   const g = towerTex.image.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#1a1430'; g.fillRect(0, 0, 48, 14);
-  if (mirrored && !route.corner) { g.translate(48, 0); g.scale(-1, 1); }   // on joined streets the tower stands outside the mirror
+  if (mirrored && !joined) { g.translate(48, 0); g.scale(-1, 1); }   // on joined streets the tower stands outside the mirror
   g.fillStyle = '#ffb347'; g.font = 'bold 11px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(v, 24, 8); towerTex.needsUpdate = true;
 }
 
@@ -411,7 +425,7 @@ function stand(p, obstacles, into) {
 // Obstacles go where the simulation says. One you ran into spins aside, embarrassed.
 function moveThings(things) {
   const m = mirrored ? -1 : 1;
-  (route.corner ? blocks.get(legs.indexOf(route)).movers : street_things).forEach((g, i) => {
+  (joined ? blocks.get(legs.indexOf(route)).movers : street_things).forEach((g, i) => {
     const t = things[i], going = t.on && !t.hit && !t.passed && !t.photo; if (t.hit) g.userData.hit = Math.min((g.userData.hit || 0) + 0.03, 1);
     const h = g.userData.hit || 0, away = (t.x < 0 ? -1 : 1) * h * 0.9;
     g.position.set(m * (t.x + away), going && t.kind !== 'sliding' ? Math.abs(Math.sin(time * 9)) * 0.05 : 0, -t.s);
@@ -423,7 +437,7 @@ function animate(dt, { x, s, heading, left, near, hour, things }) {
   time += dt;
   if (things && things.length) moveThings(things);
   if (route.endless) { follow(s); tower.position.z = -(s + 134); if (landmark) landmark.position.z = -(s + 130); }
-  for (const t of route.corner ? [...blocks.values()].map(b => b.kit.iceTex) : [iceTex]) t.offset.set((mirrored ? -x : x) * 0.12, -s * 0.11);
+  for (const t of joined ? [...blocks.values()].map(b => b.kit.iceTex) : [iceTex]) t.offset.set((mirrored ? -x : x) * 0.12, -s * 0.11);
   doors.forEach((d, i) => { const to = doorZ + (i ? 1 : -1) * (near ? 1.5 : 0.5); d.position.z += (to - d.position.z) * (1 - Math.exp(-5 * dt)); });
   taxi.position.set(5.2, 0, (time * 7) % 150 - 110 - (route.endless ? s : 0));
   sparks.forEach((l, i) => { l.visible = route.place !== 'karaoke' || (time * 3 + i) % 7 > 0.6; if (route.place === 'restaurant') l.rotation.x = Math.sin(time * 2 + i) * 0.12; });

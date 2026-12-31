@@ -15,7 +15,7 @@ const MODE_CONFIG = {
     crowd: 3,                         // most obstacles on one street
     times_step: 0.25, times_max: 3,   // the multiplier grows this much per corner without a fall, up to this
     ramp: 24,                         // corners until it is as hard as it gets
-    slack: [1.6, -2],                 // spare seconds per street, on the first and once it is that hard
+    slack: [1.5, -1.9],               // spare seconds per street, on the first and once it is that hard
     district: 3,                      // streets before the scenery changes
   },
   meeting: 100,                      // points per meeting made
@@ -25,6 +25,7 @@ const MODE_CONFIG = {
   rest: { base: 12, early: 10 },     // SP you get back in a weekday meeting, and per saved second. Early means a chair
   bonus: { restaurant: 100, karaoke: 200 },
   overtime: [1, 1.5, 2, 2.5, 3],     // what a week pays: the 1st, 2nd... week of a run. The last one goes on for ever
+  errands: { open: 3, patience: 1.25, prize: [0, 500, 1500, 4000], again: 200 },   // the clock runs out at bronze times patience. Prizes for none, bronze, silver, gold; better medals pay the difference
   yen: { weekend: 10, arcade: 3, sleep: 100 },   // yen per point when a run ends
   first_pay: 3000,                   // what a new player starts with
   warrior_penalty: 0.5,              // a failed Weekend Warrior week costs this share of the locked score
@@ -213,10 +214,30 @@ function blocks(seed, pieces, count = 150, models = OBSTACLES) {
     // Obstacles stand on dry ground, away from machines and the corner, and leave room to pass.
     const kinds = Object.keys(c.from).filter(q => k >= c.from[q]), many = kinds.length ? Math.min(Math.floor(luck() * (2 + hard * 1.8)), c.crowd) : 0;
     const obstacles = crowd({ ice, vending, door }, kinds, many, luck, models, FIRST[k]);
-    legs.push(Rules.makeLeg({ obstacles, name: 'Arcade', clock: +(time + c.slack[0] + (c.slack[1] - c.slack[0]) * hard).toFixed(2), door, side: turn, ice, vending, district: Math.floor(k / c.district) }, k));
+    legs.push(Rules.makeLeg({ obstacles, name: 'Arcade', clock: +(time + obstacles.length * 0.5 + c.slack[0] + (c.slack[1] - c.slack[0]) * hard).toFixed(2), door, side: turn, ice, vending, district: Math.floor(k / c.district) }, k));
   }
   return { ...legs[0], legs };
 }
+
+// ---------- errands ----------
+// Streets joined by corners like Arcade's, but one clock for the whole way and a door at the end.
+function course(errand, version = 'A') {
+  const route = errand.routes[version] || errand.routes.A, last = route.legs.length - 1, clock = route.medals ? +(route.medals[2] * MODE_CONFIG.errands.patience).toFixed(1) : 90;
+  const legs = route.legs.map((l, i) => {
+    const obstacles = (l.obstacles || []).map(([kind, s, lane]) => { const model = OBSTACLES.find(q => q.kind === kind), half = halfWidth(model); return { kind, name: model.name, half, s, dir: lane || 1, x: kind === 'works' ? (lane || 1) * (1.5 - half) : lane * 0.7 }; });
+    return i < last ? Rules.makeLeg({ ...l, name: errand.name, obstacles, clock: i ? 0 : clock, district: 0 }, i) : Rules.makeDay({ ...l, name: errand.name, obstacles, clock: i ? 0 : clock, place: errand.to, district: 0 }, i);
+  });
+  return { ...legs[0], legs };
+}
+class Errand {
+  constructor(errand, version = 'A') { this.errand = errand; this.version = version; this.route = course(errand, version); this.medals = (errand.routes[version] || errand.routes.A).medals; this.carry = {}; this.phase = 'commute'; this.time = null; this.medal = 0; this.score = 0; }
+  get over() { return this.phase === 'over'; }
+  finish(sim) { if (this.over) return; this.phase = 'over'; if (sim.state === 'WIN') { this.time = Math.round(sim.tick / 0.6) / 100; this.medal = medalFor(this.time, this.medals); } }
+}
+// 3 gold, 2 silver, 1 bronze, 0 none
+const medalFor = (time, medals) => time === null || time === undefined ? 0 : 3 - [0, 1, 2].filter(i => time > medals[i]).length;
+// Three errands are open from the start, and every medal opens one more.
+const errandOpen = (index, medalCount) => index < MODE_CONFIG.errands.open + medalCount;
 
 const SEGMENT = 30;
 function dice(seed) {
@@ -272,7 +293,7 @@ class Feats {
 class Save {
   constructor(store) {
     this.store = store;
-    this.data = { best: { weekend: 0, arcade: 0, classic: 0, sleep: 0 }, fridays: 0, perfects: 0, corners: 0, meetings: 0, closes: 0, outfit: 'standard', bag: 'standard', yen: MODE_CONFIG.first_pay, owned: [], records: {} };
+    this.data = { best: { weekend: 0, arcade: 0, classic: 0, sleep: 0 }, fridays: 0, perfects: 0, corners: 0, meetings: 0, closes: 0, outfit: 'standard', bag: 'standard', yen: MODE_CONFIG.first_pay, owned: [], records: {}, errands: {}, versions: {} };
     try { const d = JSON.parse(store.getItem('late.v2.save')); if (d) this.data = { ...this.data, ...d, best: { ...this.data.best, ...d.best } }; } catch (e) { /* first run, or storage is off */ }
   }
   write() { try { this.store.setItem('late.v2.save', JSON.stringify(this.data)); } catch (e) { /* storage is off */ } }
@@ -281,6 +302,16 @@ class Save {
   add(feat, n = 1) { if (n) { this.data[feat] += n; this.write(); } }                  // corners, meetings, closes
   // Keeps the best of each feat over all runs.
   record(best) { const r = { ...this.data.records }; let better = false; for (const k in best) if (best[k] > (r[k] || 0)) { r[k] = best[k]; better = true; } if (better) { this.data.records = r; this.write(); } }
+  // Which version of an errand this player gets: decided once, by the coin passed in.
+  version(errand, coin) { if (!errand.routes.B) return 'A'; if (!this.data.versions[errand.id]) { this.data.versions = { ...this.data.versions, [errand.id]: coin < 0.5 ? 'A' : 'B' }; this.write(); } return this.data.versions[errand.id]; }
+  get medalCount() { return Object.values(this.data.errands).filter(e => e.medal).length; }
+  // Files an errand result. Returns what it pays: the difference to the best medal so far, or a little for doing it again.
+  postErrand(id, time, medal) {
+    if (time === null) return 0;
+    const old = this.data.errands[id] || { medal: 0, time: Infinity }, { prize, again } = MODE_CONFIG.errands;
+    this.data.errands = { ...this.data.errands, [id]: { time: Math.min(time, old.time ?? Infinity), medal: Math.max(medal, old.medal) } }; this.write();
+    return this.earn(Math.max(prize[medal] - prize[old.medal], again));
+  }
   // Money only ever comes from a finished run, and only leaves through the shop.
   earn(yen) { if (yen > 0) { this.data.yen += yen; this.write(); } return yen; }
   buy(id, price) { if (!(price > 0) || this.data.yen < price || this.data.owned.includes(id)) return false; this.data.yen -= price; this.data.owned.push(id); this.write(); return true; }
@@ -289,6 +320,6 @@ class Save {
   get sleepUnlocked() { return this.data.fridays > 0 && this.data.perfects >= MODE_CONFIG.perfects_to_unlock; }
 }
 
-return { MODE_CONFIG, BONUS_ROUTES, SEGMENT, Weekend, Arcade, Classic, Sleep, Feats, Save, street, blocks, crowd, halfWidth, settle, meetingPoints, rested, payRate, toYen };
+return { MODE_CONFIG, BONUS_ROUTES, SEGMENT, Weekend, Arcade, Errand, Classic, Sleep, Feats, course, medalFor, errandOpen, Save, street, blocks, crowd, halfWidth, settle, meetingPoints, rested, payRate, toYen };
 })();
 if (typeof module !== 'undefined') module.exports = Modes;

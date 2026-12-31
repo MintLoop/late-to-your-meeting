@@ -514,9 +514,9 @@ class Sim {
     this.walked += d.door; this.day = this.legs[++this.leg];
     this.s = k * x; this.x = clamp(-k * (s - d.door), -c.half_width, c.half_width);
     this.vs = k * vx; this.vx = -k * vs; this.heading = wrap(this.heading - k * Math.PI / 2);
-    this.maxS = this.s; this.crossing = null; this.lastCrossed = -1; this.bought = []; this.meet();
+    this.legAt = this.tick; this.maxS = this.s; this.crossing = null; this.lastCrossed = -1; this.bought = []; this.meet();
     if (this.guide || this.running) this.guide = { lane: Math.abs(this.x) < c.lane / 2 ? 0 : Math.sign(this.x) * c.lane };
-    this.clock = this.tick + Math.round(this.day.clock * c.hz) + Math.min(this.left, c.gate_carry_ticks);
+    if (this.day.clock) this.clock = this.tick + Math.round(this.day.clock * c.hz) + Math.min(this.left, c.gate_carry_ticks);   // an errand has one clock for the whole way
     this.sp = Math.min(this.sp + c.corner_sp, 100);
     this.events.push('corner'); if (this.running && this.speed > c.sweep_speed) this.events.push('sweep');
   }

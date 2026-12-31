@@ -1,9 +1,16 @@
 // Things in the way in Arcade: five plain ones, plus every model Ben kept (kept.js).
 // `line` is shown when you run into it. Boxes are { size, at, color, glow }, in metres, facing the player.
 const OBSTACLES = [
-  { name: 'Snow Shovel', line: 'Someone meant to come back for it.', kind: 'still', boxes: [
-    { size: [0.42, 0.4, 0.42], at: [0, 0.2, 0], color: '#2f7fc0', glow: false }, { size: [0.46, 0.06, 0.46], at: [0, 0.42, 0], color: '#e8eef8', glow: false },
-    { size: [0.06, 1.1, 0.06], at: [0.05, 0.9, 0], color: '#b0803a', glow: false }, { size: [0.24, 0.06, 0.07], at: [0.05, 1.46, 0], color: '#d23b3b', glow: false } ] },
+  { name: 'Caution Tape', line: 'It is protecting a small puddle.', kind: 'still', boxes: [
+    { size: [0.24, 0.05, 0.24], at: [-0.4, 0.03, -0.35], color: '#22222c', glow: false }, { size: [0.15, 0.3, 0.15], at: [-0.4, 0.2, -0.35], color: '#ff6a1f', glow: false }, { size: [0.11, 0.12, 0.11], at: [-0.4, 0.4, -0.35], color: '#f7f7ff', glow: false },
+    { size: [0.07, 0.18, 0.07], at: [-0.4, 0.54, -0.35], color: '#ff6a1f', glow: false }, { size: [0.24, 0.05, 0.24], at: [-0.4, 0.03, 0.35], color: '#22222c', glow: false }, { size: [0.15, 0.3, 0.15], at: [-0.4, 0.2, 0.35], color: '#ff6a1f', glow: false },
+    { size: [0.11, 0.12, 0.11], at: [-0.4, 0.4, 0.35], color: '#f7f7ff', glow: false }, { size: [0.07, 0.18, 0.07], at: [-0.4, 0.54, 0.35], color: '#ff6a1f', glow: false }, { size: [0.24, 0.05, 0.24], at: [0.4, 0.03, -0.35], color: '#22222c', glow: false },
+    { size: [0.15, 0.3, 0.15], at: [0.4, 0.2, -0.35], color: '#ff6a1f', glow: false }, { size: [0.11, 0.12, 0.11], at: [0.4, 0.4, -0.35], color: '#f7f7ff', glow: false }, { size: [0.07, 0.18, 0.07], at: [0.4, 0.54, -0.35], color: '#ff6a1f', glow: false },
+    { size: [0.24, 0.05, 0.24], at: [0.4, 0.03, 0.35], color: '#22222c', glow: false }, { size: [0.15, 0.3, 0.15], at: [0.4, 0.2, 0.35], color: '#ff6a1f', glow: false }, { size: [0.11, 0.12, 0.11], at: [0.4, 0.4, 0.35], color: '#f7f7ff', glow: false },
+    { size: [0.07, 0.18, 0.07], at: [0.4, 0.54, 0.35], color: '#ff6a1f', glow: false }, { size: [0.74, 0.08, 0.02], at: [0, 0.5, -0.35], color: '#ffd400', glow: false }, { size: [0.07, 0.081, 0.024], at: [-0.2, 0.5, -0.35], color: '#22222c', glow: false },
+    { size: [0.07, 0.081, 0.024], at: [0.05, 0.5, -0.35], color: '#22222c', glow: false }, { size: [0.07, 0.081, 0.024], at: [0.27, 0.5, -0.35], color: '#22222c', glow: false }, { size: [0.74, 0.08, 0.02], at: [0, 0.5, 0.35], color: '#ffd400', glow: false },
+    { size: [0.07, 0.081, 0.024], at: [-0.2, 0.5, 0.35], color: '#22222c', glow: false }, { size: [0.07, 0.081, 0.024], at: [0.05, 0.5, 0.35], color: '#22222c', glow: false }, { size: [0.07, 0.081, 0.024], at: [0.27, 0.5, 0.35], color: '#22222c', glow: false },
+    { size: [0.02, 0.08, 0.64], at: [-0.4, 0.5, 0], color: '#ffd400', glow: false }, { size: [0.02, 0.08, 0.64], at: [0.4, 0.5, 0], color: '#ffd400', glow: false }, { size: [0.5, 0.02, 0.4], at: [0, 0.02, 0], color: '#3a3f58', glow: false } ] },
   { name: 'Parcel Tower', line: 'He could not see you either.', kind: 'crossing', boxes: [
     { size: [0.14, 0.1, 0.28], at: [-0.11, 0.05, 0.03], color: '#22222c', glow: false }, { size: [0.14, 0.1, 0.28], at: [0.11, 0.05, 0.03], color: '#22222c', glow: false },
     { size: [0.15, 0.7, 0.18], at: [-0.11, 0.45, 0], color: '#3a4468', glow: false }, { size: [0.15, 0.7, 0.18], at: [0.11, 0.45, 0], color: '#3a4468', glow: false },

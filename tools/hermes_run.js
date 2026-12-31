@@ -69,7 +69,8 @@ ${feedback}`;
       attempts.push({ try: n, seconds, exit: r.status, blocked }); break;
     }
     for (const l of sh('git', ['status', '--porcelain'], tree).split('\n')) if (l && !l.endsWith(spec.output)) stray.add(l.trim());
-    sh('git', ['checkout', '--', '.'], tree);
+    const made = fs.existsSync(inTree) ? fs.readFileSync(inTree) : null;      // the output may be a tracked file, so keep it while the rest is put back
+    sh('git', ['checkout', '--', '.'], tree); if (made) fs.writeFileSync(inTree, made);
     const t1 = Date.now(); result = verify(); checking += (Date.now() - t1) / 1000;
     note = r.stdout.trim().slice(-1500);
     attempts.push({ try: n, seconds, exit: r.status, ok: result.ok, fails: result.out.split('\n').filter(l => /FAIL|Error|does not exist/.test(l)).slice(0, 20) });
