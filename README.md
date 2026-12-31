@@ -7,8 +7,8 @@ Run it with `node tools/serve.js`, then open one of the addresses it prints. The
 ## Credits
 
 - **Benjamin Diaz (MintLoop)**: creator and director. The idea, the design decisions, playtesting and final approval.
-- **Qwen 4 35B, running locally through Hermes**: street themes, office lines, Classic routes, scoring tests, and the level,
-  outfit, bag and street candidates.
+- **Qwen 4 35B, running locally through Hermes**: street themes, office lines, Classic routes, scoring and Arcade tests, and the
+  level, outfit, bag, street, obstacle and errand candidates.
 - **ChatGPT**: contributed to the project with Ben.
 - **Claude**: game code, checks and balancing, and review of the Hermes work.
 
