@@ -1,8 +1,8 @@
 # SKN-005: Holiday outfits: the rest of the year
 
-Ten outfits for holidays from February to November, half from Japan and half from the United States: bean throwing in February, cherry
-blossom picnics, Golden Week, Tanabata, summer festivals, and also Presidents' Day sales, the Fourth of July cookout, Labor Day,
-Halloween and Thanksgiving travel. The joke is always that you are dressed for the holiday and going to a meeting.
+Ten outfits for holidays from February to November, eight from Japan and two from the United States: bean throwing in
+February, Girls' Day, cherry blossom picnics, Golden Week, Children's Day carp, Tanabata, summer festivals, Obon travel, moon viewing,
+autumn leaves, and also Halloween and Thanksgiving travel. Obon and other days of remembrance are treated with respect. The joke is always that you are dressed for the holiday and going to a meeting.
 
 Write one JSON file in this exact shape. `skins` holds 10 of these objects, each with every field:
 

@@ -1,8 +1,16 @@
 # PLC-033: Street Snowy farm village
 
 Snowy farm village: steep thatched roofs, straw bales, scarecrow, apple crates, dusk.
-Nods are welcome, copies are not: use the genre, the mood and the cliches that everybody shares. No names, characters, logos, catchphrases
-or exact costumes that belong to a film, game, show, band or company. Go as far as you like with colour and ideas.
+**Japan comes first.** Start from Japan's cities, shops, seasons, food, crafts, folklore and landscapes, and name real kinds of places and things
+(Mount Fuji, Hokkaido snow, Kyoto alleys, Osaka signs, a shrine cat, taiyaki). At least two thirds of the set should come from there.
+
+**Then remix popular culture, so you never run out.** A nod is a wink that works even for people who miss it: twist the name into an office or
+Japan joke, borrow a mood or one colour idea, and add something of your own. Good nods: "Yasashii Neighbour" (a friendly helper who sticks to
+walls of paperwork), "Vegetal Boots" (proud, spiky, leek green), "Bat Hours" (black coat, only commutes at night in a gothic city), "Dragon It Out"
+(a meeting that will not end). Mix two sources in one idea when you can. Never use the real name of a character, film, game, show, band, city or
+company from fiction, never a logo or catchphrase, and never rebuild an exact costume: one hint is a nod, five are a copy. The checker refuses names.
+
+Go as far as you like with colour and ideas.
 
 Write `places/candidates/PLC-033.json`. Read `places/README.md` for the fields and the coordinates, and copy the shape of
 `places/example.json`. Do not reuse its shops, props or colours.
