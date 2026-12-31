@@ -98,6 +98,7 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 .money{font:clamp(30px,11vw,48px)/1.2 var(--px);color:var(--warm);text-shadow:3px 3px 0 #0b0d26;margin-bottom:14px}
 #intro{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#031a1a;transition:opacity .35s}
 #intro canvas{position:static;width:152px;height:212px;margin-bottom:26px}#intro b{font:clamp(20px,7.4vw,30px)/1.2 var(--px);color:#4ade80}#intro i{font:15px/1 var(--px);color:#d7ffe5;letter-spacing:.42em;margin:12px 0 0 .42em}#intro.out{opacity:0}
+#rank{font-size:16px;color:var(--warm);margin-top:6px}#rank:empty{display:none}
 #build{font-size:14px;opacity:.6;margin-top:6px}#build:empty{display:none}
 #flyRoom,#boards{background:#1d2147f2;justify-content:flex-start}#flyBars{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:2px solid #ffffff50;margin-bottom:12px}#flyBars i{flex:1;background:#5a6296;min-height:4px}#flyBars i.best{background:#74d13a}#flyBars i.now{background:var(--warm)}#flyBars i.out{background:#c62f2f}.fine{font-size:14px;line-height:1.4;opacity:.75}#flyRoom .hot{margin-top:auto}
 #boardList{flex:1;overflow-y:auto;touch-action:pan-y;margin-bottom:12px}#boardList table{width:100%;border-spacing:0 4px}#boardList td{padding:4px 2px}#boardList td:last-child{text-align:right}#boardList tr.me{color:var(--warm)}#boardTabs .on{border-color:var(--warm);color:var(--warm)}
@@ -105,7 +106,7 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 #trips{background:#1d2147f2;justify-content:flex-start}#tripList{flex:1;overflow-y:auto;touch-action:pan-y;margin:0 -6px 12px;padding:0 6px 6px}.card #tripList button{display:grid;grid-template-columns:34px 1fr;gap:2px 12px;align-items:center;padding:10px 12px;margin-bottom:12px}#tripList button u{grid-row:1/3;width:30px;height:30px;border-radius:50%;border:3px solid #8f9ad0;background:#c3cbf0}
 .m1{background:#c07a44!important;border-color:#7e4a22!important}.m2{background:#d5dbe8!important;border-color:#8a93a8!important}.m3{background:#ffd23f!important;border-color:#b8860b!important}#tripList button[aria-disabled=true]{opacity:.55}
 #vote{display:flex;gap:8px;align-items:center;margin:0 0 14px;font-size:16px}.card #vote button{width:auto;margin:0;padding:8px 12px;font:16px/1.3 var(--jp);text-align:center}.card #vote button.on{background:#74d13a;color:#10240a;border-color:#74d13a}
-#wear{background:linear-gradient(#1d2147c0,#1d214700 22%,#1d214700 58%,#1d2147e0 76%,#1d2147)}#shelves{margin-bottom:auto}#wallet{position:absolute;right:18px;top:calc(28px + env(safe-area-inset-top,0px));font:17px/1 var(--px);color:var(--warm);text-shadow:2px 2px 0 #0b0d26}#shelves .on{border-color:var(--warm);color:var(--warm)}#wearCount{font:12px/1.6 var(--px);opacity:.8}#wear h2{font:20px/1.35 var(--px);margin:4px 0 6px;color:var(--warm)}#wear p{min-height:3em;margin-bottom:6px}#wear #wearTask{min-height:0;color:#8ff0a8}#wearTask:empty{display:none}#tag{display:inline-block;font:11px/1 var(--px);padding:5px 7px;margin-top:6px;background:#6b4bd8;color:#fff}#tag.won{background:#ffd23f;color:#2a1a10}#tag.both{background:linear-gradient(90deg,#ffd23f 50%,#8ff0a8 50%);color:#1a1406;box-shadow:0 0 0 2px #fff}#tag.paid{background:#4a5078}
+#wear{background:linear-gradient(#1d2147c0,#1d214700 22%,#1d214700 58%,#1d2147e0 76%,#1d2147)}#shelves{margin-bottom:auto}#wallet{order:0;margin:0 0 4px;font:15px/1.3 var(--px);color:var(--warm);text-shadow:2px 2px 0 #0b0d26}#shelves .on{border-color:var(--warm);color:var(--warm)}#wearCount{font:12px/1.6 var(--px);opacity:.8}#wear h2{font:20px/1.35 var(--px);margin:4px 0 6px;color:var(--warm)}#wear p{min-height:3em;margin-bottom:6px}#wear #wearTask{min-height:0;color:#8ff0a8}#wearTask:empty{display:none}#tag{display:inline-block;font:11px/1 var(--px);padding:5px 7px;margin-top:6px;background:#6b4bd8;color:#fff}#tag.won{background:#ffd23f;color:#2a1a10}#tag.both{background:linear-gradient(90deg,#ffd23f 50%,#8ff0a8 50%);color:#1a1406;box-shadow:0 0 0 2px #fff}#tag.paid{background:#4a5078}
 .card .pick{flex-wrap:nowrap;gap:8px;margin-bottom:12px}.card .pick button{margin:0;text-align:center;padding:12px 4px}.card .pick .plain{flex:0 0 52px}.pick .hot:disabled{filter:grayscale(1);opacity:.7}
 #friday{background:linear-gradient(#1d2147b0,#1d2147f0 40%,#1d2147)}
 #boss{font-size:26px;line-height:1.35;margin-bottom:auto;padding-top:14vh;text-shadow:2px 2px 0 #0b0d26}
@@ -119,13 +120,13 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
   <button id="arcade" disabled>ARCADE<em></em><small>Street after street. Flick round the corner before time runs out.</small></button>
   <button id="errand" disabled>ERRANDS<em></em><small>Short trips, medals, no meetings. Still late.</small></button>
   <button class="night" id="sleep" disabled>SLEEP DEPRIVATION<em></em><small></small></button>
-  <div class="row"><button class="plain" id="showWear">Wardrobe <span id="purse"></span></button><button class="plain" id="showHow">How to walk</button><button class="plain" id="showBoards">Scoreboard</button><button class="plain" id="muteMenu">Sound: on</button></div><div id="build"></div>
+  <div class="row"><button class="plain" id="showWear">Wardrobe <span id="purse"></span></button><button class="plain" id="showHow">How to walk</button><button class="plain" id="showBoards">Scoreboard</button><button class="plain" id="muteMenu">Sound: on</button></div><div id="rank"></div><div id="build"></div>
 </section>
 <section class="card" id="wear" hidden>
-  <div class="row" id="shelves"><button class="plain" data-shelf="OUTFITS">Outfits</button><button class="plain" data-shelf="BAGS">Bags</button></div>
-  <div id="wearCount"></div><b id="wallet"></b><div><b id="tag" hidden></b></div><h2 id="wearName"></h2><p id="wearLine"></p><p id="wearTask"></p>
+  <div class="row" id="shelves"><button class="plain" data-shelf="OUTFITS">Outfits</button><button class="plain" data-shelf="SHOES">Shoes</button><button class="plain" data-shelf="SUITS">Suits</button><button class="plain" data-shelf="GLOVES">Gloves</button><button class="plain" data-shelf="BAGS">Bags</button></div>
+  <b id="wallet"></b><div id="wearCount"></div><div><b id="tag" hidden></b></div><h2 id="wearName"></h2><p id="wearLine"></p><p id="wearTask"></p>
   <div class="row pick"><button class="plain" id="wearPrev" aria-label="Previous">◀</button><button class="hot" id="wearIt">WEAR IT</button><button class="plain" id="wearNext" aria-label="Next">▶</button></div>
-  <div class="row"><button class="plain" id="wearDone">Done</button><button class="plain" id="buyToo" hidden></button></div>
+  <div class="row"><button class="plain" id="wearDone">Done</button><button class="plain" id="buyToo" hidden></button><button class="plain" id="buyPack" hidden></button></div>
 </section>
 <section class="card" id="flyRoom" hidden><h1>Are you smarter than a fly?</h1><div id="flyBars" role="img"></div><p id="flyText"></p><button class="hot" id="flyRace">RACE IT</button><p class="fine">Steered by a simulation of a fruit fly's wiring map, plus a small trained layer. A scrambled map did just as well. We thought you should know. Wiring map: FlyWire. Model: Shiu et al.</p><div class="row"><button class="plain" id="flyBack">Back</button></div></section>
 <section class="card" id="boards" hidden><h1>Scoreboard</h1><div class="row" id="boardTabs"></div><div id="boardList"></div><div class="row"><button class="plain" id="boardsBack">Back</button></div></section>
@@ -183,7 +184,7 @@ addEventListener('resize',size);
 
 // ---------- your body ----------
 const body=new THREE.Scene();body.add(new THREE.HemisphereLight(0xdfe6ff,0x6d6f9a,.95));{const l=new THREE.DirectionalLight(0xffe9c8,.55);l.position.set(-3,5,2);body.add(l)}
-const M={pant:mat(0x2d3060),shoe:new THREE.MeshPhongMaterial({color:0x17151c,shininess:90,specular:0xcfd6ff,flatShading:true}),sole:mat(0x8a5f38),accent:mat(0x17151c),glove:mat(0x2b2a33),cuff:mat(0xeff1ff),bag:mat(0x3a2f31),bagD:mat(0x282123),gold:mat(0xd6a748)};
+const M={pant:mat(0x2d3060),shoe:new THREE.MeshPhongMaterial({color:0x17151c,shininess:90,specular:0xcfd6ff,flatShading:true}),sole:mat(0x8a5f38),accent:mat(0x17151c),glove:mat(0x2b2a33),cuff:mat(0xeff1ff),sock:mat(0xeff1ff),bag:mat(0x3a2f31),bagD:mat(0x282123),gold:mat(0xd6a748)};
 function leg(){const g=new THREE.Group(),cyl=(a,b,h,m,n=7)=>new THREE.Mesh(new THREE.CylinderGeometry(a,b,h,n),m);
  const shin=cyl(.082,.125,.62,M.pant);shin.rotation.x=-Math.PI/2;shin.position.z=.42;shin.material.flatShading=true;g.add(shin);          // shin runs back toward the viewer
  const f=new THREE.Group();g.add(f);g.foot=f;                                                                                                // foot points up from the ankle (y+ = toes)
@@ -195,7 +196,7 @@ function wear(next){skin=next;Skins.paint(M,skin);Skins.foot(legR.foot,skin.shap
 function hang(){Skins.charm(trinket,ownBag&&ownBag.charm||skin.charm)}
 function carry(next){ownBag=next;Skins.paintBag(M,(next||skin).colors)}
 const bag=new THREE.Group();body.add(bag);
-const shell=new THREE.Group(),trinket=new THREE.Group();bag.add(shell,trinket);trinket.position.set(-.17,-.05,-.16);Skins.bag(shell,'briefcase',M);
+const shell=new THREE.Group(),trinket=new THREE.Group();bag.add(shell,trinket);trinket.position.set(-.1,-.13,-.08);trinket.scale.setScalar(.8);Skins.bag(shell,'briefcase',M);
 const arm=new THREE.Group();body.add(arm);{const c=new THREE.Mesh(new THREE.CylinderGeometry(.05,.085,.5,7),M.pant);c.rotation.x=Math.PI/2-.2;c.position.set(.03,-.03,.34);arm.add(c);box(arm,.1,.1,.05,.005,.005,.08,M.cuff);box(arm,.09,.055,.1,0,.015,0,M.glove);
  arm.f=[-.036,-.012,.012,.036].map(x=>{const b=box(arm,.02,.024,.1,x,.02,-.085,M.glove);return b});const th=box(arm,.022,.025,.08,-.058,0,-.03,M.glove);th.rotation.y=.7}
 Skins.paint(M,skin);Skins.foot(legR.foot,skin.shape,M);Skins.foot(legL.foot,skin.shape,M);
@@ -203,7 +204,7 @@ const shapeBag=next=>{carry(next);Skins.bag(shell,next?next.shape:'briefcase',M)
 let pose={},walk=0;
 function pull(k,to,rate,dt){const c=pose[k]??to;return pose[k]=c+(to-c)*(1-Math.exp(-rate*dt))}
 function bodyPose(dt){
- const m=sim,trying=mode==='gallery'&&view==='shoes',showing=mode==='gallery'&&view==='bag',st=mode==='menu'?'IDLE':m.state==='REMOTE'?'FALL':m.state,v=m.speed,skid=st==='SKID',fall=st==='FALL'&&m.st<m.c.fall_ticks-40,j=skid&&!calm?Math.sin(m.tick*.55)*.03:0;
+ const m=sim,trying=mode==='gallery'&&view==='shoes',showing=mode==='gallery'&&view==='bag',hand=mode==='gallery'&&view==='glove',st=mode==='menu'?'IDLE':m.state==='REMOTE'?'FALL':m.state,v=m.speed,skid=st==='SKID',fall=st==='FALL'&&m.st<m.c.fall_ticks-40,j=skid&&!calm?Math.sin(m.tick*.55)*.03:0;
  if(st==='MOVE')walk+=v*dt*(3.500-v*.22);const a=Math.sin(walk),amp=Math.min(v/1.4,1)*(st==='MOVE');
  const put=(g,n,x,y,z,tilt,roll)=>{g.position.set(pull(n+'x',x,14,dt),pull(n+'y',y,14,dt),pull(n+'z',z,14,dt));g.rotation.set(pull(n+'t',tilt,14,dt),0,pull(n+'r',roll,14,dt))};
  // rotation.x tips toes away; the leg trails back under the camera
@@ -213,6 +214,7 @@ function bodyPose(dt){
  else{put(legR,'R',.1,-.67+amp*.2*Math.max(a,0),-.52-.1*amp*a,.95,-.05);put(legL,'L',-.12,-.67+amp*.2*Math.max(-a,0),-.52+.1*amp*a,.95,.05)}
  const up=skid?1:fall?.5:0;
  const wild=st==='MOVE'&&m.running?Math.min(m.chain,3):0,fly=wild===3,sw=[.1,.16,.42,1.15][wild]*(calm?.4:1);
+ if(hand){arm.position.set(pull('ax',0,9,dt),pull('ay',.02,9,dt),pull('az',-.42,9,dt));arm.rotation.set(.9,Math.sin(time*.8)*.5,.1);arm.f.forEach((b,i)=>b.rotation.x=-.15-Math.max(Math.sin(time*2-i*.5),0)*.5);bag.position.set(9,0,0);legR.position.x=legL.position.x=9;return}
  if(showing){bag.position.set(pull('bx',0,9,dt),pull('by',.13,9,dt),pull('bz',-.95,9,dt));bag.rotation.set(.12,time*.9,0);arm.position.set(9,0,0);legR.position.x=legL.position.x=9;return}
  bag.position.set(pull('bx',trying?.31:fly?.24:.2,9,dt),pull('by',(skid?-.3:fly?-.17:wild===2?-.31:-.36)+amp*Math.abs(a)*.02*(1+wild),9,dt),pull('bz',-.55,9,dt));bag.rotation.set(pull('ba',skid?.5:amp*a*sw,fly?14:8,dt),pull('bc',skid?.55:.12+wild*.1,8,dt),pull('bb',skid?-.5+j*3:fly?-.75+a*.25:0,8,dt));
  trinket.rotation.set(Math.sin(time*5)*.25*(calm?.3:1)-bag.rotation.x,0,Math.sin(time*3.7)*.2-bag.rotation.z);
@@ -264,7 +266,7 @@ const save=new Modes.Save(store),screens=['menu','how','wear','trips','flyRoom',
 let look=0;
 function menu(){mode='menu';run=null;letGo();show('menu');pose={};walk=0;
  day=Late.DAYS[look%5];sim=new Late.Sim(day);was={x:0,s:0,h:0};World.build(day,THEMES[look%THEMES.length],look+1);look+=1+(Math.random()*3|0);
- const b=save.data.best,need=Modes.MODE_CONFIG.perfects_to_unlock,best=(id,v)=>$(id).querySelector('em').textContent=v?'BEST '+v:'';for(const id of['weekend'])$(id).querySelector('em').textContent=b[id]?'BEST '+cash(Modes.toYen(id,b[id])):'';$('purse').textContent=cash(save.data.yen);best('arcade',b.arcade);$('errand').querySelector('em').textContent=save.medalCount?save.medalCount+' MEDAL'+(save.medalCount>1?'S':''):'';best('sleep',b.sleep);
+ const b=save.data.best,need=Modes.MODE_CONFIG.perfects_to_unlock,best=(id,v)=>$(id).querySelector('em').textContent=v?'BEST '+v:'';for(const id of['weekend'])$(id).querySelector('em').textContent=b[id]?'BEST '+cash(Modes.toYen(id,b[id])):'';$('purse').textContent=cash(save.data.yen);{const k=Wardrobe.rank(save.data);$('rank').textContent=k.level?`${k.title}. Pay +${Math.round((k.bonus-1)*100)}%`:''}best('arcade',b.arcade);$('errand').querySelector('em').textContent=save.medalCount?save.medalCount+' MEDAL'+(save.medalCount>1?'S':''):'';best('sleep',b.sleep);
  $('sleep').setAttribute('aria-disabled',!save.sleepUnlocked);
  $('sleep').querySelector('small').textContent=save.sleepUnlocked?'3 a.m. One endless street. Chain your saves.':`Locked. Clear a Friday (${Math.min(save.data.fridays,1)}/1) and make perfect saves (${Math.min(save.data.perfects,need)}/${need}).`}
 for(const k of['weekend','arcade'])$(k).onclick=()=>begin(k);
@@ -273,7 +275,7 @@ $('showHow').onclick=()=>show('how');$('hideHow').onclick=()=>show('menu');$('to
 
 // The fitting room, for /?gallery: walk down an empty street for ever, without a clock.
 const EMPTY=Late.makeDay({name:'Fitting room',clock:99,door:60,side:-1,ice:[]});
-// view: 'shoes', 'bag' or 'street'.
+// view: 'shoes', 'glove', 'bag' or 'street'.
 let view='shoes';
 function fitting(place,next='shoes'){mode='gallery';view=next;run=null;letGo();show(null);$('hud').hidden=true;pose={};walk=acc=0;day=EMPTY;sim=new Late.Sim(day);was={x:0,s:0,h:0};World.build(day,place||THEMES[0],3)}
 function stroll(){was={x:sim.x,s:sim.s,h:sim.heading};sim.update({press:sim.tick===0,held:true,swipe:false,steer:0});if(sim.s>45){sim=new Late.Sim(day);was={x:0,s:0,h:0}}}
@@ -282,21 +284,25 @@ function stroll(){was={x:sim.x,s:sim.s,h:sim.heading};sim.update({press:sim.tick
 // The wardrobe and shop. Signature pieces can be earned with a skill check instead of paid for, and the tag remembers which.
 const feats=()=>({...save.data});
 let shelf='OUTFITS',peg=0;const money=y=>'\u00A5'+y.toLocaleString('en-US');
-function dress(){wear(Wardrobe.worn('outfit',save.data.outfit,save.data).item);shapeBag(Wardrobe.worn('bag',save.data.bag,save.data).item)}
-function browse(to){const list=Wardrobe[shelf];peg=(to+list.length)%list.length;const e=list[peg],d=save.data,has=Wardrobe.open(e,d),isBag=shelf==='BAGS',on=Wardrobe.worn(isBag?'bag':'outfit',isBag?d.bag:d.outfit,d)===e,item=e.item||{name:'Company Briefcase',line:'Comes with the job. So does the ice.',shape:'briefcase'};
+// Shoes, suit and gloves can come from three outfits. `outfit` is the shoes; `suit` and `gloves` are empty while they match it.
+const piece=id=>Wardrobe.worn('outfit',id||save.data.outfit,save.data),wornShoes=()=>piece(),wornSuit=()=>piece(save.data.suit),wornGloves=()=>piece(save.data.gloves);
+function dress(){wear(Skins.mix(wornShoes().item,wornSuit().item,wornGloves().item));shapeBag(Wardrobe.worn('bag',save.data.bag,save.data).item)}
+function browse(to){const isBag=shelf==='BAGS',list=isBag?Wardrobe.BAGS:Wardrobe.OUTFITS;peg=(to+list.length)%list.length;
+ const e=list[peg],d=save.data,has=Wardrobe.open(e,d),same=isBag?[Wardrobe.worn('bag',d.bag,d)]:shelf==='SHOES'?[wornShoes()]:shelf==='SUITS'?[wornSuit()]:shelf==='GLOVES'?[wornGloves()]:[wornShoes(),wornSuit(),wornGloves()],on=same.every(q=>q===e),item=e.item||{name:'Company Briefcase',line:'Comes with the job. So does the ice.',shape:'briefcase'};
  for(const b of $('shelves').children)b.className='plain'+(b.dataset.shelf===shelf?' on':'');
  const mine=Wardrobe.earned(e,d),both=mine&&d.owned.includes(e.id),short=!has&&d.yen<e.price;
  $('wearCount').textContent=`${peg+1} of ${list.length}. ${list.filter(q=>Wardrobe.open(q,d)).length} yours`;$('wallet').textContent=money(d.yen);
- $('tag').hidden=!e.signature&&!(item.tier==='extra'||item.tier==='high');$('tag').className=!e.signature?'paid':both?'both':mine?'won':has?'paid':'';$('tag').textContent=!e.signature?(item.tier==='extra'?'LIMITED':'SPECIAL'):both?'EARNED + BOUGHT':mine?'EARNED':has?'BOUGHT':'SIGNATURE';
+ $('tag').hidden=!e.signature&&!e.luxury&&!(item.tier==='extra'||item.tier==='high');$('tag').className=!e.signature?'paid':both?'both':mine?'won':has?'paid':'';$('tag').textContent=e.luxury?'ABSURD':!e.signature?(item.tier==='extra'?'LIMITED':'SPECIAL'):both?'EARNED + BOUGHT':mine?'EARNED':has?'BOUGHT':'SIGNATURE';
  $('wearName').textContent=item.name;$('wearLine').textContent=item.line+(short&&!e.signature?` You are ${money(e.price-d.yen)} short.`:'');$('wearTask').textContent=e.signature&&!mine?(has?'Still to prove: ':'Free if you can: ')+Wardrobe.task(e,d):'';
  $('wearIt').disabled=on||short;$('wearIt').textContent=on?(isBag?'CARRYING IT':'WEARING IT'):has?(isBag?'CARRY IT':'WEAR IT'):(short?'':'BUY ')+money(e.price);
  $('buyToo').hidden=!mine||both||d.yen<e.price;$('buyToo').textContent='Buy it too, '+money(e.price||0);
- if(isBag){view='bag';shapeBag(e.item)}else{view='shoes';wear(item)}}
+ if(isBag){view='bag';shapeBag(e.item)}else{view=shelf==='GLOVES'?'glove':'shoes';wear(shelf==='SHOES'?Skins.mix(item,wornSuit().item,wornGloves().item):shelf==='SUITS'?Skins.mix(wornShoes().item,item,wornGloves().item):shelf==='GLOVES'?Skins.mix(wornShoes().item,wornSuit().item,item):item)}
+ const pack=e.item&&Wardrobe.packs(isBag?'bag':'outfit',d).find(p=>p.items.includes(e)),B=$('buyPack');B.hidden=!pack;if(pack){B.disabled=d.yen<pack.price;B.textContent=`${pack.name} pack: all ${pack.items.length}, ${money(pack.price)}`;B.onclick=()=>{if(save.buyAll(pack.items.map(q=>q.id),pack.price)){audio();[990,1180,1320,1760].forEach((f,i)=>tone(f,f,.12,.12,i*.08,'square'));browse(peg)}}}}
 $('showWear').onclick=()=>{fitting();show('wear');$('hud').hidden=true;shelf='OUTFITS';browse(Math.max(Wardrobe.OUTFITS.indexOf(Wardrobe.worn('outfit',save.data.outfit,save.data)),0))};
-for(const b of $('shelves').children)b.onclick=()=>{shelf=b.dataset.shelf;dress();browse(Math.max(Wardrobe[shelf].findIndex(e=>e.id===save.data[shelf==='BAGS'?'bag':'outfit']),0))};
+for(const b of $('shelves').children)b.onclick=()=>{shelf=b.dataset.shelf;dress();browse(Math.max(shelf==='BAGS'?Wardrobe.BAGS.indexOf(Wardrobe.worn('bag',save.data.bag,save.data)):Wardrobe.OUTFITS.indexOf(shelf==='SUITS'?wornSuit():shelf==='GLOVES'?wornGloves():wornShoes()),0))};
 $('wearPrev').onclick=()=>browse(peg-1);$('wearNext').onclick=()=>browse(peg+1);$('wearDone').onclick=()=>{dress();menu()};
-$('buyToo').onclick=()=>{const e=Wardrobe[shelf][peg];if(save.buy(e.id,e.price)){audio();tone(990,990,.12,.07,0,'square');tone(1320,1320,.12,.22,.08,'square');browse(peg)}};
-$('wearIt').onclick=()=>{const e=Wardrobe[shelf][peg];if(!Wardrobe.open(e,save.data)){if(!save.buy(e.id,e.price))return;audio();tone(990,990,.12,.07,0,'square');tone(1320,1320,.12,.22,.08,'square')}save.data[shelf==='BAGS'?'bag':'outfit']=e.id;save.write();browse(peg);if(shelf==='OUTFITS'){audio();for(let i=0;i<4;i++)setTimeout(()=>footstep(false,i),i*300)}};
+$('buyToo').onclick=()=>{const e=(shelf==='BAGS'?Wardrobe.BAGS:Wardrobe.OUTFITS)[peg];if(save.buy(e.id,e.price)){audio();tone(990,990,.12,.07,0,'square');tone(1320,1320,.12,.22,.08,'square');browse(peg)}};
+$('wearIt').onclick=()=>{const e=(shelf==='BAGS'?Wardrobe.BAGS:Wardrobe.OUTFITS)[peg];if(!Wardrobe.open(e,save.data)){if(!save.buy(e.id,e.price))return;audio();tone(990,990,.12,.07,0,'square');tone(1320,1320,.12,.22,.08,'square')}{const d=save.data;if(shelf==='BAGS')d.bag=e.id;else if(shelf==='SHOES'){d.suit=d.suit||d.outfit;d.gloves=d.gloves||d.outfit;d.outfit=e.id}else if(shelf==='SUITS')d.suit=e.id;else if(shelf==='GLOVES')d.gloves=e.id;else{d.outfit=e.id;d.suit=d.gloves=null}}save.write();browse(peg);if(shelf==='OUTFITS'||shelf==='SHOES'){audio();for(let i=0;i<4;i++)setTimeout(()=>footstep(false,i),i*300)}};
 dress();
 
 const points=n=>n.toLocaleString('en-US'),cash=y=>'\u00A5'+points(Math.round(y)),pay=n=>cash(Modes.toYen('weekend',n));   // Work Week is counted in yen from start to end
@@ -402,10 +408,11 @@ function over(m){mode='end';endAt=performance.now();if(scrape)scrape.gain.value=
   const next=run.fly||r.medal===3?null:r.medal===2?['Gold',g]:r.medal===1?['Silver',sv]:['Bronze',br];note=(next?`${next[0]} is ${next[1].toFixed(1)} s. `:'')+(r.time!==null&&old&&r.time<old.time?'New best. ':old?`Best ${old.time.toFixed(2)} s. `:'')}
  else if(run.kind==='sleep'){title=`Combo ${r.score}`;line=blame+place;note=`${say('sleepOver')} ${n(r.checks,'time check')}. `}
  else{title=m.state==='WIN'?World.story(m.left):'Late';line=m.state==='WIN'?say('made'):blame+place}
- save.record(run.feats.best);const paid=run.paid?0:run.kind==='errand'?run.fly?run.prize||0:save.postErrand(r.errand.id,r.time,r.medal):save.earn(Modes.toYen(run.kind,r.score)),lost=run.kind==='weekend'&&m&&r.kind!=='first'?dream(r.base):'',canBuy=paid&&Wardrobe.dream(save.data.yen,save.data);run.paid=true;
+ save.record(run.feats.best);const paid=run.paid?0:run.kind==='errand'?run.fly?run.prize||0:save.postErrand(r.errand.id,r.time,r.medal):save.earn(Math.round(Modes.toYen(run.kind,r.score)*(run.kind==='weekend'&&run.start?Wardrobe.rank(run.start).bonus:1))),lost=run.kind==='weekend'&&m&&r.kind!=='first'?dream(r.base):'',canBuy=paid&&Wardrobe.dream(save.data.yen,save.data);run.paid=true;
+ const was_=Wardrobe.rank(run.start||save.data),is_=Wardrobe.rank(save.data),raise=is_.level>was_.level?` You got a raise: ${is_.title}. Work Week now pays ${Math.round((is_.bonus-1)*100)}% more.`:'';
  if(lost)note+=`It could have been ${lost}. `;
  const fresh=run.start?Wardrobe.news(run.start,save.data):[];$('gift').textContent=fresh.length?`Skill check passed. ${fresh.map(e=>e.item.name).join(', ')} ${fresh.length>1?'are':'is'} yours.`:'';
- $('earned').textContent=`Paid ${cash(paid)}. You have ${cash(save.data.yen)}`+(canBuy?`, enough for ${canBuy.item.name}.`:'.');
+ $('earned').textContent=`Paid ${cash(paid)}. You have ${cash(save.data.yen)}`+(canBuy?`, enough for ${canBuy.item.name}.`:'.')+raise;
  offerBoard(run.kind==='errand'?r.time!==null:r.score>0);$('vote').hidden=true;if(run.kind==='errand')ask(r.errand.id,r.version,r.time===null?'missed':MEDALS[r.medal].toLowerCase());else if(['weekend','arcade','sleep'].includes(run.kind))ask(run.kind,'A',run.kind==='errand'?'':String(r.score));
  $('at').textContent=title;$('line').textContent=line;
  $('stats').textContent=note+[n(run.swipes,'swipe'),n(run.falls,'fall'),n(run.saves,'save')].join(', ')+'. '+(isBest?'New best.':best?`Best ${run.kind==='weekend'?pay(best):points(best)}.`:'');

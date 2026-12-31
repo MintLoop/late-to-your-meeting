@@ -293,7 +293,7 @@ class Feats {
 class Save {
   constructor(store) {
     this.store = store;
-    this.data = { best: { weekend: 0, arcade: 0, classic: 0, sleep: 0 }, fridays: 0, perfects: 0, corners: 0, meetings: 0, closes: 0, outfit: 'standard', bag: 'standard', yen: MODE_CONFIG.first_pay, owned: [], records: {}, errands: {}, versions: {}, fly: 0 };
+    this.data = { best: { weekend: 0, arcade: 0, classic: 0, sleep: 0 }, fridays: 0, perfects: 0, corners: 0, meetings: 0, closes: 0, outfit: 'standard', suit: null, gloves: null, bag: 'standard', yen: MODE_CONFIG.first_pay, owned: [], records: {}, errands: {}, versions: {}, fly: 0 };
     try { const d = JSON.parse(store.getItem('late.v2.save')); if (d) this.data = { ...this.data, ...d, best: { ...this.data.best, ...d.best } }; } catch (e) { /* first run, or storage is off */ }
   }
   write() { try { this.store.setItem('late.v2.save', JSON.stringify(this.data)); } catch (e) { /* storage is off */ } }
@@ -315,6 +315,8 @@ class Save {
   // Money only ever comes from a finished run, and only leaves through the shop.
   earn(yen) { if (yen > 0) { this.data.yen += yen; this.write(); } return yen; }
   buy(id, price) { if (!(price > 0) || this.data.yen < price || this.data.owned.includes(id)) return false; this.data.yen -= price; this.data.owned.push(id); this.write(); return true; }
+  // All of it or nothing. Returns whether it was bought.
+  buyAll(ids, price) { const fresh = ids.filter(id => !this.data.owned.includes(id)); if (!(price > 0) || !fresh.length || this.data.yen < price) return false; this.data.yen -= price; this.data.owned.push(...fresh); this.write(); return true; }
   addFriday() { this.data.fridays++; this.write(); }
   addPerfects(n) { if (n) { this.data.perfects += n; this.write(); } }
   get sleepUnlocked() { return this.data.fridays > 0 && this.data.perfects >= MODE_CONFIG.perfects_to_unlock; }

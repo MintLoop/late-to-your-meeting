@@ -6,8 +6,8 @@ const SEASONS = { 'PLC-007': 1, 'PLC-008': 2, 'PLC-009': 3 };
 const files = dir => fs.existsSync(path.join(root, dir)) ? fs.readdirSync(path.join(root, dir)).filter(f => /^[A-Z]{3}-\d{3}\.json$/.test(f)).sort() : [];
 for (const dir of ['skins/candidates', 'places/candidates', 'obstacles/candidates', 'errands/candidates']) for (const f of files(dir)) {
   const id = f.slice(0, -5), set = read(`${dir}/${f}`), kept = list => list.filter(q => picks[`${id}/${q.name}`] === 'keep');
-  if (set.skins) out.outfits.push(...kept(set.skins).map(q => ({ ...q, set: id })));
-  else if (set.bags) out.bags.push(...kept(set.bags).map(q => ({ ...q, set: id })));
+  if (set.skins) out.outfits.push(...kept(set.skins).map(q => ({ ...q, set: id, pack: set.name })));
+  else if (set.bags) out.bags.push(...kept(set.bags).map(q => ({ ...q, set: id, pack: set.name })));
   else if (set.errands) out.errands.push(...kept(set.errands).map(e => require('./medals.js').measure(e)));
   else if (set.obstacles) out.obstacles.push(...kept(set.obstacles));
   else out.places.push(...kept([set]).map(q => ({ ...q, id, ...(SEASONS[id] ? { season: SEASONS[id] } : {}) })));

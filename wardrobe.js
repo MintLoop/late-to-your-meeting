@@ -30,8 +30,19 @@ function shelf(items, kind) {
   });
   return all.sort((a, b) => a.price - b.price);              // cheapest first, so the special ones wait at the end
 }
-const OUTFITS = [{ id: 'standard', kind: 'outfit', item: Suits.DEFAULT }, ...shelf(Kept.outfits, 'outfit')];
-const BAGS = [{ id: 'standard', kind: 'bag', item: null }, ...shelf(Kept.bags, 'bag')];
+// Absurd luxury, for whoever keeps doubling. No skill check, no discount, no reason.
+const suit = (name, line, price, o) => ({ id: 'luxury/' + name, kind: 'outfit', luxury: true, price, item: { ...Suits.DEFAULT, set: 'luxury', name, line, ...o, colors: { ...Suits.DEFAULT.colors, ...o.colors }, sound: { ...Suits.DEFAULT.sound, extra: o.extra } } });
+const LUXURY = [
+  suit('Gold Standard', 'Heavier than it looks. It looks heavy.', 1000000, { shape: 'loafer', shine: 100, pattern: 'pinstripe', charm: 'bell', extra: { from: 1760, to: 1760, volume: 0.05, length: 0.12, every: 2, wave: 'sine' }, colors: { shoe: '#e8b830', sole: '#8a6410', accent: '#fff2b0', trousers: '#2a2418', stripe: '#c89a28', glove: '#fff6d8', cuff: '#8a6410', bag: '#d8a828', trim: '#7a5810', buckle: '#fffbe0' } }),
+  suit('Winter Diamond', 'Insured for more than the building.', 25000000, { shape: 'boot', shine: 100, pattern: 'stars', charm: 'star', extra: { from: 1300, to: 2300, volume: 0.05, length: 0.14, every: 1, wave: 'sine' }, colors: { shoe: '#dff4ff', sole: '#6fa8d8', accent: '#7fd8ff', trousers: '#5a7fb0', stripe: '#f4fcff', glove: '#ffffff', cuff: '#4a78b8', bag: '#c8ecff', trim: '#5f98cc', buckle: '#ffffff' } }),
+  suit('The Chairman', 'He is never late. The meeting is early.', 300000000, { shape: 'oxford', shine: 100, pattern: 'waves', charm: 'daruma', extra: { from: 110, to: 82, volume: 0.09, length: 0.22, every: 1, wave: 'triangle' }, colors: { shoe: '#0c0a10', sole: '#c8a030', accent: '#c8a030', trousers: '#3a0e18', stripe: '#c8a030', glove: '#17131c', cuff: '#fff8e0', bag: '#1a0a10', trim: '#c8a030', buckle: '#ffe680' } }),
+];
+const LUXURY_BAGS = [
+  { id: 'luxury/Bullion', kind: 'bag', luxury: true, price: 8000000, item: { set: 'luxury', name: 'Bullion', line: 'It swings once. Then it does not.', shape: 'box', charm: 'bell', colors: { bag: '#e8b830', trim: '#a87a18', buckle: '#fff2b0' } } },
+  { id: 'luxury/Deed to Mount Fuji', kind: 'bag', luxury: true, price: 3776000000, item: { set: 'luxury', name: 'Deed to Mount Fuji', line: 'One million yen per metre. Parking not included.', shape: 'bundle', charm: 'fuji', colors: { bag: '#3f5fa8', trim: '#f7f7ff', buckle: '#d23b3b' } } },
+];
+const OUTFITS = [{ id: 'standard', kind: 'outfit', item: Suits.DEFAULT }, ...shelf(Kept.outfits, 'outfit'), ...LUXURY];
+const BAGS = [{ id: 'standard', kind: 'bag', item: null }, ...shelf(Kept.bags, 'bag'), ...LUXURY_BAGS];
 const ALL = [...OUTFITS, ...BAGS];
 const done = (e, data) => Math.min((data.records || {})[e.feat] || 0, e.need);
 const earned = (e, data) => !!e.signature && done(e, data) >= e.need;
@@ -41,8 +52,16 @@ const news = (before, after) => ALL.filter(e => !earned(e, before) && earned(e, 
 const task = (e, data) => `${e.task}${e.need > 1 ? ` (best ${done(e, data)})` : ''}.`;
 // The best thing this much money buys that you do not have yet, or undefined.
 const dream = (yen, data) => ALL.filter(e => e.price && e.price <= yen && !open(e, data)).sort((a, b) => b.price - a.price)[0];
+// A pack is everything still missing from one set, 25% off. Signature pieces are never in a pack.
+const packs = (kind, data) => {
+  const by = {}; for (const e of kind === 'bag' ? BAGS : OUTFITS) if (e.price && !e.signature && !e.luxury && !open(e, data)) (by[e.item.set] ??= []).push(e);
+  return Object.entries(by).filter(([, l]) => l.length >= 3).map(([set, items]) => ({ id: 'pack/' + set, name: items[0].item.pack || set, items, full: items.reduce((n, e) => n + e.price, 0) })).map(p => ({ ...p, price: Math.round(p.full * 0.75 / 1000) * 1000 - 20 }));
+};
+// Raises come with cleared Fridays, over all runs. Each one adds 10% to what Work Week pays.
+const RANKS = [[0, 'Trainee'], [1, 'Regular'], [3, 'Senior'], [6, 'Team Lead'], [10, 'Section Chief'], [16, 'Department Head'], [25, 'Seat by the Window']];
+const rank = data => { let n = 0; RANKS.forEach(([need], i) => { if ((data.fridays || 0) >= need) n = i; }); return { level: n, title: RANKS[n][1], bonus: 1 + n * 0.1, next: RANKS[n + 1] ? RANKS[n + 1][0] - (data.fridays || 0) : 0 }; };
 // What is worn, falling back to standard issue if it is not yours or no longer exists.
 const worn = (kind, id, data) => { const list = kind === 'bag' ? BAGS : OUTFITS, e = list.find(q => q.id === id); return e && open(e, data) ? e : list[0]; };
-return { OUTFITS, BAGS, SIGNATURE, open, earned, news, task, dream, worn };
+return { OUTFITS, BAGS, SIGNATURE, open, earned, news, task, dream, packs, rank, worn };
 })();
 if (typeof module !== 'undefined') module.exports = Wardrobe;

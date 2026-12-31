@@ -263,3 +263,15 @@ chain. A missed checkpoint deadline or zero HP ends the run and submits its high
   To do: confirm the exact license version, match up the sensory neurons, check the simulation against something known (the 84 Hz check
   is FlyWire's and does not carry over), train again, compare with a scrambled map, and change the credits. Until then `fly.js` stays
   out of any version that makes money.
+
+### Mix and match, packs and raises (Ben, 31 Dec 2026)
+
+- **Shoes, suit, gloves and bag are worn separately.** Buying an outfit gives all of its pieces. The step sound goes with the shoes, the
+  charm with the suit, unless the bag has its own.
+- **Tiers:** low 1,980 to 3,980 (colour swaps), medium 5,980 to 9,980 (a pattern or another shoe), high 14,980 to 24,980 (its own sound), extra
+  39,980 to 64,980 (a charm). They apply to everything Qwen makes from set 010 on.
+- **Packs:** whatever is missing from a set, 25% off, from three pieces up. Never signature pieces.
+- **Raises:** cleared Fridays over all runs move you from Trainee to a Seat by the Window. Each raise adds 10% to Work Week pay. The scoreboard
+  counts pay without raises, so that everyone is compared fairly.
+- **Absurd luxury:** five pieces from 1,000,000 to 3,776,000,000 yen, the deed to Mount Fuji at a million a metre. In reach only by doubling again
+  and again. Ben wants a shop where people can spend billions.

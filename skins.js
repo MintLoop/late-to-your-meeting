@@ -22,6 +22,10 @@ const RANGES = {
   extra: { from: [80, 2400], to: [80, 2400], volume: [0.02, 0.12], length: [0.03, 0.25], every: [1, 4] },
 };
 
+// Shoes, suit and gloves from up to three outfits. Socks and the sound go with the shoes, the shirt cuff with the gloves, the charm with the suit.
+function mix(shoes, suit, gloves = suit) {
+  const { shoe, sole, accent } = shoes.colors, { glove, cuff } = gloves.colors; return { ...suit, shape: shoes.shape, shine: shoes.shine, sound: shoes.sound, colors: { ...suit.colors, shoe, sole, accent, glove, cuff, sock: shoes.colors.cuff } };
+}
 // Plays one footstep. hit(pitch, ring, volume, length) is filtered noise, tone(from, to, volume, length, delay, wave) a note.
 function step(skin, onIce, count, hit, tone) {
   const s = onIce ? skin.sound.ice : skin.sound.step, x = skin.sound.extra;
@@ -55,7 +59,7 @@ function cloth(skin) {
 function paint(M, skin) {
   const c = skin.colors, set = (m, v) => m.color.setHex(hex(v));
   set(M.shoe, c.shoe); M.shoe.shininess = Math.max(skin.shine, 1); M.shoe.specular.setHex(skin.shine < 20 ? 0x111111 : 0xcfd6ff);
-  set(M.sole, c.sole); set(M.accent, c.accent); set(M.glove, c.glove); set(M.cuff, c.cuff); set(M.bag, c.bag); set(M.bagD, c.trim); set(M.gold, c.buckle);
+  set(M.sole, c.sole); set(M.accent, c.accent); set(M.glove, c.glove); set(M.cuff, c.cuff); set(M.sock, c.sock || c.cuff); set(M.bag, c.bag); set(M.bagD, c.trim); set(M.gold, c.buckle);
   if (M.pant.map) M.pant.map.dispose();
   M.pant.map = cloth(skin); set(M.pant, M.pant.map ? '#ffffff' : c.trousers); M.pant.needsUpdate = true;
 }
@@ -134,16 +138,16 @@ function foot(f, shape, M) {
   } else if (shape === 'boot') {
     slab(ROUND, .075, M.shoe, 0, .016, .02); slab(ROUND, .03, M.sole, -.055, .024, .006); ankle(.112, .085, .3, M.shoe, .23); ankle(.122, .122, .045, M.accent, .38);
   } else if (shape === 'geta') {
-    slab(OXFORD.map(([x, y]) => [x * .8, y * .9]), .045, M.cuff, 0, .01, .015); ankle(.05, .055, .1, M.cuff, .09);
+    slab(OXFORD.map(([x, y]) => [x * .8, y * .9]), .045, M.sock, 0, .01, .015); ankle(.05, .055, .1, M.sock, .09);
     box(.17, .36, .03, 0, .095, -.04, M.shoe); for (const y of [0, .17]) box(.17, .035, .07, 0, y, -.085, M.sole);
     for (const k of [-1, 1]) box(.022, .15, .02, k * .032, .125, top - .008, M.accent).rotation.z = k * .42;
   } else {                                                    // slipper: a wide padded front, and your sock behind it
-    slab(OXFORD.map(([x, y]) => [x * .75, y * .8]), .03, M.cuff, 0, .01, .015); ankle(.05, .055, .1, M.cuff, .08);
+    slab(OXFORD.map(([x, y]) => [x * .75, y * .8]), .03, M.sock, 0, .01, .015); ankle(.05, .055, .1, M.sock, .08);
     slab(ROUND.map(([x, y]) => [x * 1.1, Math.max(y, .06)]), .07, M.shoe, 0, .02, .025); slab(ROUND, .02, M.sole, -.045, .026, .004);
     box(.15, .03, .03, 0, .062, top + .012, M.accent);
   }
 }
 
-return { DEFAULT, SHAPES, BAG_SHAPES, TIERS, CHARMS, charm, PATTERNS, WAVES, RANGES, step, paint, foot, bag, paintBag };
+return { DEFAULT, mix, SHAPES, BAG_SHAPES, TIERS, CHARMS, charm, PATTERNS, WAVES, RANGES, step, paint, foot, bag, paintBag };
 })();
 if (typeof module !== 'undefined') module.exports = Skins;

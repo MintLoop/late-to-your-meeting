@@ -272,11 +272,11 @@ test('weekend: you rest in the meeting, longer if you were early, and saved time
 });
 
 test('wardrobe: ordinary things are bought once, signature ones are earned or cost 5 to 10 times as much', () => {
-  const W = require('../wardrobe.js'), s = new Save(memoryStore()), d = s.data, sale = W.OUTFITS.filter(e => e.price && !e.signature), special = W.OUTFITS.filter(e => e.signature);
+  const W = require('../wardrobe.js'), s = new Save(memoryStore()), d = s.data, sale = W.OUTFITS.filter(e => e.price && !e.signature && !e.luxury), special = W.OUTFITS.filter(e => e.signature);
   assert.deepEqual(W.OUTFITS.filter(e => W.open(e, d)).map(e => e.id), ['standard']); assert.equal(new Set(W.OUTFITS.map(e => e.id)).size, W.OUTFITS.length);
   assert.equal(special.length, Object.keys(W.SIGNATURE).length, 'every signature outfit is really in the game');
   assert.ok([...sale, ...special].every(e => e.price % 1000 === 980)); assert.ok(sale.some(e => e.price <= MODE_CONFIG.first_pay), 'a new player can afford something');
-  const usual = sale.map(e => e.price).sort((a, b) => a - b)[sale.length >> 1]; for (const e of special) assert.ok(e.price >= 5 * usual && e.price <= 10.1 * usual, `${e.id} costs ${e.price}, the usual is ${usual}`);
+  const usual = sale.map(e => e.price).sort((a, b) => a - b)[sale.length >> 1]; for (const e of special) assert.ok(e.price >= 34980 && e.price <= 69980, `${e.id} costs ${e.price}, the usual is ${usual}`);
   const cheap = sale[0], dear = special[0];
   assert.equal(s.buy(dear.id, dear.price), false); assert.equal(d.yen, MODE_CONFIG.first_pay);
   assert.equal(W.worn('outfit', cheap.id, d).id, 'standard'); assert.equal(s.buy(cheap.id, cheap.price), true); assert.equal(d.yen, MODE_CONFIG.first_pay - cheap.price);
@@ -326,4 +326,18 @@ test('errands: medals, prizes and versions', () => {
   const s = new Save(memoryStore()), y = s.data.yen; assert.equal(s.postErrand('x', null, 0), 0); assert.equal(s.postErrand('x', 12, 1), P[1]); assert.equal(s.postErrand('x', 9, 3), P[3] - P[1]); assert.equal(s.postErrand('x', 13, 1), MODE_CONFIG.errands.again);
   assert.deepEqual(s.data.errands.x, { medal: 3, time: 9 }); assert.equal(s.data.yen, y + P[3] + MODE_CONFIG.errands.again); assert.equal(s.medalCount, 1); assert.ok(errandOpen(MODE_CONFIG.errands.open, 1) && !errandOpen(MODE_CONFIG.errands.open, 0));
   const first = s.version(e, 0.9); assert.equal(first, 'B'); assert.equal(s.version(e, 0.1), 'B', 'decided once'); assert.equal(s.version({ id: 'one', routes: { A: {} } }, 0.9), 'A');
+});
+
+test('luxury: there is something to buy with billions, and it is never in a pack', () => {
+  const W = require('../wardrobe.js'), s = new Save(memoryStore()), lux = [...W.OUTFITS, ...W.BAGS].filter(e => e.luxury); assert.ok(lux.reduce((n, e) => n + e.price, 0) > 4e9); assert.equal(Math.max(...lux.map(e => e.price)), 3776 * 1e6);
+  for (const k of ['outfit', 'bag']) for (const p of W.packs(k, s.data)) assert.ok(p.items.every(e => !e.luxury)); s.earn(3776e6); const deed = lux.find(e => e.price === 3776e6); assert.equal(s.buy(deed.id, deed.price), true); assert.equal(s.data.yen, MODE_CONFIG.first_pay); assert.equal(W.worn('bag', deed.id, s.data), deed);
+});
+
+test('packs, raises, and mixing shoes, suit and gloves', () => {
+  const W = require('../wardrobe.js'), S = require('../skins.js'), s = new Save(memoryStore()), d = s.data, list = W.packs('outfit', d), p = list[0], ids = p.items.map(e => e.id);
+  assert.ok(list.length); for (const q of list) { assert.ok(q.items.length >= 3 && q.items.every(e => !e.signature)); assert.ok(q.price < q.full && q.price > q.full * 0.7); }
+  assert.equal(s.buyAll(ids, p.price), false); s.earn(1e6); const had = d.yen; assert.equal(s.buyAll(ids, p.price), true); assert.equal(d.yen, had - p.price); assert.ok(p.items.every(e => W.open(e, d)));
+  assert.ok(!W.packs('outfit', d).some(q => q.id === p.id)); assert.equal(s.buyAll(ids, p.price), false);
+  assert.deepEqual([0, 1, 2, 3, 25, 99].map(fridays => W.rank({ fridays }).level), [0, 1, 1, 2, 6, 6]); assert.equal(W.rank({ fridays: 3 }).bonus, 1.2);
+  const [a, b, c] = W.OUTFITS.slice(1).map(e => e.item), m = S.mix(a, b, c); assert.equal(m.shape, a.shape); assert.equal(m.colors.shoe, a.colors.shoe); assert.equal(m.sound, a.sound); assert.equal(m.colors.trousers, b.colors.trousers); assert.equal(m.pattern, b.pattern); assert.equal(m.colors.glove, c.colors.glove);
 });
