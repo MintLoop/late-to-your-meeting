@@ -3,6 +3,7 @@
 (async () => {
   const G = window.__late, $ = id => document.getElementById(id), KEY = 'late.v2.picks';
   let picks = {}; try { picks = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { /* storage is off */ }
+  try { picks = { ...await (await fetch('skins/picks')).json(), ...picks }; } catch (e) { /* not on the test server */ }
   const root = document.createElement('section'); root.id = 'gallery'; root.className = 'card';
   root.innerHTML = `<style>#gallery{background:linear-gradient(#1d2147c0,#1d214700 22%,#1d214700 60%,#1d2147e0 78%,#1d2147)}
     #gallery header{margin-bottom:auto;font:13px/1.6 var(--px);text-shadow:2px 2px 0 #0b0d26}#gallery h2{font:20px/1.35 var(--px);margin:0 0 6px;color:var(--warm)}#gallery p{margin:0 0 10px}
@@ -31,10 +32,9 @@
     G.place = kind === 'places' ? skin : null; $('gStep').hidden = $('gIce').hidden = kind !== 'skins'; $('gPlay').hidden = kind === 'obstacles';
   }
   async function pick(verdict) {
-    picks[list[at].id] = verdict; try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) { /* storage is off */ }
+    const id = list[at].id; picks[id] = verdict; try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) { /* storage is off */ }
     show(at + 1);
-    const known = Object.fromEntries(list.filter(s => picks[s.id]).map(s => [s.id, picks[s.id]]));
-    try { const r = await fetch('skins/picks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(known) }); status(r.ok ? 'Picks saved to the project.' : 'Saved on this device only.'); } catch (e) { status('Saved on this device only.'); }
+    try { const r = await fetch('skins/picks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ [id]: verdict }) }); status(r.ok ? 'Picks saved to the project.' : 'Saved on this device only.'); } catch (e) { status('Saved on this device only.'); }
   }
   const steps = ice => { G.audio(); for (let i = 0; i < 4; i++) setTimeout(() => G.footstep(ice, i), i * 330); };
   $('gStep').onclick = () => steps(false); $('gIce').onclick = () => steps(true);

@@ -7,19 +7,21 @@ for (const f of ['index.html', 'sim.js', 'pieces.js', 'modes.js', 'routes.js', '
 const list = (folder, name) => { const dir = path.join(root, folder); return fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => name.test(f)).sort().map(f => ({ id: f.slice(0, -5), ...JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) })) : []; };
 const sets = () => [...list('skins/candidates', /^SKN-\d{3}\.json$/), ...list('skins/candidates', /^BAG-\d{3}\.json$/), ...list('places/candidates', /^PLC-\d{3}\.json$/).map(p => ({ id: p.id, name: 'Streets', places: [p] })), ...list('obstacles/candidates', /^OBS-\d{3}\.json$/)];
 const items = s => s.skins || s.bags || s.places || s.obstacles;
+const picksFile = path.join(root, 'skins/picks.json'), readPicks = () => fs.existsSync(picksFile) ? JSON.parse(fs.readFileSync(picksFile, 'utf8')) : {};
 function savePicks(req, res) {
   const end = code => { res.writeHead(code); res.end(); };
   // Only the gallery page itself may write, and only known skins with one of two answers.
   if (req.headers.origin !== 'http://' + req.headers.host || !/^application\/json/.test(req.headers['content-type'] || '')) return end(403);
   let body = ''; req.on('data', d => { if ((body += d).length > 20000) req.destroy(); });
   req.on('end', () => { try {
-    const known = new Set(sets().flatMap(s => items(s).map(k => s.id + '/' + k.name))), sent = JSON.parse(body), picks = {};
+    const known = new Set(sets().flatMap(s => items(s).map(k => s.id + '/' + k.name))), sent = JSON.parse(body), picks = readPicks();   // added to what other devices picked
     for (const id of known) if (sent[id] === 'keep' || sent[id] === 'toss') picks[id] = sent[id];
-    fs.writeFileSync(path.join(root, 'skins/picks.json'), JSON.stringify(picks, null, 1) + '\n'); end(204);
+    fs.writeFileSync(picksFile, JSON.stringify(picks, null, 1) + '\n'); end(204);
   } catch (e) { end(400); } });
 }
 http.createServer((req, res) => {
   if (req.method === 'POST' && req.url === '/skins/picks') return savePicks(req, res);
+  if (req.url === '/skins/picks') { let all; try { all = JSON.stringify(readPicks()); } catch (e) { all = '{}'; } res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(all); return; }
   if (req.url === '/skins/candidates.json') { let all; try { all = JSON.stringify(sets()); } catch (e) { console.error(e.message); all = '[]'; } res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(all); return; }
   const f = files[req.url.split('?')[0]];
   if (!f || !fs.existsSync(path.join(root, f[0]))) { res.writeHead(404); res.end(); return; }
