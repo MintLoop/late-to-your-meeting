@@ -255,3 +255,11 @@ chain. A missed checkpoint deadline or zero HP ends the run and submits its high
 - **Scoreboards:** Arcade, best payday, top earners (all checked runs of a player together) and errands. Three letters, sent only when
   the player asks. The run is sent as its input and played again (replay.js), so a made up number does not count.
 
+
+### On the list for later (Ben)
+
+- **Retrain the fly on Janelia's male fly map**, after the iPhone testing and before the game charges for anything. FlyWire's map is
+  CC BY-NC (non-commercial). Janelia's download page, male-cns.janelia.org/download, says CC-BY, which allows commercial use with credit.
+  To do: confirm the exact license version, match up the sensory neurons, check the simulation against something known (the 84 Hz check
+  is FlyWire's and does not carry over), train again, compare with a scrambled map, and change the credits. Until then `fly.js` stays
+  out of any version that makes money.
