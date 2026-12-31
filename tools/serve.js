@@ -3,7 +3,7 @@
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
 const root = path.join(__dirname, '..'), game = path.resolve(process.argv[3] || root), port = +process.argv[2] || 8642;
 const files = { '/': ['index.html', 'text/html'] };
-for (const f of ['index.html', 'sim.js', 'pieces.js', 'kept.js', 'obstacles.js', 'errands.js', 'modes.js', 'routes.js', 'themes.js', 'scenery.js', 'lines.js', 'world.js', 'skins.js', 'wardrobe.js', 'gallery.js', 'lib/three.min.js', 'levels/playtest.js']) files['/' + f] = [f, f.endsWith('html') ? 'text/html' : 'text/javascript'];
+for (const f of ['index.html', 'sim.js', 'pieces.js', 'kept.js', 'obstacles.js', 'errands.js', 'fly.js', 'modes.js', 'routes.js', 'themes.js', 'scenery.js', 'lines.js', 'world.js', 'skins.js', 'wardrobe.js', 'replay.js', 'gallery.js', 'lib/three.min.js', 'levels/playtest.js']) files['/' + f] = [f, f.endsWith('html') ? 'text/html' : 'text/javascript'];
 // The gallery: every submitted outfit, bag and street in one answer, and a place to leave the picks.
 const list = (folder, name) => { const dir = path.join(root, folder); return fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => name.test(f)).sort().map(f => ({ id: f.slice(0, -5), ...JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) })) : []; };
 const sets = () => [...list('skins/candidates', /^SKN-\d{3}\.json$/), ...list('skins/candidates', /^BAG-\d{3}\.json$/), ...list('places/candidates', /^PLC-\d{3}\.json$/).map(p => ({ id: p.id, name: 'Streets', places: [p] })), ...list('obstacles/candidates', /^OBS-\d{3}\.json$/), ...list('errands/candidates', /^ERR-\d{3}\.json$/)];
@@ -32,7 +32,30 @@ function saveVote(req, res) {
     fs.appendFileSync(file, JSON.stringify({ day: new Date().toISOString().slice(0, 10), item, version, vote, result }) + '\n'); end(204);
   } catch (e) { end(400); } });
 }
+// Scoreboards, in feedback/scores.json. A submitted run is played again by tools/verify_score.js, and only what that finds counts.
+const crypto = require('crypto'), { spawn } = require('child_process'), scoreFile = path.join(root, 'feedback/scores.json'), readScores = () => { try { return JSON.parse(fs.readFileSync(scoreFile, 'utf8')); } catch (e) { return { arcade: [], payday: [], errands: {}, people: {}, seen: [] }; } };
+const shown = s => ({ arcade: s.arcade, payday: s.payday, errands: s.errands, earners: Object.values(s.people).sort((a, b) => b.yen - a.yen).slice(0, 20) }), plain = l => l.map(({ who, ...q }) => q);
+let checking = 0;
+function saveScore(req, res) {
+  const end = (code, body) => { res.writeHead(code, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(body)); };
+  if (req.headers.origin !== 'http://' + req.headers.host || !/^application\/json/.test(req.headers['content-type'] || '')) return end(403, { error: 'Not from here' });
+  let body = ''; req.on('data', d => { if ((body += d).length > 400000) req.destroy(); });
+  req.on('end', () => {
+    let sent; try { sent = JSON.parse(body); } catch (e) { return end(400, { error: 'Unreadable' }); }
+    const { who, name, record } = sent; if (!/^[a-z0-9]{10,30}$/.test(who) || !/^[A-Z0-9]{3}$/.test(name) || !record) return end(400, { error: 'Unreadable' }); if (checking >= 2) return end(503, { error: 'Busy, try again' });
+    checking++; const p = spawn('node', [path.join(__dirname, 'verify_score.js'), game], { stdio: ['pipe', 'pipe', 'ignore'], timeout: 15000 }); let out = ''; p.stdout.on('data', d => out += d); p.stdin.on('error', () => {}); p.stdin.end(JSON.stringify(record));
+    p.on('close', () => {
+      checking--; let v; try { v = JSON.parse(out); } catch (e) { v = { error: 'x' }; } if (v.error || (!v.won && record.kind !== 'weekend')) return end(422, { error: 'That run does not add up' });
+      const s = readScores(), id = crypto.createHash('sha256').update(JSON.stringify([record.kind, record.parts])).digest('hex').slice(0, 24); if (s.seen.includes(id)) return end(409, { error: 'Already on the board' }); s.seen = [...s.seen, id].slice(-5000);
+      const day = new Date().toISOString().slice(0, 10), put = (list, row, key, low) => { const old = list.findIndex(q => q.who === who); if (old >= 0) { if (low ? list[old][key] <= row[key] : list[old][key] >= row[key]) return old + 1; list.splice(old, 1); } list.push(row); list.sort((a, b) => low ? a[key] - b[key] : b[key] - a[key]); list.splice(20); return list.indexOf(row) + 1; };
+      let place = 0; if (record.kind === 'arcade') place = put(s.arcade, { who, name, day, score: v.score, corners: v.corners }, 'score'); else if (record.kind === 'weekend') place = put(s.payday, { who, name, day, yen: v.yen, fridays: v.fridays }, 'yen'); else { const k = `${record.errand}/${record.version}`; place = put(s.errands[k] ??= [], { who, name, day, time: v.time }, 'time', true); }
+      s.people[who] = { name, yen: ((s.people[who] || {}).yen || 0) + v.yen }; fs.mkdirSync(path.dirname(scoreFile), { recursive: true }); fs.writeFileSync(scoreFile, JSON.stringify(s)); end(200, { place });
+    });
+  });
+}
 http.createServer((req, res) => {
+  if (req.method === 'POST' && req.url === '/score') return saveScore(req, res);
+  if (req.url === '/scores') { const s = shown(readScores()); s.arcade = plain(s.arcade); s.payday = plain(s.payday); s.errands = Object.fromEntries(Object.entries(s.errands).map(([k, l]) => [k, plain(l)])); res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(s)); return; }
   if (req.url === '/version') { const git = (...a) => { try { return require('child_process').execFileSync('git', a, { cwd: game, encoding: 'utf8' }).trim(); } catch (e) { return ''; } }; res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(`${game === root ? 'work in progress' : 'build ' + git('rev-list', '--count', 'HEAD')} ${git('rev-parse', '--short', 'HEAD')}`); return; }
   if (req.method === 'POST' && req.url === '/feedback') return saveVote(req, res);
   if (req.method === 'POST' && req.url === '/skins/picks') return savePicks(req, res);

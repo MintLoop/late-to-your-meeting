@@ -293,7 +293,7 @@ class Feats {
 class Save {
   constructor(store) {
     this.store = store;
-    this.data = { best: { weekend: 0, arcade: 0, classic: 0, sleep: 0 }, fridays: 0, perfects: 0, corners: 0, meetings: 0, closes: 0, outfit: 'standard', bag: 'standard', yen: MODE_CONFIG.first_pay, owned: [], records: {}, errands: {}, versions: {} };
+    this.data = { best: { weekend: 0, arcade: 0, classic: 0, sleep: 0 }, fridays: 0, perfects: 0, corners: 0, meetings: 0, closes: 0, outfit: 'standard', bag: 'standard', yen: MODE_CONFIG.first_pay, owned: [], records: {}, errands: {}, versions: {}, fly: 0 };
     try { const d = JSON.parse(store.getItem('late.v2.save')); if (d) this.data = { ...this.data, ...d, best: { ...this.data.best, ...d.best } }; } catch (e) { /* first run, or storage is off */ }
   }
   write() { try { this.store.setItem('late.v2.save', JSON.stringify(this.data)); } catch (e) { /* storage is off */ } }

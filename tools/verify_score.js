@@ -1,0 +1,2 @@
+// Plays a submitted run again and prints what it was really worth. Used by serve.js.  Run: node tools/verify_score.js FOLDER < record.json
+const path = require('path'), folder = path.resolve(process.argv[2] || path.join(__dirname, '..')); let text = ''; process.stdin.on('data', d => text += d).on('end', () => { try { console.log(JSON.stringify(require(folder + '/replay.js').play(JSON.parse(text)))); } catch (e) { console.log(JSON.stringify({ error: e.message })); } });

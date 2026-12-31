@@ -247,3 +247,11 @@ chain. A missed checkpoint deadline or zero HP ends the run and submits its high
 - **EARNED + BOUGHT:** a signature outfit you earned can also be bought, for the double badge.
 - **Two addresses:** port 8642 plays the last finished build, port 8643 the work in progress. `node tools/release.js` moves 8642 on.
   The menu shows which build it is.
+
+### The fly and the scoreboards (Ben, 31 Dec 2026)
+
+- **"Are you smarter than a fly?"** A race against recorded training runs, shown with every run, the current one and the best. The only
+  claim made: "Steered by a simulation of a fruit fly's wiring map, plus a small trained layer." Details and open questions: tools/fly/README.md.
+- **Scoreboards:** Arcade, best payday, top earners (all checked runs of a player together) and errands. Three letters, sent only when
+  the player asks. The run is sent as its input and played again (replay.js), so a made up number does not count.
+

@@ -12,5 +12,8 @@ Run it with `node tools/serve.js`, then open one of the addresses it prints. The
 - **ChatGPT**: contributed to the project with Ben.
 - **Claude**: game code, checks and balancing, and review of the Hermes work.
 
+The fly you can race is steered by a simulation of a fruit fly's wiring map, plus a small trained layer. Wiring map: FlyWire (CC BY-NC 4.0).
+Model: Shiu et al. See `tools/fly/README.md`.
+
 Qwen's work is made one ticket at a time and checked by a script. What it was asked for is in `tickets/backlog/`, and records
 of later runs are in `dogfood/runs/`.

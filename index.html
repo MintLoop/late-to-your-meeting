@@ -99,6 +99,9 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 #intro{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#031a1a;transition:opacity .35s}
 #intro canvas{position:static;width:152px;height:212px;margin-bottom:26px}#intro b{font:clamp(20px,7.4vw,30px)/1.2 var(--px);color:#4ade80}#intro i{font:15px/1 var(--px);color:#d7ffe5;letter-spacing:.42em;margin:12px 0 0 .42em}#intro.out{opacity:0}
 #build{font-size:14px;opacity:.6;margin-top:6px}#build:empty{display:none}
+#flyRoom,#boards{background:#1d2147f2;justify-content:flex-start}#flyBars{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:2px solid #ffffff50;margin-bottom:12px}#flyBars i{flex:1;background:#5a6296;min-height:4px}#flyBars i.best{background:#74d13a}#flyBars i.now{background:var(--warm)}#flyBars i.out{background:#c62f2f}.fine{font-size:14px;line-height:1.4;opacity:.75}#flyRoom .hot{margin-top:auto}
+#boardList{flex:1;overflow-y:auto;touch-action:pan-y;margin-bottom:12px}#boardList table{width:100%;border-spacing:0 4px}#boardList td{padding:4px 2px}#boardList td:last-child{text-align:right}#boardList tr.me{color:var(--warm)}#boardTabs .on{border-color:var(--warm);color:var(--warm)}
+#post{display:flex;gap:8px;align-items:center;margin:0 0 14px;font-size:16px}#post input{width:76px;font:18px/1 var(--px);text-transform:uppercase;text-align:center;padding:8px 4px;background:#0d1030;color:#fff;border:2px solid #ffffff70;-webkit-user-select:text;user-select:text}.card #post button{width:auto;margin:0;padding:8px 12px}
 #trips{background:#1d2147f2;justify-content:flex-start}#tripList{flex:1;overflow-y:auto;touch-action:pan-y;margin:0 -6px 12px;padding:0 6px 6px}.card #tripList button{display:grid;grid-template-columns:34px 1fr;gap:2px 12px;align-items:center;padding:10px 12px;margin-bottom:12px}#tripList button u{grid-row:1/3;width:30px;height:30px;border-radius:50%;border:3px solid #8f9ad0;background:#c3cbf0}
 .m1{background:#c07a44!important;border-color:#7e4a22!important}.m2{background:#d5dbe8!important;border-color:#8a93a8!important}.m3{background:#ffd23f!important;border-color:#b8860b!important}#tripList button[aria-disabled=true]{opacity:.55}
 #vote{display:flex;gap:8px;align-items:center;margin:0 0 14px;font-size:16px}.card #vote button{width:auto;margin:0;padding:8px 12px;font:16px/1.3 var(--jp);text-align:center}.card #vote button.on{background:#74d13a;color:#10240a;border-color:#74d13a}
@@ -116,7 +119,7 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
   <button id="arcade" disabled>ARCADE<em></em><small>Street after street. Flick round the corner before time runs out.</small></button>
   <button id="errand" disabled>ERRANDS<em></em><small>Short trips, medals, no meetings. Still late.</small></button>
   <button class="night" id="sleep" disabled>SLEEP DEPRIVATION<em></em><small></small></button>
-  <div class="row"><button class="plain" id="showWear">Wardrobe <span id="purse"></span></button><button class="plain" id="showHow">How to walk</button><button class="plain" id="muteMenu">Sound: on</button></div><div id="build"></div>
+  <div class="row"><button class="plain" id="showWear">Wardrobe <span id="purse"></span></button><button class="plain" id="showHow">How to walk</button><button class="plain" id="showBoards">Scoreboard</button><button class="plain" id="muteMenu">Sound: on</button></div><div id="build"></div>
 </section>
 <section class="card" id="wear" hidden>
   <div class="row" id="shelves"><button class="plain" data-shelf="OUTFITS">Outfits</button><button class="plain" data-shelf="BAGS">Bags</button></div>
@@ -124,6 +127,8 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
   <div class="row pick"><button class="plain" id="wearPrev" aria-label="Previous">◀</button><button class="hot" id="wearIt">WEAR IT</button><button class="plain" id="wearNext" aria-label="Next">▶</button></div>
   <div class="row"><button class="plain" id="wearDone">Done</button><button class="plain" id="buyToo" hidden></button></div>
 </section>
+<section class="card" id="flyRoom" hidden><h1>Are you smarter than a fly?</h1><div id="flyBars" role="img"></div><p id="flyText"></p><button class="hot" id="flyRace">RACE IT</button><p class="fine">Steered by a simulation of a fruit fly's wiring map, plus a small trained layer. Wiring map: FlyWire. Model: Shiu et al.</p><div class="row"><button class="plain" id="flyBack">Back</button></div></section>
+<section class="card" id="boards" hidden><h1>Scoreboard</h1><div class="row" id="boardTabs"></div><div id="boardList"></div><div class="row"><button class="plain" id="boardsBack">Back</button></div></section>
 <section class="card" id="trips" hidden><h1>Errands</h1><div id="tripList"></div><div class="row"><button class="plain" id="tripsBack">Back</button></div></section>
 <section class="card" id="how" hidden>
   <h1>How to walk</h1>
@@ -137,7 +142,7 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
   <div id="offers"></div>
 </section>
 <section class="card" id="end" hidden>
-  <div id="at"></div><p id="line"></p><p id="stats"></p><p id="earned"></p><p id="gift"></p><div id="vote" hidden><span id="voteText"></span><button class="plain" id="yes">Like</button><button class="plain" id="no">Not for me</button></div><div id="again">Tap to go again</div>
+  <div id="at"></div><p id="line"></p><p id="stats"></p><p id="earned"></p><p id="gift"></p><div id="post" hidden><input id="initials" maxlength="3" autocomplete="off" autocapitalize="characters" aria-label="Your three letters" placeholder="ABC"><button class="plain" id="send">Put it on the board</button></div><div id="vote" hidden><span id="voteText"></span><button class="plain" id="yes">Like</button><button class="plain" id="no">Not for me</button></div><div id="again">Tap to go again</div>
   <div class="row"><button class="plain" id="toMenu">Other modes</button></div>
 </section>
 <section class="card" id="pause" hidden><h1>Paused</h1><p>The meeting has not.</p><button class="hot" id="resume">Keep walking</button><div class="row"><button class="plain" id="quit">Leave this run</button></div></section>
@@ -150,6 +155,7 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 <script src="kept.js"></script>
 <script src="obstacles.js"></script>
 <script src="errands.js"></script>
+<script src="fly.js"></script>
 <script src="modes.js"></script>
 <script src="routes.js"></script>
 <script src="themes.js"></script>
@@ -158,6 +164,7 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 <script src="world.js"></script>
 <script src="skins.js"></script>
 <script src="wardrobe.js"></script>
+<script src="replay.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),stage=$('stage'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -225,18 +232,18 @@ const thumb=new Late.Gestures(),keys={};let buying=false;
 const resume=()=>{if(mode!=='pause')return false;mode='play';$('pause').hidden=true;return true};
 const again=()=>{if(mode!=='end')return false;if(performance.now()-endAt>400)begin(run.kind);return true};
 const skip=()=>{if(mode!=='banner')return false;if(performance.now()-endAt>250)bannerDone();return true};
-stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();if(resume()||again()||skip()||mode!=='play')return;   // that tap is never a step
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('button,input'))return;e.preventDefault();if(resume()||again()||skip()||mode!=='play')return;   // that tap is never a step
  if(thumb.down(e.pointerId,e.clientX,e.clientY,e.timeStamp))try{stage.setPointerCapture(e.pointerId)}catch(_){}});
 stage.addEventListener('pointermove',e=>thumb.move(e.pointerId,e.clientX,e.clientY,e.timeStamp));
 for(const n of['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(n,e=>thumb.up(e.pointerId));
 for(const n of['pointerup','touchend'])addEventListener(n,()=>audio());                     // Safari only allows sound after a finished tap
-for(const n of['touchstart','touchmove'])stage.addEventListener(n,e=>{if(!e.target.closest('button,#levels'))e.preventDefault()},{passive:false});
+for(const n of['touchstart','touchmove'])stage.addEventListener(n,e=>{if(!e.target.closest('button,input,#levels,#tripList,#boardList'))e.preventDefault()},{passive:false});
 stage.addEventListener('contextmenu',e=>e.preventDefault());
 // Coffee is bought the moment the finger lands, and that touch is never a step
 $('coffee').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();buying=true});
 // Desktop: space = touch, up = swipe, left/right = drag, E = coffee
 const keySteer=()=>{if(thumb.id==='key')thumb.steer=!keys[' ']?0:keys.ArrowLeft?-1:keys.ArrowRight?1:0};
-addEventListener('keydown',e=>{if(mode!=='play'&&e.target.closest&&e.target.closest('button'))return;if(![' ','ArrowLeft','ArrowRight','ArrowUp','e','E','Escape'].includes(e.key))return;e.preventDefault();if(e.repeat)return;audio();
+addEventListener('keydown',e=>{if(mode!=='play'&&e.target.closest&&e.target.closest('button,input'))return;if(![' ','ArrowLeft','ArrowRight','ArrowUp','e','E','Escape'].includes(e.key))return;e.preventDefault();if(e.repeat)return;audio();
  if(e.key==='Escape'){if(!resume())pause();return}
  if(resume()||again()||skip()||mode!=='play')return;if(e.key==='e'||e.key==='E'){buying=!$('coffee').hidden;return}keys[e.key]=true;
  if(e.key!==' '&&e.key!=='ArrowUp'&&!keys[' ']){thumb.up('key');thumb.down('key',0,500,0);thumb.flick=e.key==='ArrowLeft'?-1:1;thumb.up('key');return}
@@ -250,7 +257,7 @@ $('mute').onclick=$('muteMenu').onclick=mute;$('hold').onclick=pause;$('resume')
 
 // ---------- menu ----------
 let store;try{store=localStorage}catch(e){store={getItem:()=>null,setItem(){}}}
-const save=new Modes.Save(store),screens=['menu','how','wear','trips','friday','end','pause','banner'],show=id=>{for(const s of screens)$(s).hidden=s!==id;$('hud').hidden=id==='menu'||id==='how'||id==='friday'||id==='trips'};
+const save=new Modes.Save(store),screens=['menu','how','wear','trips','flyRoom','boards','friday','end','pause','banner'],show=id=>{for(const s of screens)$(s).hidden=s!==id;$('hud').hidden=id==='menu'||id==='how'||id==='friday'||id==='trips'||id==='flyRoom'||id==='boards'};
 let look=0;
 function menu(){mode='menu';run=null;letGo();show('menu');pose={};walk=0;
  day=Late.DAYS[look%5];sim=new Late.Sim(day);was={x:0,s:0,h:0};World.build(day,THEMES[look%THEMES.length],look+1);look+=1+(Math.random()*3|0);
@@ -293,10 +300,34 @@ const points=n=>n.toLocaleString('en-US'),cash=y=>'\u00A5'+points(Math.round(y))
 // ---------- errands ----------
 const MEDALS=['No medal','Bronze','Silver','Gold'],PLACE_NAMES={bus:'bus stop',tour:'tour bus',station:'station',office:'office',mart:'FriendlyMart',cafe:'cafe',home:'home',restaurant:'restaurant',karaoke:'karaoke'};
 // ?ab=A or ?ab=B shows one version of everything, for testing
-const versionOf=e=>{const force=new URLSearchParams(location.search).get('ab');return force&&e.routes[force]?force:save.version(e,Math.random())};
+const versionOf=e=>{if(!e.routes.B)return'A';const force=new URLSearchParams(location.search).get('ab');return force&&e.routes[force]?force:save.version(e,Math.random())};
 function trips(){letGo();mode='menu';run=null;show('trips');const L=$('tripList');L.textContent='';
+ {const b=document.createElement('button'),t=document.createElement('span'),s=document.createElement('small'),u=document.createElement('u'),n=save.data.fly||0;u.className=n>=GHOSTS.length?'m3':'';t.textContent='Smarter than a fly?';s.textContent=`Race its training runs. Beaten ${Math.min(n,GHOSTS.length)} of ${GHOSTS.length}`;b.className='night';b.append(u,t,s);b.onclick=flyRoom;L.append(b)}
  ERRANDS.forEach((e,i)=>{const open=Modes.errandOpen(i,save.medalCount),done=save.data.errands[e.id],b=document.createElement('button'),u=document.createElement('u'),t=document.createElement('span'),s=document.createElement('small');
   u.className='m'+(done?done.medal:0);t.textContent=open?e.name:'Locked';s.textContent=open?`${e.from} to ${PLACE_NAMES[e.to]}. ${done?`Best ${done.time.toFixed(2)} s`:'Not tried yet'}`:'Win one more medal';b.setAttribute('aria-disabled',!open);if(open)b.onclick=()=>begin('errand',e);b.append(u,t,s);L.append(b)})}
+
+// ---------- the fly ----------
+// Every training run the fly made is listed. You race the first one you have not beaten; the ones that set a new best are its ghosts.
+const GHOSTS=FLY.runs.filter(q=>q.tape),rival=()=>GHOSTS[Math.min(save.data.fly||0,GHOSTS.length-1)];
+function flyGhost(q){const m=new Late.Sim(Modes.course({...FLY.errand,routes:{A:{...FLY.errand.routes.A,medals:[60,60,60]}}})),tape=Replay.read(q.tape);return{q,m,step(){if(!m.done){const n=tape.next();if(!n.done)m.update(n.value)}},get at(){return m.state==='WIN'?null:{leg:m.leg,x:m.x,s:m.s,heading:m.heading,down:m.state==='FALL'||m.state==='SKID'}}}}
+function flyRoom(){show('flyRoom');const q=rival(),beaten=save.data.fly||0,max=Math.max(...FLY.runs.map(o=>o.time||0)),best=Math.min(...GHOSTS.map(o=>o.time)),bars=$('flyBars');bars.textContent='';
+ for(const o of FLY.runs){const i=document.createElement('i');i.style.height=(o.time?20+80*o.time/max:100)+'%';i.className=o===q?'now':!o.time?'out':o.tape?'best':'';bars.append(i)}bars.setAttribute('aria-label',`Training times of ${FLY.runs.length} runs, best ${best} seconds`);
+ $('flyText').textContent=beaten>=GHOSTS.length?`You beat its best, ${best.toFixed(2)} s. It took it ${GHOSTS[GHOSTS.length-1].run} runs. It has not taken it well.`:`You race run ${q.run}: ${q.time.toFixed(2)} s, after practising on ${q.streets} streets. Its best so far is ${best.toFixed(2)} s, on run ${GHOSTS[GHOSTS.length-1].run}. Beat a run and it sends a better one.`;}
+$('flyBack').onclick=()=>trips();$('flyRace').onclick=()=>begin('errand',FLY.errand);
+
+// ---------- scoreboard ----------
+// A score is only sent when the player asks for it, with three letters they choose. The run itself goes along, and is played again before it counts.
+const mine=()=>{try{return JSON.parse(store.getItem('late.v2.me'))||{}}catch(e){return{}}},setMine=v=>{try{store.setItem('late.v2.me',JSON.stringify(v))}catch(e){}};
+const record=()=>{const q=run.rules,parts=run.tapes.map(t=>t.text);return run.kind==='arcade'?{kind:'arcade',seed:q.seed,parts}:run.kind==='errand'?{kind:'errand',errand:q.errand.id,version:q.version,parts}:{kind:'weekend',parts,picks:run.picks}};
+function offerBoard(worth){const p=$('post');p.hidden=!worth||!run.tapes.length;if(p.hidden)return;const input=$('initials'),b=$('send'),rec=record();input.value=mine().name||'';b.disabled=false;b.textContent='Put it on the board';
+ b.onclick=async()=>{const name=input.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,3);if(name.length<3){input.focus();b.textContent='Three letters first';return}const me={who:mine().who||Array.from(crypto.getRandomValues(new Uint8Array(9)),v=>v.toString(36).padStart(2,'0')).join(''),name};setMine(me);b.disabled=true;b.textContent='Checking...';
+  try{const q=await fetch('score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...me,record:rec})}),a=await q.json();b.textContent=a.place?`You are number ${a.place}`:a.error||'Not this time'}catch(e){b.textContent='No scoreboard here';b.disabled=false}}}
+const TABS=[['arcade','Arcade'],['payday','Best payday'],['earners','Top earners'],['errands','Errands']];
+async function boards(tab='arcade'){show('boards');const T=$('boardTabs'),L=$('boardList');T.textContent='';for(const[id,name]of TABS){const b=document.createElement('button');b.className='plain'+(id===tab?' on':'');b.textContent=name;b.onclick=()=>boards(id);T.append(b)}L.textContent='Looking...';
+ let all;try{all=await(await fetch('scores')).json()}catch(e){L.textContent='The scoreboard cannot be reached from here.';return}
+ const me=mine().name,rows=tab==='errands'?Object.entries(all.errands||{}).flatMap(([k,l])=>{const[id,v]=k.split('/'),e=[...ERRANDS,FLY.errand].find(q=>q.id===id);return e&&l[0]?[[e.name+(e.routes.B?' '+v:''),l[0].name,l[0].time.toFixed(2)+' s',l[0].name===me]]:[]}):(all[tab]||[]).map((q,i)=>[i+1,q.name,tab==='arcade'?q.score.toLocaleString('en-US'):cash(q.yen),q.name===me]);
+ L.textContent=rows.length?'':'Nobody yet. Be the first.';if(!rows.length)return;const t=document.createElement('table');for(const[a,b,c,own]of rows){const tr=t.insertRow();if(own)tr.className='me';for(const v of[a,b,c])tr.insertCell().textContent=v}L.append(t)}
+$('showBoards').onclick=()=>boards();$('boardsBack').onclick=()=>menu();
 
 // ---------- like or not ----------
 // A vote is sent only when the player taps it: what was played, which version, the result, and the vote. No name, no device, no tracking.
@@ -311,14 +342,14 @@ const DAY_LETTERS=['M','T','W','T','F'],say=(k,n)=>{const l=LINES[k];return l[(n
 let was={},steps=0,passed=0,chimed=false,cueUntil=0,bonkLine='',plays=0;try{plays=+store.getItem('late.v2.plays')||0}catch(e){}
 function begin(kind,level){audio();
  const rules=kind==='weekend'?new Modes.Weekend():kind==='classic'?new Modes.Classic(ROUTES):kind==='errand'?new Modes.Errand(level||run.level,versionOf(level||run.level)):kind==='arcade'?new Modes.Arcade(Date.now()%1e6|0):kind==='sleep'?new Modes.Sleep(Date.now()%1e6|0):{carry:{},route:Late.makeDay(level||run.level),phase:'commute',score:0,finish(){this.phase='over'},get over(){return this.phase==='over'}};
- run={kind,rules,start:feats(),feats:new Modes.Feats(),level:level||run&&run.level,wipeouts:[],falls:0,saves:0,swipes:0};plays++;try{store.setItem('late.v2.plays',plays)}catch(e){}
+ run={kind,rules,start:feats(),tapes:[],picks:[],feats:new Modes.Feats(),level:level||run&&run.level,wipeouts:[],falls:0,saves:0,swipes:0};plays++;try{store.setItem('late.v2.plays',plays)}catch(e){}
  commute()}
 // Which street to dress up as: weekdays have their own look, and every new week shuffles the shops.
 function themeFor(){const r=run.rules;if(run.kind==='sleep')return 7;if(day.place==='restaurant')return 5;if(day.place==='karaoke')return 6;if(run.kind==='classic')return day.theme;return day.index}
 function commute(){day=run.rules.route;prepare();mode='play';show(null)}
 function lookFor(){const r=run.rules;return window.__late.place||(run.kind==='arcade'?Scenery.arcade():run.kind==='errand'?Scenery.street(r.errand.look):run.kind==='weekend'&&!day.place?Scenery.workday(r.week,r.day):THEMES[themeFor()])}
 function prepare(){World.build(day,lookFor(),run.kind==='weekend'?run.rules.week*10+run.rules.day:run.kind==='classic'?run.rules.score+1:run.rules.seed%50+1||3);
- sim=new Late.Sim(day,run.rules.carry);was={x:0,s:0,h:0};walk=steps=passed=acc=cueUntil=0;bonkLine='';chimed=false;pose={};letGo();$('pop').className='';$('cue').textContent='';$('where').key=''}
+ sim=new Late.Sim(day,run.rules.carry);run.tape=null;if(['arcade','errand','weekend'].includes(run.kind)&&!window.__late.place){run.tape=new Replay.Tape();run.tapes.push(run.tape)}run.fly=run.kind==='errand'&&run.rules.errand.id==='fly'?flyGhost(rival()):null;World.chase(null);was={x:0,s:0,h:0};walk=steps=passed=acc=cueUntil=0;bonkLine='';chimed=false;pose={};letGo();$('pop').className='';$('cue').textContent='';$('where').key=''}
 
 // One line at the door, then straight on.
 let bannerDone=()=>{},bannerTimer=0;
@@ -345,11 +376,11 @@ function offer(cls,title,text,pick){const b=document.createElement('button'),s=d
 const dream=n=>{const e=Wardrobe.dream(save.data.yen+Modes.toYen('weekend',n),save.data);return e?e.item.name:''};
 function friday(){mode='friday';endAt=performance.now();show('friday');const r=run.rules,o=r.offers,rate=Modes.payRate(r.week+1),want=dream(r.score);$('payout').textContent=pay(r.score);$('boss').textContent='Great week. Can you come in tomorrow?';$('offers').textContent='';
  $('buys').textContent=(want?`Enough for ${want}. `:'')+`Next week pays ${rate}x.`;
- offer('','TAKE PTO',`Go home with ${pay(o.pto.win)}.`,()=>{r.choose('pto');over(null)});
- offer('risk','DOUBLE OVERTIME',`Risk all ${pay(o.double.risk)} on a harder week. Clear it: ${pay(o.double.win)} or more. Fail: ${pay(0)}.`,()=>{r.choose('double');banner('The office thanks you. Quietly.','MONDAY',`${pay(r.base)} at risk`,false,commute)});
+ offer('','TAKE PTO',`Go home with ${pay(o.pto.win)}.`,()=>{run.picks.push('pto');r.choose('pto');over(null)});
+ offer('risk','DOUBLE OVERTIME',`Risk all ${pay(o.double.risk)} on a harder week. Clear it: ${pay(o.double.win)} or more. Fail: ${pay(0)}.`,()=>{run.picks.push('double');r.choose('double');banner('The office thanks you. Quietly.','MONDAY',`${pay(r.base)} at risk`,false,commute)});
  offer('hot','WEEKEND WARRIOR',`Risk ${pay(o.karaoke.risk)}. A night out, then a harder week. Clear it: ${pay(o.karaoke.win)} or more. Fail: ${pay(o.karaoke.lose)}.`,nightOut)}
 function nightOut(){endAt=performance.now();const r=run.rules,o=r.offers,c=Modes.MODE_CONFIG.bonus;$('boss').textContent='Your team is going out. Where to?';$('offers').textContent='';
- const go=k=>()=>{r.choose(k);banner('Work is over. Hurry anyway.','FRIDAY NIGHT',`${pay(o.karaoke.risk)} at risk, ${pay(o.karaoke.lose)} safe`,true,commute)};
+ const go=k=>()=>{run.picks.push(k);r.choose(k);banner('Work is over. Hurry anyway.','FRIDAY NIGHT',`${pay(o.karaoke.risk)} at risk, ${pay(o.karaoke.lose)} safe`,true,commute)};
  offer('','RESTAURANT',`Easier. +${pay(c.restaurant)} bonus, ${pay(o.restaurant.win)} or more if you clear the week.`,go('restaurant'));offer('night','KARAOKE',`Harder. +${pay(c.karaoke)} bonus, ${pay(o.karaoke.win)} or more if you clear the week.`,go('karaoke'));offer('plain','Back','',friday)}
 
 // ---------- the end ----------
@@ -364,14 +395,15 @@ function over(m){mode='end';endAt=performance.now();if(scrape)scrape.gain.value=
  else if(run.kind==='classic'){title=n(r.score,'meeting');line=blame+place;note=say(m.state==='REMOTE'?'remote':'late')+' '}
  else if(run.kind==='arcade'){title=points(r.score);line=blame+`${n(r.corners,'corner')}, ${n(Math.round(r.metres),'metre')}.`;note=say(m.state==='REMOTE'?'remote':LINES.arcade?'arcade':'late')+' '}
  else if(run.kind==='errand'){const e=r.errand,[g,sv,br]=r.medals,old=save.data.errands[e.id];title=r.time===null?'Missed it':`${r.medal?MEDALS[r.medal]+' ':''}${r.time.toFixed(2)} s`;line=r.time===null?blame+(m.state==='REMOTE'?say('remote'):`${e.from} to ${PLACE_NAMES[e.to]}. Not today.`):e.line;
-  const next=r.medal===3?null:r.medal===2?['Gold',g]:r.medal===1?['Silver',sv]:['Bronze',br];note=(next?`${next[0]} is ${next[1].toFixed(1)} s. `:'')+(r.time!==null&&old&&r.time<old.time?'New best. ':old?`Best ${old.time.toFixed(2)} s. `:'')}
+  if(run.fly){const q=run.fly.q,won=r.time!==null&&r.time<q.time;title=won?'Smarter than a fly':r.time===null?'Outrun by a fly':'The fly has been promoted';line=`${r.time===null?'You did not arrive.':'You: '+r.time.toFixed(2)+' s.'} The fly, run ${q.run}: ${q.time.toFixed(2)} s.`;if(won&&GHOSTS.indexOf(q)===(save.data.fly||0)){save.data.fly=(save.data.fly||0)+1;save.write();run.prize=save.earn(save.data.fly>=GHOSTS.length?10000:1000);note=save.data.fly>=GHOSTS.length?'That was its best. It is asking for a rematch. ':`It has been training since. Next is run ${rival().run}. `}}
+  const next=run.fly||r.medal===3?null:r.medal===2?['Gold',g]:r.medal===1?['Silver',sv]:['Bronze',br];note=(next?`${next[0]} is ${next[1].toFixed(1)} s. `:'')+(r.time!==null&&old&&r.time<old.time?'New best. ':old?`Best ${old.time.toFixed(2)} s. `:'')}
  else if(run.kind==='sleep'){title=`Combo ${r.score}`;line=blame+place;note=`${say('sleepOver')} ${n(r.checks,'time check')}. `}
  else{title=m.state==='WIN'?World.story(m.left):'Late';line=m.state==='WIN'?say('made'):blame+place}
- save.record(run.feats.best);const paid=run.paid?0:run.kind==='errand'?save.postErrand(r.errand.id,r.time,r.medal):save.earn(Modes.toYen(run.kind,r.score)),lost=run.kind==='weekend'&&m&&r.kind!=='first'?dream(r.base):'',canBuy=paid&&Wardrobe.dream(save.data.yen,save.data);run.paid=true;
+ save.record(run.feats.best);const paid=run.paid?0:run.kind==='errand'?run.fly?run.prize||0:save.postErrand(r.errand.id,r.time,r.medal):save.earn(Modes.toYen(run.kind,r.score)),lost=run.kind==='weekend'&&m&&r.kind!=='first'?dream(r.base):'',canBuy=paid&&Wardrobe.dream(save.data.yen,save.data);run.paid=true;
  if(lost)note+=`It could have been ${lost}. `;
  const fresh=run.start?Wardrobe.news(run.start,save.data):[];$('gift').textContent=fresh.length?`Skill check passed. ${fresh.map(e=>e.item.name).join(', ')} ${fresh.length>1?'are':'is'} yours.`:'';
  $('earned').textContent=`Paid ${cash(paid)}. You have ${cash(save.data.yen)}`+(canBuy?`, enough for ${canBuy.item.name}.`:'.');
- $('vote').hidden=true;if(run.kind==='errand')ask(r.errand.id,r.version,r.time===null?'missed':MEDALS[r.medal].toLowerCase());else if(['weekend','arcade','sleep'].includes(run.kind))ask(run.kind,'A',run.kind==='errand'?'':String(r.score));
+ offerBoard(run.kind==='errand'?r.time!==null:r.score>0);$('vote').hidden=true;if(run.kind==='errand')ask(r.errand.id,r.version,r.time===null?'missed':MEDALS[r.medal].toLowerCase());else if(['weekend','arcade','sleep'].includes(run.kind))ask(run.kind,'A',run.kind==='errand'?'':String(r.score));
  $('at').textContent=title;$('line').textContent=line;
  $('stats').textContent=note+[n(run.swipes,'swipe'),n(run.falls,'fall'),n(run.saves,'save')].join(', ')+'. '+(isBest?'New best.':best?`Best ${run.kind==='weekend'?pay(best):points(best)}.`:'');
  $('cue').textContent='';$('ring').hidden=$('arrow').hidden=$('coffee').hidden=true;
@@ -385,8 +417,9 @@ function pop(text,k){const p=$('pop');p.textContent=text;p.className='';void p.o
 const REACH=5;                                              // the coffee button shows this many metres ahead
 const nextMachine=()=>day.vending.find(s=>!sim.bought.includes(s)&&s-sim.s<REACH&&s-sim.s>-sim.c.buy_reach);
 function tick(){
- const m=sim,input=thumb.sample();was={x:m.x,s:m.s,h:m.heading};
+ const m=sim;let input=thumb.sample();was={x:m.x,s:m.s,h:m.heading};
  if(buying){if(nextMachine()===undefined)buying=false;else if(m.canBuy){input.buy=true;buying=false}}   // an early tap waits until you get there
+ input=Replay.tidy(input);if(run.tape)run.tape.add(input);if(run.fly)run.fly.step();
  m.update(input);
  run.feats.track(m.events);
  for(const e of m.events){
@@ -450,6 +483,7 @@ function draw(dt,k){
  const fov=pull('fov',75+(calm?0:Math.max(m.speed-1.7,0)*3.6)*(fast||skid),7,dt);if(Math.abs(fov-cam.fov)>.05){cam.fov=fov;cam.updateProjectionMatrix()}
  cam.position.set(x,y+bob,-s);cam.rotation.set(pit,-h,roll);
  if(st==='WIN'){const to=-day.side*Math.PI/2;cam.position.x=pull('wx',x+day.side*.5,2,dt);cam.rotation.y=pull('wh',to+Math.round((-h-to)/(2*Math.PI))*2*Math.PI,4,dt)}else pose.wh=-h;
+ if(run&&run.fly&&mode!=='menu')World.chase(run.fly.at);
  World.animate(dt,{things:mode==='menu'||mode==='gallery'?null:m.things,x,s,heading:h,left:m.left,hour:run&&run.kind==='sleep'?2:8,near:st==='WIN'||m.s>day.door_s0-3.5&&m.s<day.door_s1+2});
  if(scrape&&mode==='play'){const on=skid||st==='FALL'&&m.speed>.2;scrape.gain.setTargetAtTime(on?(skid?.5:.18):0,A.currentTime,.03);scrape.f.frequency.value=skid?1500+m.speed*350:600}
  renderer.clear();renderer.render(World.scene,cam);renderer.clearDepth();if(!idle&&mode!=='friday'&&!(mode==='gallery'&&view==='street'))renderer.render(body,vcam)}
