@@ -7,8 +7,9 @@ const run = src => { fs.writeFileSync(tmp + '/modes.js', src); return spawnSync(
 const broken = {
   'double pays one times the stake': ['base * 2 + earned : 0', 'base + earned : 0'],
   'double keeps the stake on a loss': ['base * 2 + earned : 0', 'base * 2 + earned : base'],
-  'warrior loses the locked score': ['base + earned + bonus : base', 'base + earned + bonus : 0'],
+  'warrior loses the locked score': ['base - Math.round(base * MODE_CONFIG.warrior_penalty)', '0'],
   'warrior forgets the bonus': ['base + earned + bonus : base', 'base + earned : base'],
+  'failed warrior week is free': [' - Math.round(base * MODE_CONFIG.warrior_penalty)', ''],
   'failed bonus still pays': ['won ? MODE_CONFIG.bonus[this.night] : 0', 'MODE_CONFIG.bonus[this.night]'],
   'failed bonus ends the run': ["this.newWeek(); this.phase = 'commute'; this.day = 0;\n      return;", "this.newWeek(); this.phase = won ? 'commute' : 'over'; this.day = 0;\n      return;"],
   'Friday can be chosen twice': ["if (this.phase !== 'friday') return false;", ''],

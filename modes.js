@@ -8,6 +8,7 @@ const Rules = typeof require !== 'undefined' ? require('./sim.js') : Late;
 const MODE_CONFIG = {
   meeting: 100,                      // points per meeting made
   bonus: { restaurant: 100, karaoke: 200 },
+  warrior_penalty: 0.2,              // a failed Weekend Warrior week costs this share of the locked score
   week_ice: 0.25,                    // each extra week makes the patches between start and door this much longer, metres
   week_spare: 60,                    // every new week, and every night out, starts with exactly this much time saved, ticks
   week_max: 5,                       // weeks stop getting harder here
@@ -21,7 +22,7 @@ const MODE_CONFIG = {
 // Score of a week that ends well or badly. `base` is what was staked or locked before it.
 function settle(kind, won, base, earned, bonus) {
   if (kind === 'double') return won ? base * 2 + earned : 0;
-  if (kind === 'warrior') return won ? base + earned + bonus : base;
+  if (kind === 'warrior') return won ? base + earned + bonus : base - Math.round(base * MODE_CONFIG.warrior_penalty);
   return earned;                     // first week: what you made is yours
 }
 
@@ -65,7 +66,7 @@ class Weekend {
   // What the Friday screen has to show before the player picks.
   get offers() {
     const now = this.score, week = MODE_CONFIG.meeting * Rules.WEEK.length;
-    const night = b => ({ win: settle('warrior', true, now, week, MODE_CONFIG.bonus[b]), lose: now, risk: 0 });
+    const keep = settle('warrior', false, now, 0, 0), night = b => ({ win: settle('warrior', true, now, week, MODE_CONFIG.bonus[b]), lose: keep, risk: now - keep });
     return { pto: { win: now, lose: now, risk: 0 }, double: { win: settle('double', true, now, week, 0), lose: 0, risk: now }, restaurant: night('restaurant'), karaoke: night('karaoke') };
   }
 

@@ -260,9 +260,9 @@ function offer(cls,title,text,pick){const b=document.createElement('button'),s=d
 function friday(){mode='friday';endAt=performance.now();show('friday');const r=run.rules,o=r.offers;$('payout').textContent=points(r.score);$('boss').textContent='Great week. Can you come in tomorrow?';$('offers').textContent='';
  offer('','TAKE PTO',`Go home with ${points(o.pto.win)}.`,()=>{r.choose('pto');over(null)});
  offer('risk','DOUBLE OVERTIME',`Risk all ${points(o.double.risk)} on a harder week. Clear it: ${points(o.double.win)}. Fail: 0.`,()=>{r.choose('double');banner('The office thanks you. Quietly.','MONDAY',`${points(r.base)} at risk`,false,commute)});
- offer('hot','WEEKEND WARRIOR',`Keep ${points(o.karaoke.lose)} safe. A night out, then a harder week: up to ${points(o.karaoke.win)}.`,nightOut)}
+ offer('hot','WEEKEND WARRIOR',`Risk ${points(o.karaoke.risk)}. A night out, then a harder week. Clear it: up to ${points(o.karaoke.win)}. Fail: ${points(o.karaoke.lose)}.`,nightOut)}
 function nightOut(){endAt=performance.now();const r=run.rules,o=r.offers,c=Modes.MODE_CONFIG.bonus;$('boss').textContent='Your team is going out. Where to?';$('offers').textContent='';
- const go=k=>()=>{r.choose(k);banner('Work is over. Hurry anyway.','FRIDAY NIGHT',`${points(r.base)} is safe`,true,commute)};
+ const go=k=>()=>{r.choose(k);banner('Work is over. Hurry anyway.','FRIDAY NIGHT',`${points(o.karaoke.risk)} at risk, ${points(o.karaoke.lose)} safe`,true,commute)};
  offer('','RESTAURANT',`Easier. +${c.restaurant} bonus, ${points(o.restaurant.win)} if you clear the week.`,go('restaurant'));offer('night','KARAOKE',`Harder. +${c.karaoke} bonus, ${points(o.karaoke.win)} if you clear the week.`,go('karaoke'));offer('plain','Back','',friday)}
 
 // ---------- the end ----------
@@ -273,7 +273,7 @@ function over(m){mode='end';endAt=performance.now();if(scrape)scrape.gain.value=
  let title,line,note='';
  if(run.kind==='weekend'){
   if(!m){title=points(r.score);line=say('pto')}
-  else{title=`Made it to ${Late.WEEK[r.day].name}`;line=blame+place;note=r.kind==='double'?`${say('doubleLost')} ${points(r.base)} became 0. `:r.kind==='warrior'?`${say('warriorLost')} You keep ${points(r.score)}. `:`${say(m.state==='REMOTE'?'remote':'late')} Score ${points(r.score)}. `}}
+  else{title=`Made it to ${Late.WEEK[r.day].name}`;line=blame+place;note=r.kind==='double'?`${say('doubleLost')} ${points(r.base)} became 0. `:r.kind==='warrior'?`${say('warriorLost')} ${points(r.base)} became ${points(r.score)}. `:`${say(m.state==='REMOTE'?'remote':'late')} Score ${points(r.score)}. `}}
  else if(run.kind==='classic'){title=n(r.score,'meeting');line=blame+place;note=say(m.state==='REMOTE'?'remote':'late')+' '}
  else if(run.kind==='sleep'){title=`Combo ${r.score}`;line=blame+place;note=`${say('sleepOver')} ${n(r.checks,'time check')}. `}
  else{title=m.state==='WIN'?World.story(m.left):'Late';line=m.state==='WIN'?say('made'):blame+place}
@@ -314,7 +314,7 @@ function tick(){
 function cue(cls,text,small){const c=$('cue'),key=cls+text+(small||'');if(c.key===key&&c.textContent)return;c.key=key;c.className=cls;c.textContent=text;if(small){const s=document.createElement('small');s.textContent=small;c.append(s)}}
 function where(){const r=run.rules,w=$('where');
  const key=run.kind==='weekend'?r.phase+r.day+r.kind+r.week:run.kind==='sleep'?r.combo+'/'+r.score:r.score;if(w.key===key)return;w.key=key;w.textContent='';
- if(run.kind==='weekend'&&r.phase!=='bonus'){DAY_LETTERS.forEach((l,i)=>{const b=document.createElement('b');b.textContent=l+(i<4?' ':'');b.className=i<r.day?'done':i===r.day?'now':'';w.append(b)});if(r.week>1){const d=document.createElement('div');d.textContent=(r.kind==='double'?'AT RISK ':'SAFE ')+points(r.base);w.append(d)}}
+ if(run.kind==='weekend'&&r.phase!=='bonus'){DAY_LETTERS.forEach((l,i)=>{const b=document.createElement('b');b.textContent=l+(i<4?' ':'');b.className=i<r.day?'done':i===r.day?'now':'';w.append(b)});if(r.week>1){const d=document.createElement('div');d.textContent=r.kind==='double'?'AT RISK '+points(r.base):'SAFE '+points(Modes.settle('warrior',false,r.base,0,0));w.append(d)}}
  else w.textContent=run.kind==='classic'?'MEETING '+(r.score+1):run.kind==='sleep'?'COMBO '+r.combo:day.name.toUpperCase()}
 function hud(){const m=sim,s=Math.ceil(m.left/60);$('hp').style.width=m.hp+'%';$('hp').style.background=m.limping?'#ff6a4a':'';$('sp').style.width=m.sp+'%';$('hud').classList.toggle('empty',m.winded);$('clock').textContent='00:'+String(s).padStart(2,'0');$('clock').classList.toggle('low',s<=5);
  if(mode!=='play')return;where();const k=m.state==='SKID',c=m.c,go=k&&m.st>=c.skid_open-1,mid=(c.skid_open+c.skid_close)/2,r=$('ring');r.hidden=!k;

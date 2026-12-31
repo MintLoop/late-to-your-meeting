@@ -125,14 +125,14 @@ On that screen, show the current payout and the amount at risk before the player
   is unaffected.
 - **WEEKEND WARRIOR.** Lock the current run score. Bonus route to a restaurant or karaoke, then a harder workweek.
   Clearing that week adds its points and any earned weekend bonus to the locked score. Failing the bonus route skips its
-  reward and still starts Monday. Failing the workweek submits the locked score. The next Friday offers all three again.
+  reward and still starts Monday. Failing the workweek submits the locked score minus 20% (Ben, 30 Dec 2026). The next Friday offers all three again.
 
 PROPOSED scoring for the first test: 100 points per meeting. One restaurant route and one harder karaoke route, with
 karaoke offering the larger bonus. Keep bonus values in config. Gear and health carry by the existing run rules. Any
 weekend reward is pending until the following Friday.
 
 Example: at 500 points, PTO submits 500. Double Overtime pays 1,500 on a clear, zero on a fail. Weekend Warrior with a
-100-point bonus pays 1,100 on a clear, 500 on a failed workweek.
+100-point bonus pays 1,100 on a clear, 400 on a failed workweek.
 
 ## 2. Classic: endless meeting streak
 
@@ -174,4 +174,5 @@ chain. A missed checkpoint deadline or zero HP ends the run and submits its high
 - **Classic:** each meeting gives back 30 SP. Spare time per route shrinks until you live off what you saved.
 - **Sleep Deprivation:** a time check every 30 m resets the clock and keeps up to 1 s. Clean crossing 1, perfect save 2,
   skidding through a time check 3.
-- **Open question for Ben:** Weekend Warrior can never lose points, so TAKE PTO is never the better score. Is that intended?
+- **Weekend Warrior penalty (Ben's decision):** a failed workweek costs 20% of the locked score, so TAKE PTO is a real choice.
+  A failed bonus route on its own costs nothing.
