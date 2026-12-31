@@ -1,0 +1,60 @@
+{
+ "run_id": "run-20261231-0914",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-034",
+  "source": "tickets/backlog/PLC-034-street-aquarium-front.md",
+  "board_ref": "t_4353dd5f"
+ },
+ "started_at": "2026-12-31T17:14:30.337Z",
+ "ended_at": "2026-12-31T17:34:37.053Z",
+ "wall_clock": {
+  "total_seconds": 1207,
+  "execution_seconds": 1206,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-034.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-034.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 1206,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-027.json",
+  "?? places/candidates/PLC-028.json",
+  "?? places/candidates/PLC-029.json",
+  "?? places/candidates/PLC-030.json",
+  "?? places/candidates/PLC-031.json",
+  "?? places/candidates/PLC-032.json",
+  "?? places/candidates/PLC-033.json",
+  "?? skins/candidates/BAG-017.json",
+  "?? skins/candidates/SKN-015.json",
+  "?? skins/candidates/SKN-016.json"
+ ],
+ "worker_note": "nk sign over the sidewalk, a kelp drying rack against the buildings, and a red/white whale buoy with a glowing lamp.\n- Landmark: a big beached-whale silhouette closing the street at the end (left of the clock tower, ~15 m tall) — the pop-culture wink is a giant-monster/beached-whale mood, never a name.\n- Line: \"The whale arrived Tuesday. So did the meeting.\" (dry office sentence, no exclamation, no brands).\n- Ice #101c2c against pavement #8a929c measures well above the 2.2 contrast floor; snow is clearly lighter than pavement.\n\nNotes / things I'm unsure about:\n- The whale landmark is 13 m wide (centred at x −10), so its tail reaches x −16.5. That's inside the checker's −40…40 landmark range and matches the \"around x −6 to −14, 15–40 m high\" guidance by its centre, but it is wider than a narrow tower — intentional for a whale, flagging in case the renderer expects slimmer landmarks.\n- I deliberately swapped five colors that initially matched `example.json` (#ffd27a, #b8322a, #f0ead8, #a87848, #e8e4d8) so nothing is reused. One landmark/goods color, #2e5f8a, is one digit from the example's #2f5f8a — technically a distinct hex and the checker accepts it, but I left it as-is rather than risk another edit cycle.\n- No problems found in the game code; the checker behaved as documented. (Minor environment quirk: my first write resolved against a persisted cwd and created a nested `places/candidates/places/...` path, which I moved back to the correct location — not a game-code issue.)"
+}

@@ -1,0 +1,59 @@
+{
+ "run_id": "run-20261231-0908",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-033",
+  "source": "tickets/backlog/PLC-033-street-snowy-farm-village.md",
+  "board_ref": "t_5571e2bc"
+ },
+ "started_at": "2026-12-31T17:08:48.614Z",
+ "ended_at": "2026-12-31T17:14:28.599Z",
+ "wall_clock": {
+  "total_seconds": 340,
+  "execution_seconds": 339,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-033.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-033.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 65,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 339,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-027.json",
+  "?? places/candidates/PLC-028.json",
+  "?? places/candidates/PLC-029.json",
+  "?? places/candidates/PLC-030.json",
+  "?? places/candidates/PLC-031.json",
+  "?? places/candidates/PLC-032.json",
+  "?? skins/candidates/BAG-017.json",
+  "?? skins/candidates/SKN-015.json",
+  "?? skins/candidates/SKN-016.json"
+ ],
+ "worker_note": " for people who miss the wink.\n- Theme: dusk palette — violet-to-amber sky (#2e2440 → #d89a6a), warm fog, dark blue-black ice (#141c30) against mid-grey pavement (#6a625e) so the ice stands out, pale warm snow, thatch-brown walls, amber windows. Well clear of all eight themes.js skies.\n- Shops: RINGO (apple shop, red board), KOME (rice), UDON — all Japan-grounded, no reuse of example.json's CRAB/TEA or its colours.\n- Props (5, all within the Arcade x -2.6..6.6 band): a stepped thatch gable hanging over the sidewalk at 2.9 m+, a straw-bale stack with a snow cap, a scarecrow in a red coat on the snowbank side, apple crates with red apples peeking out, and a glowing paper-lantern post. At least one prop each side of the sidewalk, nothing in the taxi lane.\n- Landmark: a big gassho-zukuri farmhouse silhouette at x -9, steep thatch roof with a snow ridge and two lit windows, ~19 m tall, left of the clock tower.\n\nUnsure about: whether the lantern post's glow is enough \"one bright accent\" versus the shop boards — the checker doesn't measure glow, so I leaned on the amber lantern plus red/orange sign boards.\n\nProblem found in the game's code: none blocking, but worth noting — `tools/check_places.js` only enforces prop x within -2.6..12, while the ticket requires the stricter Arcade range of -2.6..6.6. A candidate could pass the checker and still be too wide for the Arcade district. I kept everything within the ticket's tighter band, but the checker doesn't catch that class of mistake."
+}

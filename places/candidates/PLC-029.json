@@ -1,0 +1,334 @@
+{
+  "name": "Hanakotoba Market",
+  "line": "The flowers say what the email will not.",
+  "theme": {
+    "skyTop": "#525c72",
+    "skyMid": "#98a0b4",
+    "skyLow": "#d6d9e2",
+    "fog": "#cfd2dc",
+    "fogNear": 15,
+    "fogFar": 85,
+    "light": "#e4e8f0",
+    "ground": "#6e7480",
+    "lightPower": 0.82,
+    "sun": "#f2ead8",
+    "sunPower": 0.2,
+    "road": "#565b68",
+    "pavement": "#7d838f",
+    "snow": "#eef1f5",
+    "ice": "#101828",
+    "shine": [
+      "#ffd27a",
+      "#e05a7a",
+      "#cfe0ee"
+    ],
+    "walls": [
+      "#8a7a72",
+      "#736a66",
+      "#9a8f86",
+      "#5f5a60"
+    ],
+    "windows": "#ffe2a0",
+    "lit": 0.5,
+    "snowfall": 1.2,
+    "office": "#6a7080"
+  },
+  "keep": {
+    "trees": false,
+    "poles": true,
+    "fence": false
+  },
+  "near": {
+    "height": [4, 8],
+    "width": [5, 9]
+  },
+  "across": {
+    "height": [5, 10],
+    "width": [10, 18]
+  },
+  "shops": [
+    {
+      "sign": "HANA",
+      "board": "#7a2f4a",
+      "text": "#ffe9f0",
+      "wall": "#6a5a52",
+      "awning": "#b03a2a",
+      "window": "#ffe6b0",
+      "goods": [
+        "#d8507a",
+        "#f0b040",
+        "#f4f7fc",
+        "#5a8a5a"
+      ],
+      "floors": 2
+    },
+    {
+      "sign": "KUSA",
+      "board": "#3a5a44",
+      "text": "#f2ecd0",
+      "wall": "#5c5a50",
+      "awning": "#2c4a66",
+      "window": "#ffeab8",
+      "goods": [
+        "#c8a860",
+        "#8a9a5a",
+        "#e8e0d0"
+      ],
+      "floors": 1
+    },
+    {
+      "sign": "TSUBO",
+      "board": "#2c4a66",
+      "text": "#ffe9c0",
+      "wall": "#6a6258",
+      "awning": "#7a2f4a",
+      "window": "#fff0c8",
+      "goods": [
+        "#b8785a",
+        "#8a8e96",
+        "#d8c8b0",
+        "#4a5260"
+      ],
+      "floors": 2
+    }
+  ],
+  "props": [
+    {
+      "name": "flower buckets",
+      "every": 6,
+      "first": 2,
+      "boxes": [
+        {
+          "size": [0.5, 0.55, 0.5],
+          "at": [2.4, 0.85, -1.0],
+          "color": "#5c6470",
+          "glow": false
+        },
+        {
+          "size": [0.44, 0.34, 0.44],
+          "at": [2.4, 1.3, -1.0],
+          "color": "#d8507a",
+          "glow": false
+        },
+        {
+          "size": [0.5, 0.55, 0.5],
+          "at": [2.4, 0.85, 0],
+          "color": "#5c6470",
+          "glow": false
+        },
+        {
+          "size": [0.44, 0.34, 0.44],
+          "at": [2.4, 1.3, 0],
+          "color": "#f0b040",
+          "glow": false
+        },
+        {
+          "size": [0.5, 0.55, 0.5],
+          "at": [2.4, 0.85, 1.0],
+          "color": "#5c6470",
+          "glow": false
+        },
+        {
+          "size": [0.44, 0.34, 0.44],
+          "at": [2.4, 1.3, 1.0],
+          "color": "#f4f7fc",
+          "glow": false
+        },
+        {
+          "size": [0.46, 0.06, 0.46],
+          "at": [2.4, 1.5, 1.0],
+          "color": "#eef1f5",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "hanging baskets",
+      "every": 8,
+      "first": 3,
+      "boxes": [
+        {
+          "size": [4.4, 0.04, 0.04],
+          "at": [0.2, 3.4, 0],
+          "color": "#2c2f47",
+          "glow": false
+        },
+        {
+          "size": [0.34, 0.42, 0.34],
+          "at": [-0.9, 3.05, 0],
+          "color": "#d8507a",
+          "glow": true
+        },
+        {
+          "size": [0.34, 0.42, 0.34],
+          "at": [0, 3.0, 0],
+          "color": "#f0b040",
+          "glow": true
+        },
+        {
+          "size": [0.34, 0.42, 0.34],
+          "at": [0.9, 3.05, 0],
+          "color": "#f4f7fc",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "flower cart",
+      "every": 15,
+      "first": 6,
+      "boxes": [
+        {
+          "size": [1.5, 0.7, 2.2],
+          "at": [2.9, 0.95, 0],
+          "color": "#7a5a40",
+          "glow": false
+        },
+        {
+          "size": [1.7, 0.12, 2.4],
+          "at": [2.9, 2.15, 0],
+          "color": "#b03a2a",
+          "glow": false
+        },
+        {
+          "size": [1.74, 0.06, 2.44],
+          "at": [2.9, 2.24, 0],
+          "color": "#eef1f5",
+          "glow": false
+        },
+        {
+          "size": [0.42, 0.36, 0.42],
+          "at": [2.55, 1.48, 0.55],
+          "color": "#d8507a",
+          "glow": false
+        },
+        {
+          "size": [0.42, 0.36, 0.42],
+          "at": [3.25, 1.48, -0.55],
+          "color": "#f0b040",
+          "glow": false
+        },
+        {
+          "size": [0.14, 0.5, 0.5],
+          "at": [2.25, 0.35, 0.85],
+          "color": "#3a3d4a",
+          "glow": false
+        },
+        {
+          "size": [0.14, 0.5, 0.5],
+          "at": [2.25, 0.35, -0.85],
+          "color": "#3a3d4a",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "wrapped bouquets",
+      "every": 10,
+      "first": 4,
+      "boxes": [
+        {
+          "size": [0.7, 0.5, 0.9],
+          "at": [2.5, 0.8, 0],
+          "color": "#8a6a4e",
+          "glow": false
+        },
+        {
+          "size": [0.26, 0.75, 0.26],
+          "at": [2.35, 1.45, -0.22],
+          "color": "#e8e0d0",
+          "glow": false
+        },
+        {
+          "size": [0.22, 0.26, 0.22],
+          "at": [2.35, 1.95, -0.22],
+          "color": "#d8507a",
+          "glow": false
+        },
+        {
+          "size": [0.26, 0.75, 0.26],
+          "at": [2.65, 1.45, 0.22],
+          "color": "#c8d4dc",
+          "glow": false
+        },
+        {
+          "size": [0.22, 0.26, 0.22],
+          "at": [2.65, 1.95, 0.22],
+          "color": "#f0b040",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "shop banner",
+      "every": 12,
+      "first": 5,
+      "boxes": [
+        {
+          "size": [0.06, 1.4, 0.7],
+          "at": [-1.8, 3.2, 0],
+          "color": "#7a2f4a",
+          "glow": false
+        },
+        {
+          "size": [0.08, 0.34, 0.34],
+          "at": [-1.77, 3.0, 0],
+          "color": "#f0b040",
+          "glow": true
+        }
+      ]
+    }
+  ],
+  "landmark": [
+    {
+      "size": [4.5, 1.6, 4.5],
+      "at": [-9, 0.8, 0],
+      "color": "#5c6470"
+    },
+    {
+      "size": [5.2, 12, 5.2],
+      "at": [-9, 7.6, 0],
+      "color": "#6a7280"
+    },
+    {
+      "size": [5.8, 1.2, 5.8],
+      "at": [-9, 14.2, 0],
+      "color": "#4a5260"
+    },
+    {
+      "size": [5.9, 0.35, 5.9],
+      "at": [-9, 14.95, 0],
+      "color": "#eef1f5"
+    },
+    {
+      "size": [0.35, 3.5, 0.35],
+      "at": [-10.4, 16.5, 0.9],
+      "color": "#4a7a4a"
+    },
+    {
+      "size": [2.4, 2.4, 2.4],
+      "at": [-10.4, 19.2, 0.9],
+      "color": "#d8507a"
+    },
+    {
+      "size": [0.35, 3.2, 0.35],
+      "at": [-7.6, 16.3, -0.9],
+      "color": "#4a7a4a"
+    },
+    {
+      "size": [2, 2, 2],
+      "at": [-7.6, 18.4, -0.9],
+      "color": "#f0b040"
+    },
+    {
+      "size": [1.8, 1.8, 1.8],
+      "at": [-9, 17.4, 1.6],
+      "color": "#f4f7fc"
+    },
+    {
+      "size": [1.6, 2.4, 0.4],
+      "at": [-9, 10, 2.8],
+      "color": "#f4f7fc"
+    }
+  ]
+}

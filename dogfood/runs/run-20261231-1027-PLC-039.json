@@ -1,0 +1,67 @@
+{
+ "run_id": "run-20261231-1027",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-039",
+  "source": "tickets/backlog/PLC-039-street-capsule-hotel-lane.md",
+  "board_ref": "t_bd192cf2"
+ },
+ "started_at": "2026-12-31T18:27:36.570Z",
+ "ended_at": "2026-12-31T18:31:07.786Z",
+ "wall_clock": {
+  "total_seconds": 211,
+  "execution_seconds": 210,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-039.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-039.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 210,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-027.json",
+  "?? places/candidates/PLC-028.json",
+  "?? places/candidates/PLC-029.json",
+  "?? places/candidates/PLC-030.json",
+  "?? places/candidates/PLC-031.json",
+  "?? places/candidates/PLC-032.json",
+  "?? places/candidates/PLC-033.json",
+  "?? places/candidates/PLC-034.json",
+  "?? places/candidates/PLC-035.json",
+  "?? places/candidates/PLC-036.json",
+  "?? places/candidates/PLC-037.json",
+  "?? places/candidates/PLC-038.json",
+  "?? skins/candidates/BAG-017.json",
+  "?? skins/candidates/SKN-015.json",
+  "?? skins/candidates/SKN-016.json",
+  "?? skins/candidates/SKN-017.json",
+  "?? skins/candidates/SKN-018.json"
+ ],
+ "worker_note": "d.\n\nWhat I made: \"Capsule Hotel Lane\" — a violet-night Sapporo street where the building wall carries a row of glowing portholes (the capsule-hotel motif), a vending machine in a lit nook, stacked overnight pods with round lit windows, a hanging blade sign over the walk, pale snow heaps along the kerb, and a noren-curtained door. Shops are POD / ODEN / SNACK; the landmark is a striped capsule tower with an antenna beacon at the street's end. The line (\"Nine square metres of sleep. None of it is mine.\") is the office joke: a place built for eight hours of rest, and the commute eats one.\n\nThings I'm unsure about:\n- The \"hanging sign\" prop is the one thing over the sidewalk (bottom at 2.8 m, above the 2.7 m rule), but I have no way to see it render — its readability at phone scale is a guess.\n- I reused the prop name \"snow heaps\" style from siblings' prop lists (prop names aren't uniqueness-checked, only place names and lines are), so that's safe, but the violet theme is close in spirit to Pink Friday / Neon Karaoke Night; the checker's 40-point sky-distance rule passed, so it is distinct enough by its own measure.\n\nProblem found in the game's code: `tools/check_places.js` line 41 flags a box that is *exactly* at the boundary (x[0] == 1.55) because of float error — 1.9 − 0.35 evaluates to 1.5499999999999998, so a heap sitting flush at the legal edge fails. Using `>= 1.55 - epsilon` or rounding would make the check match the intent. I worked around it by shifting the prop inward."
+}

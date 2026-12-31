@@ -1,0 +1,337 @@
+{
+  "name": "Election Eve",
+  "line": "The posters are up. The meeting is not.",
+  "theme": {
+    "skyTop": "#10142a",
+    "skyMid": "#232a4d",
+    "skyLow": "#3d4468",
+    "fog": "#3a4162",
+    "fogNear": 12,
+    "fogFar": 75,
+    "light": "#f0d8a8",
+    "ground": "#33364a",
+    "lightPower": 0.55,
+    "sun": "#c8d4e8",
+    "sunPower": 0.1,
+    "road": "#2e3242",
+    "pavement": "#7e8494",
+    "snow": "#e8ecf2",
+    "ice": "#141c30",
+    "shine": [
+      "#ffd27a",
+      "#e05a3a",
+      "#b8c8e8"
+    ],
+    "walls": [
+      "#5a5468",
+      "#46425a",
+      "#6a6272",
+      "#3a3850"
+    ],
+    "windows": "#ffd890",
+    "lit": 0.7,
+    "snowfall": 1,
+    "office": "#565a70"
+  },
+  "keep": {
+    "trees": false,
+    "poles": true,
+    "fence": false
+  },
+  "near": {
+    "height": [4, 7],
+    "width": [5, 9]
+  },
+  "across": {
+    "height": [5, 9],
+    "width": [10, 18]
+  },
+  "shops": [
+    {
+      "sign": "ODEN",
+      "board": "#6e2a22",
+      "text": "#f4e8cc",
+      "wall": "#5c5048",
+      "awning": "#2f4f7a",
+      "window": "#ffe2a0",
+      "goods": [
+        "#c8783a",
+        "#e8d8b0",
+        "#8a5a3a",
+        "#d8b060"
+      ],
+      "floors": 2
+    },
+    {
+      "sign": "TAIYAKI",
+      "board": "#27405e",
+      "text": "#ffe9c0",
+      "wall": "#6a5a50",
+      "awning": "#c8542e",
+      "window": "#ffeab8",
+      "goods": [
+        "#d8a050",
+        "#8a4a2a",
+        "#f0e0c0",
+        "#c86a3a"
+      ],
+      "floors": 1
+    },
+    {
+      "sign": "PRINT",
+      "board": "#1f4a44",
+      "text": "#ffd98a",
+      "wall": "#57525e",
+      "awning": "#8a3a30",
+      "window": "#fff0c8",
+      "goods": [
+        "#c03028",
+        "#2f4f7a",
+        "#f0e8d8",
+        "#e0b040"
+      ],
+      "floors": 3
+    }
+  ],
+  "props": [
+    {
+      "name": "poster wall",
+      "every": 10,
+      "first": 2,
+      "boxes": [
+        {
+          "size": [0.06, 1.9, 1.4],
+          "at": [-1.8, 1.5, 0],
+          "color": "#d8d2c4",
+          "glow": false
+        },
+        {
+          "size": [0.08, 0.5, 1.42],
+          "at": [-1.8, 2.2, 0],
+          "color": "#a83226",
+          "glow": false
+        },
+        {
+          "size": [0.08, 0.4, 0.6],
+          "at": [-1.8, 1.0, 0.3],
+          "color": "#2f4f7a",
+          "glow": false
+        },
+        {
+          "size": [0.08, 0.35, 0.5],
+          "at": [-1.8, 1.6, -0.35],
+          "color": "#e0b040",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "speaker pole",
+      "every": 13,
+      "first": 4,
+      "boxes": [
+        {
+          "size": [0.12, 3.4, 0.12],
+          "at": [3.0, 1.7, 0],
+          "color": "#3a3f4a",
+          "glow": false
+        },
+        {
+          "size": [0.5, 0.5, 0.7],
+          "at": [3.0, 3.3, 0.2],
+          "color": "#565c66",
+          "glow": false
+        },
+        {
+          "size": [0.62, 0.62, 0.12],
+          "at": [3.0, 3.3, 0.6],
+          "color": "#23262e",
+          "glow": false
+        },
+        {
+          "size": [0.14, 0.14, 0.14],
+          "at": [3.0, 3.72, -0.2],
+          "color": "#ff5a3c",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "folding chairs",
+      "every": 11,
+      "first": 3,
+      "boxes": [
+        {
+          "size": [0.7, 0.28, 0.6],
+          "at": [3.1, 0.14, 0],
+          "color": "#6a6e76",
+          "glow": false
+        },
+        {
+          "size": [0.74, 0.1, 0.64],
+          "at": [3.1, 0.33, 0],
+          "color": "#a8382a",
+          "glow": false
+        },
+        {
+          "size": [0.74, 0.55, 0.1],
+          "at": [3.1, 0.65, -0.27],
+          "color": "#a8382a",
+          "glow": false
+        },
+        {
+          "size": [0.76, 0.08, 0.14],
+          "at": [3.1, 0.96, -0.27],
+          "color": "#e8ecf2",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "daruma statue",
+      "every": 16,
+      "first": 6,
+      "boxes": [
+        {
+          "size": [0.8, 0.4, 0.8],
+          "at": [2.4, 0.2, 0],
+          "color": "#8a6a48",
+          "glow": false
+        },
+        {
+          "size": [0.6, 0.65, 0.6],
+          "at": [2.4, 0.75, 0],
+          "color": "#c03028",
+          "glow": false
+        },
+        {
+          "size": [0.64, 0.12, 0.64],
+          "at": [2.4, 0.62, 0],
+          "color": "#e0b040",
+          "glow": false
+        },
+        {
+          "size": [0.06, 0.3, 0.4],
+          "at": [2.07, 0.92, 0],
+          "color": "#f0e6d0",
+          "glow": false
+        },
+        {
+          "size": [0.05, 0.1, 0.1],
+          "at": [2.03, 0.98, 0.1],
+          "color": "#23262e",
+          "glow": false
+        },
+        {
+          "size": [0.05, 0.1, 0.1],
+          "at": [2.03, 0.98, -0.1],
+          "color": "#23262e",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "poster banners",
+      "every": 12,
+      "first": 3,
+      "boxes": [
+        {
+          "size": [4.6, 0.05, 0.05],
+          "at": [0.3, 3.9, 0],
+          "color": "#262a36",
+          "glow": false
+        },
+        {
+          "size": [0.8, 0.9, 0.05],
+          "at": [-1.0, 3.4, 0],
+          "color": "#a83226",
+          "glow": false
+        },
+        {
+          "size": [0.8, 0.9, 0.05],
+          "at": [0.2, 3.4, 0],
+          "color": "#d8cdb4",
+          "glow": false
+        },
+        {
+          "size": [0.8, 0.9, 0.05],
+          "at": [1.4, 3.4, 0],
+          "color": "#2f4f7a",
+          "glow": false
+        },
+        {
+          "size": [0.16, 0.16, 0.16],
+          "at": [0.8, 3.72, 0],
+          "color": "#ffd27a",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "kerb snow heap",
+      "every": 8,
+      "first": 2,
+      "boxes": [
+        {
+          "size": [1.0, 0.45, 2.2],
+          "at": [2.3, 0.22, 0],
+          "color": "#dfe6ee",
+          "glow": false
+        },
+        {
+          "size": [0.65, 0.3, 1.4],
+          "at": [2.35, 0.6, 0.1],
+          "color": "#eef3f8",
+          "glow": false
+        }
+      ]
+    }
+  ],
+  "landmark": [
+    {
+      "size": [7, 2, 7],
+      "at": [-10, 1, 0],
+      "color": "#3a3d4c"
+    },
+    {
+      "size": [8, 6, 8],
+      "at": [-10, 5, 0],
+      "color": "#a83226"
+    },
+    {
+      "size": [8.4, 1, 8.4],
+      "at": [-10, 8.5, 0],
+      "color": "#e0b040"
+    },
+    {
+      "size": [7, 5, 7],
+      "at": [-10, 11.5, 0],
+      "color": "#a83226"
+    },
+    {
+      "size": [4.6, 3.8, 0.5],
+      "at": [-10, 12, 3.6],
+      "color": "#f0e6d0"
+    },
+    {
+      "size": [0.9, 0.9, 0.3],
+      "at": [-11.3, 12.3, 3.85],
+      "color": "#23262e"
+    },
+    {
+      "size": [0.9, 0.9, 0.3],
+      "at": [-8.7, 12.3, 3.85],
+      "color": "#23262e"
+    },
+    {
+      "size": [3.4, 3, 3.4],
+      "at": [-10, 15.5, 0],
+      "color": "#a83226"
+    },
+    {
+      "size": [1.2, 1.2, 1.2],
+      "at": [-10, 17.6, 0],
+      "color": "#e0b040"
+    }
+  ]
+}

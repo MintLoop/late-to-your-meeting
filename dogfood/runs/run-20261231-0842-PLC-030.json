@@ -1,0 +1,55 @@
+{
+ "run_id": "run-20261231-0842",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-030",
+  "source": "tickets/backlog/PLC-030-street-bathhouse-street.md",
+  "board_ref": "t_510108fc"
+ },
+ "started_at": "2026-12-31T16:42:31.912Z",
+ "ended_at": "2026-12-31T16:47:48.666Z",
+ "wall_clock": {
+  "total_seconds": 317,
+  "execution_seconds": 316,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-030.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-030.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 53,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 316,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-027.json",
+  "?? places/candidates/PLC-028.json",
+  "?? places/candidates/PLC-029.json",
+  "?? skins/candidates/BAG-017.json",
+  "?? skins/candidates/SKN-015.json"
+ ],
+ "worker_note": " than the living), with my own twist: the steam is lit like a lighthouse. Line: \"The bathhouse steams at six. So does the reply-all.\"\n- **Japan-first set:** the ticket's four elements are all props — tall brick chimney with steam, blue noren curtains strung across the sidewalk (the required hanging-over-the-walkway piece), a parked bicycle with a wicker basket, and stacked wooden buckets (oke) by the kerb. Shops are SENTO, SOBA and TAIYAKI. Pale snow drifts and glowing gutter-steam sit along the kerb.\n- **Colours:** cool slate-blue sky warming to a dusk amber horizon; pavement #707a88 with ice #141a2e for strong contrast (checker-verified); accent brights are the warm window gold #ffcf80 and the indigo noren blue #2e5a8e.\n- **Arcade constraint:** every prop box sits between x -2.6 and 6.6 (the chimney at -2.3 is the widest-left; buckets at 2.3 the widest-right).\n\nThings I'm unsure about: the noren panels hang at exactly 2.75 m (the legal minimum above the sidewalk) — visually it should read fine, but if the Arcade renderer clips at exactly 2.7 I'd nudge the rod up slightly. The steam glow boxes are small (0.3–0.5 m); if they read as noise in low-res, the two chimney-top ones could be merged.\n\nNo problems found in the game's code — the checker and rules were self-consistent, and the ticket's x-range note (-2.6 to 6.6) is stricter than the checker's own limit (-2.6 to 12), which is worth knowing for other candidates: the checker will not catch a prop that fails the Arcade rule."
+}

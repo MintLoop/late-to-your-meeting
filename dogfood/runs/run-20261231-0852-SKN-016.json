@@ -1,0 +1,58 @@
+{
+ "run_id": "run-20261231-0852",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-016",
+  "source": "tickets/backlog/SKN-016-giant-robot-pilots.md",
+  "board_ref": "t_6c4815fe"
+ },
+ "started_at": "2026-12-31T16:52:50.999Z",
+ "ended_at": "2026-12-31T17:08:46.900Z",
+ "wall_clock": {
+  "total_seconds": 956,
+  "execution_seconds": 955,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-016.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-016.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 63,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 955,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-027.json",
+  "?? places/candidates/PLC-028.json",
+  "?? places/candidates/PLC-029.json",
+  "?? places/candidates/PLC-030.json",
+  "?? places/candidates/PLC-031.json",
+  "?? places/candidates/PLC-032.json",
+  "?? skins/candidates/BAG-017.json",
+  "?? skins/candidates/SKN-015.json"
+ ],
+ "worker_note": "ty, square-wave radio blip every 2nd step.\n- **Full Coverage** (high, loafer, check) — robot insurance; a small rising sine \"premium\" note every 3rd step.\n- **Fuji Sortie** (extra, sneaker, stars, charm fuji) — carries the peak for luck; tiny wind-chime sine every 3rd step.\n- **Daruma Reserve** (extra, geta, hemp, charm daruma) — wished for the seat, one eye still blank; wooden clack step with a faint triangle bell every 4th step.\n\nJapan-first count is 7 of 10 (Sapporo, hanko, indigo, kotatsu, drift ice, Fuji, daruma); the other three are office winks (reply-all, tower, insurance). All names and lines were checked against every sibling SKN set for collisions — \"Moon Rabbit\" and the hanko line were already taken, so I avoided them.\n\nUnsure about: whether \"Reply Tower\" and \"Tower Control\" read as too similar in spirit (the checker's look/sound separation passed, and they're different tiers and shapes); and the Drift Trial extra is a descending slide, which is the least \"shoe-like\" sound in the set — easy to swap if it plays oddly.\n\nProblems found in the game code: none that block this ticket. One note for whoever touches `skins.js`: `foot()` for geta draws the sock with `M.sock`, which `paint()` only sets via `sock || cuff` — so geta and slipper skins depend on the cuff colour being sock-like, which is by design but worth a comment. Also, the checker's `text()` limit message for the set name says \"3 to 24 characters\" while the ticket says 3 to 20; harmless since both pass here."
+}

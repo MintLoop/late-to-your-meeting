@@ -1,0 +1,64 @@
+{
+ "run_id": "run-20261231-1002",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-037",
+  "source": "tickets/backlog/PLC-037-street-tea-fields-road.md",
+  "board_ref": "t_e2b7e45f"
+ },
+ "started_at": "2026-12-31T18:02:22.250Z",
+ "ended_at": "2026-12-31T18:06:43.529Z",
+ "wall_clock": {
+  "total_seconds": 261,
+  "execution_seconds": 260,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-037.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-037.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 260,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-027.json",
+  "?? places/candidates/PLC-028.json",
+  "?? places/candidates/PLC-029.json",
+  "?? places/candidates/PLC-030.json",
+  "?? places/candidates/PLC-031.json",
+  "?? places/candidates/PLC-032.json",
+  "?? places/candidates/PLC-033.json",
+  "?? places/candidates/PLC-034.json",
+  "?? places/candidates/PLC-035.json",
+  "?? places/candidates/PLC-036.json",
+  "?? skins/candidates/BAG-017.json",
+  "?? skins/candidates/SKN-015.json",
+  "?? skins/candidates/SKN-016.json",
+  "?? skins/candidates/SKN-017.json"
+ ],
+ "worker_note": "t\": \"#f8f0d8\",\r\n│ +      \"wall\": \"#6e6458\",\r\n│ +      \"awning\": \"#3a6a52\",\r\n│ +      \"window\": \"#ffe4a2\",\r\n│ +      \"goods\": [\r\n│ +        \"#8a6a3a\",\r\n│ +        \"#c8b070\",\r\n│ +        \"#5a7a4a\"\r\n│ +      ],\r\n│ +      \"floors\": 2\r\n│ +    },\r\n│ … omitted 224 diff line(s) across 1 additional file(s)/section(s)\r\nDone — `places/candidates/PLC-037.json` passes: `RESULT: PASS` on the first check.\n\nWhat I made: \"Leaf and Order\", a pale-sun tea street. The theme is washed sage-green sky and snow over grey-green pavement, with deep navy ice for contrast. Shops are MATCHA, HOJICHA and WAGASHI with red-awning accents. Props are clipped tea hedge rows with snow caps along the kerb (kept inside x -2.6..6.6), a small tea house with a glowing window, red parasols, a hanging noren wire over the sidewalk (the required overhead piece), kerb snow heaps, and a green wall tea sign. The landmark is a terraced tea hill with a small pavilion and red parasol on top. The name is the one wink — a leaf-and-order pun on the endless-meeting idea — and everything else is straight from Japan.\n\nUnsure about: nothing structural; the hedge rows and the kerb snow heaps both sit in the 1.6–2.8 snowbank zone, so they may visually merge a bit in the narrow Arcade district. If it reads cluttered there, raising the hedge `every` from 7 to 9 would thin it out.\n\nNo problems found in the game's code — the checker and rules docs are consistent, and the sim's slush/ice side logic matched what the places README describes."
+}

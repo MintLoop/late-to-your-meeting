@@ -1,0 +1,62 @@
+{
+ "run_id": "run-20261231-0939",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-017",
+  "source": "tickets/backlog/SKN-017-stage-lights.md",
+  "board_ref": "t_ba444783"
+ },
+ "started_at": "2026-12-31T17:39:13.623Z",
+ "ended_at": "2026-12-31T17:45:22.959Z",
+ "wall_clock": {
+  "total_seconds": 369,
+  "execution_seconds": 369,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-017.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-017.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 369,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-027.json",
+  "?? places/candidates/PLC-028.json",
+  "?? places/candidates/PLC-029.json",
+  "?? places/candidates/PLC-030.json",
+  "?? places/candidates/PLC-031.json",
+  "?? places/candidates/PLC-032.json",
+  "?? places/candidates/PLC-033.json",
+  "?? places/candidates/PLC-034.json",
+  "?? places/candidates/PLC-035.json",
+  "?? skins/candidates/BAG-017.json",
+  "?? skins/candidates/SKN-015.json",
+  "?? skins/candidates/SKN-016.json"
+ ],
+ "worker_note": "lty, in Interval Snack), idol bows (Neon Bow), Sapporo slush (City Funk), karaoke (One More Song, bell charm), taiko (Taiko Solo, daruma charm), plus a brass-band and a glam-rock nod. The winks are name twists only (e.g. \"Bat Hours\"-style office joke lines like \"Booked till six. The meeting was at five.\" for the karaoke dressing room), no real character names, brands, or logos. Each skin's sound suits its shoe: geta clack, slipper shuffle, boot thud, sneaker click, with ice pitches well above step pitches.\n\nUnsure about: \"Dressing Room\" could read as a theatre dressing room rather than a karaoke box room — the deadpan line works either way, but if you want the karaoke read stronger I can rename it. Also \"Brass Commute\" and \"Glam Frost\" are the two least explicitly Japanese, though brass bands (吹奏楽) and glam's theatre tradition both have Japanese footholds; the set still sits at ~7/10 Japan-grounded.\n\nProblems found in the game's code: none that break anything. One small observation — `skins.js` `mix()` maps `sock` from `shoes.colors.cuff`, but `Skins.DEFAULT` has no `sock` key, so the checker's `keys()` on colors would reject any hand-written skin that copied DEFAULT and added one; harmless for candidates since the ticket format doesn't include `sock`. Also `check_skins.js` line 45 uses bitwise `&` on the two `numbers()` results, which works but would silently misbehave if either returned something non-numeric — it currently always returns a boolean, so it's fine in practice."
+}

@@ -1,0 +1,303 @@
+{
+  "name": "Aquarium Front",
+  "line": "The whale arrived Tuesday. So did the meeting.",
+  "theme": {
+    "skyTop": "#14384f",
+    "skyMid": "#2e6a8a",
+    "skyLow": "#b8d8e8",
+    "fog": "#b8d8e8",
+    "fogNear": 14,
+    "fogFar": 85,
+    "light": "#dceaf2",
+    "ground": "#4a5a66",
+    "lightPower": 0.75,
+    "sun": "#fff0d0",
+    "sunPower": 0.15,
+    "road": "#3a4a56",
+    "pavement": "#8a929c",
+    "snow": "#eef4f8",
+    "ice": "#101c2c",
+    "shine": [
+      "#7adcf0",
+      "#ffc86a",
+      "#c8e8f4"
+    ],
+    "walls": [
+      "#5a6a78",
+      "#4a5a68",
+      "#6a7a86",
+      "#3e4c58"
+    ],
+    "windows": "#a8d8e8",
+    "lit": 0.6,
+    "snowfall": 1,
+    "office": "#56626c"
+  },
+  "keep": {
+    "trees": false,
+    "poles": true,
+    "fence": false
+  },
+  "near": {
+    "height": [4, 8],
+    "width": [5, 10]
+  },
+  "across": {
+    "height": [5, 10],
+    "width": [10, 18]
+  },
+  "shops": [
+    {
+      "sign": "HOKKE",
+      "board": "#14405e",
+      "text": "#ffe9c0",
+      "wall": "#5a6a78",
+      "awning": "#b03028",
+      "window": "#a9d8ea",
+      "goods": [
+        "#f2e6d2",
+        "#e88a5a",
+        "#2e5f8a"
+      ],
+      "floors": 2
+    },
+    {
+      "sign": "KONBU",
+      "board": "#1e4a3a",
+      "text": "#f2ead0",
+      "wall": "#4a5a66",
+      "awning": "#2e6a8a",
+      "window": "#bfe2ee",
+      "goods": [
+        "#2e4a3a",
+        "#6a8a5a",
+        "#c8b48a"
+      ],
+      "floors": 1
+    },
+    {
+      "sign": "SHIO",
+      "board": "#6a4a2a",
+      "text": "#fff0d0",
+      "wall": "#56626c",
+      "awning": "#1e5a7a",
+      "window": "#cde8f2",
+      "goods": [
+        "#ece2cc",
+        "#e0a84a",
+        "#8a5f3a"
+      ],
+      "floors": 2
+    }
+  ],
+  "props": [
+    {
+      "name": "snow bank",
+      "every": 9,
+      "first": 2,
+      "boxes": [
+        {
+          "size": [1.0, 0.5, 2.0],
+          "at": [2.15, 0.25, 0],
+          "color": "#e8eef4",
+          "glow": false
+        },
+        {
+          "size": [0.7, 0.35, 1.3],
+          "at": [2.2, 0.62, 0.15],
+          "color": "#f2f6fa",
+          "glow": false
+        },
+        {
+          "size": [0.6, 0.3, 0.9],
+          "at": [2.1, 0.15, -2.2],
+          "color": "#e8eef4",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "scallop crate",
+      "every": 14,
+      "first": 5,
+      "boxes": [
+        {
+          "size": [0.9, 0.6, 1.2],
+          "at": [3.2, 0.3, 0],
+          "color": "#8a6242",
+          "glow": false
+        },
+        {
+          "size": [0.96, 0.12, 1.26],
+          "at": [3.2, 0.66, 0],
+          "color": "#9a6c42",
+          "glow": false
+        },
+        {
+          "size": [0.7, 0.3, 1.0],
+          "at": [3.2, 0.85, 0],
+          "color": "#f0e4d0",
+          "glow": false
+        },
+        {
+          "size": [0.14, 0.18, 0.14],
+          "at": [3.55, 1.05, 0.35],
+          "color": "#ffb060",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "hanging tank sign",
+      "every": 11,
+      "first": 3,
+      "boxes": [
+        {
+          "size": [0.14, 3.2, 0.14],
+          "at": [-1.85, 3.4, 0],
+          "color": "#2c3444",
+          "glow": false
+        },
+        {
+          "size": [1.4, 0.1, 0.1],
+          "at": [-1.2, 4.6, 0],
+          "color": "#2c3444",
+          "glow": false
+        },
+        {
+          "size": [0.14, 1.5, 1.9],
+          "at": [-0.55, 3.6, 0],
+          "color": "#1e5a86",
+          "glow": true
+        },
+        {
+          "size": [0.06, 0.5, 0.9],
+          "at": [-0.44, 3.6, 0],
+          "color": "#cfe4ee",
+          "glow": false
+        },
+        {
+          "size": [0.06, 0.3, 0.3],
+          "at": [-0.44, 3.95, -0.45],
+          "color": "#cfe4ee",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "kelp rack",
+      "every": 12,
+      "first": 6,
+      "boxes": [
+        {
+          "size": [0.12, 2.4, 0.12],
+          "at": [-1.7, 1.2, -0.6],
+          "color": "#6a563c",
+          "glow": false
+        },
+        {
+          "size": [0.12, 2.4, 0.12],
+          "at": [-1.7, 1.2, 0.6],
+          "color": "#6a563c",
+          "glow": false
+        },
+        {
+          "size": [0.12, 0.12, 1.5],
+          "at": [-1.7, 2.3, 0],
+          "color": "#6a563c",
+          "glow": false
+        },
+        {
+          "size": [0.08, 1.4, 0.22],
+          "at": [-1.62, 1.55, -0.35],
+          "color": "#2e4a3a",
+          "glow": false
+        },
+        {
+          "size": [0.08, 1.2, 0.2],
+          "at": [-1.62, 1.65, 0.3],
+          "color": "#3a5a44",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "whale buoy",
+      "every": 21,
+      "first": 8,
+      "boxes": [
+        {
+          "size": [0.7, 0.4, 0.7],
+          "at": [3.2, 0.2, 0],
+          "color": "#b03028",
+          "glow": false
+        },
+        {
+          "size": [0.55, 0.9, 0.55],
+          "at": [3.2, 0.85, 0],
+          "color": "#e2ded2",
+          "glow": false
+        },
+        {
+          "size": [0.4, 0.35, 0.4],
+          "at": [3.2, 1.45, 0],
+          "color": "#b03028",
+          "glow": false
+        },
+        {
+          "size": [0.16, 0.2, 0.16],
+          "at": [3.2, 1.72, 0],
+          "color": "#ffc86a",
+          "glow": true
+        }
+      ]
+    }
+  ],
+  "landmark": [
+    {
+      "size": [13, 8, 10],
+      "at": [-10, 4, 0],
+      "color": "#2e5f8a"
+    },
+    {
+      "size": [13.2, 3.4, 10.2],
+      "at": [-10, 1.7, 0],
+      "color": "#d8e8ee"
+    },
+    {
+      "size": [3.5, 8, 4.5],
+      "at": [-14.5, 9.5, 0],
+      "color": "#2e5f8a"
+    },
+    {
+      "size": [8, 2, 5],
+      "at": [-14.5, 14.5, 0],
+      "color": "#27506e"
+    },
+    {
+      "size": [2.5, 1.4, 3],
+      "at": [-7, 2.8, 6],
+      "color": "#27506e"
+    },
+    {
+      "size": [0.9, 0.9, 0.6],
+      "at": [-5.5, 6, 5.2],
+      "color": "#101820"
+    },
+    {
+      "size": [4.5, 0.5, 0.5],
+      "at": [-7, 3.4, 5.1],
+      "color": "#16324a"
+    },
+    {
+      "size": [13.4, 0.7, 10.4],
+      "at": [-10, 8.3, 0],
+      "color": "#eef4f8"
+    },
+    {
+      "size": [3.9, 0.6, 4.9],
+      "at": [-14.5, 13.8, 0],
+      "color": "#eef4f8"
+    }
+  ]
+}

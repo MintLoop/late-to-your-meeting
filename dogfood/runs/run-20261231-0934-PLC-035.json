@@ -1,0 +1,61 @@
+{
+ "run_id": "run-20261231-0934",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-035",
+  "source": "tickets/backlog/PLC-035-street-baseball-night.md",
+  "board_ref": "t_630ab16e"
+ },
+ "started_at": "2026-12-31T17:34:38.749Z",
+ "ended_at": "2026-12-31T17:39:11.894Z",
+ "wall_clock": {
+  "total_seconds": 273,
+  "execution_seconds": 272,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-035.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-035.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 272,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-027.json",
+  "?? places/candidates/PLC-028.json",
+  "?? places/candidates/PLC-029.json",
+  "?? places/candidates/PLC-030.json",
+  "?? places/candidates/PLC-031.json",
+  "?? places/candidates/PLC-032.json",
+  "?? places/candidates/PLC-033.json",
+  "?? places/candidates/PLC-034.json",
+  "?? skins/candidates/BAG-017.json",
+  "?? skins/candidates/SKN-015.json",
+  "?? skins/candidates/SKN-016.json"
+ ],
+ "worker_note": " street with two floodlight pylons and a scoreboard face), remixed with one pop-culture wink: the name and line turn baseball's \"extra innings\" into the office problem of a meeting that will not end. Props: floodlight tower with a glowing lamp head, team banners hung over the sidewalk (satisfies the \"hanging above 2.7 m\" rule), snack stall with a glowing interior and corn-pot accent, wall scoreboard with glowing digit boxes, kerb snow drifts, and a dugout shelter. Accent colours are floodlight amber (#f4e8a0) and banner red (#b8402e) against the cool navy ice (#101a2e), which the checker confirms reads clearly against the pavement. No shops, props or colours reused from example.json; all prop boxes sit within x -2.6..6.6 for the narrower Arcade district, and the taxi lane (x 4..6.4 below 2.2 m) is kept clear.\n\nUnsure about: the stadium landmark's right pylon at x 0 is centred on the street's end rather than offset — it reads as \"closing the street,\" which is the ticket's idea, but I haven't seen it in the `/?gallery` renderer.\n\nGame-code problems found: none that break anything. Two observations: `tools/check_places.js` requires prop x within -2.6..12 while the ticket restricts to 6.6 for Arcade — the checker won't catch an over-wide prop that a sibling would have caught, so the ticket rule lives only in the instructions. Also the `text()` validator's brand list (e.g. `lawson`) would flag legitimate real-world Japanese words in unrelated contexts, but nothing here tripped it."
+}

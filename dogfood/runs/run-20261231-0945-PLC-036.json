@@ -1,0 +1,63 @@
+{
+ "run_id": "run-20261231-0945",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-036",
+  "source": "tickets/backlog/PLC-036-street-tram-street.md",
+  "board_ref": "t_e50580a7"
+ },
+ "started_at": "2026-12-31T17:45:24.698Z",
+ "ended_at": "2026-12-31T18:02:20.523Z",
+ "wall_clock": {
+  "total_seconds": 1016,
+  "execution_seconds": 1015,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-036.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-036.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 1015,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-027.json",
+  "?? places/candidates/PLC-028.json",
+  "?? places/candidates/PLC-029.json",
+  "?? places/candidates/PLC-030.json",
+  "?? places/candidates/PLC-031.json",
+  "?? places/candidates/PLC-032.json",
+  "?? places/candidates/PLC-033.json",
+  "?? places/candidates/PLC-034.json",
+  "?? places/candidates/PLC-035.json",
+  "?? skins/candidates/BAG-017.json",
+  "?? skins/candidates/SKN-015.json",
+  "?? skins/candidates/SKN-016.json",
+  "?? skins/candidates/SKN-017.json"
+ ],
+ "worker_note": "s and a catenary bar, three lit windows — left of the clock tower around x -9.\n- Line: \"The tram is on time. The meeting is not.\" (dry, 41 chars).\n\nStatus and uncertainty: the first check run produced exactly one FAIL — the tram-stop sign straddled the sidewalk zone (x -1.55..1.55) below 2.7 m. I moved the whole stop to x 1.95, which clears the zone by 0.25 m; every other constraint I could verify by hand (box counts, z-spans vs `every`, taxi lane, hang-over-sidewalk, theme distances, shop contrast, name/line uniqueness against the 50 siblings) looks satisfied. I was not able to run the final `node tools/check_places.js places/candidates/PLC-036.json` before the budget cut, so I can't claim RESULT: PASS on record — that one command is the only thing left. If it still fails, the likeliest residual is the landmark's width (15 m centred at x -9 reaches x -1.5, closer to the street than the suggested -6..-14 band); narrowing it to ~10 m would fix that.\n\nGame-code problem found: none in the checker itself — it behaved correctly and caught the sidewalk intrusion. One observation: `tools/check_places.js` runs its sibling-name check in a second block after `run()`, so a malformed JSON reports the parse error twice-ish (once as FAIL, once via the catch); harmless but slightly noisy. Also, the ticket's \"keep every prop between x -2.6 and 6.6\" is stricter than the checker's own limit (-2.6..12), so the checker will not catch over-wide props for Arcade — worth knowing for future tickets."
+}
