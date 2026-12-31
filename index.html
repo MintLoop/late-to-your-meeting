@@ -88,7 +88,7 @@ h1{font:clamp(22px,7vw,32px)/1.34 var(--px);margin:0 0 14px;text-shadow:3px 3px 
 dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px}dt{color:var(--warm)}dd{margin:0}
 #line{font-size:24px;line-height:1.35;margin-bottom:10px}
 #at{font:clamp(24px,8vw,38px)/1.25 var(--px);color:var(--warm);margin-bottom:14px;text-shadow:3px 3px 0 #0b0d26}
-#gift{color:#74d13a}#gift:empty{display:none}
+#earned{color:var(--warm)}#gift{color:#74d13a}#gift:empty{display:none}
 #again{font:17px/1 var(--px);margin:8px 0 20px;color:#ffe14a}
 #banner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 24px;background:#ffdf9f;color:#2a1a10;animation:door .18s steps(4)}
 #banner b{font:clamp(26px,9vw,40px)/1.3 var(--px)}#banner p{font-size:23px;line-height:1.35;margin:0 0 26px}#banner i{font-style:normal;font-size:19px;margin-top:12px}
@@ -98,7 +98,7 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 .money{font:clamp(30px,11vw,48px)/1.2 var(--px);color:var(--warm);text-shadow:3px 3px 0 #0b0d26;margin-bottom:14px}
 #intro{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#031a1a;transition:opacity .35s}
 #intro canvas{position:static;width:152px;height:212px;margin-bottom:26px}#intro b{font:clamp(20px,7.4vw,30px)/1.2 var(--px);color:#4ade80}#intro i{font:15px/1 var(--px);color:#d7ffe5;letter-spacing:.42em;margin:12px 0 0 .42em}#intro.out{opacity:0}
-#wear{background:linear-gradient(#1d2147c0,#1d214700 22%,#1d214700 58%,#1d2147e0 76%,#1d2147)}#shelves{margin-bottom:auto}#shelves .on{border-color:var(--warm);color:var(--warm)}#wearCount{font:12px/1.6 var(--px);opacity:.8}#wear h2{font:20px/1.35 var(--px);margin:4px 0 6px;color:var(--warm)}#wear p{min-height:3em}
+#wear{background:linear-gradient(#1d2147c0,#1d214700 22%,#1d214700 58%,#1d2147e0 76%,#1d2147)}#shelves{margin-bottom:auto}#wallet{position:absolute;right:18px;top:calc(28px + env(safe-area-inset-top,0px));font:17px/1 var(--px);color:var(--warm);text-shadow:2px 2px 0 #0b0d26}#shelves .on{border-color:var(--warm);color:var(--warm)}#wearCount{font:12px/1.6 var(--px);opacity:.8}#wear h2{font:20px/1.35 var(--px);margin:4px 0 6px;color:var(--warm)}#wear p{min-height:3em}
 .card .pick{flex-wrap:nowrap;gap:8px;margin-bottom:12px}.card .pick button{margin:0;text-align:center;padding:12px 4px}.card .pick .plain{flex:0 0 52px}.pick .hot:disabled{filter:grayscale(1);opacity:.7}
 #friday{background:linear-gradient(#1d2147b0,#1d2147f0 40%,#1d2147)}
 #boss{font-size:26px;line-height:1.35;margin-bottom:auto;padding-top:14vh;text-shadow:2px 2px 0 #0b0d26}
@@ -111,11 +111,11 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
   <button class="hot" id="weekend" disabled>WORK WEEK<em></em><small>Survive Monday to Friday. Then your boss has a question.</small></button>
   <button id="arcade" disabled>ARCADE<em></em><small>Street after street. Flick round the corner before time runs out.</small></button>
   <button class="night" id="sleep" disabled>SLEEP DEPRIVATION<em></em><small></small></button>
-  <div class="row"><button class="plain" id="showWear">Wardrobe</button><button class="plain" id="showHow">How to walk</button><button class="plain" id="muteMenu">Sound: on</button></div>
+  <div class="row"><button class="plain" id="showWear">Wardrobe <span id="purse"></span></button><button class="plain" id="showHow">How to walk</button><button class="plain" id="muteMenu">Sound: on</button></div>
 </section>
 <section class="card" id="wear" hidden>
   <div class="row" id="shelves"><button class="plain" data-shelf="OUTFITS">Outfits</button><button class="plain" data-shelf="BAGS">Bags</button></div>
-  <div id="wearCount"></div><h2 id="wearName"></h2><p id="wearLine"></p>
+  <div id="wearCount"></div><b id="wallet"></b><h2 id="wearName"></h2><p id="wearLine"></p>
   <div class="row pick"><button class="plain" id="wearPrev" aria-label="Previous">◀</button><button class="hot" id="wearIt">WEAR IT</button><button class="plain" id="wearNext" aria-label="Next">▶</button></div>
   <div class="row"><button class="plain" id="wearDone">Done</button></div>
 </section>
@@ -127,11 +127,11 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 </section>
 <section class="card" id="friday" hidden>
   <p id="boss">Great week. Can you come in tomorrow?</p>
-  <p>Your score</p><div class="money" id="payout"></div>
+  <p>On the table</p><div class="money" id="payout"></div><p id="buys"></p>
   <div id="offers"></div>
 </section>
 <section class="card" id="end" hidden>
-  <div id="at"></div><p id="line"></p><p id="stats"></p><p id="gift"></p><div id="again">Tap to go again</div>
+  <div id="at"></div><p id="line"></p><p id="stats"></p><p id="earned"></p><p id="gift"></p><div id="again">Tap to go again</div>
   <div class="row"><button class="plain" id="toMenu">Other modes</button></div>
 </section>
 <section class="card" id="pause" hidden><h1>Paused</h1><p>The meeting has not.</p><button class="hot" id="resume">Keep walking</button><div class="row"><button class="plain" id="quit">Leave this run</button></div></section>
@@ -247,7 +247,7 @@ const save=new Modes.Save(store),screens=['menu','how','wear','friday','end','pa
 let look=0;
 function menu(){mode='menu';run=null;letGo();show('menu');pose={};walk=0;
  day=Late.DAYS[look%5];sim=new Late.Sim(day);was={x:0,s:0,h:0};World.build(day,THEMES[look%THEMES.length],look+1);look+=1+(Math.random()*3|0);
- const b=save.data.best,need=Modes.MODE_CONFIG.perfects_to_unlock,best=(id,v)=>$(id).querySelector('em').textContent=v?'BEST '+v:'';best('weekend',b.weekend);best('arcade',b.arcade);best('sleep',b.sleep);
+ const b=save.data.best,need=Modes.MODE_CONFIG.perfects_to_unlock,best=(id,v)=>$(id).querySelector('em').textContent=v?'BEST '+v:'';for(const id of['weekend'])$(id).querySelector('em').textContent=b[id]?'BEST '+cash(Modes.toYen(id,b[id])):'';$('purse').textContent=cash(save.data.yen);best('arcade',b.arcade);best('sleep',b.sleep);
  $('sleep').setAttribute('aria-disabled',!save.sleepUnlocked);
  $('sleep').querySelector('small').textContent=save.sleepUnlocked?'3 a.m. One endless street. Chain your saves.':`Locked. Clear a Friday (${Math.min(save.data.fridays,1)}/1) and make perfect saves (${Math.min(save.data.perfects,need)}/${need}).`}
 for(const k of['weekend','arcade'])$(k).onclick=()=>begin(k);
@@ -264,20 +264,23 @@ function stroll(){was={x:sim.x,s:sim.s,h:sim.heading};sim.update({press:sim.tick
 // ---------- a run ----------
 // The wardrobe. Locked things show as a dark shape and what to do to earn them.
 const feats=()=>({...save.data}),SHADE=(c,k)=>Object.fromEntries(Object.keys(c).map((n,i)=>[n,i%2?'#1a1c30':'#10111f']));
-let shelf='OUTFITS',peg=0;
+let shelf='OUTFITS',peg=0;const money=y=>'\u00A5'+y.toLocaleString('en-US');
 function dress(){wear(Wardrobe.worn('outfit',save.data.outfit,save.data).item);shapeBag(Wardrobe.worn('bag',save.data.bag,save.data).item)}
 function browse(to){const list=Wardrobe[shelf];peg=(to+list.length)%list.length;const e=list[peg],d=save.data,has=Wardrobe.open(e,d),isBag=shelf==='BAGS',on=Wardrobe.worn(isBag?'bag':'outfit',isBag?d.bag:d.outfit,d)===e,item=e.item||{name:'Company Briefcase',line:'Comes with the job. So does the ice.',shape:'briefcase'};
  for(const b of $('shelves').children)b.className='plain'+(b.dataset.shelf===shelf?' on':'');
- $('wearCount').textContent=`${peg+1} of ${list.length}. ${list.filter(q=>Wardrobe.open(q,d)).length} earned`;
- $('wearName').textContent=has?item.name:'Locked';$('wearLine').textContent=has?item.line:Wardrobe.task(e,d);
- $('wearIt').disabled=!has||on;$('wearIt').textContent=on?'WEARING IT':has?(isBag?'CARRY IT':'WEAR IT'):'LOCKED';if(on&&isBag)$('wearIt').textContent='CARRYING IT';
- if(isBag){view='bag';shapeBag(e.item&&(has?e.item:{...e.item,colors:SHADE(e.item.colors)}))}else{view='shoes';wear(has?item:{...item,shine:0,pattern:'plain',colors:SHADE(item.colors)})}}
+ $('wearCount').textContent=`${peg+1} of ${list.length}. ${list.filter(q=>Wardrobe.open(q,d)).length} yours`;$('wallet').textContent=money(d.yen);
+ const forSale=!has&&e.price,seen=has||forSale;
+ $('wearName').textContent=seen?item.name:'Locked';$('wearLine').textContent=seen?item.line:Wardrobe.task(e,d);
+ $('wearIt').disabled=on||!has&&!(forSale&&d.yen>=e.price);$('wearIt').textContent=on?'WEARING IT':has?(isBag?'CARRY IT':'WEAR IT'):forSale?(d.yen>=e.price?'BUY ':'')+money(e.price):'LOCKED';
+ if(forSale&&d.yen<e.price)$('wearLine').textContent+=` You are ${money(e.price-d.yen)} short.`;if(on&&isBag)$('wearIt').textContent='CARRYING IT';
+ if(isBag){view='bag';shapeBag(e.item&&(seen?e.item:{...e.item,colors:SHADE(e.item.colors)}))}else{view='shoes';wear(seen?item:{...item,shine:0,pattern:'plain',colors:SHADE(item.colors)})}}
 $('showWear').onclick=()=>{fitting();show('wear');$('hud').hidden=true;shelf='OUTFITS';browse(Math.max(Wardrobe.OUTFITS.indexOf(Wardrobe.worn('outfit',save.data.outfit,save.data)),0))};
 for(const b of $('shelves').children)b.onclick=()=>{shelf=b.dataset.shelf;dress();browse(Math.max(Wardrobe[shelf].findIndex(e=>e.id===save.data[shelf==='BAGS'?'bag':'outfit']),0))};
 $('wearPrev').onclick=()=>browse(peg-1);$('wearNext').onclick=()=>browse(peg+1);$('wearDone').onclick=()=>{dress();menu()};
-$('wearIt').onclick=()=>{const e=Wardrobe[shelf][peg];save.data[shelf==='BAGS'?'bag':'outfit']=e.id;save.write();browse(peg);if(shelf==='OUTFITS'){audio();for(let i=0;i<4;i++)setTimeout(()=>footstep(false,i),i*300)}};
+$('wearIt').onclick=()=>{const e=Wardrobe[shelf][peg];if(!Wardrobe.open(e,save.data)){if(!save.buy(e.id,e.price))return;audio();tone(990,990,.12,.07,0,'square');tone(1320,1320,.12,.22,.08,'square')}save.data[shelf==='BAGS'?'bag':'outfit']=e.id;save.write();browse(peg);if(shelf==='OUTFITS'){audio();for(let i=0;i<4;i++)setTimeout(()=>footstep(false,i),i*300)}};
 dress();
 
+const points=n=>n.toLocaleString('en-US'),cash=y=>'\u00A5'+points(Math.round(y)),pay=n=>cash(Modes.toYen('weekend',n));   // Work Week is counted in yen from start to end
 const DAY_LETTERS=['M','T','W','T','F'],say=(k,n)=>{const l=LINES[k];return l[(n??Math.random()*l.length|0)%l.length]};
 let was={},steps=0,passed=0,chimed=false,cueUntil=0,bonkLine='',plays=0;try{plays=+store.getItem('late.v2.plays')||0}catch(e){}
 function begin(kind,level){audio();
@@ -298,26 +301,29 @@ function banner(line,title,note,night,then,rows){mode='banner';endAt=performance
  clearTimeout(bannerTimer);bannerDone=()=>{clearTimeout(bannerTimer);bannerDone=()=>{};then()};bannerTimer=setTimeout(()=>{if(mode==='banner')bannerDone()},rows?3200:1700);show('banner')}
 
 // What the last meeting paid, line by line.
-function tally(r){const p=r.last;if(!p)return null;return[...p.rows.map(([k,v])=>[k,'+'+v]),...(p.times>1?[[`No falls, ${r.streak} in a row`,'x'+p.times]]:[]),['Total','+'+points(p.total)]]}
+function tally(r){const p=r.last;if(!p)return null;const rate=Modes.payRate(r.week),k=v=>'+'+pay(v);return[...p.rows.map(([n,v])=>[n,k(v)]),...(p.times>1?[[`No falls, ${r.streak} in a row`,'x'+p.times]]:[]),...(rate>1?[[`Week ${r.week} rate`,'x'+rate]]:[]),['Paid',k(Math.round(p.total*rate))]]}
 function arrived(){const r=run.rules,m=sim,won=m.state==='WIN',wasBonus=r.phase==='bonus',spare=m.carry.spare/60;
  run.falls+=m.falls;run.saves+=m.recovers;run.swipes+=m.swipes;r.finish(m);
  if(won)chime();if(won&&run.kind==='weekend'&&!wasBonus)save.add('meetings');
  if(r.phase==='friday'){save.addFriday();banner(say('made'),'FRIDAY. DONE.','You survived the week.',false,friday,tally(r));return}
  if(r.over){over(m);return}
  const saved=won?`${spare.toFixed(1)} s saved for tomorrow. SP ${Math.round(r.carry.sp)}`:'';
- if(wasBonus){const b=r.pending;banner(say(won?'bonusWon':'bonusLost'),'MONDAY',won?`+${b} if you make it to Friday`:'No bonus. Work anyway.',true,commute);return}
+ if(wasBonus){const b=r.pending;banner(say(won?'bonusWon':'bonusLost'),'MONDAY',won?`+${pay(b)} if you make it to Friday`:'No bonus. Work anyway.',true,commute);return}
  banner(say(won&&spare<1?'madeLate':'made'),run.kind==='classic'?`MEETING ${r.score+1}`:Late.WEEK[r.day].name.toUpperCase(),saved,false,commute,wasBonus?null:tally(r))}
 
 // ---------- Friday: the wager ----------
-const points=n=>n.toLocaleString('en-US');
+
 function offer(cls,title,text,pick){const b=document.createElement('button'),s=document.createElement('small');b.className=cls;b.textContent=title;s.textContent=text;b.append(s);b.onclick=()=>{if(performance.now()-endAt>500)pick()};$('offers').append(b)}
-function friday(){mode='friday';endAt=performance.now();show('friday');const r=run.rules,o=r.offers;$('payout').textContent=points(r.score);$('boss').textContent='Great week. Can you come in tomorrow?';$('offers').textContent='';
- offer('','TAKE PTO',`Go home with ${points(o.pto.win)}.`,()=>{r.choose('pto');over(null)});
- offer('risk','DOUBLE OVERTIME',`Risk all ${points(o.double.risk)} on a harder week. Clear it: ${points(o.double.win)} or more. Fail: 0.`,()=>{r.choose('double');banner('The office thanks you. Quietly.','MONDAY',`${points(r.base)} at risk`,false,commute)});
- offer('hot','WEEKEND WARRIOR',`Risk ${points(o.karaoke.risk)}. A night out, then a harder week. Clear it: ${points(o.karaoke.win)} or more. Fail: ${points(o.karaoke.lose)}.`,nightOut)}
+// The nicest thing you could buy if you went home with n points now. It makes the wager hurt.
+const dream=n=>{const e=Wardrobe.dream(save.data.yen+Modes.toYen('weekend',n),save.data);return e?e.item.name:''};
+function friday(){mode='friday';endAt=performance.now();show('friday');const r=run.rules,o=r.offers,rate=Modes.payRate(r.week+1),want=dream(r.score);$('payout').textContent=pay(r.score);$('boss').textContent='Great week. Can you come in tomorrow?';$('offers').textContent='';
+ $('buys').textContent=(want?`Enough for ${want}. `:'')+`Next week pays ${rate}x.`;
+ offer('','TAKE PTO',`Go home with ${pay(o.pto.win)}.`,()=>{r.choose('pto');over(null)});
+ offer('risk','DOUBLE OVERTIME',`Risk all ${pay(o.double.risk)} on a harder week. Clear it: ${pay(o.double.win)} or more. Fail: ${pay(0)}.`,()=>{r.choose('double');banner('The office thanks you. Quietly.','MONDAY',`${pay(r.base)} at risk`,false,commute)});
+ offer('hot','WEEKEND WARRIOR',`Risk ${pay(o.karaoke.risk)}. A night out, then a harder week. Clear it: ${pay(o.karaoke.win)} or more. Fail: ${pay(o.karaoke.lose)}.`,nightOut)}
 function nightOut(){endAt=performance.now();const r=run.rules,o=r.offers,c=Modes.MODE_CONFIG.bonus;$('boss').textContent='Your team is going out. Where to?';$('offers').textContent='';
- const go=k=>()=>{r.choose(k);banner('Work is over. Hurry anyway.','FRIDAY NIGHT',`${points(o.karaoke.risk)} at risk, ${points(o.karaoke.lose)} safe`,true,commute)};
- offer('','RESTAURANT',`Easier. +${c.restaurant} bonus, ${points(o.restaurant.win)} or more if you clear the week.`,go('restaurant'));offer('night','KARAOKE',`Harder. +${c.karaoke} bonus, ${points(o.karaoke.win)} or more if you clear the week.`,go('karaoke'));offer('plain','Back','',friday)}
+ const go=k=>()=>{r.choose(k);banner('Work is over. Hurry anyway.','FRIDAY NIGHT',`${pay(o.karaoke.risk)} at risk, ${pay(o.karaoke.lose)} safe`,true,commute)};
+ offer('','RESTAURANT',`Easier. +${pay(c.restaurant)} bonus, ${pay(o.restaurant.win)} or more if you clear the week.`,go('restaurant'));offer('night','KARAOKE',`Harder. +${pay(c.karaoke)} bonus, ${pay(o.karaoke.win)} or more if you clear the week.`,go('karaoke'));offer('plain','Back','',friday)}
 
 // ---------- the end ----------
 const HOW={early:'You tapped too soon.',late:'You tapped too late.'};
@@ -326,15 +332,18 @@ function over(m){mode='end';endAt=performance.now();if(scrape)scrape.gain.value=
  const place=!m?'':m.state==='WIN'?'':day.endless?`${Math.round(m.s)} metres into the night.`:Late.distance(m).replace(/^/,'')+'.';
  let title,line,note='';
  if(run.kind==='weekend'){
-  if(!m){title=points(r.score);line=say('pto')}
-  else{const made=`Made it to ${Late.WEEK[r.day].name}`,wager=r.kind!=='first';title=wager?'Unpaid overtime':made;line=(wager?made+'. ':'')+blame+place;note=r.kind==='double'?`${say('doubleLost')} ${points(r.base)} became 0. `:r.kind==='warrior'?`${say('warriorLost')} ${points(r.base)} became ${points(r.score)}. `:`${say(m.state==='REMOTE'?'remote':'late')} Score ${points(r.score)}. `}}
+  if(!m){title=pay(r.score);line=say('pto')}
+  else{const made=`Made it to ${Late.WEEK[r.day].name}`,wager=r.kind!=='first';title=wager?'Unpaid overtime':made;line=(wager?made+'. ':'')+blame+place;note=r.kind==='double'?`${say('doubleLost')} ${pay(r.base)} became ${pay(0)}. `:r.kind==='warrior'?`${say('warriorLost')} ${pay(r.base)} became ${pay(r.score)}. `:`${say(m.state==='REMOTE'?'remote':'late')} `}}
  else if(run.kind==='classic'){title=n(r.score,'meeting');line=blame+place;note=say(m.state==='REMOTE'?'remote':'late')+' '}
  else if(run.kind==='arcade'){title=points(r.score);line=blame+`${n(r.corners,'corner')}, ${n(Math.round(r.metres),'metre')}.`;note=say(m.state==='REMOTE'?'remote':LINES.arcade?'arcade':'late')+' '}
  else if(run.kind==='sleep'){title=`Combo ${r.score}`;line=blame+place;note=`${say('sleepOver')} ${n(r.checks,'time check')}. `}
  else{title=m.state==='WIN'?World.story(m.left):'Late';line=m.state==='WIN'?say('made'):blame+place}
+ const paid=run.paid?0:save.earn(Modes.toYen(run.kind,r.score)),lost=run.kind==='weekend'&&m&&r.kind!=='first'?dream(r.base):'',canBuy=paid&&Wardrobe.dream(save.data.yen,save.data);run.paid=true;
+ if(lost)note+=`It could have been ${lost}. `;
  const fresh=run.start?Wardrobe.news(run.start,save.data):[];$('gift').textContent=fresh.length?`New in the wardrobe: ${fresh.map(e=>e.item.name).join(', ')}.`:'';
+ $('earned').textContent=`Paid ${cash(paid)}. You have ${cash(save.data.yen)}`+(canBuy?`, enough for ${canBuy.item.name}.`:'.');
  $('at').textContent=title;$('line').textContent=line;
- $('stats').textContent=note+[n(run.swipes,'swipe'),n(run.falls,'fall'),n(run.saves,'save')].join(', ')+'. '+(isBest?'New best.':best?`Best ${points(best)}.`:'');
+ $('stats').textContent=note+[n(run.swipes,'swipe'),n(run.falls,'fall'),n(run.saves,'save')].join(', ')+'. '+(isBest?'New best.':best?`Best ${run.kind==='weekend'?pay(best):points(best)}.`:'');
  $('cue').textContent='';$('ring').hidden=$('arrow').hidden=$('coffee').hidden=true;
  if(m&&m.state==='LATE'){tone(330,311,.2,.35);tone(247,233,.2,.6,.3)}else if(m&&m.state==='REMOTE')thud()}
 const thud=()=>{hit(120,1,1.6,.28);tone(110,45,.6,.22,0,'sine')};
@@ -379,7 +388,7 @@ function tick(){
 function cue(cls,text,small){const c=$('cue'),key=cls+text+(small||'');if(c.key===key&&c.textContent)return;c.key=key;c.className=cls;c.textContent=text;if(small){const s=document.createElement('small');s.textContent=small;c.append(s)}}
 function where(){const r=run.rules,w=$('where');
  const key=run.kind==='weekend'?r.phase+r.day+r.kind+r.week+'/'+r.earned:run.kind==='sleep'?r.combo+'/'+r.score:run.kind==='arcade'?r.score+'/'+r.times:r.score;if(w.key===key)return;w.key=key;w.textContent='';
- if(run.kind==='weekend'&&r.phase!=='bonus'){DAY_LETTERS.forEach((l,i)=>{const b=document.createElement('b');b.textContent=l+(i<4?' ':'');b.className=i<r.day?'done':i===r.day?'now':'';w.append(b)});if(r.week===1&&r.earned){const d=document.createElement('div');d.textContent=points(r.earned);w.append(d)}if(r.week>1){const d=document.createElement('div');d.textContent=r.kind==='double'?'AT RISK '+points(r.base):'SAFE '+points(Modes.settle('warrior',false,r.base,0,0));w.append(d)}}
+ if(run.kind==='weekend'&&r.phase!=='bonus'){DAY_LETTERS.forEach((l,i)=>{const b=document.createElement('b');b.textContent=l+(i<4?' ':'');b.className=i<r.day?'done':i===r.day?'now':'';w.append(b)});if(r.week===1&&r.earned){const d=document.createElement('div');d.textContent=pay(r.earned);w.append(d)}if(r.week>1){const d=document.createElement('div');d.textContent=r.kind==='double'?'AT RISK '+pay(r.base):'SAFE '+pay(Modes.settle('warrior',false,r.base,0,0));w.append(d)}}
  else w.textContent=run.kind==='arcade'?points(r.score)+'  x'+r.times:run.kind==='classic'?'MEETING '+(r.score+1):run.kind==='sleep'?'COMBO '+r.combo:day.name.toUpperCase()}
 function hud(){const m=sim,s=Math.ceil(m.left/60);$('hp').style.width=m.hp+'%';$('hp').style.background=m.limping?'#ff6a4a':'';$('sp').style.width=m.sp+'%';$('hud').classList.toggle('empty',m.winded);$('clock').textContent='00:'+String(s).padStart(2,'0');$('clock').classList.toggle('low',s<=5);
  if(mode!=='play')return;where();const k=m.state==='SKID',c=m.c,go=k&&m.st>=c.skid_open-1,mid=(c.skid_open+c.skid_close)/2,r=$('ring');r.hidden=!k;

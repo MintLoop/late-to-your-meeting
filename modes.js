@@ -24,6 +24,9 @@ const MODE_CONFIG = {
   streak: [1, 1.25, 1.5, 1.75, 2],   // multiplies early and style points: 1st, 2nd... meeting in a row without a fall
   rest: { base: 12, early: 10 },     // SP you get back in a weekday meeting, and per saved second. Early means a chair
   bonus: { restaurant: 100, karaoke: 200 },
+  overtime: [1, 1.5, 2, 2.5, 3],     // what a week pays: the 1st, 2nd... week of a run. The last one goes on for ever
+  yen: { weekend: 10, arcade: 3, sleep: 100 },   // yen per point when a run ends
+  first_pay: 3000,                   // what a new player starts with
   warrior_penalty: 0.5,              // a failed Weekend Warrior week costs this share of the locked score
   week_ice: 0.1,                     // each extra week makes the patches between start and door this much longer, metres
   crowds: { week: 3, kinds: ['still', 'stopping', 'crossing', 'works', 'sliding'] },   // from this week on there are people about, and one more kind every week
@@ -42,6 +45,9 @@ function settle(kind, won, base, earned, bonus) {
   if (kind === 'warrior') return won ? base + earned + bonus : base - Math.round(base * MODE_CONFIG.warrior_penalty);
   return earned;                     // first week: what you made is yours
 }
+
+const payRate = week => MODE_CONFIG.overtime[Math.min(week, MODE_CONFIG.overtime.length) - 1];
+const toYen = (mode, score) => Math.round(score * (MODE_CONFIG.yen[mode] || 0));
 
 // Points for one meeting made, as rows to show and a total. `streak` is how many in a row without a fall, this one included.
 function meetingPoints(sim, streak) {
@@ -94,7 +100,7 @@ class Weekend {
     if (!won) { this.score = settle(this.kind, false, this.base, this.earned, this.pending); this.phase = 'over'; return; }
     this.streak = sim.falls ? 0 : this.streak + 1;
     this.last = meetingPoints(sim, this.streak);
-    this.earned += this.last.total;
+    this.earned += Math.round(this.last.total * payRate(this.week));
     this.carry = rested(this.carry);
     if (++this.day < Rules.WEEK.length) return;
     this.score = settle(this.kind, true, this.base, this.earned, this.pending);
@@ -106,7 +112,7 @@ class Weekend {
 
   // What the Friday screen has to show before the player picks.
   get offers() {
-    const now = this.score, week = MODE_CONFIG.meeting * Rules.WEEK.length;
+    const now = this.score, week = Math.round(MODE_CONFIG.meeting * Rules.WEEK.length * payRate(this.week + 1));   // the least it can bring
     const keep = settle('warrior', false, now, 0, 0), night = b => ({ win: settle('warrior', true, now, week, MODE_CONFIG.bonus[b]), lose: keep, risk: now - keep });
     return { pto: { win: now, lose: now, risk: 0 }, double: { win: settle('double', true, now, week, 0), lose: 0, risk: now }, restaurant: night('restaurant'), karaoke: night('karaoke') };
   }
@@ -246,18 +252,21 @@ const BONUS_ROUTES = {
 class Save {
   constructor(store) {
     this.store = store;
-    this.data = { best: { weekend: 0, arcade: 0, classic: 0, sleep: 0 }, fridays: 0, perfects: 0, corners: 0, meetings: 0, closes: 0, outfit: 'standard', bag: 'standard' };
+    this.data = { best: { weekend: 0, arcade: 0, classic: 0, sleep: 0 }, fridays: 0, perfects: 0, corners: 0, meetings: 0, closes: 0, outfit: 'standard', bag: 'standard', yen: MODE_CONFIG.first_pay, owned: [] };
     try { const d = JSON.parse(store.getItem('late.v2.save')); if (d) this.data = { ...this.data, ...d, best: { ...this.data.best, ...d.best } }; } catch (e) { /* first run, or storage is off */ }
   }
   write() { try { this.store.setItem('late.v2.save', JSON.stringify(this.data)); } catch (e) { /* storage is off */ } }
   // A posted best only ever goes up. Returns true for a new best.
   post(mode, score) { const better = score > this.data.best[mode]; if (better) { this.data.best[mode] = score; this.write(); } return better; }
   add(feat, n = 1) { if (n) { this.data[feat] += n; this.write(); } }                  // corners, meetings, closes
+  // Money only ever comes from a finished run, and only leaves through the shop.
+  earn(yen) { if (yen > 0) { this.data.yen += yen; this.write(); } return yen; }
+  buy(id, price) { if (!(price > 0) || this.data.yen < price || this.data.owned.includes(id)) return false; this.data.yen -= price; this.data.owned.push(id); this.write(); return true; }
   addFriday() { this.data.fridays++; this.write(); }
   addPerfects(n) { if (n) { this.data.perfects += n; this.write(); } }
   get sleepUnlocked() { return this.data.fridays > 0 && this.data.perfects >= MODE_CONFIG.perfects_to_unlock; }
 }
 
-return { MODE_CONFIG, BONUS_ROUTES, SEGMENT, Weekend, Arcade, Classic, Sleep, Save, street, blocks, crowd, halfWidth, settle, meetingPoints, rested };
+return { MODE_CONFIG, BONUS_ROUTES, SEGMENT, Weekend, Arcade, Classic, Sleep, Save, street, blocks, crowd, halfWidth, settle, meetingPoints, rested, payRate, toYen };
 })();
 if (typeof module !== 'undefined') module.exports = Modes;

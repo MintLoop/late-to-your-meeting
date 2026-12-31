@@ -17,6 +17,8 @@ const broken = {
   'a fall keeps the streak': ['this.streak = sim.falls ? 0 : this.streak + 1;', 'this.streak++;'],
   'no rest in the meeting': ['    this.carry = rested(this.carry);\n', ''],
   'early pays nothing': ['(sim.left || 0) / 60 * c.early', '0'],
+  'every week pays the same': ['Math.round(this.last.total * payRate(this.week))', 'this.last.total'],
+  'the shop gives credit': ['this.data.yen < price || ', ''],
   'best can go down': ['score > this.data.best[mode]', 'score !== this.data.best[mode]'],
   'classic never ends': ["else this.phase = 'over';\n  }\n}\n\n// One endless", "\n  }\n}\n\n// One endless"],
   'a fall keeps the combo': ["if (events.includes('fall')) { this.combo = 0; return 0; }", "if (events.includes('fall')) return 0;"],

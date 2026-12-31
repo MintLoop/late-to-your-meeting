@@ -39,17 +39,17 @@ test('weekend: the first week pays 100 per meeting, and a failed first week keep
   assert.equal(full.fridays, 1);
 });
 
-test('weekend: Double Overtime from 500 pays 1500 on a clear and 0 on a fail', () => {
+test('weekend: Double Overtime from 500 pays 1750 on a clear and 0 on a fail', () => {
   const w = new Weekend();
   clearWeek(w);
   assert.equal(w.score, 500);
   // The Friday screen shows the payout and the amount at risk before the player picks.
-  assert.equal(w.offers.double.win, 1500);
+  assert.equal(w.offers.double.win, 1750);
   assert.equal(w.offers.double.lose, 0);
   assert.equal(w.offers.double.risk, 500);
   assert.equal(w.choose('double'), true);
   clearWeek(w);
-  assert.equal(w.score, 1500);                        // twice the stake plus the week's points
+  assert.equal(w.score, 1750);                        // twice the stake plus the week's points at the second week's rate
   assert.equal(w.phase, 'friday');
   assert.equal(w.fridays, 2);
 
@@ -65,7 +65,7 @@ test('weekend: Double Overtime from 500 pays 1500 on a clear and 0 on a fail', (
   }
 });
 
-test('weekend: Weekend Warrior from 500 with the restaurant pays 1100 on a clear and 250 on a failed workweek', () => {
+test('weekend: Weekend Warrior from 500 with the restaurant pays 1350 on a clear and 250 on a failed workweek', () => {
   const w = new Weekend();
   clearWeek(w);
   assert.equal(w.choose('restaurant'), true);
@@ -74,7 +74,7 @@ test('weekend: Weekend Warrior from 500 with the restaurant pays 1100 on a clear
   assert.equal(w.phase, 'commute');
   assert.equal(w.day, 0);                             // ...and Monday again
   clearWeek(w);
-  assert.equal(w.score, 1100);                        // 500 locked + 500 earned + 100 bonus
+  assert.equal(w.score, 1350);                        // 500 locked + 750 earned + 100 bonus
   assert.equal(w.fridays, 2);
 
   const f = new Weekend();                            // the same, but the workweek fails
@@ -86,9 +86,9 @@ test('weekend: Weekend Warrior from 500 with the restaurant pays 1100 on a clear
 
   const h = new Weekend();                            // the penalty is on the locked score, whatever its size
   clearWeek(h); h.choose('restaurant'); h.finish(win()); clearWeek(h);
-  for (const pick of ['restaurant', 'karaoke']) { assert.equal(h.offers[pick].lose, 550); assert.equal(h.offers[pick].risk, 550); }
+  for (const pick of ['restaurant', 'karaoke']) { assert.equal(h.offers[pick].lose, 675); assert.equal(h.offers[pick].risk, 675); }
   h.choose('karaoke'); h.finish(late()); h.finish(late());
-  assert.equal(h.score, 550);
+  assert.equal(h.score, 675);
 
   const g = new Weekend();                            // karaoke is the harder route, larger bonus
   assert.ok(g.offers.karaoke.win > g.offers.restaurant.win);
@@ -104,7 +104,7 @@ test('weekend: a failed bonus route pays no bonus and still starts Monday', () =
   assert.equal(w.phase, 'commute');
   assert.equal(w.day, 0);                             // Monday again
   clearWeek(w);
-  assert.equal(w.score, 1000);                        // 500 + 500, and no restaurant bonus
+  assert.equal(w.score, 1250);                        // 500 + 750, and no restaurant bonus
 });
 
 test('weekend: a second cleared Friday offers all three choices again, and they stake the new total', () => {
@@ -113,7 +113,7 @@ test('weekend: a second cleared Friday offers all three choices again, and they 
   w.choose('restaurant');
   w.finish(win());                                    // bonus route cleared
   clearWeek(w);
-  assert.equal(w.score, 1100);
+  assert.equal(w.score, 1350);
   assert.equal(w.phase, 'friday');
   assert.equal(w.fridays, 2);
 
@@ -122,13 +122,13 @@ test('weekend: a second cleared Friday offers all three choices again, and they 
     assert.ok(offers[pick], `${pick} is offered again`);
     assert.ok(Number.isFinite(offers[pick].win) && Number.isFinite(offers[pick].lose) && Number.isFinite(offers[pick].risk));
   }
-  assert.equal(offers.pto.win, 1100);
-  assert.equal(offers.double.risk, 1100);             // the stake is the new total, not the old one
-  assert.equal(offers.double.win, 2700);
+  assert.equal(offers.pto.win, 1350);
+  assert.equal(offers.double.risk, 1350);             // the stake is the new total, not the old one
+  assert.equal(offers.double.win, 3700);
 
   assert.equal(w.choose('double'), true);
   clearWeek(w);
-  assert.equal(w.score, 2700);                        // twice 1100 plus the week's 500
+  assert.equal(w.score, 3700);                        // twice 1350 plus the third week's 1000
   assert.equal(w.fridays, 3);
 });
 
@@ -271,14 +271,22 @@ test('weekend: you rest in the meeting, longer if you were early, and saved time
   assert.equal(after(0, 120).spare, 120); assert.equal(after(0, 120).hp, 80);
 });
 
-test('wardrobe: standard issue is always there, the rest is earned, and nothing unearned can be worn', () => {
-  const W = require('../wardrobe.js'), none = {}, all = { corners: 1e6, meetings: 1e6, perfects: 1e6, closes: 1e6 };
-  assert.deepEqual(W.OUTFITS.filter(e => W.open(e, none)).map(e => e.id), ['standard']); assert.ok(W.OUTFITS.every(e => W.open(e, all)));
-  assert.equal(new Set(W.OUTFITS.map(e => e.id)).size, W.OUTFITS.length);
-  const e = W.OUTFITS[1], just = { [e.per]: e.need }, short = { [e.per]: e.need - 1 };
-  assert.ok(W.open(e, just)); assert.ok(!W.open(e, short)); assert.ok(W.news(short, just).includes(e)); assert.equal(W.news(just, just).length, 0);
-  assert.equal(W.worn('outfit', e.id, short).id, 'standard'); assert.equal(W.worn('outfit', e.id, just), e); assert.equal(W.worn('bag', 'gone', all).id, 'standard');
-  const s = new Save(memoryStore()); s.add('corners', 3); s.add('corners'); assert.equal(s.data.corners, 4);
+test('wardrobe: standard issue is free, most things are bought once, and nothing else can be worn', () => {
+  const W = require('../wardrobe.js'), s = new Save(memoryStore()), d = s.data, sale = W.OUTFITS.filter(e => e.price), feat = W.OUTFITS.find(e => e.need);
+  assert.deepEqual(W.OUTFITS.filter(e => W.open(e, d)).map(e => e.id), ['standard']); assert.equal(new Set(W.OUTFITS.map(e => e.id)).size, W.OUTFITS.length);
+  assert.ok(sale.every(e => e.price % 1000 === 980)); assert.ok(sale.some(e => e.price <= MODE_CONFIG.first_pay), 'a new player can afford something');
+  const cheap = sale.sort((a, b) => a.price - b.price)[0], dear = sale[sale.length - 1];
+  assert.equal(s.buy(dear.id, dear.price), false); assert.equal(d.yen, MODE_CONFIG.first_pay);
+  assert.equal(W.worn('outfit', cheap.id, d).id, 'standard'); assert.equal(s.buy(cheap.id, cheap.price), true); assert.equal(d.yen, MODE_CONFIG.first_pay - cheap.price);
+  assert.equal(W.worn('outfit', cheap.id, d), cheap); s.earn(1e6); assert.equal(s.buy(cheap.id, cheap.price), false, 'not twice'); assert.equal(s.buy('x', 0), false); assert.equal(s.buy('x', -5), false);
+  assert.ok(!W.open(feat, d), 'money does not open what must be earned'); assert.ok(W.open(feat, { ...d, [feat.per]: feat.need })); assert.equal(W.news(d, { ...d, [feat.per]: feat.need })[0], feat);
+  assert.equal(W.dream(1e9, d).price, Math.max(...sale.map(e => e.price))); assert.equal(W.dream(10, d), undefined);
+});
+
+test('money: harder weeks pay more, and a lost run pays only what is left', () => {
+  const { payRate, toYen } = require('../modes.js'), rates = [1, 2, 3, 4, 5, 6, 50].map(payRate);
+  assert.deepEqual(rates, [1, 1.5, 2, 2.5, 3, 3, 3]); assert.equal(toYen('weekend', 500), 5000); assert.equal(toYen('test', 500), 0);
+  const store = memoryStore(), s = new Save(store); s.earn(500); s.earn(0); s.earn(-900); assert.equal(new Save(store).data.yen, MODE_CONFIG.first_pay + 500);
 });
 
 test('obstacles: every street leaves room to pass, and Work Week has none before the third week', () => {

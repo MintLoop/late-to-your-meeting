@@ -222,3 +222,15 @@ chain. A missed checkpoint deadline or zero HP ends the run and submits its high
   corner 24 in Arcade, and from week 4 in Work Week.
 - `node tools/adopt.js` puts whatever Ben kept in the gallery into the game.
 
+### Yen (Ben, 31 Dec 2026)
+
+- **Runs pay yen, and yen buys clothes.** Work Week is counted in yen from start to end: 10 per point. Arcade pays 3 per point and
+  Sleep Deprivation 100 per combo point, when the run ends. A run you leave pays nothing. New players start with 3,000.
+- **Harder weeks pay more:** 1x, 1.5x, 2x, 2.5x, then 3x for every week after that. So from a 500 point Friday, Double Overtime now brings
+  1,750 points or more, and Weekend Warrior with the restaurant 1,350 (these replace the 1,500 and 1,100 above).
+- **The wager is about real shopping money.** The Friday screen names the best thing the money would buy, and a lost wager names it
+  again. Money already in the wallet is never at stake.
+- **Prices** rise within each set and end in 980. Unsuitable Footwear 4,980 to 45,980, colour sets 2,980 to 19,980, bags from 3,980.
+  The two-offices set is not for sale: perfect saves only. This replaces earning the other sets by corners, meetings and close calls.
+- Yen can only be earned by playing. Real money stays out, as decided above (v4 at the earliest).
+
