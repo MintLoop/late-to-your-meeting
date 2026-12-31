@@ -27,7 +27,7 @@ const others = fs.readdirSync(mine).filter(f => f.endsWith('.json') && f !== id 
 for (const f of others) fs.copyFileSync(path.join(mine, f), path.join(tree, 'levels/candidates', f));
 
 const started = new Date(), stamp = started.toISOString().replace(/[-:T]/g, '').slice(0, 14), attempts = [];
-let level = null, result = null, feedback = '';
+let level = null, result = null, feedback = '', blocked = '';
 for (let n = 1; n <= TRIES && !(result && result.ok); n++) {
   const prompt = `You are the level designer for a browser game about hurrying over icy sidewalks to a meeting.
 Work in the current directory. Read levels/README.md for the file format. Do this one ticket:
@@ -42,10 +42,14 @@ ${feedback}`;
   const file = path.join(root, 'dogfood/runs', `${id}-${stamp}-try${n}.prompt.md`); fs.writeFileSync(file, prompt);
   const t0 = Date.now();
   const r = spawnSync('hermes', ['chat', '--query-file', file, '--oneshot', '-Q', '--in', tree, '-m', MODEL, '--provider', PROVIDER,
-    '-t', 'file,terminal', '--max-turns', '40', '--run-budget', String(BUDGET), '--source', 'dogfood'],
+    '-t', 'file,terminal', '--max-turns', '40', '--run-budget', String(BUDGET)],
     { cwd: tree, encoding: 'utf8', timeout: (BUDGET + 60) * 1000, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 26 });
   fs.writeFileSync(file.replace('.prompt.md', '.log'), `exit ${r.status} ${r.signal || ''}\n${r.stdout}\n--- stderr\n${r.stderr}`);
   const seconds = Math.round((Date.now() - t0) / 1000);
+  if (r.status !== 0 && !fs.existsSync(path.join(tree, rel))) {        // never reached the model: not the worker's fault
+    blocked = r.stdout.trim().replace(/\s+/g, ' ') || r.stderr.trim() || `exit ${r.status}`; attempts.push({ try: n, seconds, exit: r.status, blocked });
+    result = { ok: false, checks: [] }; console.log(`${id} BLOCKED: ${blocked}`); break;
+  }
   try { level = JSON.parse(fs.readFileSync(path.join(tree, rel), 'utf8')); result = check(level, brief, { others: others.map(f => JSON.parse(fs.readFileSync(path.join(mine, f), 'utf8'))) }); }
   catch (e) { level = null; result = { ok: false, checks: [{ ok: false, name: 'file', detail: e.message }] }; }
   const fails = result.checks.filter(c => !c.ok).map(c => `${c.name}: ${c.detail}`);
@@ -66,9 +70,9 @@ fs.writeFileSync(record, JSON.stringify({
   assignment: { capability: 'level designer', supervisor: 'claude-code', worker_model: MODEL, tools_used: ['file', 'terminal'] },
   task_type: 'PRODUCT', outputs: result.ok ? [rel] : [],
   verification: result.checks.map(c => ({ check: c.name, outcome: c.ok ? 'PASS' : 'FAIL', evidence: String(c.detail) })),
-  result: result.ok ? 'PASS' : 'FAIL', attempts, stray_edits: stray,
+  result: blocked ? 'BLOCKED' : result.ok ? 'PASS' : 'FAIL', attempts, stray_edits: stray,
 }, null, 1) + '\n');
-kanban('comment', card, `${result.ok ? 'Passes the checker, waiting for bulk test and Ben' : 'Failed after ' + TRIES + ' tries'}. Record: ${path.relative(root, record)}`, '--author', 'claude-code');
+kanban('comment', card, `${blocked ? 'BLOCKED: ' + blocked : result.ok ? 'Passes the checker, waiting for bulk test and Ben' : 'Failed after ' + TRIES + ' tries'}. Record: ${path.relative(root, record)}`, '--author', 'claude-code');
 if (stray.length) console.log('worker also touched (ignored):', stray.join(', '));
-console.log(`${id}: ${result.ok ? 'PASS' : 'FAIL'}, card ${card}`);
+console.log(`${id}: ${blocked ? 'BLOCKED' : result.ok ? 'PASS' : 'FAIL'}, card ${card}`);
 process.exit(result.ok ? 0 : 1);
