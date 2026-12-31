@@ -1,0 +1,67 @@
+{
+ "run_id": "run-20261231-0324",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "BAG-020",
+  "source": "tickets/backlog/BAG-020-souvenirs-from-everywhere.md",
+  "board_ref": "t_a3dd9f7e"
+ },
+ "started_at": "2026-12-31T11:24:20.261Z",
+ "ended_at": "2026-12-31T11:40:22.529Z",
+ "wall_clock": {
+  "total_seconds": 962,
+  "execution_seconds": 961,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/BAG-020.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_bags.js skins/candidates/BAG-020.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 961,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-031.json"
+ ],
+ "worker_note": "), Deer Crackers (tote), Matcha Haul (suitcase, leaf), Snow Festival (paper, star), Konbini (briefcase). All real places/things from the IDEAS.md lists, with deadpan office lines (\"Ice sculpture. Melting by the deadline.\").\n- 4 pop-culture remixes, each a single hint: Kaiju Case (giant monsters, \"Small bag. Large footprint.\"), Block Stack (falling-block puzzle, \"Clears a line. The meeting clears you.\"), Ronin Case (wandering swordsman, \"No master. No meeting. No plan.\"), Time Machine (time travel, \"It arrived before the meeting did.\"). No real character/film/company names, no costumes rebuilt.\n- Shapes: all 7 used, none more than 3 times (briefcase 2, suitcase 2, tote 1, paper 2, duffel 2, bundle 1, box 2). Tiers: exactly 3 each; charms only on high/extra.\n\nUncertainties:\n- \"Kaiju\", \"Ronin\" and \"Time Machine\" are generic words rather than twists on a specific story, so they read more as mood than wink. The checker accepts them, but if Ben wants sharper nods I can rework those four.\n- The first draft failed only on the same-shape color-distance rule (two paper bags and two briefcases within 60 of each other); I re-paleted rather than dropping ideas.\n\nProblem found in the game's code: none affecting this ticket. One observation: `check_bags.js` line 23 compares bag colors pairwise across the whole set, so two bags of the same shape must differ by 60+ in RGB distance even if their trims/buckles differ — worth knowing for future sets, but it's a deliberate design rule, not a bug."
+}

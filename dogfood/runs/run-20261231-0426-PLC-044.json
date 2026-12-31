@@ -1,0 +1,75 @@
+{
+ "run_id": "run-20261231-0426",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-044",
+  "source": "tickets/backlog/PLC-044-street-kyoto-lane.md",
+  "board_ref": "t_ce0b4ed7"
+ },
+ "started_at": "2026-12-31T12:26:46.779Z",
+ "ended_at": "2026-12-31T12:29:22.161Z",
+ "wall_clock": {
+  "total_seconds": 155,
+  "execution_seconds": 155,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-044.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-044.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 155,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-070.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "wning\": \"#7a3040\",\r\n│ +   \"window\": \"#ffdfa8\",\r\n│ +   \"goods\": [\r\n│ +    \"#c8402a\",\r\n│ +    \"#f0e8d8\",\r\n│ +    \"#8a6a48\"\r\n│ +   ],\r\n│ +   \"floors\": 1\r\n│ +  },\r\n│ +  {\r\n│ … omitted 273 diff line(s) across 1 additional file(s)/section(s)\r\nDone — `places/candidates/PLC-044.json` passes: `RESULT: PASS`.\n\nWhat I made: \"Kyoto Lattice Lane,\" a dusk-to-night Kyoto alley. Dark wooden machiya facades with glowing lattice screens on the building side, a string of red paper lanterns hanging over the sidewalk, a stone lantern and a red vending machine on the snowbank, and three shopfronts (SENCHA, SEALS, FANS — the seal shop is the quiet office nod: hanko on every page). The landmark is a five-storey pagoda with a golden sorin spire closing the street at x -9, left of the clock tower. Warm plum-indigo sky, warm grey stone pavement, and near-black blue ice for strong contrast. All prop boxes sit within x -2.6 to 6.6 for the narrower Arcade district.\n\nThings I'm unsure about: the SEALS shop sign is a subtle wink that may read as a plain seal/stamp shop to some players — acceptable per the ticket, which says one or two nods are enough and the place must be recognisable first.\n\nNo problems found in the game's code. One observation, not a bug: the checker requires prop boxes within x -2.6 to 12, but the ticket asks for -2.6 to 6.6 for the Arcade district — the ticket's tighter bound is what I followed, and the checker would accept wider ones, so nothing enforces the Arcade limit automatically."
+}

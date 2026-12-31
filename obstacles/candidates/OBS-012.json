@@ -1,0 +1,149 @@
+{
+  "name": "School Trip on Ice",
+  "obstacles": [
+    {
+      "name": "Bento Tower",
+      "line": "Lunch is stacked. The schedule is not.",
+      "kind": "still",
+      "boxes": [
+        { "size": [0.7, 0.2, 0.5], "at": [0, 0.1, 0], "color": "#33383f", "glow": false },
+        { "size": [0.62, 0.2, 0.44], "at": [0.03, 0.3, 0], "color": "#d64545", "glow": false },
+        { "size": [0.54, 0.18, 0.4], "at": [-0.02, 0.49, 0], "color": "#e8b23f", "glow": false },
+        { "size": [0.56, 0.05, 0.42], "at": [-0.02, 0.52, 0], "color": "#d64545", "glow": false },
+        { "size": [0.34, 0.03, 0.04], "at": [0.05, 0.6, 0], "color": "#8a5a2b", "glow": false },
+        { "size": [0.06, 0.05, 0.06], "at": [0.1, 0.63, 0], "color": "#c23b5e", "glow": false }
+      ]
+    },
+    {
+      "name": "Hand Warmer",
+      "line": "The moment is warm. The sidewalk is not.",
+      "kind": "still",
+      "boxes": [
+        { "size": [0.16, 0.05, 0.34], "at": [-0.12, 0.025, 0], "color": "#23262e", "glow": false },
+        { "size": [0.16, 0.16, 0.2], "at": [-0.12, 0.13, -0.06], "color": "#5a6b7d", "glow": false },
+        { "size": [0.17, 0.1, 0.18], "at": [-0.12, 0.26, -0.06], "color": "#f2f2ee", "glow": false },
+        { "size": [0.16, 0.05, 0.34], "at": [0.14, 0.025, 0.02], "color": "#23262e", "glow": false },
+        { "size": [0.16, 0.16, 0.2], "at": [0.14, 0.13, -0.04], "color": "#5a6b7d", "glow": false },
+        { "size": [0.12, 0.13, 0.03], "at": [-0.02, 0.18, 0.03], "color": "#e8621a", "glow": false },
+        { "size": [0.08, 0.08, 0.02], "at": [-0.02, 0.18, 0.055], "color": "#ffd23f", "glow": true }
+      ]
+    },
+    {
+      "name": "Trip Banner",
+      "line": "The banner rolled away. The trip rolls on.",
+      "kind": "still",
+      "boxes": [
+        { "size": [0.58, 0.24, 0.2], "at": [-0.12, 0.12, 0], "color": "#33518e", "glow": false },
+        { "size": [0.5, 0.1, 0.12], "at": [-0.12, 0.28, 0], "color": "#46689f", "glow": false },
+        { "size": [0.06, 0.3, 0.26], "at": [-0.34, 0.15, 0], "color": "#b98a4e", "glow": false },
+        { "size": [0.3, 0.02, 0.4], "at": [0.28, 0.01, 0.2], "color": "#f2f2ee", "glow": false },
+        { "size": [0.14, 0.02, 0.14], "at": [0.28, 0.025, 0.24], "color": "#d64545", "glow": false }
+      ]
+    },
+    {
+      "name": "Class Teacher",
+      "line": "Head count complete. One teacher, no spare time.",
+      "kind": "crossing",
+      "boxes": [
+        { "size": [0.14, 0.08, 0.24], "at": [-0.09, 0.04, 0], "color": "#23262e", "glow": false },
+        { "size": [0.14, 0.08, 0.24], "at": [0.09, 0.04, 0], "color": "#23262e", "glow": false },
+        { "size": [0.12, 0.4, 0.14], "at": [-0.09, 0.28, 0], "color": "#3a4150", "glow": false },
+        { "size": [0.12, 0.4, 0.14], "at": [0.09, 0.28, 0], "color": "#3a4150", "glow": false },
+        { "size": [0.44, 0.62, 0.26], "at": [0, 0.79, 0], "color": "#b98a4e", "glow": false },
+        { "size": [0.26, 0.09, 0.26], "at": [0, 1.13, 0], "color": "#d64545", "glow": false },
+        { "size": [0.1, 0.4, 0.12], "at": [-0.27, 0.85, 0.02], "color": "#a6793f", "glow": false },
+        { "size": [0.1, 0.4, 0.12], "at": [0.27, 0.85, 0.02], "color": "#a6793f", "glow": false },
+        { "size": [0.18, 0.2, 0.18], "at": [0, 1.3, 0], "color": "#e8c39e", "glow": false },
+        { "size": [0.2, 0.1, 0.2], "at": [0, 1.44, 0], "color": "#4a3b32", "glow": false },
+        { "size": [0.2, 0.28, 0.03], "at": [0.3, 1.0, 0.16], "color": "#8a5a2b", "glow": false },
+        { "size": [0.16, 0.22, 0.02], "at": [0.3, 1.0, 0.185], "color": "#f2f2ee", "glow": false }
+      ]
+    },
+    {
+      "name": "Flag Bearer",
+      "line": "The flag leads the trip. The trip is late.",
+      "kind": "crossing",
+      "boxes": [
+        { "size": [0.12, 0.07, 0.2], "at": [-0.13, 0.035, 0], "color": "#23262e", "glow": false },
+        { "size": [0.12, 0.07, 0.2], "at": [0.03, 0.035, 0], "color": "#23262e", "glow": false },
+        { "size": [0.1, 0.36, 0.12], "at": [-0.13, 0.25, 0], "color": "#2f4a6e", "glow": false },
+        { "size": [0.1, 0.36, 0.12], "at": [0.03, 0.25, 0], "color": "#2f4a6e", "glow": false },
+        { "size": [0.36, 0.5, 0.22], "at": [-0.05, 0.68, 0], "color": "#4a6fa5", "glow": false },
+        { "size": [0.09, 0.36, 0.1], "at": [-0.25, 0.72, 0], "color": "#4a6fa5", "glow": false },
+        { "size": [0.09, 0.3, 0.1], "at": [0.15, 0.85, 0.05], "color": "#4a6fa5", "glow": false },
+        { "size": [0.16, 0.17, 0.16], "at": [-0.05, 1.05, 0], "color": "#e8c39e", "glow": false },
+        { "size": [0.18, 0.09, 0.18], "at": [-0.05, 1.17, 0], "color": "#d64545", "glow": false },
+        { "size": [0.03, 1.3, 0.03], "at": [0.19, 1.0, 0.05], "color": "#8a5a2b", "glow": false },
+        { "size": [0.3, 0.22, 0.02], "at": [0.32, 1.5, 0.05], "color": "#f2f2ee", "glow": false },
+        { "size": [0.1, 0.1, 0.03], "at": [0.32, 1.5, 0.06], "color": "#d64545", "glow": false }
+      ]
+    },
+    {
+      "name": "Class Monitor",
+      "line": "The roster is in order. The timetable is not.",
+      "kind": "crossing",
+      "boxes": [
+        { "size": [0.12, 0.07, 0.2], "at": [-0.08, 0.035, 0], "color": "#23262e", "glow": false },
+        { "size": [0.12, 0.07, 0.2], "at": [0.08, 0.035, 0], "color": "#23262e", "glow": false },
+        { "size": [0.1, 0.34, 0.12], "at": [-0.08, 0.24, 0], "color": "#33383f", "glow": false },
+        { "size": [0.1, 0.34, 0.12], "at": [0.08, 0.24, 0], "color": "#33383f", "glow": false },
+        { "size": [0.36, 0.48, 0.22], "at": [0, 0.65, 0], "color": "#2e7d6e", "glow": false },
+        { "size": [0.09, 0.34, 0.1], "at": [-0.22, 0.68, 0.02], "color": "#2e7d6e", "glow": false },
+        { "size": [0.09, 0.34, 0.1], "at": [0.22, 0.68, 0.02], "color": "#2e7d6e", "glow": false },
+        { "size": [0.16, 0.17, 0.16], "at": [0, 1.02, 0], "color": "#e8c39e", "glow": false },
+        { "size": [0.18, 0.08, 0.18], "at": [0, 1.13, 0], "color": "#23262e", "glow": false },
+        { "size": [0.26, 0.3, 0.14], "at": [0, 0.68, -0.19], "color": "#e0b23f", "glow": false },
+        { "size": [0.26, 0.1, 0.04], "at": [0, 0.78, -0.28], "color": "#c9962e", "glow": false },
+        { "size": [0.22, 0.3, 0.05], "at": [0.3, 0.75, 0.14], "color": "#7a3b3b", "glow": false },
+        { "size": [0.18, 0.24, 0.02], "at": [0.3, 0.75, 0.175], "color": "#f2f2ee", "glow": false }
+      ]
+    },
+    {
+      "name": "Supply Sled",
+      "line": "The sled has momentum. The class has none.",
+      "kind": "sliding",
+      "boxes": [
+        { "size": [0.06, 0.06, 0.9], "at": [-0.18, 0.03, 0], "color": "#6e7683", "glow": false },
+        { "size": [0.06, 0.06, 0.9], "at": [0.18, 0.03, 0], "color": "#6e7683", "glow": false },
+        { "size": [0.5, 0.06, 0.85], "at": [0, 0.09, 0], "color": "#b98a4e", "glow": false },
+        { "size": [0.3, 0.16, 0.24], "at": [-0.05, 0.2, 0.15], "color": "#d64545", "glow": false },
+        { "size": [0.1, 0.24, 0.1], "at": [0.15, 0.24, -0.2], "color": "#2f5f8a", "glow": false },
+        { "size": [0.4, 0.12, 0.12], "at": [0, 0.18, -0.02], "color": "#33518e", "glow": false },
+        { "size": [0.52, 0.04, 0.05], "at": [0, 0.28, 0.05], "color": "#c94f3d", "glow": false }
+      ]
+    },
+    {
+      "name": "Tea Crate",
+      "line": "The tea is for sharing. Not for stopping.",
+      "kind": "sliding",
+      "boxes": [
+        { "size": [0.5, 0.3, 0.4], "at": [0, 0.15, 0], "color": "#b98a4e", "glow": false },
+        { "size": [0.54, 0.06, 0.44], "at": [0, 0.07, 0], "color": "#a6793f", "glow": false },
+        { "size": [0.54, 0.06, 0.44], "at": [0, 0.27, 0], "color": "#a6793f", "glow": false },
+        { "size": [0.09, 0.14, 0.09], "at": [-0.12, 0.37, 0.06], "color": "#d64545", "glow": false },
+        { "size": [0.09, 0.14, 0.09], "at": [0, 0.37, -0.06], "color": "#e8621a", "glow": false },
+        { "size": [0.09, 0.14, 0.09], "at": [0.12, 0.37, 0.06], "color": "#d64545", "glow": false },
+        { "size": [0.07, 0.02, 0.07], "at": [-0.12, 0.45, 0.06], "color": "#f2f2ee", "glow": false },
+        { "size": [0.07, 0.02, 0.07], "at": [0, 0.45, -0.06], "color": "#f2f2ee", "glow": false },
+        { "size": [0.07, 0.02, 0.07], "at": [0.12, 0.45, 0.06], "color": "#f2f2ee", "glow": false }
+      ]
+    },
+    {
+      "name": "Tengu Geta",
+      "line": "They belong to someone long-nosed.",
+      "kind": "sliding",
+      "boxes": [
+        { "size": [0.05, 0.2, 0.06], "at": [-0.14, 0.1, 0.1], "color": "#8a5a2b", "glow": false },
+        { "size": [0.05, 0.2, 0.06], "at": [-0.14, 0.1, -0.1], "color": "#8a5a2b", "glow": false },
+        { "size": [0.14, 0.06, 0.32], "at": [-0.14, 0.23, 0], "color": "#b98a4e", "glow": false },
+        { "size": [0.12, 0.05, 0.05], "at": [-0.14, 0.285, 0.06], "color": "#d64545", "glow": false },
+        { "size": [0.12, 0.05, 0.05], "at": [-0.14, 0.285, -0.06], "color": "#d64545", "glow": false },
+        { "size": [0.05, 0.2, 0.06], "at": [0.14, 0.1, 0.14], "color": "#8a5a2b", "glow": false },
+        { "size": [0.05, 0.2, 0.06], "at": [0.14, 0.1, -0.06], "color": "#8a5a2b", "glow": false },
+        { "size": [0.14, 0.06, 0.32], "at": [0.14, 0.23, 0.04], "color": "#b98a4e", "glow": false },
+        { "size": [0.12, 0.05, 0.05], "at": [0.14, 0.285, 0.1], "color": "#d64545", "glow": false },
+        { "size": [0.12, 0.05, 0.05], "at": [0.14, 0.285, -0.02], "color": "#d64545", "glow": false }
+      ]
+    }
+  ]
+}

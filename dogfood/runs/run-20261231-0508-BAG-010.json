@@ -1,0 +1,81 @@
+{
+ "run_id": "run-20261231-0508",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "BAG-010",
+  "source": "tickets/backlog/BAG-010-bags-space-cargo.md",
+  "board_ref": "t_c94f241a"
+ },
+ "started_at": "2026-12-31T13:08:26.341Z",
+ "ended_at": "2026-12-31T13:11:17.679Z",
+ "wall_clock": {
+  "total_seconds": 171,
+  "execution_seconds": 170,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/BAG-010.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_bags.js skins/candidates/BAG-010.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 170,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-070.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": ") as the plain low tier. All seven shapes used (briefcase/suitcase/tote/paper/duffel ×2, bundle/box ×1), exactly 3 per tier, charms on the six stars only, all colours distinct enough for the checker.\n\nUncertain bits: \"Last Train Case\" and \"Moving Box\" are thin on Japan, but the two-thirds rule leaves room, and their tiers needed plain colours anyway.\n\nProblems noticed in the game's code (not fixed, not my ticket):\n\n- `tools/check_bags.js:26` — the sibling name/line dedupe only compares files with the same three-letter prefix (BAG-01x). A collision between BAG-010 and, say, BAG-020 would pass silently. The theme_rules comment says \"same prefix\" is deliberate, so maybe intentional, but it means \"Moving Box\"-style generic names can silently clash across prefixes.\n- `tools/check_bags.js:12` — the tiered/charm rules hinge on the filename number (`BAG-(\\d+) >= 10`). A file named e.g. `BAG-010.json` works, but any non-numeric suffix silently downgrades to the untiered rule set with no warning.\n- `check_bags.js:23` — the shape-similarity check only runs when `a.shape === b.shape` fails, i.e. the `far` threshold applies only to same-shape pairs, which is right, but the error message (\"looks too much like\") fires for same-name/line duplicates too since all three conditions are in one `check` call — the printed FAIL text can be misleading about which rule broke.\n- No actual bugs found in `sim.js` or `skins.js` during this pass; movement rules and the bag renderer looked self-consistent."
+}

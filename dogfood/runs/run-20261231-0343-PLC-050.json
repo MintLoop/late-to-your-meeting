@@ -1,0 +1,69 @@
+{
+ "run_id": "run-20261231-0343",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-050",
+  "source": "tickets/backlog/PLC-050-street-space-port-arrivals.md",
+  "board_ref": "t_baadf47d"
+ },
+ "started_at": "2026-12-31T11:43:08.165Z",
+ "ended_at": "2026-12-31T11:47:37.117Z",
+ "wall_clock": {
+  "total_seconds": 269,
+  "execution_seconds": 268,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-050.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-050.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 268,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-031.json"
+ ],
+ "worker_note": "PLC-050.json` passes on the first check (`RESULT: PASS`).\n\nWhat I made: \"Launch Town, Hokkaido\" — a retro-future launch town street. The landmark is a rocket closing the end of the street (white body, red bands, fins, plus a gantry tower beside it), with shop signs TAIYAKI / ODEN / MOCHI / SOUVENIR for the Japan-first rule, and props: a gantry arm hanging over the sidewalk with a glowing tip, a stepped dome kiosk with a glowing teal band, a street rocket fin with snow cap and beacon, a maneki-neko on the building side, a glowing countdown board, and fuel drums. Palette is teal/steel blue sky over cold grey pavement with red-white rocket accents; ice is near-black #0e1626 against #8e97a6 pavement, well over the contrast bar. All props sit between x -2.6 and 6.6 as the ticket requires, nothing blocks the sidewalk below 2.7 m, and the taxi lane stays clear.\n\nLine: \"The rocket launches on time. I do not.\" — dry, no exclamation marks, 39 characters.\n\nUnsure about: whether the dome kiosk reads as a dome rather than a stepped cake at low resolution — the stepped boxes are the only dome shape a box builder can make, so I stacked three decreasing tiers.\n\nGame-code observation: the ticket says props must stay within x -2.6 to 6.6 for the Arcade district, but `tools/check_places.js:42` only enforces -2.6 to 12. A place that passes the checker can still be silently dropped or clipped in the narrow district; tightening that bound (or adding a separate Arcade-range warning) would catch it."
+}

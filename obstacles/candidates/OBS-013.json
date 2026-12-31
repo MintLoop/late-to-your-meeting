@@ -1,0 +1,165 @@
+{
+  "name": "Locals on Ice",
+  "obstacles": [
+    {
+      "name": "Hokkaido Crow",
+      "line": "It has your schedule. It will not share.",
+      "kind": "still",
+      "boxes": [
+        { "size": [0.36, 0.1, 0.36], "at": [0, 0.05, 0], "color": "#eef3f8", "glow": false },
+        { "size": [0.12, 0.72, 0.12], "at": [0, 0.46, 0], "color": "#6b4f35", "glow": false },
+        { "size": [0.3, 0.32, 0.4], "at": [0, 0.98, 0], "color": "#23262e", "glow": false },
+        { "size": [0.2, 0.18, 0.2], "at": [0, 1.22, 0.06], "color": "#23262e", "glow": false },
+        { "size": [0.06, 0.06, 0.16], "at": [0, 1.2, 0.2], "color": "#e8621a", "glow": false },
+        { "size": [0.1, 0.06, 0.24], "at": [0, 0.9, -0.26], "color": "#23262e", "glow": false },
+        { "size": [0.06, 0.24, 0.3], "at": [-0.17, 0.98, 0], "color": "#3a3f4d", "glow": false },
+        { "size": [0.06, 0.24, 0.3], "at": [0.17, 0.98, 0], "color": "#3a3f4d", "glow": false },
+        { "size": [0.03, 0.03, 0.02], "at": [-0.06, 1.26, 0.16], "color": "#f2f2ee", "glow": false },
+        { "size": [0.03, 0.03, 0.02], "at": [0.06, 1.26, 0.16], "color": "#f2f2ee", "glow": false }
+      ]
+    },
+    {
+      "name": "Snow Macaque",
+      "line": "It found the hot spring. You found the ice.",
+      "kind": "still",
+      "boxes": [
+        { "size": [0.56, 0.28, 0.44], "at": [0, 0.14, 0], "color": "#8a5a2b", "glow": false },
+        { "size": [0.6, 0.06, 0.48], "at": [0, 0.3, 0], "color": "#6b4f35", "glow": false },
+        { "size": [0.34, 0.38, 0.3], "at": [0, 0.52, 0], "color": "#6b4f35", "glow": false },
+        { "size": [0.24, 0.22, 0.22], "at": [0, 0.82, 0.04], "color": "#6b4f35", "glow": false },
+        { "size": [0.16, 0.14, 0.04], "at": [0, 0.82, 0.17], "color": "#d64545", "glow": false },
+        { "size": [0.05, 0.07, 0.05], "at": [-0.13, 0.9, 0.02], "color": "#6b4f35", "glow": false },
+        { "size": [0.05, 0.07, 0.05], "at": [0.13, 0.9, 0.02], "color": "#6b4f35", "glow": false },
+        { "size": [0.08, 0.26, 0.1], "at": [-0.2, 0.52, 0.08], "color": "#6b4f35", "glow": false },
+        { "size": [0.08, 0.26, 0.1], "at": [0.2, 0.52, 0.08], "color": "#6b4f35", "glow": false }
+      ]
+    },
+    {
+      "name": "Taiyaki Cart",
+      "line": "It smells of red bean paste. It blocks the way.",
+      "kind": "still",
+      "boxes": [
+        { "size": [0.08, 0.16, 0.16], "at": [-0.28, 0.08, -0.16], "color": "#23262e", "glow": false },
+        { "size": [0.08, 0.16, 0.16], "at": [0.28, 0.08, -0.16], "color": "#23262e", "glow": false },
+        { "size": [0.08, 0.16, 0.16], "at": [-0.28, 0.08, 0.16], "color": "#23262e", "glow": false },
+        { "size": [0.08, 0.16, 0.16], "at": [0.28, 0.08, 0.16], "color": "#23262e", "glow": false },
+        { "size": [0.66, 0.42, 0.46], "at": [0, 0.37, 0], "color": "#d64545", "glow": false },
+        { "size": [0.56, 0.26, 0.04], "at": [0, 0.44, 0.25], "color": "#2450c8", "glow": false },
+        { "size": [0.72, 0.06, 0.52], "at": [0, 0.61, 0], "color": "#f2f2ee", "glow": false },
+        { "size": [0.4, 0.14, 0.3], "at": [0, 0.71, 0], "color": "#23262e", "glow": false },
+        { "size": [0.12, 0.06, 0.2], "at": [-0.12, 0.81, 0], "color": "#e8621a", "glow": false },
+        { "size": [0.12, 0.06, 0.2], "at": [0.12, 0.81, 0], "color": "#e8621a", "glow": false },
+        { "size": [0.1, 0.18, 0.1], "at": [0, 0.92, -0.08], "color": "#f2f2ee", "glow": true }
+      ]
+    },
+    {
+      "name": "Nara Deer",
+      "line": "It bows for crackers. You bow to no one.",
+      "kind": "crossing",
+      "boxes": [
+        { "size": [0.09, 0.4, 0.1], "at": [-0.14, 0.2, -0.16], "color": "#6b4f35", "glow": false },
+        { "size": [0.09, 0.4, 0.1], "at": [0.14, 0.2, -0.16], "color": "#6b4f35", "glow": false },
+        { "size": [0.09, 0.4, 0.1], "at": [-0.14, 0.2, 0.16], "color": "#6b4f35", "glow": false },
+        { "size": [0.09, 0.4, 0.1], "at": [0.14, 0.2, 0.16], "color": "#6b4f35", "glow": false },
+        { "size": [0.32, 0.3, 0.56], "at": [0, 0.55, 0], "color": "#8a5a2b", "glow": false },
+        { "size": [0.14, 0.28, 0.14], "at": [0, 0.8, 0.22], "color": "#8a5a2b", "glow": false },
+        { "size": [0.16, 0.16, 0.24], "at": [0, 0.98, 0.32], "color": "#8a5a2b", "glow": false },
+        { "size": [0.1, 0.08, 0.1], "at": [0, 0.94, 0.46], "color": "#23262e", "glow": false },
+        { "size": [0.04, 0.18, 0.04], "at": [-0.06, 1.14, 0.28], "color": "#b98a4e", "glow": false },
+        { "size": [0.04, 0.18, 0.04], "at": [0.06, 1.14, 0.28], "color": "#b98a4e", "glow": false },
+        { "size": [0.05, 0.1, 0.04], "at": [-0.11, 1.06, 0.28], "color": "#8a5a2b", "glow": false },
+        { "size": [0.05, 0.1, 0.04], "at": [0.11, 1.06, 0.28], "color": "#8a5a2b", "glow": false },
+        { "size": [0.08, 0.08, 0.06], "at": [0, 0.62, -0.31], "color": "#f2f2ee", "glow": false }
+      ]
+    },
+    {
+      "name": "Fox in a Hurry",
+      "line": "The fox is late for the same meeting.",
+      "kind": "crossing",
+      "boxes": [
+        { "size": [0.08, 0.3, 0.08], "at": [-0.15, 0.15, -0.13], "color": "#23262e", "glow": false },
+        { "size": [0.08, 0.3, 0.08], "at": [0.15, 0.15, -0.13], "color": "#23262e", "glow": false },
+        { "size": [0.08, 0.3, 0.08], "at": [-0.15, 0.15, 0.13], "color": "#23262e", "glow": false },
+        { "size": [0.08, 0.3, 0.08], "at": [0.15, 0.15, 0.13], "color": "#23262e", "glow": false },
+        { "size": [0.28, 0.26, 0.46], "at": [0, 0.43, 0], "color": "#e8621a", "glow": false },
+        { "size": [0.16, 0.16, 0.05], "at": [0, 0.42, 0.23], "color": "#f2f2ee", "glow": false },
+        { "size": [0.2, 0.18, 0.2], "at": [0, 0.64, 0.2], "color": "#e8621a", "glow": false },
+        { "size": [0.08, 0.07, 0.12], "at": [0, 0.6, 0.35], "color": "#f2f2ee", "glow": false },
+        { "size": [0.06, 0.12, 0.04], "at": [-0.07, 0.78, 0.18], "color": "#e8621a", "glow": false },
+        { "size": [0.06, 0.12, 0.04], "at": [0.07, 0.78, 0.18], "color": "#e8621a", "glow": false },
+        { "size": [0.1, 0.1, 0.3], "at": [0, 0.52, -0.38], "color": "#e8621a", "glow": false },
+        { "size": [0.08, 0.08, 0.08], "at": [0, 0.52, -0.56], "color": "#f2f2ee", "glow": false },
+        { "size": [0.22, 0.16, 0.06], "at": [0, 0.56, 0.44], "color": "#8a5a2b", "glow": false },
+        { "size": [0.1, 0.03, 0.03], "at": [0, 0.66, 0.44], "color": "#23262e", "glow": false }
+      ]
+    },
+    {
+      "name": "Taiyaki Thief",
+      "line": "It took the last one. It regrets nothing.",
+      "kind": "crossing",
+      "boxes": [
+        { "size": [0.05, 0.06, 0.1], "at": [-0.06, 0.03, 0.02], "color": "#e8621a", "glow": false },
+        { "size": [0.05, 0.06, 0.1], "at": [0.06, 0.03, 0.02], "color": "#e8621a", "glow": false },
+        { "size": [0.26, 0.24, 0.34], "at": [0, 0.24, 0], "color": "#6e7683", "glow": false },
+        { "size": [0.14, 0.14, 0.14], "at": [0, 0.44, 0.12], "color": "#6e7683", "glow": false },
+        { "size": [0.04, 0.04, 0.08], "at": [0, 0.42, 0.22], "color": "#23262e", "glow": false },
+        { "size": [0.1, 0.07, 0.2], "at": [0, 0.4, 0.34], "color": "#e8621a", "glow": false },
+        { "size": [0.06, 0.16, 0.26], "at": [-0.16, 0.26, -0.02], "color": "#565d6e", "glow": false },
+        { "size": [0.06, 0.16, 0.26], "at": [0.16, 0.26, -0.02], "color": "#565d6e", "glow": false },
+        { "size": [0.1, 0.05, 0.18], "at": [0, 0.26, -0.24], "color": "#3a3f4d", "glow": false },
+        { "size": [0.03, 0.03, 0.02], "at": [-0.05, 0.47, 0.19], "color": "#23262e", "glow": false },
+        { "size": [0.03, 0.03, 0.02], "at": [0.05, 0.47, 0.19], "color": "#23262e", "glow": false }
+      ]
+    },
+    {
+      "name": "Sliding Salaryman",
+      "line": "He slides. His dignity does not.",
+      "kind": "sliding",
+      "boxes": [
+        { "size": [0.12, 0.08, 0.22], "at": [-0.1, 0.04, 0.05], "color": "#23262e", "glow": false },
+        { "size": [0.12, 0.08, 0.22], "at": [0.1, 0.04, 0.05], "color": "#23262e", "glow": false },
+        { "size": [0.1, 0.44, 0.12], "at": [-0.1, 0.3, 0], "color": "#23262e", "glow": false },
+        { "size": [0.1, 0.44, 0.12], "at": [0.1, 0.3, 0], "color": "#23262e", "glow": false },
+        { "size": [0.4, 0.5, 0.24], "at": [0, 0.77, 0], "color": "#3a4150", "glow": false },
+        { "size": [0.12, 0.28, 0.03], "at": [0, 0.82, 0.13], "color": "#f2f2ee", "glow": false },
+        { "size": [0.05, 0.22, 0.03], "at": [0, 0.8, 0.15], "color": "#d64545", "glow": false },
+        { "size": [0.08, 0.34, 0.08], "at": [-0.26, 1.06, 0], "color": "#3a4150", "glow": false },
+        { "size": [0.08, 0.34, 0.08], "at": [0.26, 1.06, 0], "color": "#3a4150", "glow": false },
+        { "size": [0.2, 0.2, 0.2], "at": [0, 1.12, 0], "color": "#e8b98f", "glow": false },
+        { "size": [0.22, 0.08, 0.22], "at": [0, 1.26, 0], "color": "#23262e", "glow": false },
+        { "size": [0.2, 0.14, 0.05], "at": [0.34, 1.32, 0.08], "color": "#8a5a2b", "glow": false }
+      ]
+    },
+    {
+      "name": "Kappa on Ice",
+      "line": "The plate slipped. The kappa did not.",
+      "kind": "sliding",
+      "boxes": [
+        { "size": [0.4, 0.3, 0.5], "at": [0, 0.15, 0], "color": "#2e9e3f", "glow": false },
+        { "size": [0.34, 0.1, 0.34], "at": [0, 0.35, -0.08], "color": "#6b4f35", "glow": false },
+        { "size": [0.26, 0.2, 0.24], "at": [0, 0.36, 0.3], "color": "#2e9e3f", "glow": false },
+        { "size": [0.1, 0.06, 0.1], "at": [0, 0.32, 0.46], "color": "#ffd23f", "glow": false },
+        { "size": [0.24, 0.05, 0.24], "at": [0, 0.49, 0.3], "color": "#f2f2ee", "glow": false },
+        { "size": [0.08, 0.08, 0.28], "at": [-0.24, 0.16, 0.12], "color": "#2e9e3f", "glow": false },
+        { "size": [0.08, 0.08, 0.28], "at": [0.24, 0.16, 0.12], "color": "#2e9e3f", "glow": false },
+        { "size": [0.08, 0.08, 0.22], "at": [-0.12, 0.1, -0.32], "color": "#2e9e3f", "glow": false },
+        { "size": [0.08, 0.08, 0.22], "at": [0.12, 0.1, -0.32], "color": "#2e9e3f", "glow": false },
+        { "size": [0.04, 0.04, 0.02], "at": [-0.08, 0.42, 0.42], "color": "#23262e", "glow": false },
+        { "size": [0.04, 0.04, 0.02], "at": [0.08, 0.42, 0.42], "color": "#23262e", "glow": false }
+      ]
+    },
+    {
+      "name": "Runaway Mochi",
+      "line": "The mochi is loose. The street is slippery.",
+      "kind": "sliding",
+      "boxes": [
+        { "size": [0.56, 0.08, 0.46], "at": [0, 0.04, 0], "color": "#8a5a2b", "glow": false },
+        { "size": [0.44, 0.24, 0.36], "at": [0, 0.2, 0], "color": "#f2f2ee", "glow": false },
+        { "size": [0.3, 0.18, 0.26], "at": [0, 0.41, 0], "color": "#f5ecd8", "glow": false },
+        { "size": [0.14, 0.03, 0.1], "at": [0, 0.5, 0.02], "color": "#2e9e3f", "glow": false },
+        { "size": [0.1, 0.1, 0.1], "at": [0, 0.55, 0], "color": "#e8621a", "glow": false },
+        { "size": [0.2, 0.04, 0.06], "at": [0, 0.34, 0.19], "color": "#7a3b3b", "glow": false }
+      ]
+    }
+  ]
+}

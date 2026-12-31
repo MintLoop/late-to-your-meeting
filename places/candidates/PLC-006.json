@@ -1,0 +1,301 @@
+{
+  "name": "Shrine Road",
+  "line": "The gates are blessed. The schedule is not.",
+  "theme": {
+    "skyTop": "#2f6bb0",
+    "skyMid": "#7fb0e8",
+    "skyLow": "#cfe6f4",
+    "fog": "#d6e6f2",
+    "fogNear": 18,
+    "fogFar": 110,
+    "light": "#f4e8d0",
+    "ground": "#8a8f98",
+    "lightPower": 0.9,
+    "sun": "#ffdf9e",
+    "sunPower": 0.3,
+    "road": "#5a5f6e",
+    "pavement": "#9a97a0",
+    "snow": "#f6f8fa",
+    "ice": "#16243c",
+    "shine": [
+      "#ffd98a",
+      "#ff9a4a",
+      "#d8ecff"
+    ],
+    "walls": [
+      "#7a5a42",
+      "#8f6f52",
+      "#6a5648",
+      "#9a7a5c"
+    ],
+    "windows": "#ffe4a8",
+    "lit": 0.3,
+    "snowfall": 0,
+    "office": "#76727e"
+  },
+  "keep": {
+    "trees": false,
+    "poles": false,
+    "fence": false
+  },
+  "near": {
+    "height": [3, 5],
+    "width": [4, 8]
+  },
+  "across": {
+    "height": [4, 8],
+    "width": [8, 14]
+  },
+  "shops": [
+    {
+      "sign": "OMAMORI",
+      "board": "#8f2f22",
+      "text": "#fff2d0",
+      "wall": "#7a5a42",
+      "awning": "#c8402e",
+      "window": "#ffe8b8",
+      "goods": [
+        "#d84a34",
+        "#f0d890",
+        "#e8e0d0"
+      ],
+      "floors": 1
+    },
+    {
+      "sign": "MOCHI",
+      "board": "#3a5a46",
+      "text": "#f2ecd0",
+      "wall": "#8f6f52",
+      "awning": "#5a7a5e",
+      "window": "#fff0c4",
+      "goods": [
+        "#f0e8d8",
+        "#d88a6a",
+        "#b8c8a0",
+        "#e8d0a0"
+      ],
+      "floors": 1
+    },
+    {
+      "sign": "OMIYAGE",
+      "board": "#2e4a7a",
+      "text": "#ffeec8",
+      "wall": "#6a5648",
+      "awning": "#8f2f22",
+      "window": "#ffe4a0",
+      "goods": [
+        "#4a7ab0",
+        "#d8502a",
+        "#e8d8b0"
+      ],
+      "floors": 2
+    }
+  ],
+  "props": [
+    {
+      "name": "torii gate",
+      "every": 14,
+      "first": 5,
+      "boxes": [
+        {
+          "size": [0.36, 3.1, 0.36],
+          "at": [-1.75, 1.55, 0],
+          "color": "#c8402e",
+          "glow": false
+        },
+        {
+          "size": [0.36, 3.1, 0.36],
+          "at": [1.75, 1.55, 0],
+          "color": "#c8402e",
+          "glow": false
+        },
+        {
+          "size": [4.3, 0.42, 0.5],
+          "at": [0, 3.32, 0],
+          "color": "#2e2a30",
+          "glow": false
+        },
+        {
+          "size": [3.7, 0.3, 0.4],
+          "at": [0, 2.86, 0],
+          "color": "#c8402e",
+          "glow": false
+        },
+        {
+          "size": [4.5, 0.16, 0.62],
+          "at": [0, 3.61, 0],
+          "color": "#f6f8fa",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "stone lantern",
+      "every": 9,
+      "first": 3,
+      "boxes": [
+        {
+          "size": [0.56, 0.3, 0.56],
+          "at": [2.35, 1.05, 0],
+          "color": "#8f8a82",
+          "glow": false
+        },
+        {
+          "size": [0.26, 0.7, 0.26],
+          "at": [2.35, 1.55, 0],
+          "color": "#7e7a72",
+          "glow": false
+        },
+        {
+          "size": [0.5, 0.44, 0.5],
+          "at": [2.35, 2.12, 0],
+          "color": "#ffcf7e",
+          "glow": true
+        },
+        {
+          "size": [0.66, 0.16, 0.66],
+          "at": [2.35, 2.42, 0],
+          "color": "#6e6a64",
+          "glow": false
+        },
+        {
+          "size": [0.5, 0.14, 0.5],
+          "at": [2.35, 2.57, 0],
+          "color": "#f6f8fa",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "paper charm post",
+      "every": 7,
+      "first": 2,
+      "boxes": [
+        {
+          "size": [0.1, 1.6, 0.1],
+          "at": [-1.8, 2.05, 0],
+          "color": "#6a5648",
+          "glow": false
+        },
+        {
+          "size": [0.5, 0.6, 0.08],
+          "at": [-1.8, 2.62, 0],
+          "color": "#f4f0e4",
+          "glow": false
+        },
+        {
+          "size": [0.3, 0.1, 0.1],
+          "at": [-1.8, 3.0, 0],
+          "color": "#c8402e",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "charm rack",
+      "every": 10,
+      "first": 4,
+      "boxes": [
+        {
+          "size": [0.12, 1.2, 0.12],
+          "at": [2.45, 1.5, -0.5],
+          "color": "#7a5a42",
+          "glow": false
+        },
+        {
+          "size": [0.12, 1.2, 0.12],
+          "at": [2.45, 1.5, 0.5],
+          "color": "#7a5a42",
+          "glow": false
+        },
+        {
+          "size": [0.16, 0.1, 1.3],
+          "at": [2.45, 2.15, 0],
+          "color": "#8f6f52",
+          "glow": false
+        },
+        {
+          "size": [0.06, 0.5, 0.16],
+          "at": [2.45, 1.85, -0.3],
+          "color": "#f4f0e4",
+          "glow": false
+        },
+        {
+          "size": [0.06, 0.5, 0.16],
+          "at": [2.45, 1.85, 0.1],
+          "color": "#f4f0e4",
+          "glow": false
+        },
+        {
+          "size": [0.2, 0.08, 1.34],
+          "at": [2.45, 2.24, 0],
+          "color": "#f6f8fa",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "stone water basin",
+      "every": 16,
+      "first": 8,
+      "boxes": [
+        {
+          "size": [0.7, 0.5, 0.7],
+          "at": [2.3, 1.15, 0],
+          "color": "#84807a",
+          "glow": false
+        },
+        {
+          "size": [0.5, 0.12, 0.5],
+          "at": [2.3, 1.46, 0],
+          "color": "#3e6a8a",
+          "glow": false
+        },
+        {
+          "size": [0.76, 0.1, 0.76],
+          "at": [2.3, 1.55, 0],
+          "color": "#f6f8fa",
+          "glow": false
+        },
+        {
+          "size": [0.12, 0.5, 0.12],
+          "at": [2.6, 1.75, 0.2],
+          "color": "#6a5648",
+          "glow": false
+        }
+      ]
+    }
+  ],
+  "landmark": [
+    {
+      "size": [2.2, 24, 2.2],
+      "at": [-12, 12, 0],
+      "color": "#c8402e"
+    },
+    {
+      "size": [2.2, 24, 2.2],
+      "at": [-6, 12, 0],
+      "color": "#c8402e"
+    },
+    {
+      "size": [9, 1.8, 2.4],
+      "at": [-9, 22.6, 0],
+      "color": "#c8402e"
+    },
+    {
+      "size": [10.6, 2.4, 3],
+      "at": [-9, 25.6, 0],
+      "color": "#2e2a30"
+    },
+    {
+      "size": [11, 0.7, 3.4],
+      "at": [-9, 27.2, 0],
+      "color": "#f6f8fa"
+    },
+    {
+      "size": [1.8, 3, 0.6],
+      "at": [-9, 23.9, 0],
+      "color": "#e8d8a8"
+    }
+  ]
+}

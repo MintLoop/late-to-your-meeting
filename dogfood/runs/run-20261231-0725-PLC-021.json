@@ -1,0 +1,103 @@
+{
+ "run_id": "run-20261231-0725",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-021",
+  "source": "tickets/backlog/PLC-021-street-electric-town.md",
+  "board_ref": "t_182da806"
+ },
+ "started_at": "2026-12-31T15:25:52.406Z",
+ "ended_at": "2026-12-31T15:29:24.447Z",
+ "wall_clock": {
+  "total_seconds": 212,
+  "execution_seconds": 211,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-021.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-021.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 54,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 211,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-020.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-049.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-061.json",
+  "?? places/candidates/PLC-062.json",
+  "?? places/candidates/PLC-063.json",
+  "?? places/candidates/PLC-064.json",
+  "?? places/candidates/PLC-065.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? places/candidates/PLC-072.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-012.json",
+  "?? skins/candidates/BAG-013.json",
+  "?? skins/candidates/BAG-014.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-010.json",
+  "?? skins/candidates/SKN-011.json",
+  "?? skins/candidates/SKN-012.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "r\": \"#e4f0f8\",\r\n│ +     \"glow\": false\r\n│ +    },\r\n│ +    {\r\n│ +     \"size\": [0.3, 0.3, 0.3],\r\n│ +     \"at\": [2.3, 0.6, -0.65],\r\n│ +     \"color\": \"#ff8ad8\",\r\n│ +     \"glow\": true\r\n│ +    }\r\n│ +   ]\r\n│ +  },\r\n│ +  {\r\n│     \"name\": \"festival banner\",\r\n│     \"every\": 15,\r\n│     \"first\": 6,\r\nDone — `places/candidates/PLC-021.json` passes the checker (`RESULT: PASS`).\n\nWhat I made: \"Gadget Sign Row\", a night street in electric blue and hot pink. A dark navy sky with cyan fog, glowing ice (#3ec8e8) that stands well clear of the dark pavement, pink-lit windows, and a lit=0.85 night. Shops are GADGET / DENKI / WIRE / ODEN (denki = electric, oden keeps a Japan food stall in the mix). Props: stacked glowing sign panels on the wall, a cable span with a pink glow charm, a gadget stall with a cyan awning sign, a pink-domed capsule machine against the building, a festival banner hanging over the sidewalk, and pale kerb snow heaps with a pink glow cube. The landmark is a neon broadcast tower with a cyan disc and pink mast, left of the clock tower.\n\nUnsure about: the Oden shop is the one non-electric note in the set — I kept it as the Japan-food anchor, but it could be swapped for another gadget sign if the district feels off-theme.\n\nProblems found in the game's code: none that block this ticket. One small note — `check_places.js` line 55 re-parses the file and re-runs `siblings`, so a malformed JSON would produce a confusing double error, but it works correctly. I did not edit anything else."
+}

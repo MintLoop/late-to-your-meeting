@@ -1,0 +1,162 @@
+{
+  "name": "Festival on Ice",
+  "obstacles": [
+    {
+      "name": "Taiko Drum",
+      "line": "The rhythm outlived the procession.",
+      "kind": "still",
+      "boxes": [
+        { "size": [0.12, 0.55, 0.4], "at": [-0.32, 0.275, 0], "color": "#6b4f35", "glow": false },
+        { "size": [0.12, 0.55, 0.4], "at": [0.32, 0.275, 0], "color": "#6b4f35", "glow": false },
+        { "size": [0.76, 0.09, 0.12], "at": [0, 0.5, 0], "color": "#6b4f35", "glow": false },
+        { "size": [0.8, 0.6, 0.44], "at": [0, 0.9, 0], "color": "#d64545", "glow": false },
+        { "size": [0.7, 0.5, 0.06], "at": [0, 0.9, 0.25], "color": "#f2f2ee", "glow": false },
+        { "size": [0.06, 0.06, 0.04], "at": [-0.26, 0.9, 0.29], "color": "#ffd23f", "glow": false },
+        { "size": [0.06, 0.06, 0.04], "at": [0.26, 0.9, 0.29], "color": "#ffd23f", "glow": false },
+        { "size": [0.46, 0.06, 0.06], "at": [-0.08, 1.24, 0.06], "color": "#8a5a2b", "glow": false },
+        { "size": [0.46, 0.06, 0.06], "at": [0.08, 1.3, -0.06], "color": "#8a5a2b", "glow": false }
+      ]
+    },
+    {
+      "name": "Fuji Snow Sculpture",
+      "line": "The mountain is melting into Tuesday.",
+      "kind": "still",
+      "boxes": [
+        { "size": [0.9, 0.35, 0.7], "at": [0, 0.175, 0], "color": "#eef3f8", "glow": false },
+        { "size": [0.92, 0.06, 0.72], "at": [0, 0.38, 0], "color": "#9fc3e8", "glow": false },
+        { "size": [0.6, 0.3, 0.5], "at": [0, 0.56, 0], "color": "#eef3f8", "glow": false },
+        { "size": [0.62, 0.05, 0.52], "at": [0, 0.735, 0], "color": "#9fc3e8", "glow": false },
+        { "size": [0.34, 0.26, 0.3], "at": [0, 0.89, 0], "color": "#eef3f8", "glow": false },
+        { "size": [0.14, 0.05, 0.12], "at": [0, 1.045, 0], "color": "#9fc3e8", "glow": false },
+        { "size": [0.05, 0.2, 0.05], "at": [0, 1.17, 0], "color": "#6b4f35", "glow": false },
+        { "size": [0.2, 0.11, 0.03], "at": [0.11, 1.21, 0], "color": "#d64545", "glow": false },
+        { "size": [0.06, 0.5, 0.06], "at": [0.5, 0.5, 0.25], "color": "#8a5a2b", "glow": false },
+        { "size": [0.16, 0.22, 0.05], "at": [0.5, 0.14, 0.25], "color": "#b8bec9", "glow": false }
+      ]
+    },
+    {
+      "name": "Tanabata Bamboo",
+      "line": "The wish was for a shorter meeting.",
+      "kind": "still",
+      "boxes": [
+        { "size": [0.44, 0.12, 0.44], "at": [0, 0.06, 0], "color": "#eef3f8", "glow": false },
+        { "size": [0.09, 1.7, 0.09], "at": [0, 0.85, 0], "color": "#2e9e3f", "glow": false },
+        { "size": [0.56, 0.05, 0.05], "at": [0, 1.5, 0], "color": "#6b4f35", "glow": false },
+        { "size": [0.05, 0.3, 0.02], "at": [-0.2, 1.32, 0.05], "color": "#f0567e", "glow": false },
+        { "size": [0.05, 0.3, 0.02], "at": [0.2, 1.32, -0.05], "color": "#ffd23f", "glow": false },
+        { "size": [0.05, 0.28, 0.02], "at": [-0.16, 1.05, 0.05], "color": "#2450c8", "glow": false },
+        { "size": [0.05, 0.28, 0.02], "at": [0.16, 1.05, -0.05], "color": "#17c3b2", "glow": false },
+        { "size": [0.18, 0.22, 0.18], "at": [0, 1.62, 0.14], "color": "#d64545", "glow": true },
+        { "size": [0.1, 0.05, 0.1], "at": [0, 1.75, 0.14], "color": "#23262e", "glow": false }
+      ]
+    },
+    {
+      "name": "Bon Odori Dancer",
+      "line": "They dance. The meeting does not wait.",
+      "kind": "crossing",
+      "boxes": [
+        { "size": [0.13, 0.08, 0.22], "at": [-0.12, 0.04, 0.03], "color": "#23262e", "glow": false },
+        { "size": [0.13, 0.08, 0.22], "at": [0.12, 0.04, -0.03], "color": "#23262e", "glow": false },
+        { "size": [0.4, 0.72, 0.26], "at": [0, 0.44, 0], "color": "#2450c8", "glow": false },
+        { "size": [0.44, 0.11, 0.3], "at": [0, 0.78, 0], "color": "#f0567e", "glow": false },
+        { "size": [0.42, 0.4, 0.26], "at": [0, 1.0, 0], "color": "#2450c8", "glow": false },
+        { "size": [0.09, 0.36, 0.09], "at": [-0.25, 1.2, 0.04], "color": "#2450c8", "glow": false },
+        { "size": [0.08, 0.08, 0.08], "at": [-0.25, 1.42, 0.04], "color": "#e8b98f", "glow": false },
+        { "size": [0.24, 0.09, 0.09], "at": [0.25, 1.02, 0.04], "color": "#2450c8", "glow": false },
+        { "size": [0.16, 0.16, 0.04], "at": [0.4, 1.1, 0.04], "color": "#d64545", "glow": false },
+        { "size": [0.2, 0.2, 0.2], "at": [0, 1.3, 0], "color": "#e8b98f", "glow": false },
+        { "size": [0.24, 0.12, 0.24], "at": [0, 1.44, 0], "color": "#23262e", "glow": false },
+        { "size": [0.1, 0.1, 0.1], "at": [0, 1.54, 0], "color": "#23262e", "glow": false },
+        { "size": [0.16, 0.04, 0.04], "at": [0.1, 1.52, 0.08], "color": "#ffd23f", "glow": false }
+      ]
+    },
+    {
+      "name": "Mikoshi Bearer",
+      "line": "The shrine is heavy. The schedule heavier.",
+      "kind": "crossing",
+      "boxes": [
+        { "size": [0.13, 0.08, 0.22], "at": [-0.11, 0.04, 0], "color": "#23262e", "glow": false },
+        { "size": [0.13, 0.08, 0.22], "at": [0.11, 0.04, 0], "color": "#23262e", "glow": false },
+        { "size": [0.13, 0.4, 0.15], "at": [-0.09, 0.28, 0], "color": "#3a3f4d", "glow": false },
+        { "size": [0.13, 0.4, 0.15], "at": [0.09, 0.28, 0], "color": "#3a3f4d", "glow": false },
+        { "size": [0.44, 0.5, 0.28], "at": [0, 0.73, 0], "color": "#d64545", "glow": false },
+        { "size": [0.09, 0.42, 0.09], "at": [-0.26, 1.03, 0], "color": "#d64545", "glow": false },
+        { "size": [0.09, 0.42, 0.09], "at": [0.26, 1.03, 0], "color": "#d64545", "glow": false },
+        { "size": [0.2, 0.2, 0.2], "at": [0, 1.08, 0], "color": "#e8b98f", "glow": false },
+        { "size": [0.22, 0.06, 0.22], "at": [0, 1.21, 0], "color": "#f2f2ee", "glow": false },
+        { "size": [0.05, 0.05, 0.8], "at": [-0.16, 1.27, 0], "color": "#8a5a2b", "glow": false },
+        { "size": [0.05, 0.05, 0.8], "at": [0.16, 1.27, 0], "color": "#8a5a2b", "glow": false },
+        { "size": [0.44, 0.3, 0.36], "at": [0, 1.45, 0], "color": "#d64545", "glow": false },
+        { "size": [0.56, 0.1, 0.46], "at": [0, 1.65, 0], "color": "#23262e", "glow": false },
+        { "size": [0.1, 0.12, 0.1], "at": [0, 1.76, 0], "color": "#ffd23f", "glow": false }
+      ]
+    },
+    {
+      "name": "Lantern Bearer",
+      "line": "It carries the light, not the schedule.",
+      "kind": "crossing",
+      "boxes": [
+        { "size": [0.13, 0.08, 0.22], "at": [-0.11, 0.04, 0], "color": "#23262e", "glow": false },
+        { "size": [0.13, 0.08, 0.22], "at": [0.11, 0.04, 0], "color": "#23262e", "glow": false },
+        { "size": [0.13, 0.4, 0.15], "at": [-0.09, 0.28, 0], "color": "#3a3f4d", "glow": false },
+        { "size": [0.13, 0.4, 0.15], "at": [0.09, 0.28, 0], "color": "#3a3f4d", "glow": false },
+        { "size": [0.44, 0.5, 0.28], "at": [0, 0.73, 0], "color": "#2450c8", "glow": false },
+        { "size": [0.46, 0.08, 0.3], "at": [0, 0.9, 0], "color": "#f2f2ee", "glow": false },
+        { "size": [0.09, 0.34, 0.09], "at": [-0.26, 0.85, 0], "color": "#2450c8", "glow": false },
+        { "size": [0.09, 0.3, 0.09], "at": [0.26, 1.05, 0.05], "color": "#2450c8", "glow": false },
+        { "size": [0.2, 0.2, 0.2], "at": [0, 1.08, 0], "color": "#e8b98f", "glow": false },
+        { "size": [0.22, 0.06, 0.22], "at": [0, 1.21, 0], "color": "#f2f2ee", "glow": false },
+        { "size": [0.04, 0.5, 0.04], "at": [0.26, 1.35, 0.05], "color": "#8a5a2b", "glow": false },
+        { "size": [0.24, 0.28, 0.24], "at": [0.26, 1.72, 0.05], "color": "#d64545", "glow": true },
+        { "size": [0.14, 0.05, 0.14], "at": [0.26, 1.88, 0.05], "color": "#23262e", "glow": false }
+      ]
+    },
+    {
+      "name": "Runaway Daruma",
+      "line": "It cannot stay down, and it will not stop.",
+      "kind": "sliding",
+      "boxes": [
+        { "size": [0.5, 0.55, 0.45], "at": [0, 0.275, 0], "color": "#d64545", "glow": false },
+        { "size": [0.34, 0.28, 0.06], "at": [0, 0.4, 0.23], "color": "#f5ecd8", "glow": false },
+        { "size": [0.08, 0.1, 0.03], "at": [-0.09, 0.45, 0.27], "color": "#f2f2ee", "glow": false },
+        { "size": [0.08, 0.1, 0.03], "at": [0.09, 0.45, 0.27], "color": "#f2f2ee", "glow": false },
+        { "size": [0.04, 0.05, 0.02], "at": [-0.09, 0.45, 0.29], "color": "#23262e", "glow": false },
+        { "size": [0.04, 0.05, 0.02], "at": [0.09, 0.45, 0.29], "color": "#23262e", "glow": false },
+        { "size": [0.09, 0.03, 0.03], "at": [-0.09, 0.53, 0.27], "color": "#23262e", "glow": false },
+        { "size": [0.09, 0.03, 0.03], "at": [0.09, 0.53, 0.27], "color": "#23262e", "glow": false },
+        { "size": [0.2, 0.06, 0.04], "at": [0, 0.28, 0.25], "color": "#f2f2ee", "glow": false },
+        { "size": [0.16, 0.2, 0.04], "at": [0, 0.16, 0.24], "color": "#ffd23f", "glow": false }
+      ]
+    },
+    {
+      "name": "Loose Ice Block",
+      "line": "The ice has its own agenda.",
+      "kind": "sliding",
+      "boxes": [
+        { "size": [0.6, 0.5, 0.7], "at": [0, 0.25, 0], "color": "#cfe8f7", "glow": false },
+        { "size": [0.62, 0.08, 0.72], "at": [0, 0.44, 0], "color": "#f2f2ee", "glow": false },
+        { "size": [0.4, 0.22, 0.45], "at": [-0.08, 0.6, 0.05], "color": "#e6f4fd", "glow": false },
+        { "size": [0.22, 0.3, 0.3], "at": [0.33, 0.35, -0.15], "color": "#bfe0f2", "glow": false },
+        { "size": [0.08, 0.14, 0.04], "at": [0.14, 0.5, 0.12], "color": "#b8bec9", "glow": false },
+        { "size": [0.05, 0.26, 0.05], "at": [0.14, 0.7, 0.12], "color": "#8a5a2b", "glow": false }
+      ]
+    },
+    {
+      "name": "Snow Robot",
+      "line": "The pilot requested time off.",
+      "kind": "sliding",
+      "boxes": [
+        { "size": [0.14, 0.3, 0.16], "at": [-0.14, 0.15, 0], "color": "#eef3f8", "glow": false },
+        { "size": [0.14, 0.3, 0.16], "at": [0.14, 0.15, 0], "color": "#eef3f8", "glow": false },
+        { "size": [0.5, 0.45, 0.38], "at": [0, 0.52, 0], "color": "#eef3f8", "glow": false },
+        { "size": [0.3, 0.2, 0.05], "at": [0, 0.55, 0.2], "color": "#9fc3e8", "glow": false },
+        { "size": [0.1, 0.4, 0.1], "at": [-0.32, 0.55, 0], "color": "#eef3f8", "glow": false },
+        { "size": [0.1, 0.4, 0.1], "at": [0.32, 0.55, 0], "color": "#eef3f8", "glow": false },
+        { "size": [0.3, 0.26, 0.28], "at": [0, 0.88, 0], "color": "#eef3f8", "glow": false },
+        { "size": [0.22, 0.08, 0.04], "at": [0, 0.9, 0.15], "color": "#2450c8", "glow": true },
+        { "size": [0.04, 0.18, 0.04], "at": [0, 1.1, 0], "color": "#d64545", "glow": false },
+        { "size": [0.07, 0.07, 0.07], "at": [0, 1.22, 0], "color": "#ffd23f", "glow": true }
+      ]
+    }
+  ]
+}

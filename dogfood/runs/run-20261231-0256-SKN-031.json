@@ -1,0 +1,73 @@
+{
+ "run_id": "run-20261231-0256",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-031",
+  "source": "tickets/backlog/SKN-031-hero-league.md",
+  "board_ref": "t_8729ce2b"
+ },
+ "started_at": "2026-12-31T10:56:43.143Z",
+ "ended_at": "2026-12-31T11:07:11.182Z",
+ "wall_clock": {
+  "total_seconds": 628,
+  "execution_seconds": 626,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-031.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-031.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 175,
+   "exit": 1,
+   "ok": false,
+   "fails": [
+    "skins/candidates/SKN-031.json does not exist"
+   ]
+  },
+  {
+   "try": 2,
+   "seconds": 451,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json"
+ ],
+ "worker_note": "(boot, rubber-squeak extra sound), Late Transformation (the belt that fires after the meeting ends, bolt charm, descending square-wave zap), Town Guardian (the shopping-street hero), Retired Hero (slippers, accounting), plus Ninja Intern as the tenth — the ticket's list only names nine archetypes, so I used the free slot on a ninja/office joke rather than a second team colour.\n\nSounds are spread across the pitch range (220–1600 Hz) so the similarity check stays clear: geta clack high and hollow, slipper thud low and dull, boot squeak, a tiny star-bell for the Captain. Shapes: 3 oxford, 2 geta, 2 boot, plus loafer, sneaker, slipper — six shapes, within the ≤3-per-shape limit.\n\nThings I'm unsure about: the tenth skin's identity (the ticket lists nine archetypes for ten slots), and whether \"Moss Section\" reads clearly as the team's green member — the name is doing a lot of quiet work.\n\nProblems noticed in the game code, none blocking:\n- `skins.js` `step()` fires the extra on `count % every === 0`, so `every: 1` means every step; the checker allows it but there's no guard against a loud extra at every-step frequency.\n- The checker's `heard()` similarity ignores extra-sound volume and length, only pitch and wave — two skins could pass while sounding nearly identical if their pitches happen to align.\n- `text()` measures the max length on the raw string but the min on the trimmed one, so a name of \"  ab  \" would fail the max check while passing the min — cosmetic inconsistency only."
+}

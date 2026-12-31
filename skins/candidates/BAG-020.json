@@ -1,0 +1,30 @@
+{
+  "name": "Omiyage",
+  "kind": "bags",
+  "bags": [
+    { "name": "Fuji Cookies", "line": "Break off the peak. It counts as a view.", "shape": "paper",
+      "colors": { "bag": "#e8eef2", "trim": "#3f5fa8", "buckle": "#d23b3b" }, "tier": "high", "charm": "fuji" },
+    { "name": "Folding Fan", "line": "Opens and closes. So does the agenda.", "shape": "bundle",
+      "colors": { "bag": "#b03a3a", "trim": "#f0e6d2", "buckle": "#2a3a5a" }, "tier": "low", "charm": null },
+    { "name": "Omamori", "line": "A charm for the commute. It works on ice.", "shape": "duffel",
+      "colors": { "bag": "#7a2e2e", "trim": "#e8c04a", "buckle": "#241a18" }, "tier": "high", "charm": "bell" },
+    { "name": "Castle Bricks", "line": "A castle in pieces. Like the org chart.", "shape": "box",
+      "colors": { "bag": "#8a6a42", "trim": "#d9d2c0", "buckle": "#3f7a2f" }, "tier": "low", "charm": null },
+    { "name": "Deer Crackers", "line": "The deer bow for these. So do I.", "shape": "tote",
+      "colors": { "bag": "#c98a3e", "trim": "#4a2e1a", "buckle": "#f2e8d5" }, "tier": "medium", "charm": null },
+    { "name": "Matcha Haul", "line": "Bought as gifts. The gifts are for me.", "shape": "suitcase",
+      "colors": { "bag": "#3a5a3a", "trim": "#e8e4d8", "buckle": "#d8b04a" }, "tier": "extra", "charm": "leaf" },
+    { "name": "Snow Festival", "line": "Ice sculpture. Melting by the deadline.", "shape": "paper",
+      "colors": { "bag": "#8fb8cc", "trim": "#2a3a5a", "buckle": "#d04038" }, "tier": "high", "charm": "star" },
+    { "name": "Konbini", "line": "Open all night. So is the deadline.", "shape": "briefcase",
+      "colors": { "bag": "#2e5a8a", "trim": "#f0e6d2", "buckle": "#d04038" }, "tier": "medium", "charm": null },
+    { "name": "Kaiju Case", "line": "Small bag. Large footprint.", "shape": "box",
+      "colors": { "bag": "#3a3a3a", "trim": "#d04030", "buckle": "#f0e6d2" }, "tier": "medium", "charm": null },
+    { "name": "Block Stack", "line": "Clears a line. The meeting clears you.", "shape": "suitcase",
+      "colors": { "bag": "#6a5a7a", "trim": "#f0e6d2", "buckle": "#d04030" }, "tier": "low", "charm": null },
+    { "name": "Ronin Case", "line": "No master. No meeting. No plan.", "shape": "briefcase",
+      "colors": { "bag": "#2a2a2e", "trim": "#d8b04a", "buckle": "#f0e6d2" }, "tier": "extra", "charm": "bolt" },
+    { "name": "Time Machine", "line": "It arrived before the meeting did.", "shape": "duffel",
+      "colors": { "bag": "#4a4a5a", "trim": "#f0e6d2", "buckle": "#d8b04a" }, "tier": "extra", "charm": "moon" }
+  ]
+}

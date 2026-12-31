@@ -1,0 +1,310 @@
+{
+  "name": "Joya Bell Street",
+  "line": "Everyone is counting down. I am counting steps.",
+  "theme": {
+    "skyTop": "#0c1230",
+    "skyMid": "#1b2a55",
+    "skyLow": "#3a4a7a",
+    "fog": "#41527f",
+    "fogNear": 12,
+    "fogFar": 75,
+    "light": "#ffce8a",
+    "ground": "#343c52",
+    "lightPower": 0.62,
+    "sun": "#ffe9c4",
+    "sunPower": 0.15,
+    "road": "#2f3446",
+    "pavement": "#565e6e",
+    "snow": "#e8eef8",
+    "ice": "#0e1226",
+    "shine": [
+      "#ffdf9a",
+      "#ff9a5a",
+      "#cfe0ff"
+    ],
+    "walls": [
+      "#6a5648",
+      "#4e4a58",
+      "#7a6a58",
+      "#3e4456"
+    ],
+    "windows": "#ffd489",
+    "lit": 0.7,
+    "snowfall": 1,
+    "office": "#3e4660"
+  },
+  "keep": {
+    "trees": true,
+    "poles": true,
+    "fence": false
+  },
+  "near": {
+    "height": [3.5, 6.5],
+    "width": [5, 9]
+  },
+  "across": {
+    "height": [4, 8],
+    "width": [8, 16]
+  },
+  "shops": [
+    {
+      "sign": "AMAZAKE",
+      "board": "#8c1f2f",
+      "text": "#fff2d0",
+      "wall": "#5a4636",
+      "awning": "#27406e",
+      "window": "#ffdf9e",
+      "goods": [
+        "#f4ead2",
+        "#c8503a",
+        "#7a9a5a"
+      ],
+      "floors": 2
+    },
+    {
+      "sign": "MOCHI",
+      "board": "#1f3a6e",
+      "text": "#ffe9b8",
+      "wall": "#6e5a46",
+      "awning": "#a03a2a",
+      "window": "#ffe6ae",
+      "goods": [
+        "#f2ecdc",
+        "#e8b060",
+        "#c05a4a"
+      ],
+      "floors": 1
+    },
+    {
+      "sign": "OSECHI",
+      "board": "#3a2a52",
+      "text": "#ffe0a0",
+      "wall": "#584a3e",
+      "awning": "#8c1f2f",
+      "window": "#ffdca0",
+      "goods": [
+        "#e0b060",
+        "#c85a4a",
+        "#7aa05a",
+        "#f0e8d0"
+      ],
+      "floors": 2
+    }
+  ],
+  "props": [
+    {
+      "name": "red and white lanterns",
+      "every": 6,
+      "first": 1,
+      "boxes": [
+        {
+          "size": [8.6, 0.05, 0.05],
+          "at": [1.8, 3.5, 0],
+          "color": "#2c2f47",
+          "glow": false
+        },
+        {
+          "size": [0.34, 0.46, 0.34],
+          "at": [-1.6, 3.15, 0],
+          "color": "#f5efdc",
+          "glow": true
+        },
+        {
+          "size": [0.34, 0.46, 0.34],
+          "at": [0, 3.15, 0],
+          "color": "#cf3a30",
+          "glow": true
+        },
+        {
+          "size": [0.34, 0.46, 0.34],
+          "at": [1.6, 3.15, 0],
+          "color": "#f5efdc",
+          "glow": true
+        },
+        {
+          "size": [0.34, 0.46, 0.34],
+          "at": [3.2, 3.15, 0],
+          "color": "#cf3a30",
+          "glow": true
+        },
+        {
+          "size": [0.34, 0.46, 0.34],
+          "at": [4.8, 3.15, 0],
+          "color": "#f5efdc",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "amazake stall",
+      "every": 14,
+      "first": 3,
+      "boxes": [
+        {
+          "size": [1.6, 0.9, 2.2],
+          "at": [2.6, 0.45, 0],
+          "color": "#6a5238",
+          "glow": false
+        },
+        {
+          "size": [1.7, 0.1, 2.3],
+          "at": [2.6, 0.95, 0],
+          "color": "#e8e2d0",
+          "glow": false
+        },
+        {
+          "size": [0.12, 1.2, 0.12],
+          "at": [1.95, 1.5, -0.9],
+          "color": "#4e3c2a",
+          "glow": false
+        },
+        {
+          "size": [0.12, 1.2, 0.12],
+          "at": [3.25, 1.5, 0.9],
+          "color": "#4e3c2a",
+          "glow": false
+        },
+        {
+          "size": [1.9, 0.15, 2.5],
+          "at": [2.6, 2.15, 0],
+          "color": "#8c1f2f",
+          "glow": false
+        },
+        {
+          "size": [0.3, 0.35, 0.3],
+          "at": [2.6, 1.85, 0.9],
+          "color": "#ffdf9e",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "kadomatsu",
+      "every": 9,
+      "first": 2,
+      "boxes": [
+        {
+          "size": [0.55, 0.4, 0.55],
+          "at": [-2.15, 0.2, 0],
+          "color": "#4a4438",
+          "glow": false
+        },
+        {
+          "size": [0.16, 1.9, 0.16],
+          "at": [-2.15, 1.15, 0],
+          "color": "#4f7a3c",
+          "glow": false
+        },
+        {
+          "size": [0.6, 0.55, 0.6],
+          "at": [-2.15, 2.35, 0],
+          "color": "#2e5230",
+          "glow": false
+        },
+        {
+          "size": [0.64, 0.1, 0.64],
+          "at": [-2.15, 2.68, 0],
+          "color": "#eef2f8",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "bonfire",
+      "every": 18,
+      "first": 6,
+      "boxes": [
+        {
+          "size": [1.2, 0.35, 1.2],
+          "at": [3.3, 0.175, 0],
+          "color": "#565a62",
+          "glow": false
+        },
+        {
+          "size": [0.8, 0.2, 0.8],
+          "at": [3.3, 0.45, 0],
+          "color": "#3a3630",
+          "glow": false
+        },
+        {
+          "size": [0.62, 0.55, 0.62],
+          "at": [3.3, 0.72, 0],
+          "color": "#e05a28",
+          "glow": true
+        },
+        {
+          "size": [0.34, 0.8, 0.34],
+          "at": [3.3, 1.0, 0],
+          "color": "#ffc46a",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "noren curtain",
+      "every": 11,
+      "first": 5,
+      "boxes": [
+        {
+          "size": [0.08, 1.6, 1.6],
+          "at": [-1.9, 1.5, 0],
+          "color": "#2c3a66",
+          "glow": false
+        },
+        {
+          "size": [0.1, 0.4, 0.4],
+          "at": [-1.87, 1.7, 0],
+          "color": "#e8e4d8",
+          "glow": false
+        }
+      ]
+    }
+  ],
+  "landmark": [
+    {
+      "size": [4, 2, 4],
+      "at": [-9, 1, 0],
+      "color": "#6a6e78"
+    },
+    {
+      "size": [0.5, 12, 0.5],
+      "at": [-10.2, 8, 0],
+      "color": "#7a4a30"
+    },
+    {
+      "size": [0.5, 12, 0.5],
+      "at": [-7.8, 8, 0],
+      "color": "#7a4a30"
+    },
+    {
+      "size": [3.2, 0.4, 0.4],
+      "at": [-9, 13, 0],
+      "color": "#5e3a24"
+    },
+    {
+      "size": [2.6, 3, 2.6],
+      "at": [-9, 9, 0],
+      "color": "#8a6a2a"
+    },
+    {
+      "size": [1.2, 1, 1.2],
+      "at": [-9, 10.9, 0],
+      "color": "#6e5420"
+    },
+    {
+      "size": [5, 1.2, 5],
+      "at": [-9, 15.5, 0],
+      "color": "#3a3f4a"
+    },
+    {
+      "size": [5.1, 0.3, 5.1],
+      "at": [-9, 16.25, 0],
+      "color": "#e8eef8"
+    },
+    {
+      "size": [0.4, 2, 0.4],
+      "at": [-9, 17.4, 0],
+      "color": "#d8b04a"
+    }
+  ]
+}

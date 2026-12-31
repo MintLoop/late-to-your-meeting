@@ -1,0 +1,77 @@
+{
+ "run_id": "run-20261231-0437",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-060",
+  "source": "tickets/backlog/PLC-060-street-canal-of-giant-signs.md",
+  "board_ref": "t_055804a7"
+ },
+ "started_at": "2026-12-31T12:37:59.640Z",
+ "ended_at": "2026-12-31T12:41:06.508Z",
+ "wall_clock": {
+  "total_seconds": 187,
+  "execution_seconds": 186,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-060.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-060.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 186,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-070.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": " over green-grey shop walls, warm amber windows, pale heaps of snow with a shovel stuck in one. The landmark is a giant crab signboard on a pillar at the end of the street, with glowing eyes and a yellow face panel, echoing the canal-side giant-sign tradition.\n- **Props (6)**: a giant crab signboard with claws and glowing eyes, a giant octopus with dangling tentacles and a glowing eye band, a giant gyoza on a steaming tray (the steam box glows), a runner signboard (a white running figure on a dark navy panel with a glowing base — the wink: the one thing on this street that is always on time), a kerb snow heap, and a red paper lantern post. All props sit between x -2.6 and 6.6 per the Arcade-district constraint, and all hang or stand clear of the taxi lane.\n- **Shops**: KANI, TAKO, GYOZA — real Japanese food names on high-contrast boards, with goods colours drawn from each dish.\n- **Name/line**: \"Giant Sign Canal\" / \"Even the signboard runner is ahead of schedule.\" — dry, office-worker, no exclamation, no real brands or fiction names.\n\nUnsure about: whether the runner figure reads clearly at chunky low-res — it's built from four thin boxes on a panel, so it may read as \"a sign with something on it\" rather than a runner. The glowing base bar helps it register as a lit sign at least.\n\nNo problems found in the game's code; the checker's own x-range (-2.6 to 12) is looser than the ticket's Arcade constraint (-2.6 to 6.6), which is expected since the ticket narrows it deliberately."
+}

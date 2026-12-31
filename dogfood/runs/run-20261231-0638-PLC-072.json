@@ -1,0 +1,95 @@
+{
+ "run_id": "run-20261231-0638",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-072",
+  "source": "tickets/backlog/PLC-072-street-spirit-bathhouse.md",
+  "board_ref": "t_7f1c4709"
+ },
+ "started_at": "2026-12-31T14:38:39.978Z",
+ "ended_at": "2026-12-31T14:42:11.304Z",
+ "wall_clock": {
+  "total_seconds": 211,
+  "execution_seconds": 211,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-072.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-072.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 50,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 211,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-049.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-061.json",
+  "?? places/candidates/PLC-062.json",
+  "?? places/candidates/PLC-063.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-012.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-010.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "ay, glowing sign board, a paper lantern on a post, steam puffs rising off the roof) at x -10, left of the clock tower. Six props, all within x -2.6..6.6 for the Arcade district: a steaming street vent (Sapporo manhole steam, pale glowing puffs), a lantern pole with two glowing lanterns, a yatai food stall with a red canopy and a steaming pot (nobody behind it, per the ticket), a maneki-neko on the building side, a noren banner hanging over the sidewalk at 2.8 m, and a snow-capped water barrel. Three shops: SENTO, ODEN, TAIYAKI — all real Japanese storefronts, so the Japan share is high; the only wink is the spirit-bathhouse mood itself, unnamed. Theme is deep violet-indigo sky over warm amber lantern light; ice #1a2440 against pavement #6e6a80 clears the contrast measure, snow is clearly lighter than pavement, and the line is 38 characters with no exclamation marks.\n\nUnsure about: the steam vent grate now sits at y 0.52 on top of the snowbank (the bank reaches 0.9 m high), mirroring how the example's crate stack floats at 0.475 — if the bank renders lower than that in-engine, the grate will hover slightly. I chose that over burying it in snow.\n\nProblem found in the game code: in `tools/check_places.js:44`, the taxi-lane clearance test uses the box *centre* (`b.at[0] > 1.5`) rather than the box extent, so a wide box centred just right of 1.5 could reach into the x 4..6.4 taxi lane below 2.2 m without being flagged. My props stay clear of it either way, but the check has a gap."
+}

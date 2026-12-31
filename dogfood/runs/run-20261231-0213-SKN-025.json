@@ -1,0 +1,59 @@
+{
+ "run_id": "run-20261231-0213",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-025",
+  "source": "tickets/backlog/SKN-025-yasashii-neighbours.md",
+  "board_ref": "t_5f8e5a46"
+ },
+ "started_at": "2026-12-31T10:13:04.541Z",
+ "ended_at": "2026-12-31T10:21:10.832Z",
+ "wall_clock": {
+  "total_seconds": 486,
+  "execution_seconds": 485,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-025.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-025.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 485,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-999.json"
+ ],
+ "worker_note": " file(s)/section(s)\r\nThe check passes on the first run: `RESULT: PASS`.\n\nWhat I made — skins/candidates/SKN-025.json, \"Yasashii Neighbours\", 10 skins covering the ticket's four characters plus six more of the same neighbourhood:\n\n- extra: Climbing Helper (boot, arrows, cat charm — the wall-climber who fixes balconies), Quick Grandmother (slipper, check, daruma charm — outwalks everyone, her meeting left without her)\n- high: Crossing Guard (oxford, dots, bell charm, white gloves), Noodle Boy (geta with wooden clack and a sawtooth slurp-slide every third step), Coin Laundry (loafer with a low drum-spin hum every second step)\n- medium: Warm Loafers (bakery loaf pun, plain), Snow Shovel (boot), Door Holder (pinstripe oxford)\n- low: One Warm Can (sneaker, vending-machine hot coffee), Deep Bow (loafer, bows the train away)\n\nTier maths matches the checker's rules (2/3/3/2), six distinct shapes, five with extra sounds, all names/lines new against the sibling sets and the OWNED list. Sounds are spaced across the pitch/length octaves so the \"sounds alike\" check clears with room to spare.\n\nUnsure about: the noodle boy's sawtooth slide at volume 0.05 — it's meant to read as a slurp, but it's the one sound I can't hear, so it may want a tweak in play.\n\nProblems found in the game code: none. One small observation, not a bug: `skins.js` `mix()` maps `sock` from the shoes' `cuff`, and `paint()` falls back to `cuff` anyway, so the geta/slipper sock rule is handled consistently in both places."
+}

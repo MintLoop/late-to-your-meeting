@@ -1,0 +1,100 @@
+{
+ "run_id": "run-20261231-0715",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-020",
+  "source": "tickets/backlog/PLC-020-street-fish-market-at-dawn.md",
+  "board_ref": "t_a3052e1d"
+ },
+ "started_at": "2026-12-31T15:15:31.738Z",
+ "ended_at": "2026-12-31T15:17:42.023Z",
+ "wall_clock": {
+  "total_seconds": 130,
+  "execution_seconds": 129,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-020.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-020.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 47,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 129,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-049.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-061.json",
+  "?? places/candidates/PLC-062.json",
+  "?? places/candidates/PLC-063.json",
+  "?? places/candidates/PLC-064.json",
+  "?? places/candidates/PLC-065.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? places/candidates/PLC-072.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-012.json",
+  "?? skins/candidates/BAG-013.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-010.json",
+  "?? skins/candidates/SKN-011.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "heme: deep blue dawn sky, pale drift-ice pavement tones, dark navy ice (contrast-checked by the tool), warm lamp accents in the shine list.\n- Shops: FISH / IKURA / KANI signfronts with red, indigo and green goods palettes.\n- Props (7): ice stall with glowing lamp, drift-ice heap on the kerb, fish crates topped with a pale fish, hanging banner over the sidewalk (satisfies the overhead requirement), market lamp, a maneki-neko on a crate by the wall, and a pair of yellow rubber boots.\n- Landmark: a stepped Mount Fuji in dawn blue with a white snow cap, at x -9, about 27 m tall.\n- All props stay within x -2.6 to 6.6 for the narrow Arcade variant.\n\nName and line are original (no sibling collisions), no brands, no exclamation marks. Line: \"The auction started at four. The meeting started later.\"\n\nUncertainties / notes:\n- The first check pass failed on three props purely for the strict \"nothing between x -1.55 and 1.55 below 2.7 m\" rule (my drift-ice heap and hanging banner grazed the edge at exactly 2.7/1.55). Fixed by nudging positions outward. One small observation for the game's code: the checker's edge test uses exact comparisons (e.g. `x[0] < 1.55`), so a box whose edge lands exactly on the boundary with float rounding can fail — a tiny epsilon tolerance would make prop placement less finicky, but it's a design choice, not a bug.\n- I kept the ice stall roof at y 2.36 max; if the Arcade district renderer dislikes near-2.7 overhead geometry near the kerb, that's the box to trim."
+}

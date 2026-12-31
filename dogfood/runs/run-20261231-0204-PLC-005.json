@@ -1,0 +1,55 @@
+{
+ "run_id": "run-20261231-0204",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-005",
+  "source": "tickets/backlog/PLC-005-station-front.md",
+  "board_ref": "t_7aebe7d0"
+ },
+ "started_at": "2026-12-31T10:04:59.528Z",
+ "ended_at": "2026-12-31T10:07:58.084Z",
+ "wall_clock": {
+  "total_seconds": 179,
+  "execution_seconds": 178,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-005.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-005.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 178,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? skins/candidates/SKN-005.json"
+ ],
+ "worker_note": "late sky, cool grey pavement, near-black blue ice `#101623` for maximum contrast against `#8b9096` pavement), one signal orange `#f07820` as the single accent.\n- Three shopfronts (TICKET / CAFE / HOTEL) with orange boards or awnings.\n- Six props, all toy-brick stacks kept inside x -2.6 to 6.6 for the narrower Arcade street: bus shelter, glowing taxi sign, ticket machine with glowing screen, hanging overhead info board (satisfies the \"something over the sidewalk\" rule at 2.7 m+), platform clock post, and a wall-mounted timetable board with a glowing orange header.\n- Landmark: a wide station building with a clock tower and a big orange entrance band, left of the x 8.5 clock tower as the README asks.\n- Line: \"The trains are on time. Everyone else is not.\" (46 chars, dry, no exclamation marks, no brands).\n\nUnsure about:\n\n- Whether the hanging info board (spans x -1.4 to 1.2 at y ~3.4) reads well on a phone at speed; it's the only overhead element, so it may feel sparse.\n- The landmark's orange entrance band is a flat box on the facade — it may look like a stripe rather than a doorway in the chunky renderer.\n\nProblems found in the game's code: none that blocked the ticket. One small observation: in `tools/check_places.js` the taxi-lane clearance rule only rejects a box if its *centre* is at x > 1.5 (`b.at[0] > 1.5`), so a very wide box centred at x 1.4 could still poke into the 4–6.4 taxi lane below 2.2 m without failing — worth tightening if other places get wide road-side props."
+}

@@ -1,0 +1,96 @@
+{
+ "run_id": "run-20261231-0642",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-011",
+  "source": "tickets/backlog/SKN-011-giant-monster-season.md",
+  "board_ref": "t_74279680"
+ },
+ "started_at": "2026-12-31T14:42:12.984Z",
+ "ended_at": "2026-12-31T15:01:44.270Z",
+ "wall_clock": {
+  "total_seconds": 1171,
+  "execution_seconds": 1170,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-011.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-011.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 46,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 1170,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-049.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-061.json",
+  "?? places/candidates/PLC-062.json",
+  "?? places/candidates/PLC-063.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? places/candidates/PLC-072.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-012.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-010.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "(miniature-set builder), \"Beacon\" (lighthouse, dot pattern, bell-ish slide), \"Footprint\" (kaiju track in snow, bear charm, muffled thud). Two rounds: first check flagged 5 color-distance failures (shoe/sole, shoe/accent, trousers/stripe too alike), all fixed by re-palettes; second check passes clean.\n\nUnsure about:\n- The Japan share is right at the edge. The ticket's own three characters are pop-culture, so clearly-Japan skins are 5 of 10 (Namazu, Hanabi, Model Town, Beacon, Footprint-as-Hokkaido-snow). If \"two thirds\" is read strictly as 7, one of Evacuation Order / Siren / Night Shoot should be re-flavored toward a real Japanese place or craft.\n- \"Suit on Lunch\" and \"Footprint\" both use `camo`; they pass because shapes and sounds differ, but if you want zero pattern repeats I'd swap one.\n- \"Hanabi\" is a real-word choice, not a brand; I avoided anything nameable.\n\nGame-code observations (no changes made, per instructions):\n- `skins.js:33` — `count % x.every === 0` would divide by zero if `every` were 0; the checker's RANGES floor it at 1, so it's guarded only by the checker, not by the game.\n- `tools/check_skins.js:45` — `let snd = numbers(...) & numbers(...)` uses bitwise AND on booleans; it works, but a plain `&&`/`&=` mix elsewhere makes the intent fragile if anyone edits it.\n- `skins.js:27` (`mix`) maps `sock` to the shoes' `cuff` colour, which is exactly what the ticket says for geta/slippers — consistent, just worth knowing the sock colour is coupled to the cuff there."
+}

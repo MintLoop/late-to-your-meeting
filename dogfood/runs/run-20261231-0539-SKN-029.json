@@ -1,0 +1,86 @@
+{
+ "run_id": "run-20261231-0539",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-029",
+  "source": "tickets/backlog/SKN-029-forty-seven-prefectures.md",
+  "board_ref": "t_2d829799"
+ },
+ "started_at": "2026-12-31T13:39:11.717Z",
+ "ended_at": "2026-12-31T13:47:46.967Z",
+ "wall_clock": {
+  "total_seconds": 515,
+  "execution_seconds": 514,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-029.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-029.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 514,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "s, tiny gilt shimmer), Yatai Glow (Fukuoka stall geta, lantern dots, small bell jingle, lantern charm)\n- low: Zelkova Row (Sendai's zelkova avenue, plain oxford) and Peach Commute (Okayama, plain peach oxford — the Momotaro wink lives in the line: \"Three animal hires joined him. All three are late.\")\n- medium: Old Capital (Kyoto geta, check pattern), Sign Chaser (Osaka neon sneaker), Maple Season (autumn maple boot, flames)\n\nTier maths, shapes (5 kinds, max 3 oxford), sound spread and colour distances all verified by the checker; names and lines don't collide with the sibling SKN sets.\n\nUnsure about: \"Maple Season\" is the least prefecture-specific of the ten — it reads as generic autumn rather than naming a place (Hiroshima's momiji was the intent, but the line doesn't say it). Easy to re-flavour if you'd prefer.\n\nProblems found in the game code: none blocking, but two notes. First, `check_skins.js` line 27 requires `tier`/`charm` only when the id number is ≥ 10, while line 58 enforces exact tier counts on the same condition — consistent, but a set numbered SKN-009 could silently ship without tiers; worth a comment. Second, the `RANGES.extra.to` cap is 2400 but the ticket example and IDEAS don't mention it, so it's an easy first-FAIL trap (I hit it). Also `skins.js` `mix()` sets `sock` from the shoes' cuff but `foot()` for geta/slippers draws the sock in `M.sock` — if a skin omits `sock`, `paint()` falls back to `c.cuff`, which is correct, so no bug, just a subtle dependency."
+}

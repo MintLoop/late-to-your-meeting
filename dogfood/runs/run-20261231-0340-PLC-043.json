@@ -1,0 +1,68 @@
+{
+ "run_id": "run-20261231-0340",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-043",
+  "source": "tickets/backlog/PLC-043-street-neighbourhood-park.md",
+  "board_ref": "t_45339131"
+ },
+ "started_at": "2026-12-31T11:40:24.368Z",
+ "ended_at": "2026-12-31T11:43:06.455Z",
+ "wall_clock": {
+  "total_seconds": 162,
+  "execution_seconds": 161,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-043.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-043.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 161,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-031.json"
+ ],
+ "worker_note": " joke where the endless chess game is the meeting.\n- Theme: cold Hokkaido winter morning — blue-grey sky, pale pavement (#8a929c) against near-black ice (#141d33), snow clearly lighter, warm windows for contrast. Checked against all eight built-in themes by the checker.\n- Shops: TAIYAKI, ODEN, COFFEE (taiyaki and oden from the food list; coffee nods at the vending corner).\n- Props (all within x -2.6..6.6): octopus slide (red dome with two white eyes, blue stepped slide), swing frame, vending corner (two machines with glowing fronts against the building wall), chess corner (two seated old men at a board), tall snow-capped trees, and a park lamp hanging over the sidewalk with a glowing head.\n- Landmark: a danchi block with a snow cap and a rooftop water tower at x -10 — the ordinary Hokkaido skyline behind the park.\n- keep.trees false (the park's own tall trees do the job), poles true.\n\nUnsure about: the vending-corner roof box spans the gap between the two machines, which reads fine as a shared awning; and the chess men are simple torso+head boxes, which should read at low resolution but are the least \"big shape\" of the set.\n\nProblems found in the game's code: none blocking. One observation — the checker allows props out to x 12, but this ticket's narrower Arcade district cuts them at 6.6; nothing enforces that in check_places.js, so a future set could quietly place props the Arcade district would drop. Not something I could fix without editing a file I'm not allowed to touch."
+}

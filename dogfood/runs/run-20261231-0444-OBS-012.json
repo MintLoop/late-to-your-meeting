@@ -1,0 +1,88 @@
+{
+ "run_id": "run-20261231-0444",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "OBS-012",
+  "source": "tickets/backlog/OBS-012-obstacles-school-trip.md",
+  "board_ref": "t_fde950bb"
+ },
+ "started_at": "2026-12-31T12:44:49.893Z",
+ "ended_at": "2026-12-31T13:00:09.249Z",
+ "wall_clock": {
+  "total_seconds": 919,
+  "execution_seconds": 918,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "prop designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "obstacles/candidates/OBS-012.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_obstacles.js obstacles/candidates/OBS-012.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 689,
+   "exit": 1,
+   "ok": false,
+   "fails": [
+    "obstacles/candidates/OBS-012.json does not exist"
+   ]
+  },
+  {
+   "try": 2,
+   "seconds": 229,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-070.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "glow\": false }\r\n│        ]\r\n│      },\r\n│      {\r\nRESULT: PASS.\n\nWhat I made — \"School Trip on Ice\" in obstacles/candidates/OBS-012.json, nine obstacles, three of each kind, all from the Japan side of the idea bank:\n\n- still: Bento Tower (stacked lacquer bento with chopsticks), Hand Warmer (a kairo glowing between dropped boots), Trip Banner (rolled banner with a red disc and rope tie)\n- crossing: Class Teacher (camel coat, clipboard, head count), Flag Bearer (student with pole flag), Class Monitor (teal uniform, yellow randoseru, name roster)\n- sliding: Supply Sled (loaded sled with bento and thermos), Tea Crate (canned hot tea sliding), Tengu Geta (tall-toothed wooden sandals with red thongs, a light tengu nod in the line)\n\nNothing injured; the people look merely unlucky, as required. The three ticket examples (shovel in bucket, parcels worker, office chair) are not reused.\n\nUnsure about: \"Tengu Geta\" as a name — the checker's owned-name regex doesn't cover it and it passed, but if a human reviewer counts tengu as a character name rather than folklore, that one might want renaming (e.g. \"Tall Sandals\"). The visual quality of the figures from far away is also something I can only judge by the numbers, not the render.\n\nGame-code problem found: none blocking. One small note — sim.js's CONFIG comments describe four kinds (still, works, crossing, sliding, stopping) while the shallow checker only accepts still/crossing/sliding; that's presumably intentional (deep mode), not a bug."
+}

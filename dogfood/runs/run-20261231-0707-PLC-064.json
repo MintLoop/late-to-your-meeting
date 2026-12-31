@@ -1,0 +1,98 @@
+{
+ "run_id": "run-20261231-0707",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-064",
+  "source": "tickets/backlog/PLC-064-street-festival-floats.md",
+  "board_ref": "t_c1b08642"
+ },
+ "started_at": "2026-12-31T15:07:02.056Z",
+ "ended_at": "2026-12-31T15:11:40.834Z",
+ "wall_clock": {
+  "total_seconds": 279,
+  "execution_seconds": 278,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-064.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-064.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 46,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 278,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-049.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-061.json",
+  "?? places/candidates/PLC-062.json",
+  "?? places/candidates/PLC-063.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? places/candidates/PLC-072.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-012.json",
+  "?? skins/candidates/BAG-013.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-010.json",
+  "?? skins/candidates/SKN-011.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "a winter-dusk Sapporo street where festival floats (dashi) are parked along the kerb.\n\n- Theme: cold violet-to-mauve sky with warm lantern light, pale Hokkaido snow, dark blue-black ice that measures well against the pavement (contrast well over the 2.2 minimum).\n- Shops: MISO, MOCHI, SOBA — high-contrast boards, warm windows, three or four goods colours each.\n- Props (6): a tall wooden dashi float with a glowing lantern and mast finial, a taiko drum with crossed sticks, a nobori banner on the building side, a lantern rope strung over the sidewalk (satisfies the hanging-over-check), rope posts with white streamers, and kerb snow heaps. All props stay within x -2.6 to 6.6 and clear the taxi lane.\n- Landmark: an oversized float silhouette at x -9, capped with a glowing lantern box, ~21 m tall, left of the clock tower.\n- Line: \"The float is finished. So why is it still parked here.\" — a dry office nod (a deliverable that's done but stuck in staging), no exclamation, under 58 chars.\n\nUnsure about: the float prop is wide (2.9 m at x 2.9, reaching x ≈ 3.9), so in the narrow Arcade district it may crowd the kerb — the checker accepts it, but I couldn't see it in-game.\n\nGame-code observations: none broken. Two small notes — `tools/check_places.js` prints a FAIL line but its box-count message says \"at most 700\" while the rule is `total <= 700` (consistent, fine); and the \"AMES\" sign I first wrote was a pun on 飴 (ame, candy) that reads oddly — replaced with SOBA. No other issues found."
+}

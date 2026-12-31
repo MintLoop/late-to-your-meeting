@@ -1,0 +1,89 @@
+{
+ "run_id": "run-20261231-0553",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-049",
+  "source": "tickets/backlog/PLC-049-street-castle-road.md",
+  "board_ref": "t_1f65a187"
+ },
+ "started_at": "2026-12-31T13:53:03.208Z",
+ "ended_at": "2026-12-31T13:58:44.552Z",
+ "wall_clock": {
+  "total_seconds": 341,
+  "execution_seconds": 341,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-049.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-049.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 341,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": " arch, and two snow-capped pines flanking it. Height ~33 m, left of the clock tower as the README asks.\n- Props (5): gate lanterns (post + arm with two glowing paper lanterns over the sidewalk), wall pines on the snowbank, a stone lantern with a glowing firebox on the building side, a dark crest banner hanging from the wall, and snow-capped gate stones. All boxes stay between x -2.6 and 6.6 for the narrow Arcade district, and nothing blocks the sidewalk below 2.7 m or the taxi lane.\n- Shops: TENSU (keep), ODEN, MOCHI — real Japanese things, with a warm board/text contrast for readability.\n- Theme: a cold blue-violet dusk with pale snow and a very dark ice (#141a2e) against the pavement, well clear of all eight built-in themes.\n- Name and line: \"Castle Road\" / \"The street ends in a castle. The agenda does not.\" — the wink is the endless-meeting mood; no real brands, no exclamation marks.\n\nUnsure about: the two landmark pines sit at x -24 and x 4.6; the checker allows it, but I have not seen the gallery render, so the right-hand pine's distance from the clock tower at 8.5 is a guess.\n\nCode observations (no changes made, per the ticket): the taxi-lane guard in `tools/check_places.js:44` tests `b.at[0] > 1.5` rather than the box's x edges, so a wide box centred just past 1.5 that reaches into x 4–6.4 below 2.2 m would slip through; and the prop-height check message says \"y must stay within 0 and 16\" while the code actually allows -0.1. Both are minor and did not affect this file."
+}

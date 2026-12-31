@@ -1,0 +1,85 @@
+{
+ "run_id": "run-20261231-0527",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "OBS-013",
+  "source": "tickets/backlog/OBS-013-obstacles-city-wildlife.md",
+  "board_ref": "t_63f80893"
+ },
+ "started_at": "2026-12-31T13:27:26.724Z",
+ "ended_at": "2026-12-31T13:39:09.982Z",
+ "wall_clock": {
+  "total_seconds": 703,
+  "execution_seconds": 702,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "prop designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "obstacles/candidates/OBS-013.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_obstacles.js obstacles/candidates/OBS-013.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 702,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": " top)\n\nLines are dry one-liners under 58 chars, no exclamation marks; every model is centred on x 0 / z 0, touches the ground, uses 3+ colours with one that stands out from the grey pavement, and none of the three ticket examples (snow shovel, delivery worker, office chair) were used.\n\nUnsure about: the Japan-first ratio is 9/9 with only mild pop-culture winks (the schedule-hoarding crow, the sliding salaryman) — if Ben wants louder nods the fox-with-briefcase and kappa are the easiest places to push further. The sliding salaryman's raised arms put his silhouette near the 1.1 m width limit at 1.06 m, which passed but is the tightest model.\n\nGame-code observations (not changed, per instructions):\n1. sim.js:239 and 476 rely on `o.dir` and `o.half` for crossing obstacles, but the candidate JSON schema has no such fields — modes.js:227 computes `half` from the model and `dir` from the lane at adopt time. That works, but a candidate file placed by hand would produce `NaN` crossings silently; a guard in `meet()` would fail loudly.\n2. check_obstacles.js:14 rejects sizes < 0.02 via `b.size.every(v => v >= 0.02)`, but `at` values are only checked for finiteness — a box at a nonsense coordinate (e.g. y = 50) passes geometry checks and would float. Minor, since the ground-touch check catches most of it.\n3. The `text()` check in the checker bans en/em dashes (U+2013/U+2014) but the ticket text itself uses them in prose; harmless, just a sharp edge if anyone quotes the ticket into a line."
+}

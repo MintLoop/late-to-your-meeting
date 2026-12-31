@@ -1,0 +1,51 @@
+{
+ "run_id": "run-20261231-0126",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "TST-002",
+  "source": "tickets/backlog/TST-002-arcade-rules.md",
+  "board_ref": "t_d6268219"
+ },
+ "started_at": "2026-12-31T09:26:21.726Z",
+ "ended_at": "2026-12-31T09:30:00.550Z",
+ "wall_clock": {
+  "total_seconds": 219,
+  "execution_seconds": 217,
+  "verification_seconds": 1
+ },
+ "assignment": {
+  "capability": "assure.code",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "RELIABILITY",
+ "outputs": [
+  "tools/test_arcade.js"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_arcade_tests.js",
+   "outcome": "PASS",
+   "evidence": "PASS  tests pass on the real modes.js\nPASS  caught: a fall keeps the multiplier\nPASS  caught: the multiplier has no limit\nPASS  caught: the multiplier never grows\nPASS  caught: points are not multiplied\nPASS  caught: a sweep pays nothing\nPASS  caught: a perfect save pays twice\nPASS  caught: metres do not count\nPASS  caught: corners are not counted\nPASS  caught: points after the end\nPASS  caught: the seed is ignored\nPASS  caught: streets can loop back\nPASS  caught: it never gets harder\nRESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 73,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 217,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json"
+ ],
+ "worker_note": " with `{ events, metres }` objects:\n\n- Points: corner 50, corner+sweep 75, clean 15, recover 10, recover+perfect 50 (not 60), quiet tick and fall pay 0.\n- Multiplier: starts at 1, grows after each corner (second corner pays more than the first but less than double), caps at 150 per corner (50 × 3), and a fall resets it to 1.\n- `score` = points + whole metres, metres never regress, `corners` counts, and after `finish()` nothing more counts.\n- Seeds: same seed → identical streets (deepEqual), six seeds → five distinct layouts, 30 seeds with no three same-way turns in a row, and streets 30–60 average >1.5× the ice per street of streets 0–5.\n\nThings worth flagging:\n\n- The ticket's numbers all matched the code, with one exception in spirit: the code also pays 20 for a `close` (close call) event, which the ticket doesn't mention. I left it untested rather than assert a number the ticket doesn't give.\n- Minor API wart in modes.js: `blocks(seed, pieces, ...)` has no default for `pieces` (only the `Arcade` constructor supplies it), so calling `blocks(7)` directly throws. My tests go through `new Arcade(seed).route` to avoid depending on that.\n- The \"harder over time\" check needed per-street averages: a raw total would have been dominated by the longer 31-street window and passed even with `hard = 0`.\n\nOne uncertainty: the ice-per-street threshold (1.5×) is my choice — the real code sits well above it for all 12 seeds tested, but a much stricter or looser margin would also have worked."
+}

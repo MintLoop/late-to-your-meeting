@@ -1,0 +1,88 @@
+{
+ "run_id": "run-20261231-0549",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-048",
+  "source": "tickets/backlog/PLC-048-street-gate-in-the-sea.md",
+  "board_ref": "t_0ef1ec44"
+ },
+ "started_at": "2026-12-31T13:49:53.318Z",
+ "ended_at": "2026-12-31T13:53:01.451Z",
+ "wall_clock": {
+  "total_seconds": 188,
+  "execution_seconds": 187,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-048.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-048.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 71,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 187,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "ce (`#101828`) on mid-grey pavement so the ice reads strongly; one warm shop-light accent.\n- Shops: three real Hokkaido seafood-front signs — KAKI (oyster), HOKKI (scallop), NORI (seaweed) — on indigo/rust/green boards with warm text.\n- Props (all within x -2.6…6.6, clear of the taxi lane): a red torii frame straddling the sidewalk with a glowing paper tag, an oyster stall with snow on the awning and two glowing lanterns, a stone lantern pair-side with a glowing firebox, pale glowing drift-ice chunks, and kerb snow heaps.\n- Landmark: a great vermilion torii standing in dark water on stone bases, with a black-topped crossbeam, a glowing plaque, upturned beam ends, a flanking stone lantern, and pale drift-ice floes — built to read from far away at ~17 m tall, left of the clock tower.\n- Line (51 chars): \"The gate floats at high tide. My excuse does not.\" — the dry office-worker nod; the place itself stays recognisable first.\n\nUnsure about: whether the landmark's right post at x -5 is far enough left of the clock tower (x 8.5) — the checker only enforces x -40…40 and the README suggests -6 to -14, and my gate's centre is at -9, so it should be fine, but the visual balance in `/?gallery` is worth a look.\n\nNo problems found in the game code. One thing I noticed while reading the checker: prop boxes must fit their own `every` spacing in z (z within ±every/2), which is an easy constraint to miss when a prop is longer than its repeat gap — worth knowing if other candidates fail on it."
+}

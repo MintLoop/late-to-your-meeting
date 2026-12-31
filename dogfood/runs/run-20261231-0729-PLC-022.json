@@ -1,0 +1,104 @@
+{
+ "run_id": "run-20261231-0729",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-022",
+  "source": "tickets/backlog/PLC-022-street-old-wooden-quarter.md",
+  "board_ref": "t_ccceb936"
+ },
+ "started_at": "2026-12-31T15:29:26.167Z",
+ "ended_at": "2026-12-31T15:33:47.856Z",
+ "wall_clock": {
+  "total_seconds": 262,
+  "execution_seconds": 261,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-022.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-022.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 58,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 261,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-020.json",
+  "?? places/candidates/PLC-021.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-049.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-061.json",
+  "?? places/candidates/PLC-062.json",
+  "?? places/candidates/PLC-063.json",
+  "?? places/candidates/PLC-064.json",
+  "?? places/candidates/PLC-065.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? places/candidates/PLC-072.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-012.json",
+  "?? skins/candidates/BAG-013.json",
+  "?? skins/candidates/BAG-014.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-010.json",
+  "?? skins/candidates/SKN-011.json",
+  "?? skins/candidates/SKN-012.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "/check_places.js places/candidates/PLC-022.json`.\n\nWhat I made — `places/candidates/PLC-022.json`:\n\n- Idea: an old wooden quarter at soft evening, built around kappa folklore. A kappa crouches in the stone gutter beside the shopfronts, holding it \"since the last review\" — folklore plus one office joke, no real names touched.\n- Japan-first set: stone gutters with a floating ice chunk, glowing lattice screens, a paper-lantern wire strung over the sidewalk (the required hanging prop, clear of the 2.7 m rule), kerb snow heaps, and shops YU / UDON / SENBEI. Landmark is a giant kokeshi — pale wood body, red painted bands, black hair topknot, rosy cheeks — standing left of the clock tower at x -9, ~16.7 m high.\n- Palette: dusky violet-to-amber sky, dark wood walls, warm lantern amber, pale warm snow, and very dark blue-black ice (#131a30) against mid pavement (#7e7a88) so the ice reads clearly — the checker confirms the contrast.\n- All props sit between x -2.58 and 3.08, inside the narrower Arcade band of -2.6 to 6.6, and nothing intrudes on the taxi lane (x 4–6.4).\n\nUnsure about: the shop sign \"YU\" is short (2 chars, legal) — if it reads too sparse in-game it could become \"YUDOFU\" or similar. And the kokeshi is deliberately tall and simple; whether its face details read at low resolution is something only the gallery view can confirm.\n\nProblems found in the game code: none. The checker's rules and the README agree, and the example shape is consistent with what the checker enforces."
+}

@@ -1,0 +1,105 @@
+{
+ "run_id": "run-20261231-0733",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-023",
+  "source": "tickets/backlog/PLC-023-street-harbour-with-ferries.md",
+  "board_ref": "t_905a00f4"
+ },
+ "started_at": "2026-12-31T15:33:49.565Z",
+ "ended_at": "2026-12-31T15:37:04.302Z",
+ "wall_clock": {
+  "total_seconds": 195,
+  "execution_seconds": 194,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-023.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-023.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 60,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 194,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-020.json",
+  "?? places/candidates/PLC-021.json",
+  "?? places/candidates/PLC-022.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-049.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-061.json",
+  "?? places/candidates/PLC-062.json",
+  "?? places/candidates/PLC-063.json",
+  "?? places/candidates/PLC-064.json",
+  "?? places/candidates/PLC-065.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? places/candidates/PLC-072.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-012.json",
+  "?? skins/candidates/BAG-013.json",
+  "?? skins/candidates/BAG-014.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-010.json",
+  "?? skins/candidates/SKN-011.json",
+  "?? skins/candidates/SKN-012.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "hite Ferry, Red Tape\". A Sapporo-harbour street at cold grey-teal dawn: a huge white ferry with a red funnel looms as the landmark at the end of the street (its hull \"closing\" the view), with shops for squid, nori and tide charts, and props of rope-and-bollard pairs, gulls perched on posts, drift-ice heaps with snow caps, a mooring winch, a glowing harbour light wire over the sidewalk, and a tide board on the building wall. The line carries the office joke; the ferry itself is the Japan-first idea, the red-tape twist the wink. Ice is a near-black blue (#101b30) against grey pavement, snow pale on top of it.\n\nThings I'm unsure about:\n- The ferry is the landmark rather than a mid-street prop, since the ticket asks for props within x 6.6 for Arcade and a ferry blocking the street would otherwise have to sit in the taxi lane. As a far-off landmark it still reads as \"closing the street\". If a mid-street ferry is wanted, it would need to be a prop at x ~9+ which the Arcade rule would drop.\n- The \"gull post\" is deliberately simple (box body, box head, orange beak box); at phone scale I think it reads, but it's the weakest shape in the set.\n\nProblem found in the game's code: none that blocks the ticket. One observation: `tools/check_places.js:44` only keeps the taxi lane clear for boxes whose centre is at x > 1.5, so a box straddling x 4–6.4 with its centre at 1.5 or below would pass while visually blocking the taxi — not exploitable with my prop set, but a loose spot in the checker."
+}

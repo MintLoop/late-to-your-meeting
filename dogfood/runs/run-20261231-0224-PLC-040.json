@@ -1,0 +1,60 @@
+{
+ "run_id": "run-20261231-0224",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-040",
+  "source": "tickets/backlog/PLC-040-street-mount-fuji-view.md",
+  "board_ref": "t_bb1ead40"
+ },
+ "started_at": "2026-12-31T10:24:20.468Z",
+ "ended_at": "2026-12-31T10:30:17.906Z",
+ "wall_clock": {
+  "total_seconds": 357,
+  "execution_seconds": 357,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-040.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-040.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 357,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json"
+ ],
+ "worker_note": ",\r\n│ +        \"#f2d98a\",\r\n│ +        \"#bcd8f0\",\r\n│ +        \"#e8b84a\"\r\n│ +      ],\r\n│ +      \"floors\": 1\r\n│ +    },\r\n│ … omitted 200 diff line(s) across 1 additional file(s)/section(s)\r\nDone — `places/candidates/PLC-040.json` passes:\n\n```\nnode tools/check_places.js places/candidates/PLC-040.json\nRESULT: PASS\n```\n\nWhat I made: \"Fuji Over the Lake\" — a pale winter-morning lake town street. The landmark is a huge stepped Mount Fuji (5 boxes, ~29 m, white-topped, snow-grey base) placed left of the clock tower at x -9, closing the end of the street. Shops are lake-town Japan first: FERRY, DAIRY (Hokkaido dairy), TACKLE — no reuse of the example's CRAB/TEA signs or colours. Props: ferry bollard with snow cap, glowing ferry-timetable case, snow-laden pine, a wall poster of Fuji (blue cone, white cap), and an overhead glowing harbour sign that satisfies the hanging-over-sidewalk rule. All props sit between x -2.6 and 6.6 as the arcade district requires. Ice is a deep navy #141e38 against grey pavement for strong contrast; the sky is kept 40+ away from all eight themes (cool lake-blue, distinct from the warm sunset and neon themes already taken).\n\nUnsure about: the landmark is 30 m wide — deliberate, since the ticket wants Fuji \"huge, closing the street,\" but it's wider than the README's x -6 to -14 guideline suggests; easy to narrow if it crowds the clock tower in the gallery.\n\nNo problems found in the game's code — sim.js movement constants and the checker all behaved as documented."
+}

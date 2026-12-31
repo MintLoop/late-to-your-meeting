@@ -1,0 +1,30 @@
+{
+  "name": "The Snack Run",
+  "kind": "bags",
+  "bags": [
+    { "name": "Konbini Paper", "line": "Soup at seven in the morning. Breakfast is lunch now.", "shape": "paper",
+      "colors": { "bag": "#f2ede2", "trim": "#d04038", "buckle": "#226a8f" }, "tier": "low", "charm": null },
+    { "name": "Onigiri Wrap", "line": "A triangle of rice. The corners hold the plan.", "shape": "bundle",
+      "colors": { "bag": "#f0ece0", "trim": "#26331f", "buckle": "#c8452c" }, "tier": "low", "charm": null },
+    { "name": "Melon Pan Tote", "line": "Lattice crust on top. No melon inside, by law.", "shape": "tote",
+      "colors": { "bag": "#e8c06a", "trim": "#7a9a4a", "buckle": "#b03a3a" }, "tier": "low", "charm": null },
+    { "name": "Taiyaki Paper", "line": "Fish shaped bun. The tail is the best part.", "shape": "paper",
+      "colors": { "bag": "#d29a4e", "trim": "#3a2f31", "buckle": "#b03a3a" }, "tier": "medium", "charm": null },
+    { "name": "Squid Briefcase", "line": "From the fish market. It watches the meeting.", "shape": "briefcase",
+      "colors": { "bag": "#a8845c", "trim": "#4a3524", "buckle": "#d04030" }, "tier": "medium", "charm": null },
+    { "name": "Takoyaki Box", "line": "Round and saucy. The ginger is a side expense.", "shape": "box",
+      "colors": { "bag": "#c09a62", "trim": "#d9cbb0", "buckle": "#4a7a3a" }, "tier": "medium", "charm": null },
+    { "name": "Ekiben Case", "line": "Bento for the train. The train is a metaphor.", "shape": "briefcase",
+      "colors": { "bag": "#2c3e50", "trim": "#d04038", "buckle": "#f0e6d2" }, "tier": "high", "charm": "bolt" },
+    { "name": "Kakigori Case", "line": "Shaved ice from the festival. Melting by noon.", "shape": "suitcase",
+      "colors": { "bag": "#9fc4d8", "trim": "#2c5a78", "buckle": "#e0762a" }, "tier": "high", "charm": "moon" },
+    { "name": "Mitarashi Bundle", "line": "Three on a skewer. Sweet, salty, and sticky.", "shape": "bundle",
+      "colors": { "bag": "#8a5230", "trim": "#e8e0cf", "buckle": "#d05a3a" }, "tier": "high", "charm": "leaf" },
+    { "name": "Daifuku Case", "line": "A strawberry hidden in rice. Trust and all.", "shape": "suitcase",
+      "colors": { "bag": "#f2dce4", "trim": "#7a3b4a", "buckle": "#3f6b4f" }, "tier": "extra", "charm": "star" },
+    { "name": "Matcha Duffel", "line": "Green tea powder. The office is grey by contrast.", "shape": "duffel",
+      "colors": { "bag": "#5a7a3a", "trim": "#efe9d8", "buckle": "#b03a2e" }, "tier": "extra", "charm": "leaf" },
+    { "name": "Ramune Case", "line": "Marble top soda. The meeting has no fizz.", "shape": "briefcase",
+      "colors": { "bag": "#3a7ab8", "trim": "#f2f2ee", "buckle": "#e05a3a" }, "tier": "extra", "charm": "bolt" }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+ "run_id": "run-20261231-0221",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "BAG-018",
+  "source": "tickets/backlog/BAG-018-santa-and-other-gift-givers.md",
+  "board_ref": "t_2d371727"
+ },
+ "started_at": "2026-12-31T10:21:12.504Z",
+ "ended_at": "2026-12-31T10:24:18.796Z",
+ "wall_clock": {
+  "total_seconds": 186,
+  "execution_seconds": 186,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/BAG-018.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_bags.js skins/candidates/BAG-018.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 186,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json"
+ ],
+ "worker_note": " \"#e8e2d4\", \"buckle\": \"#d8b04a\" }, \"tier\": \"extra\", \"charm\": \"fuji\" }\r\n│ +  ]\r\n│ +}\r\nRESULT: PASS on the first run. Here's the short note:\n\nWhat I made: `skins/candidates/BAG-018.json`, \"Santa and Other Givers\", 12 bags. Ten are Japan-grounded (fukubukuro lucky bag, Hokkaido powder snow, Kyoto furoshiki, Osaka neon, taiyaki, a tanuki-flavoured sack that moves on its own, daruma, maneki-neko, hanko stamp case, Mount Fuji) and two are office/pop-culture winks (Night Delivery = Santa's supply chain as a commuter, Forgot Again = the December present). Every shape used at least once, none more than 3 times; exactly 3 per tier; all six high/extra bags carry a charm from the allowed list; low/medium are null. Names and lines are all unique and within limits, no exclamation marks or dashes.\n\nUnsure about: \"Night Delivery\" leans on the Santa wink more than a Japanese thing, though the ticket lists \"Santa and his supply chain\" as an approved wink kind, so I counted it as seasoning rather than a Japan entry. Even so, 10 of 12 are Japan-first, above the two-thirds bar.\n\nGame code observations: nothing broken that I hit. One quirk worth knowing: `tools/check_bags.js:12` decides whether tier/charm fields are required by parsing the ticket number from the filename (`BAG-(\\d+) >= 10`), so a set numbered below 10 would silently skip tier validation — fine for now, but it means the rule lives in the filename, not the data. Also `sim.js` documents itself well; no issues relevant to this ticket."
+}

@@ -1,0 +1,54 @@
+{
+ "run_id": "run-20261231-0158",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-004",
+  "source": "tickets/backlog/PLC-004-ramen-alley.md",
+  "board_ref": "t_714d72e4"
+ },
+ "started_at": "2026-12-31T09:58:43.572Z",
+ "ended_at": "2026-12-31T10:04:57.847Z",
+ "wall_clock": {
+  "total_seconds": 374,
+  "execution_seconds": 373,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-004.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-004.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 373,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? skins/candidates/SKN-005.json"
+ ],
+ "worker_note": "sign\": \"GYOZA\",\r\n│ +      \"board\": \"#8a4a18\",\r\n│ +      \"text\": \"#ffecc8\",\r\n│ +      \"wall\": \"#4a3030\",\r\n│ +      \"awning\": \"#b8452e\",\r\n│ +      \"window\": \"#ffcf8a\",\r\n│ +      \"goods\": [\r\n│ +        \"#d8a860\",\r\n│ +        \"#a85838\",\r\n│ +        \"#f0e4c8\",\r\n│ +        \"#6a7a4a\"\r\n│ +      ],\r\n│ +      \"floors\": 1\r\n│ … omitted 94 diff line(s) across 1 additional file(s)/section(s)\r\nRESULT: PASS on the first check run.\n\nWhat I made: `places/candidates/PLC-004.json` — \"Ramen Alley Night\", a dark-sky, red-and-amber alley. Three shops (RAMEN / GYOZA / SAKE) with warm window glow, six props all inside x −2.6…6.6 as the Arcade-district ticket requires: a lantern beam strung over the sidewalk (the one thing hanging above 2.7 m), a glowing steam vent, a supply-crate stack, a red noren curtain on the wall, a door lantern, and a glowing menu board. Landmark is a 25 m lantern-topped tower at x −9, left of the clock tower. The one bright accent is the hot red of the lanterns and menu glow; ice is a light blue (#58a6e0) that reads clearly against the dark warm pavement, with snow caps on every flat top and snowfall on.\n\nUnsure about: the steam vent's glowing top box — it's a stylistic choice (steam lit from below) and might read oddly in-game; easy to flip to a dull grey if it looks wrong.\n\nNo problems found in the game's code. The checker ran clean and matched my reading of the rules (sidewalk clearance, taxi lane, x bounds, ice contrast, name/line uniqueness against the sibling PLC files)."
+}

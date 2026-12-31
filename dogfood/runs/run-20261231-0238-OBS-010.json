@@ -1,0 +1,63 @@
+{
+ "run_id": "run-20261231-0238",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "OBS-010",
+  "source": "tickets/backlog/OBS-010-obstacles-festival-day.md",
+  "board_ref": "t_cf91b1dc"
+ },
+ "started_at": "2026-12-31T10:38:33.764Z",
+ "ended_at": "2026-12-31T10:56:41.473Z",
+ "wall_clock": {
+  "total_seconds": 1088,
+  "execution_seconds": 1087,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "prop designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "obstacles/candidates/OBS-010.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_obstacles.js obstacles/candidates/OBS-010.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 1087,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json"
+ ],
+ "worker_note": "er** (glowing paper lantern on a pole)\n- sliding: **Runaway Daruma** (roly-poly doll that cannot stay down), **Loose Ice Block** (a carved chunk with a chisel still stuck in it), **Snow Robot** (the one pop-culture nod: a snow sculpture of a giant robot whose \"pilot requested time off\" — one hint of shape, no name or costume)\n\nEight of nine are Japan-grounded; the Snow Robot is the remix slot. All lines are dry office/winter comedy, no exclamation marks, no brands, no owned names, and nothing collides with the OBS-001/002 siblings.\n\n**Unsure about**\n- The Mikoshi Bearer's carrying poles sit at x ±0.16, inside the 0.44 m-wide shrine body, so they're hidden from view — cosmetic only, checker-clean, left as-is with the budget running out.\n- \"Loose Ice Block\" is the plainest model of the nine; its chisel is the only joke.\n- Whether the Snow Robot nod reads as office-comedy or too literal; I kept it to one hint (boxy snow shape + pilot line).\n\n**Game code problem found**\n- `sim.js:239` (`meet()`) computes a crossing obstacle's start as `-o.dir * cross_edge`, and `world.js:434` also uses `t.dir` — but the candidate JSON schema (name/line/kind/boxes) has no `dir` field and the checker doesn't require one. `modes.js:227` supplies `dir: lane || 1` when building errands, so anything adopted straight from `obstacles/candidates/` into a day would get `x = NaN` for crossings unless the adoption path (`tools/adopt.js` → `kept.js`) adds `dir` too. Worth checking before OBS-010 gets adopted."
+}

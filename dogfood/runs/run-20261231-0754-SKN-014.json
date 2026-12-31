@@ -1,0 +1,111 @@
+{
+ "run_id": "run-20261231-0754",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-014",
+  "source": "tickets/backlog/SKN-014-quest-party.md",
+  "board_ref": "t_6a09af25"
+ },
+ "started_at": "2026-12-31T15:54:55.726Z",
+ "ended_at": "2026-12-31T16:15:57.586Z",
+ "wall_clock": {
+  "total_seconds": 1262,
+  "execution_seconds": 1262,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-014.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-014.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 50,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 1262,
+   "exit": 120,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-020.json",
+  "?? places/candidates/PLC-021.json",
+  "?? places/candidates/PLC-022.json",
+  "?? places/candidates/PLC-023.json",
+  "?? places/candidates/PLC-024.json",
+  "?? places/candidates/PLC-025.json",
+  "?? places/candidates/PLC-026.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-049.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-061.json",
+  "?? places/candidates/PLC-062.json",
+  "?? places/candidates/PLC-063.json",
+  "?? places/candidates/PLC-064.json",
+  "?? places/candidates/PLC-065.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? places/candidates/PLC-072.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-012.json",
+  "?? skins/candidates/BAG-013.json",
+  "?? skins/candidates/BAG-014.json",
+  "?? skins/candidates/BAG-015.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-010.json",
+  "?? skins/candidates/SKN-011.json",
+  "?? skins/candidates/SKN-012.json",
+  "?? skins/candidates/SKN-013.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": " \"trim\": \"#2a241e\", \"buckle\": \"#b0aa9c\" },\r\n│ +    \"pattern\": \"plain\",\r\n│ +    \"sound\": { \"step\": { \"pitch\": 1700, \"ring\": 7.0, \"volume\": 0.38, \"length\": 0.04 },\r\n│ +      \"ice\": { \"pitch\": 5200, \"ring\": 9, \"volume\": 0.5, \"length\": 0.045 }, \"extra\": null }, \"tier\": \"medium\", \"charm\": null },\r\n│ +  { \"name\": \"Badge Thief\", \"line\": \"Lifts the last melon bread. Signs the receipt.\", \"shape\": \"sneaker\", \"shine\": 35,\r\n│ +    \"colors\": { \"shoe\": \"#26262e\", \"sole\": \"#8a5f38\", \"accent\": \"#c8c2b4\", \"trousers\": \"#4a3f52\", \"stripe\": \"#4a3f52\",\r\n│ +      \"glove\": \"#2b2a33\", \"cuff\": \"#eff1ff\", \"bag\": \"#3d3547\", \"trim\": \"#241f2b\", \"buckle\": \"#9aa0ad\" },\r\n│ +    \"pattern\": \"plain\",\r\n│ +    \"sound\": { \"step\": { \"pitch\": 1050, \"ring\": 0.9, \"volume\": 0.3, \"length\": 0.055 },\r\n│ +      \"ice\": { \"pitch\": 4200, \"ring\": 6, \"volume\": 0.45, \"length\": 0.05 }, \"extra\": null }, \"tier\": \"low\", \"charm\": null },\r\n│ +  { \"name\": \"Ryokan Porter\", \"line\": \"Slippers for the guest. Ice for the porter.\", \"shape\": \"slipper\", \"shine\": 10,\r\n│ +    \"colors\": { \"shoe\": \"#4a5568\", \"sole\": \"#d8d4c8\", \"accent\": \"#c8b060\", \"trousers\": \"#33383f\", \"stripe\": \"#33383f\",\r\n│ +      \"glove\": \"#3f4a5a\", \"cuff\": \"#ece8dc\", \"bag\": \"#57493a\", \"trim\": \"#2e2620\", \"buckle\": \"#a89878\" },\r\n│ +    \"pattern\": \"plain\",\r\n│ +    \"sound\": { \"step\": { \"pitch\": 330, \"ring\": 0.6, \"volume\": 0.28, \"length\": 0.11 },\r\n│ +      \"ice\": { \"pitch\": 2500, \"ring\": 2.5, \"volume\": 0.4, \"length\": 0.06 }, \"extra\": null }, \"tier\": \"low\", \"charm\": null }\r\n│ +] }"
+}

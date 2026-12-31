@@ -1,0 +1,52 @@
+{
+ "run_id": "run-20261231-0133",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-005",
+  "source": "tickets/backlog/SKN-005-holidays-through-the-year.md",
+  "board_ref": "t_c7a6ac73"
+ },
+ "started_at": "2026-12-31T09:33:22.901Z",
+ "ended_at": "2026-12-31T09:37:38.122Z",
+ "wall_clock": {
+  "total_seconds": 255,
+  "execution_seconds": 254,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-005.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-005.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 73,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 254,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? places/candidates/PLC-011.json"
+ ],
+ "worker_note": "k), Obon travel (quiet brown boots, line kept respectful: \"Went home for Obon. Brought the spreadsheets back.\"), moon viewing (slipper with a tiny descending bell), autumn leaves (rust boot), Halloween (pumpkin sneaker with a subtle squeak), Thanksgiving travel (oxford). Eight from Japan, two from the US. Five skins carry an extra sound, five none; six shapes with at most three of any one; step pitches spread from 230 to 1600 Hz so nothing sounds alike.\n\nOne judgement call: the ticket names twelve holidays but asks for ten outfits, so I dropped Girls' Day and the summer festival and kept the other ten. If you'd rather have those two instead of any pair I made, say which.\n\nProblems found in the game's code (none blocking, just noted):\n- `tools/check_skins.js:45` uses bitwise `&` on the boolean results of `numbers()` (`let snd = numbers(...) & numbers(...)`). It works for true/false but silently treats any falsy as 0; a plain `&&`/flag would be clearer.\n- `skins.js:27` `mix()` reads `shoes.colors.cuff` for the sock, but the skin schema in the checker has no `sock` field on shoes, so it always equals the outfit cuff — the \"sock shows on geta/slippers\" behaviour relies on the cuff colour being sock-like. Works as documented, but the field reuse is easy to miss.\n- `skins.js:49` colour sets are compared with `JSON.stringify(s.sound) === JSON.stringify(D.sound)`, which is key-order sensitive; a valid but reordered sound object would fail the \"keeps the standard sound exactly\" check."
+}

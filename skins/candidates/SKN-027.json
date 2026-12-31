@@ -1,0 +1,186 @@
+{
+  "name": "Tournament Season",
+  "kind": "variety",
+  "skins": [
+    {
+      "name": "Reserve Bracket",
+      "line": "Spare shoes for the bracket. The ice took both.",
+      "shape": "oxford",
+      "shine": 85,
+      "colors": {
+        "shoe": "#3a3f4a", "sole": "#241f1c", "accent": "#3a3f4a", "trousers": "#6b2f3a", "stripe": "#6b2f3a",
+        "glove": "#2e2b33", "cuff": "#e8e4da", "bag": "#5a4632", "trim": "#33261a", "buckle": "#b98f3e"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 950, "ring": 1.3, "volume": 0.42, "length": 0.08 },
+        "ice": { "pitch": 3600, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Alley Geta",
+      "line": "Clacks down the alley. The office echoes it.",
+      "shape": "geta",
+      "shine": 15,
+      "colors": {
+        "shoe": "#cbb27f", "sole": "#4a3a28", "accent": "#3a4a7a", "trousers": "#33323a", "stripe": "#33323a",
+        "glove": "#3c3a44", "cuff": "#eee9db", "bag": "#2a3350", "trim": "#1a2030", "buckle": "#8a6a3a"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 680, "ring": 3.4, "volume": 0.45, "length": 0.06 },
+        "ice": { "pitch": 2600, "ring": 4, "volume": 0.45, "length": 0.05 },
+        "extra": { "from": 950, "to": 430, "volume": 0.05, "length": 0.05, "every": 2, "wave": "square" }
+      },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Powder Season",
+      "line": "Trained in deep powder. This slush is an insult.",
+      "shape": "boot",
+      "shine": 25,
+      "colors": {
+        "shoe": "#e8ecef", "sole": "#3c4148", "accent": "#9aa4ad", "trousers": "#4c5a52", "stripe": "#2e3a33",
+        "glove": "#5d665f", "cuff": "#dfe3e0", "bag": "#33424a", "trim": "#1f2a30", "buckle": "#c8c2b0"
+      },
+      "pattern": "camo",
+      "sound": {
+        "step": { "pitch": 220, "ring": 0.9, "volume": 0.55, "length": 0.14 },
+        "ice": { "pitch": 2900, "ring": 2.5, "volume": 0.5, "length": 0.1 },
+        "extra": { "from": 1500, "to": 900, "volume": 0.035, "length": 0.06, "every": 3, "wave": "sine" }
+      },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "Taiyaki Dash",
+      "line": "Stopped for a fish snack. It filled him anyway.",
+      "shape": "sneaker",
+      "shine": 45,
+      "colors": {
+        "shoe": "#c98a3f", "sole": "#f0e6d2", "accent": "#7a3b2e", "trousers": "#46566b", "stripe": "#8a5a2a",
+        "glove": "#3d4348", "cuff": "#efe9dc", "bag": "#6b4a2f", "trim": "#40291a", "buckle": "#e0b25a"
+      },
+      "pattern": "dots",
+      "sound": {
+        "step": { "pitch": 1100, "ring": 1.6, "volume": 0.4, "length": 0.06 },
+        "ice": { "pitch": 4000, "ring": 5, "volume": 0.48, "length": 0.05 },
+        "extra": { "from": 1200, "to": 1900, "volume": 0.04, "length": 0.05, "every": 3, "wave": "sine" }
+      },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "Harbor Loafers",
+      "line": "Polished for the port. The port closed early.",
+      "shape": "loafer",
+      "shine": 70,
+      "colors": {
+        "shoe": "#2f4a63", "sole": "#d8d2c4", "accent": "#c9a24a", "trousers": "#6e5a44", "stripe": "#3f5f7a",
+        "glove": "#4a4238", "cuff": "#ece7da", "bag": "#24303a", "trim": "#131a20", "buckle": "#c8a04a"
+      },
+      "pattern": "waves",
+      "sound": {
+        "step": { "pitch": 540, "ring": 2.2, "volume": 0.42, "length": 0.11 },
+        "ice": { "pitch": 3300, "ring": 6, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "Ring Announcer",
+      "line": "Calls every bout. Late for his own opening.",
+      "shape": "loafer",
+      "shine": 95,
+      "colors": {
+        "shoe": "#141317", "sole": "#6b4a2a", "accent": "#d6b45a", "trousers": "#33323c", "stripe": "#9a94a8",
+        "glove": "#22212a", "cuff": "#f4f1e4", "bag": "#3d1c26", "trim": "#241016", "buckle": "#e0b25a"
+      },
+      "pattern": "pinstripe",
+      "sound": {
+        "step": { "pitch": 800, "ring": 1.1, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": { "from": 1800, "to": 2400, "volume": 0.03, "length": 0.06, "every": 3, "wave": "sine" }
+      },
+      "tier": "high",
+      "charm": "bell"
+    },
+    {
+      "name": "Old Master",
+      "line": "Tiny master. Enormous discipline. Still late.",
+      "shape": "geta",
+      "shine": 10,
+      "colors": {
+        "shoe": "#a87c48", "sole": "#5f4326", "accent": "#3f6b52", "trousers": "#33405c", "stripe": "#7a8aa8",
+        "glove": "#4c463c", "cuff": "#efe9d8", "bag": "#6b3a3a", "trim": "#3f2222", "buckle": "#b98f4a"
+      },
+      "pattern": "hemp",
+      "sound": {
+        "step": { "pitch": 320, "ring": 1.4, "volume": 0.32, "length": 0.09 },
+        "ice": { "pitch": 2300, "ring": 3, "volume": 0.42, "length": 0.08 },
+        "extra": { "from": 260, "to": 190, "volume": 0.03, "length": 0.07, "every": 4, "wave": "triangle" }
+      },
+      "tier": "high",
+      "charm": "daruma"
+    },
+    {
+      "name": "Seeded First",
+      "line": "Top seed. Still second to the meeting door.",
+      "shape": "sneaker",
+      "shine": 55,
+      "colors": {
+        "shoe": "#cfd3da", "sole": "#33363c", "accent": "#b03a48", "trousers": "#23262e", "stripe": "#8a9099",
+        "glove": "#3a3d45", "cuff": "#e9ebef", "bag": "#2c2f36", "trim": "#17181d", "buckle": "#c8ccd4"
+      },
+      "pattern": "arrows",
+      "sound": {
+        "step": { "pitch": 1300, "ring": 2.4, "volume": 0.38, "length": 0.055 },
+        "ice": { "pitch": 4400, "ring": 6.5, "volume": 0.5, "length": 0.05 },
+        "extra": { "from": 1500, "to": 2100, "volume": 0.04, "length": 0.045, "every": 2, "wave": "triangle" }
+      },
+      "tier": "high",
+      "charm": "star"
+    },
+    {
+      "name": "Fortune Geta",
+      "line": "Beckons the client in. The client went home.",
+      "shape": "geta",
+      "shine": 20,
+      "colors": {
+        "shoe": "#e8dfc8", "sole": "#b03a3a", "accent": "#c23b3b", "trousers": "#4a4f63", "stripe": "#d6a748",
+        "glove": "#565b70", "cuff": "#f5f2e6", "bag": "#7a2f33", "trim": "#471a1d", "buckle": "#e0b25a"
+      },
+      "pattern": "stars",
+      "sound": {
+        "step": { "pitch": 650, "ring": 2.8, "volume": 0.45, "length": 0.06 },
+        "ice": { "pitch": 2700, "ring": 4.5, "volume": 0.48, "length": 0.05 },
+        "extra": { "from": 700, "to": 950, "volume": 0.04, "length": 0.06, "every": 2, "wave": "sine" }
+      },
+      "tier": "extra",
+      "charm": "cat"
+    },
+    {
+      "name": "Saitama Leek",
+      "line": "Stands tall and green. His calendar, less so.",
+      "shape": "boot",
+      "shine": 30,
+      "colors": {
+        "shoe": "#5f8a3a", "sole": "#2e3a22", "accent": "#8fb85a", "trousers": "#414a3c", "stripe": "#2c3320",
+        "glove": "#454a3a", "cuff": "#e9ecd8", "bag": "#4a3a2a", "trim": "#2a2018", "buckle": "#c8b060"
+      },
+      "pattern": "hemp",
+      "sound": {
+        "step": { "pitch": 380, "ring": 1, "volume": 0.5, "length": 0.11 },
+        "ice": { "pitch": 2800, "ring": 3, "volume": 0.5, "length": 0.09 },
+        "extra": { "from": 300, "to": 520, "volume": 0.04, "length": 0.06, "every": 3, "wave": "triangle" }
+      },
+      "tier": "extra",
+      "charm": "leaf"
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+ "name": "Station Square in Snow",
+ "line": "The trains are on time. Everyone else is not.",
+ "theme": {
+  "skyTop": "#3a4452",
+  "skyMid": "#6e7886",
+  "skyLow": "#a7b0bc",
+  "fog": "#9aa4b0",
+  "fogNear": 8,
+  "fogFar": 46,
+  "light": "#c9d2dc",
+  "ground": "#565e68",
+  "lightPower": 0.9,
+  "sun": "#e8eef4",
+  "sunPower": 0.12,
+  "road": "#474d56",
+  "pavement": "#8b9096",
+  "snow": "#eef2f6",
+  "ice": "#101623",
+  "shine": [
+   "#f07820",
+   "#9aa4b0",
+   "#dfe6ec"
+  ],
+  "walls": [
+   "#7c848e",
+   "#666e78",
+   "#8b939c",
+   "#596068"
+  ],
+  "windows": "#d8dee6",
+  "lit": 0.55,
+  "snowfall": 3,
+  "office": "#6a7280"
+ },
+ "keep": {
+  "trees": false,
+  "poles": false,
+  "fence": false
+ },
+ "near": {
+  "height": [
+   7,
+   14
+  ],
+  "width": [
+   6,
+   12
+  ]
+ },
+ "across": {
+  "height": [
+   8,
+   18
+  ],
+  "width": [
+   12,
+   22
+  ]
+ },
+ "shops": [
+  {
+   "sign": "TICKET",
+   "board": "#20293a",
+   "text": "#f4f6f8",
+   "wall": "#6b7380",
+   "awning": "#f07820",
+   "window": "#dfe4ea",
+   "goods": [
+    "#f07820",
+    "#8b939c",
+    "#d8dee6"
+   ],
+   "floors": 2
+  },
+  {
+   "sign": "CAFE",
+   "board": "#f07820",
+   "text": "#1a1f28",
+   "wall": "#7a828c",
+   "awning": "#2c3442",
+   "window": "#e0e6ec",
+   "goods": [
+    "#c8a060",
+    "#f07820",
+    "#e8e2d4"
+   ],
+   "floors": 1
+  },
+  {
+   "sign": "HOTEL",
+   "board": "#333c4a",
+   "text": "#eef1f4",
+   "wall": "#5f6772",
+   "awning": "#f07820",
+   "window": "#d4dae2",
+   "goods": [
+    "#a8b0ba",
+    "#f07820",
+    "#e4e8ec"
+   ],
+   "floors": 3
+  }
+ ],
+ "props": [
+  {
+   "name": "bus shelter",
+   "every": 14,
+   "first": 4,
+   "boxes": [
+    {
+     "size": [0.12, 2.2, 3.2],
+     "at": [3.75, 1.1, 0],
+     "color": "#4a525e",
+     "glow": false
+    },
+    {
+     "size": [1.5, 0.12, 3.4],
+     "at": [3.15, 2.3, 0],
+     "color": "#333c4a",
+     "glow": false
+    },
+    {
+     "size": [1.5, 0.1, 3.4],
+     "at": [3.15, 2.41, 0],
+     "color": "#e8edf2",
+     "glow": false
+    },
+    {
+     "size": [0.1, 2.2, 0.1],
+     "at": [2.6, 1.1, -1.4],
+     "color": "#59616c",
+     "glow": false
+    },
+    {
+     "size": [0.1, 2.2, 0.1],
+     "at": [2.6, 1.1, 1.4],
+     "color": "#59616c",
+     "glow": false
+    },
+    {
+     "size": [0.5, 0.12, 2.4],
+     "at": [3.3, 0.55, 0],
+     "color": "#7c848e",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "taxi sign",
+   "every": 18,
+   "first": 8,
+   "boxes": [
+    {
+     "size": [0.5, 0.3, 0.5],
+     "at": [3.5, 0.15, 0],
+     "color": "#3c4450",
+     "glow": false
+    },
+    {
+     "size": [0.14, 2.4, 0.14],
+     "at": [3.5, 1.5, 0],
+     "color": "#59616c",
+     "glow": false
+    },
+    {
+     "size": [0.9, 0.5, 0.16],
+     "at": [3.5, 2.9, 0],
+     "color": "#f07820",
+     "glow": true
+    },
+    {
+     "size": [0.95, 0.08, 0.24],
+     "at": [3.5, 3.2, 0],
+     "color": "#eef2f6",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "ticket machine",
+   "every": 11,
+   "first": 3,
+   "boxes": [
+    {
+     "size": [1.0, 0.2, 0.8],
+     "at": [2.95, 0.1, 0],
+     "color": "#4a525e",
+     "glow": false
+    },
+    {
+     "size": [0.9, 1.9, 0.7],
+     "at": [2.95, 0.95, 0],
+     "color": "#333c4a",
+     "glow": false
+    },
+    {
+     "size": [0.6, 0.45, 0.06],
+     "at": [2.95, 1.35, -0.38],
+     "color": "#f07820",
+     "glow": true
+    },
+    {
+     "size": [0.4, 0.08, 0.05],
+     "at": [2.95, 0.9, -0.38],
+     "color": "#9aa4b0",
+     "glow": false
+    },
+    {
+     "size": [0.95, 0.1, 0.75],
+     "at": [2.95, 1.95, 0],
+     "color": "#eef2f6",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "info board",
+   "every": 20,
+   "first": 6,
+   "boxes": [
+    {
+     "size": [2.6, 1.0, 0.18],
+     "at": [-0.1, 3.4, 0],
+     "color": "#1c2430",
+     "glow": false
+    },
+    {
+     "size": [2.2, 0.14, 0.06],
+     "at": [-0.1, 3.62, -0.12],
+     "color": "#f07820",
+     "glow": true
+    },
+    {
+     "size": [2.2, 0.14, 0.06],
+     "at": [-0.1, 3.25, -0.12],
+     "color": "#e8edf2",
+     "glow": false
+    },
+    {
+     "size": [0.06, 1.2, 0.06],
+     "at": [-1.1, 4.5, 0],
+     "color": "#59616c",
+     "glow": false
+    },
+    {
+     "size": [0.06, 1.2, 0.06],
+     "at": [0.9, 4.5, 0],
+     "color": "#59616c",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "station clock",
+   "every": 21,
+   "first": 15,
+   "boxes": [
+    {
+     "size": [0.16, 2.6, 0.16],
+     "at": [3.45, 1.3, 0],
+     "color": "#4a525e",
+     "glow": false
+    },
+    {
+     "size": [0.7, 0.7, 0.35],
+     "at": [3.45, 2.95, 0],
+     "color": "#333c4a",
+     "glow": false
+    },
+    {
+     "size": [0.5, 0.5, 0.06],
+     "at": [3.45, 2.95, -0.2],
+     "color": "#eef1f4",
+     "glow": false
+    },
+    {
+     "size": [0.75, 0.08, 0.4],
+     "at": [3.45, 3.34, 0],
+     "color": "#eef2f6",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "timetable board",
+   "every": 17,
+   "first": 9,
+   "boxes": [
+    {
+     "size": [0.1, 1.9, 1.4],
+     "at": [-1.8, 1.7, 0],
+     "color": "#333c4a",
+     "glow": false
+    },
+    {
+     "size": [0.06, 1.5, 1.1],
+     "at": [-1.74, 1.7, 0],
+     "color": "#e8ecf0",
+     "glow": false
+    },
+    {
+     "size": [0.04, 0.3, 1.0],
+     "at": [-1.7, 2.35, 0],
+     "color": "#f07820",
+     "glow": true
+    },
+    {
+     "size": [0.2, 0.06, 1.5],
+     "at": [-1.75, 2.68, 0],
+     "color": "#eef2f6",
+     "glow": false
+    }
+   ]
+  }
+ ],
+ "landmark": [
+  {
+   "size": [14, 12, 5],
+   "at": [-9, 6, 0],
+   "color": "#646c78"
+  },
+  {
+   "size": [14.4, 0.5, 5.4],
+   "at": [-9, 12.25, 0],
+   "color": "#e8edf2"
+  },
+  {
+   "size": [9, 5, 4],
+   "at": [-9, 15, 0],
+   "color": "#6e7682"
+  },
+  {
+   "size": [4.4, 4.4, 4.4],
+   "at": [-9, 19.7, 0],
+   "color": "#59616c"
+  },
+  {
+   "size": [2.8, 2.8, 0.3],
+   "at": [-9, 19.7, -2.3],
+   "color": "#eef1f4"
+  },
+  {
+   "size": [7, 2.6, 0.4],
+   "at": [-9, 1.3, -2.6],
+   "color": "#f07820"
+  },
+  {
+   "size": [4.8, 0.5, 4.8],
+   "at": [-9, 22.15, 0],
+   "color": "#3c4450"
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "run_id": "run-20261231-0752",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-026",
+  "source": "tickets/backlog/PLC-026-street-university-festival.md",
+  "board_ref": "t_8ff6c1c3"
+ },
+ "started_at": "2026-12-31T15:52:30.914Z",
+ "ended_at": "2026-12-31T15:54:53.941Z",
+ "wall_clock": {
+  "total_seconds": 143,
+  "execution_seconds": 142,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-026.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-026.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 51,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 142,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-020.json",
+  "?? places/candidates/PLC-021.json",
+  "?? places/candidates/PLC-022.json",
+  "?? places/candidates/PLC-023.json",
+  "?? places/candidates/PLC-024.json",
+  "?? places/candidates/PLC-025.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-049.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-061.json",
+  "?? places/candidates/PLC-062.json",
+  "?? places/candidates/PLC-063.json",
+  "?? places/candidates/PLC-064.json",
+  "?? places/candidates/PLC-065.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? places/candidates/PLC-072.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-012.json",
+  "?? skins/candidates/BAG-013.json",
+  "?? skins/candidates/BAG-014.json",
+  "?? skins/candidates/BAG-015.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-010.json",
+  "?? skins/candidates/SKN-011.json",
+  "?? skins/candidates/SKN-012.json",
+  "?? skins/candidates/SKN-013.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "… omitted 481 diff line(s) across 1 additional file(s)/section(s)\r\nRESULT: PASS on the first check.\n\nWhat I made — `places/candidates/PLC-026.json`, \"University Fair\":\n\n- Bright noon winter theme: cool blue sky, white snow, very dark ice (#141c2e) against grey pavement for maximum contrast; no snowfall, since it's a clear festival noon.\n- Four shopfronts, all real Japanese fair food: TAIYAKI, ODEN, KAKIGORI, TAKOYAKI, each with its own board/text pair (well above the 150 distance floor) and food-coloured goods.\n- Five props, all toy-brick builds: a paper-lantern string hanging over the sidewalk (the required overhead element), a food stall with noren curtain and red roof, a hand-painted A-frame sign board on the building side, a pale snow daruma with a glowing gold eye on the kerb, and a four-colour flag garland. All boxes sit between x -2.6 and 3.6, so everything survives the narrower Arcade district.\n- Landmark: a university faculty block with a clock face at x -10, left of the clock tower, as the README asks.\n- Name/line: the wink is the daruma that has not had its wish granted yet, plus the dry line about a committee that never adjourns — no real names, brands, or catchphrases.\n\nThings I'm unsure about: the landmark \"clock face\" box juts 3.7 m in z toward the street, which the checker allows, but I have not seen it rendered; if it clips the clock tower visually it may want moving.\n\nNo problems found in the game code — sim.js and the checkers behaved exactly as documented."
+}

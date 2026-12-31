@@ -1,0 +1,142 @@
+{
+  "name": "Tour Bus Park",
+  "line": "The buses are full. So is the sidewalk.",
+  "theme": {
+    "skyTop": "#4a7fc0",
+    "skyMid": "#8fb8e8",
+    "skyLow": "#d8e8f4",
+    "fog": "#cfe0ee",
+    "fogNear": 18,
+    "fogFar": 110,
+    "light": "#e8f0f8",
+    "ground": "#6a7280",
+    "lightPower": 0.95,
+    "sun": "#fff4dc",
+    "sunPower": 0.35,
+    "road": "#5a6270",
+    "pavement": "#7d8494",
+    "snow": "#f4f8fc",
+    "ice": "#14203a",
+    "shine": ["#eaf4ff", "#9fc8e8", "#ffdf9a"],
+    "walls": ["#c8503c", "#3f6d9e", "#d8a03c", "#8a93a3"],
+    "windows": "#dce8f4",
+    "lit": 0.3,
+    "snowfall": 1,
+    "office": "#55607a"
+  },
+  "keep": {
+    "trees": false,
+    "poles": true,
+    "fence": false
+  },
+  "near": {
+    "height": [4, 8],
+    "width": [5, 10]
+  },
+  "across": {
+    "height": [6, 12],
+    "width": [10, 20]
+  },
+  "shops": [
+    {
+      "sign": "TOURS",
+      "board": "#b8342a",
+      "text": "#fff4dc",
+      "wall": "#c8503c",
+      "awning": "#3f6d9e",
+      "window": "#dce8f4",
+      "goods": ["#e8b32a", "#3f6d9e", "#b8342a", "#e8e4da"],
+      "floors": 2
+    },
+    {
+      "sign": "GIFTS",
+      "board": "#3f6d9e",
+      "text": "#ffe9b0",
+      "wall": "#d8a03c",
+      "awning": "#b8342a",
+      "window": "#dce8f4",
+      "goods": ["#e8b32a", "#b8342a", "#3f6d9e", "#f0ead8"],
+      "floors": 1
+    },
+    {
+      "sign": "SNACKS",
+      "board": "#e8b32a",
+      "text": "#2a2118",
+      "wall": "#8a93a3",
+      "awning": "#3f6d9e",
+      "window": "#dce8f4",
+      "goods": ["#b8342a", "#e8b32a", "#3f6d9e", "#e8e4da"],
+      "floors": 2
+    }
+  ],
+  "props": [
+    {
+      "name": "parked coach",
+      "every": 16,
+      "first": 6,
+      "boxes": [
+        { "size": [2.2, 1.7, 9.6], "at": [2.75, 1.15, 0], "color": "#b8342a", "glow": false },
+        { "size": [2.26, 0.55, 8.6], "at": [2.75, 1.7, 0], "color": "#2a3a52", "glow": false },
+        { "size": [2.3, 0.2, 9.66], "at": [2.75, 2.1, 0], "color": "#e8e4da", "glow": false },
+        { "size": [2.34, 0.16, 9.7], "at": [2.75, 2.28, 0], "color": "#f4f8fc", "glow": false },
+        { "size": [1.5, 0.3, 0.12], "at": [2.75, 1.85, 4.84], "color": "#ffd24a", "glow": true },
+        { "size": [0.3, 0.66, 1.3], "at": [1.78, 0.33, 3.3], "color": "#23262e", "glow": false },
+        { "size": [0.3, 0.66, 1.3], "at": [3.72, 0.33, -3.3], "color": "#23262e", "glow": false }
+      ]
+    },
+    {
+      "name": "welcome arch",
+      "every": 16,
+      "first": 14,
+      "boxes": [
+        { "size": [0.4, 3.4, 0.6], "at": [-2.36, 1.7, 0], "color": "#3f6d9e", "glow": false },
+        { "size": [0.46, 3.4, 0.6], "at": [1.83, 1.7, 0], "color": "#3f6d9e", "glow": false },
+        { "size": [4.4, 0.5, 0.5], "at": [-0.3, 3.65, 0], "color": "#b8342a", "glow": false },
+        { "size": [2.0, 0.3, 0.3], "at": [-0.3, 3.25, 0], "color": "#ffd24a", "glow": true },
+        { "size": [4.5, 0.12, 0.6], "at": [-0.3, 3.96, 0], "color": "#f4f8fc", "glow": false }
+      ]
+    },
+    {
+      "name": "guide flag",
+      "every": 9,
+      "first": 4,
+      "boxes": [
+        { "size": [0.1, 4.4, 0.1], "at": [-2.15, 2.2, 0], "color": "#5a6270", "glow": false },
+        { "size": [0.18, 0.18, 0.18], "at": [-2.15, 4.5, 0], "color": "#b8342a", "glow": false },
+        { "size": [0.9, 0.55, 0.06], "at": [-1.7, 4.0, 0], "color": "#e8b32a", "glow": false }
+      ]
+    },
+    {
+      "name": "souvenir stand",
+      "every": 15,
+      "first": 5,
+      "boxes": [
+        { "size": [0.78, 0.95, 1.5], "at": [-2.15, 0.475, 0], "color": "#b8342a", "glow": false },
+        { "size": [0.84, 0.12, 1.62], "at": [-2.15, 1.5, 0], "color": "#e8b32a", "glow": false },
+        { "size": [0.3, 0.32, 0.3], "at": [-2.05, 1.12, 0.42], "color": "#3f6d9e", "glow": false },
+        { "size": [0.26, 0.26, 0.26], "at": [-2.3, 1.09, -0.4], "color": "#e8e4da", "glow": false },
+        { "size": [0.62, 0.4, 0.1], "at": [-2.15, 2.0, 0], "color": "#ffd24a", "glow": true }
+      ]
+    },
+    {
+      "name": "luggage row",
+      "every": 17,
+      "first": 9,
+      "boxes": [
+        { "size": [0.5, 0.75, 0.36], "at": [-2.1, 0.375, -0.45], "color": "#3f6d9e", "glow": false },
+        { "size": [0.46, 0.6, 0.34], "at": [-2.15, 0.3, 0.05], "color": "#b8342a", "glow": false },
+        { "size": [0.5, 0.85, 0.36], "at": [-2.1, 0.425, 0.5], "color": "#e8b32a", "glow": false },
+        { "size": [0.1, 0.12, 0.08], "at": [-1.86, 0.7, -0.45], "color": "#ffd24a", "glow": true }
+      ]
+    }
+  ],
+  "landmark": [
+    { "size": [5.5, 4, 5.5], "at": [-10, 2, 0], "color": "#8a93a3" },
+    { "size": [2.6, 14, 2.6], "at": [-10, 11, 0], "color": "#e8e4da" },
+    { "size": [6, 2.6, 6], "at": [-10, 19.3, 0], "color": "#b8342a" },
+    { "size": [6.1, 0.9, 6.1], "at": [-10, 19.3, 0], "color": "#33465e" },
+    { "size": [4.4, 1.6, 4.4], "at": [-10, 21.4, 0], "color": "#3f6d9e" },
+    { "size": [0.4, 5, 0.4], "at": [-10, 24.7, 0], "color": "#e8b32a" },
+    { "size": [0.8, 0.8, 0.8], "at": [-10, 27.6, 0], "color": "#ffd24a" }
+  ]
+}

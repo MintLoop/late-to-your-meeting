@@ -1,0 +1,266 @@
+{
+  "name": "Outdoors Pack",
+  "kind": "variety",
+  "skins": [
+    {
+      "name": "Fuji Commute",
+      "line": "Carried the mountain down. The meeting stayed up there.",
+      "shape": "boot",
+      "shine": 25,
+      "colors": {
+        "shoe": "#4a3524",
+        "sole": "#22201e",
+        "accent": "#d0642e",
+        "trousers": "#6e6a60",
+        "stripe": "#8a8578",
+        "glove": "#3a3226",
+        "cuff": "#e8e4d8",
+        "bag": "#5a4632",
+        "trim": "#33261a",
+        "buckle": "#d6a748"
+      },
+      "pattern": "camo",
+      "sound": {
+        "step": { "pitch": 300, "ring": 0.8, "volume": 0.44, "length": 0.14 },
+        "ice": { "pitch": 2400, "ring": 3.5, "volume": 0.42, "length": 0.06 },
+        "extra": { "from": 900, "to": 1300, "volume": 0.03, "length": 0.05, "every": 3, "wave": "triangle" }
+      },
+      "tier": "extra",
+      "charm": "fuji"
+    },
+    {
+      "name": "River Shift",
+      "line": "Casts all morning. The river bites. The phone does not.",
+      "shape": "loafer",
+      "shine": 35,
+      "colors": {
+        "shoe": "#3d5a52",
+        "sole": "#24302c",
+        "accent": "#c8b45a",
+        "trousers": "#7a8894",
+        "stripe": "#5c7268",
+        "glove": "#2e3a34",
+        "cuff": "#e4ece8",
+        "bag": "#4a5a50",
+        "trim": "#2a352e",
+        "buckle": "#b89858"
+      },
+      "pattern": "waves",
+      "sound": {
+        "step": { "pitch": 780, "ring": 1.2, "volume": 0.38, "length": 0.08 },
+        "ice": { "pitch": 3300, "ring": 5, "volume": 0.47, "length": 0.055 },
+        "extra": { "from": 1300, "to": 950, "volume": 0.03, "length": 0.04, "every": 2, "wave": "triangle" }
+      },
+      "tier": "high",
+      "charm": "fish"
+    },
+    {
+      "name": "Base Camp",
+      "line": "Pitched the tent at dawn. Pitched the excuse at nine.",
+      "shape": "sneaker",
+      "shine": 15,
+      "colors": {
+        "shoe": "#cdd8e4",
+        "sole": "#6a7686",
+        "accent": "#e07a3a",
+        "trousers": "#46586e",
+        "stripe": "#7e93a8",
+        "glove": "#3a4450",
+        "cuff": "#eef2f6",
+        "bag": "#5a6a7a",
+        "trim": "#333d48",
+        "buckle": "#c8d0d8"
+      },
+      "pattern": "dots",
+      "sound": {
+        "step": { "pitch": 880, "ring": 1.5, "volume": 0.34, "length": 0.07 },
+        "ice": { "pitch": 3500, "ring": 5.5, "volume": 0.45, "length": 0.05 },
+        "extra": null
+      },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "Forest Bath",
+      "line": "Breathed the forest. Exhaled the deadline.",
+      "shape": "slipper",
+      "shine": 5,
+      "colors": {
+        "shoe": "#64755a",
+        "sole": "#3a4434",
+        "accent": "#d8d2c0",
+        "trousers": "#8a9478",
+        "stripe": "#4a5a40",
+        "glove": "#4a5240",
+        "cuff": "#eef0e4",
+        "bag": "#6a5a3a",
+        "trim": "#3e3524",
+        "buckle": "#b8a058"
+      },
+      "pattern": "hemp",
+      "sound": {
+        "step": { "pitch": 640, "ring": 0.6, "volume": 0.3, "length": 0.09 },
+        "ice": { "pitch": 3000, "ring": 2.5, "volume": 0.36, "length": 0.055 },
+        "extra": { "from": 2200, "to": 2350, "volume": 0.025, "length": 0.07, "every": 3, "wave": "sine" }
+      },
+      "tier": "extra",
+      "charm": "leaf"
+    },
+    {
+      "name": "Sand Shift",
+      "line": "Combed the beach clean. His calendar stays messy.",
+      "shape": "sneaker",
+      "shine": 10,
+      "colors": {
+        "shoe": "#e0d6c0",
+        "sole": "#b09878",
+        "accent": "#e05a4a",
+        "trousers": "#4a7a8a",
+        "stripe": "#6a9aa8",
+        "glove": "#3a5a66",
+        "cuff": "#f0ece0",
+        "bag": "#c8b898",
+        "trim": "#8a7a5e",
+        "buckle": "#d6a748"
+      },
+      "pattern": "waves",
+      "sound": {
+        "step": { "pitch": 520, "ring": 0.9, "volume": 0.32, "length": 0.115 },
+        "ice": { "pitch": 2700, "ring": 3, "volume": 0.4, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "White Pilgrim",
+      "line": "Walks the white road. Clacks all the way.",
+      "shape": "geta",
+      "shine": 20,
+      "colors": {
+        "shoe": "#c8b898",
+        "sole": "#6e6252",
+        "accent": "#c8352f",
+        "trousers": "#efece2",
+        "stripe": "#efece2",
+        "glove": "#8a8478",
+        "cuff": "#f8f6ee",
+        "bag": "#d8d2c2",
+        "trim": "#9a9484",
+        "buckle": "#b8a878"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 1500, "ring": 6.5, "volume": 0.42, "length": 0.05 },
+        "ice": { "pitch": 4800, "ring": 9, "volume": 0.5, "length": 0.05 },
+        "extra": null
+      },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "Lift Line",
+      "line": "Loads the chairs. Unloads the afternoon.",
+      "shape": "oxford",
+      "shine": 70,
+      "colors": {
+        "shoe": "#23324a",
+        "sole": "#7a5a38",
+        "accent": "#c8352f",
+        "trousers": "#46587a",
+        "stripe": "#6a7ea0",
+        "glove": "#2a3444",
+        "cuff": "#eef0f4",
+        "bag": "#33405a",
+        "trim": "#1e2636",
+        "buckle": "#d6a748"
+      },
+      "pattern": "check",
+      "sound": {
+        "step": { "pitch": 950, "ring": 2.2, "volume": 0.4, "length": 0.06 },
+        "ice": { "pitch": 3600, "ring": 5, "volume": 0.48, "length": 0.05 },
+        "extra": { "from": 1650, "to": 1720, "volume": 0.03, "length": 0.08, "every": 4, "wave": "sine" }
+      },
+      "tier": "high",
+      "charm": null
+    },
+    {
+      "name": "Field Notes",
+      "line": "Counts rare birds. Rarely counts the hour.",
+      "shape": "loafer",
+      "shine": 45,
+      "colors": {
+        "shoe": "#7a6a4e",
+        "sole": "#3a3226",
+        "accent": "#b89858",
+        "trousers": "#4a5a3e",
+        "stripe": "#4a5a3e",
+        "glove": "#5a5244",
+        "cuff": "#e8e4d4",
+        "bag": "#6a5a40",
+        "trim": "#3e3526",
+        "buckle": "#b89858"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 1.0, "volume": 0.38, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 4.5, "volume": 0.46, "length": 0.055 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Drift Ice",
+      "line": "Watches the ice drift. His day drifts too.",
+      "shape": "boot",
+      "shine": 30,
+      "colors": {
+        "shoe": "#2e3c50",
+        "sole": "#6a7684",
+        "accent": "#a8c4dc",
+        "trousers": "#8494a4",
+        "stripe": "#5a7088",
+        "glove": "#34404e",
+        "cuff": "#e4ecf4",
+        "bag": "#4a5a6c",
+        "trim": "#2a3440",
+        "buckle": "#a8b8c8"
+      },
+      "pattern": "waves",
+      "sound": {
+        "step": { "pitch": 420, "ring": 0.7, "volume": 0.44, "length": 0.12 },
+        "ice": { "pitch": 2500, "ring": 3, "volume": 0.44, "length": 0.065 },
+        "extra": { "from": 460, "to": 280, "volume": 0.035, "length": 0.15, "every": 3, "wave": "sine" }
+      },
+      "tier": "high",
+      "charm": null
+    },
+    {
+      "name": "Crane Fold",
+      "line": "Folds a thousand cranes. Folds one excuse.",
+      "shape": "oxford",
+      "shine": 80,
+      "colors": {
+        "shoe": "#e8e4da",
+        "sole": "#8a8478",
+        "accent": "#b8352f",
+        "trousers": "#3a4a7a",
+        "stripe": "#3a4a7a",
+        "glove": "#6a6a72",
+        "cuff": "#f4f2ea",
+        "bag": "#e0dcd0",
+        "trim": "#9a968a",
+        "buckle": "#d6a748"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 700, "ring": 1.1, "volume": 0.36, "length": 0.065 },
+        "ice": { "pitch": 3000, "ring": 5, "volume": 0.44, "length": 0.05 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    }
+  ]
+}

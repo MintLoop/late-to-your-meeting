@@ -1,0 +1,293 @@
+{
+  "name": "Lavender Hills",
+  "line": "The melon is a gift. The deadline is not.",
+  "theme": {
+    "skyTop": "#46396e",
+    "skyMid": "#8d7cb8",
+    "skyLow": "#d8cfe8",
+    "fog": "#cfc6de",
+    "fogNear": 16,
+    "fogFar": 105,
+    "light": "#eae2f2",
+    "ground": "#6a6478",
+    "lightPower": 0.8,
+    "sun": "#ffeed8",
+    "sunPower": 0.28,
+    "road": "#544e64",
+    "pavement": "#8a8498",
+    "snow": "#f2eef8",
+    "ice": "#201a38",
+    "shine": ["#c9a0e8", "#f0c060", "#e8dcf4"],
+    "walls": ["#7a6a8e", "#5e5470", "#8e7a98", "#665c78"],
+    "windows": "#ffe4b0",
+    "lit": 0.45,
+    "snowfall": 0.5,
+    "office": "#726c84"
+  },
+  "keep": {
+    "trees": false,
+    "poles": true,
+    "fence": false
+  },
+  "near": {
+    "height": [3, 6],
+    "width": [5, 9]
+  },
+  "across": {
+    "height": [4, 8],
+    "width": [8, 16]
+  },
+  "shops": [
+    {
+      "sign": "MELON",
+      "board": "#2e6b3e",
+      "text": "#fff2c8",
+      "wall": "#7a6248",
+      "awning": "#4a7a4a",
+      "window": "#ffe8b0",
+      "goods": ["#e8b84a", "#8ab050", "#f4ead0", "#c8d890"],
+      "floors": 1
+    },
+    {
+      "sign": "LAVENDER",
+      "board": "#5a3f8a",
+      "text": "#f4ecff",
+      "wall": "#6e6478",
+      "awning": "#8a68b8",
+      "window": "#f4e8d0",
+      "goods": ["#8a68b8", "#b89ad8", "#e8e0f0", "#6a8a50"],
+      "floors": 2
+    },
+    {
+      "sign": "MILK",
+      "board": "#3a5a8a",
+      "text": "#f4f8ff",
+      "wall": "#7e7a86",
+      "awning": "#3a6a9a",
+      "window": "#fff0d0",
+      "goods": ["#f4f0e4", "#dce8f4", "#c8a860", "#b8c4d4"],
+      "floors": 1
+    }
+  ],
+  "props": [
+    {
+      "name": "lavender row",
+      "every": 4,
+      "first": 2,
+      "boxes": [
+        {
+          "size": [0.5, 0.35, 3.4],
+          "at": [2.2, 0.5, 0],
+          "color": "#4c5a46",
+          "glow": false
+        },
+        {
+          "size": [0.46, 0.45, 3.3],
+          "at": [2.2, 0.9, 0],
+          "color": "#7c58ac",
+          "glow": false
+        },
+        {
+          "size": [0.38, 0.2, 3.1],
+          "at": [2.2, 1.2, 0],
+          "color": "#a888d0",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "wooden shed",
+      "every": 15,
+      "first": 4,
+      "boxes": [
+        {
+          "size": [1.0, 1.1, 1.6],
+          "at": [3.2, 0.55, 0],
+          "color": "#6e5638",
+          "glow": false
+        },
+        {
+          "size": [1.2, 0.22, 1.85],
+          "at": [3.2, 1.22, 0],
+          "color": "#46382e",
+          "glow": false
+        },
+        {
+          "size": [1.24, 0.1, 1.9],
+          "at": [3.2, 1.38, 0],
+          "color": "#eef0f6",
+          "glow": false
+        },
+        {
+          "size": [0.08, 0.7, 0.5],
+          "at": [2.66, 0.35, 0],
+          "color": "#3e3226",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "melon stall",
+      "every": 19,
+      "first": 9,
+      "boxes": [
+        {
+          "size": [1.2, 0.8, 1.2],
+          "at": [3.1, 0.4, 0],
+          "color": "#8a6a44",
+          "glow": false
+        },
+        {
+          "size": [0.1, 1.1, 0.1],
+          "at": [2.62, 1.15, 0.55],
+          "color": "#5c4630",
+          "glow": false
+        },
+        {
+          "size": [0.1, 1.1, 0.1],
+          "at": [3.58, 1.15, 0.55],
+          "color": "#5c4630",
+          "glow": false
+        },
+        {
+          "size": [1.6, 0.14, 1.5],
+          "at": [3.1, 1.75, 0],
+          "color": "#4a7a4a",
+          "glow": false
+        },
+        {
+          "size": [0.9, 0.3, 0.4],
+          "at": [3.1, 0.95, 0],
+          "color": "#e0c050",
+          "glow": false
+        },
+        {
+          "size": [0.18, 0.26, 0.05],
+          "at": [3.1, 1.45, 0.6],
+          "color": "#f4e070",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "vending machine",
+      "every": 13,
+      "first": 5,
+      "boxes": [
+        {
+          "size": [0.5, 1.9, 0.8],
+          "at": [-1.82, 0.95, 0],
+          "color": "#c23a4a",
+          "glow": false
+        },
+        {
+          "size": [0.06, 1.0, 0.55],
+          "at": [-1.59, 1.25, 0],
+          "color": "#f4e8d0",
+          "glow": true
+        },
+        {
+          "size": [0.06, 0.3, 0.5],
+          "at": [-1.59, 0.4, 0],
+          "color": "#3a3440",
+          "glow": false
+        },
+        {
+          "size": [0.54, 0.1, 0.84],
+          "at": [-1.82, 1.95, 0],
+          "color": "#eef0f6",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "wall planter",
+      "every": 8,
+      "first": 3,
+      "boxes": [
+        {
+          "size": [0.4, 0.45, 1.3],
+          "at": [-1.78, 0.22, 0],
+          "color": "#6e5638",
+          "glow": false
+        },
+        {
+          "size": [0.34, 0.4, 1.2],
+          "at": [-1.78, 0.62, 0],
+          "color": "#8464b4",
+          "glow": false
+        },
+        {
+          "size": [0.36, 0.1, 1.22],
+          "at": [-1.78, 0.86, 0],
+          "color": "#eef0f6",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "bunting string",
+      "every": 8,
+      "first": 2,
+      "boxes": [
+        {
+          "size": [3.4, 0.05, 0.05],
+          "at": [0.2, 3.35, 0],
+          "color": "#3a3450",
+          "glow": false
+        },
+        {
+          "size": [0.26, 0.34, 0.06],
+          "at": [-1.0, 3.14, 0],
+          "color": "#9a78c8",
+          "glow": false
+        },
+        {
+          "size": [0.26, 0.34, 0.06],
+          "at": [-0.2, 3.14, 0],
+          "color": "#f0e8f4",
+          "glow": false
+        },
+        {
+          "size": [0.26, 0.34, 0.06],
+          "at": [0.6, 3.14, 0],
+          "color": "#f0c060",
+          "glow": true
+        },
+        {
+          "size": [0.26, 0.34, 0.06],
+          "at": [1.4, 3.14, 0],
+          "color": "#9a78c8",
+          "glow": false
+        }
+      ]
+    }
+  ],
+  "landmark": [
+    {
+      "size": [16, 6, 10],
+      "at": [-10, 3, 0],
+      "color": "#55447a"
+    },
+    {
+      "size": [12, 5, 8],
+      "at": [-10, 8.5, 0],
+      "color": "#6a5590"
+    },
+    {
+      "size": [8, 4.5, 6],
+      "at": [-10, 13, 0],
+      "color": "#8168a8"
+    },
+    {
+      "size": [4.5, 3.5, 4],
+      "at": [-10, 16.5, 0],
+      "color": "#9878bc"
+    },
+    {
+      "size": [4.7, 0.5, 4.2],
+      "at": [-10, 18.5, 0],
+      "color": "#c8b0e0"
+    }
+  ]
+}

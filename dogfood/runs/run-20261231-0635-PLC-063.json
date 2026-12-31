@@ -1,0 +1,94 @@
+{
+ "run_id": "run-20261231-0635",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-063",
+  "source": "tickets/backlog/PLC-063-street-sand-dunes.md",
+  "board_ref": "t_6e99de54"
+ },
+ "started_at": "2026-12-31T14:35:44.982Z",
+ "ended_at": "2026-12-31T14:38:38.251Z",
+ "wall_clock": {
+  "total_seconds": 173,
+  "execution_seconds": 172,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-063.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-063.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 49,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 172,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-049.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-061.json",
+  "?? places/candidates/PLC-062.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-012.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-010.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "do snow on sand, a nice clash), a camel for photos with a red saddle box, a pear (nashi) stall by the kerb, a sea-blue band with a pale foam line as the landmark \"sea at the end\", and a small lighthouse. Shop signs: NASHI, CAMEL, SAND.\n- **Palette:** warm sand tones with a bright cyan accent (`#7ad8e8`) on the sea sign and gold in the lantern string; ice is dark navy `#14203c` against a light warm pavement `#9a9080`, which the checker confirms at ≥2.2 contrast.\n- **Props:** six, all within x -2.6..6.6 for the narrower Arcade district — photo camel, pear stall, kerb dune, snow heaps, sea sign, hanging lantern string (satisfies the over-sidewalk rule). Three props have 4+ boxes.\n- **Landmark:** a stepped dune with snow cap, the sea band in front of it, and a lighthouse, left of the clock tower as the README asks.\n\nThings I'm unsure about: the landmark \"sea\" is a flat band at x -9 rather than something truly distant; it reads as sea-from-the-end-of-street but is the loosest part of the set. Also the snow heaps double as \"something pale in heaps along the kerb\" alongside the theme's snowfall.\n\nNo problems found in the game's code — the checker ran cleanly and the field rules in `places/README.md` matched the checker's actual constraints. One small observation (not a bug): the README says props should stay within -2.6 to 6.6 for Arcade, but the checker itself only enforces -2.6 to 12, so the tighter limit lives only in the ticket text — worth keeping in mind for future candidates."
+}

@@ -1,0 +1,53 @@
+{
+ "run_id": "run-20261231-0137",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-010",
+  "source": "tickets/backlog/PLC-010-tour-bus-park.md",
+  "board_ref": "t_b4f1c80d"
+ },
+ "started_at": "2026-12-31T09:37:39.778Z",
+ "ended_at": "2026-12-31T09:58:41.699Z",
+ "wall_clock": {
+  "total_seconds": 1262,
+  "execution_seconds": 1262,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-010.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-010.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 73,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 1262,
+   "exit": 120,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? places/candidates/PLC-011.json",
+  "?? skins/candidates/SKN-005.json"
+ ],
+ "worker_note": "   \"lit\": 0.3,\r\n│ +    \"snowfall\": 1,\r\n│ +    \"office\": \"#55607a\"\r\n│ +  },\r\n│ +  \"keep\": {\r\n│ +    \"trees\": false,\r\n│ +    \"poles\": true,\r\n│ +    \"fence\": false\r\n│ +  },\r\n│ +  \"near\": {\r\n│ +    \"height\": [4, 8],\r\n│ +    \"width\": [5, 10]\r\n│ +  },\r\n│ +  \"across\": {\r\n│ +    \"height\": [6, 12],\r\n│ +    \"width\": [10, 20]\r\n│ +  },\r\n│ +  \"shops\": [\r\n│ +    {\r\n│ +      \"sign\": \"TOURS\",\r\n│ +      \"board\": \"#b8342a\",\r\n│ +      \"text\": \"#fff4dc\",\r\n│ +      \"wall\": \"#c8503c\",\r\n│ +      \"awning\": \"#3f6d9e\",\r\n│ +      \"window\": \"#dce8f4\",\r\n│ +      \"goods\": [\"#e8b32a\", \"#3f6d9e\", \"#b8342a\", \"#e8e4da\"],\r\n│ +      \"floors\": 2\r\n│ +    },\r\n│ +    {\r\n│ +      \"sign\": \"GIFTS\",\r\n│ +      \"board\": \"#3f6d9e\",\r\n│ +      \"text\": \"#ffe9b0\",\r\n│ +      \"wall\": \"#d8a03c\",\r\n│ +      \"awning\": \"#b8342a\",\r\n│ +      \"window\": \"#dce8f4\",\r\n│ +      \"goods\": [\"#e8b32a\", \"#b8342a\", \"#3f6d9e\", \"#f0ead8\"],\r\n│ +      \"floors\": 1\r\n│ +    },\r\n│ +    {\r\n│ +      \"sign\": \"SNACKS\",\r\n│ +      \"board\": \"#e8b32a\",\r\n│ +      \"text\": \"#2a2118\",\r\n│ +      \"wall\": \"#8a93a3\",\r\n│ +      \"awning\": \"#3f6d9e\",\r\n│ +      \"window\": \"#dce8f4\",\r\n│ +      \"goods\": [\"#b8342a\", \"#e8b32a\", \"#3f6d9e\", \"#e8e4da\"],\r\n│ +      \"floors\": 2\r\n│ +    }\r\n│ +  ],\r\n│ +  \"props\": [\r\n│ +    {\r\n│ +      \"name\": \"parked coach\",\r\n│ +      \"every\": 16,\r\n│ +      \"first\": 6,\r\n│ +      \"boxes\": [\r\n│ +        { \"size\": [2.2, 1.7, 9.6], \"at\": [2.75, 1.15, 0], \"color\": \"#b8342a\", \"glow\": false },\r\n│ … omitted 64 diff line(s) across 1 additional file(s)/section(s)"
+}
