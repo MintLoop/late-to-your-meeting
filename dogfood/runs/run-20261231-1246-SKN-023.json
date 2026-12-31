@@ -1,0 +1,64 @@
+{
+ "run_id": "run-20261231-1246",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-023",
+  "source": "tickets/backlog/SKN-023-colours-jewel-box.md",
+  "board_ref": "t_e47fe38f"
+ },
+ "started_at": "2026-12-31T20:46:03.486Z",
+ "ended_at": "2026-12-31T20:49:51.528Z",
+ "wall_clock": {
+  "total_seconds": 228,
+  "execution_seconds": 227,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-023.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-023.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 227,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-054.json",
+  "?? places/candidates/PLC-055.json",
+  "?? places/candidates/PLC-056.json",
+  "?? places/candidates/PLC-057.json",
+  "?? places/candidates/PLC-058.json",
+  "?? places/candidates/PLC-059.json",
+  "?? places/candidates/PLC-066.json",
+  "?? places/candidates/PLC-067.json",
+  "?? places/candidates/PLC-068.json",
+  "?? places/candidates/PLC-069.json",
+  "?? places/candidates/PLC-073.json",
+  "?? skins/candidates/SKN-020.json",
+  "?? skins/candidates/SKN-021.json",
+  "?? skins/candidates/SKN-022.json"
+ ],
+ "worker_note": "shine\": 60,\r\n│ -    \"colors\": { \"shoe\": \"#6b6a22\", \"sole\": \"#63492a\", \"accent\": \"#6b6a22\", \"trousers\": \"#47443a\", \"stripe\": \"#47443a\",\r\n│ +    \"colors\": { \"shoe\": \"#6b6a22\", \"sole\": \"#4a3a20\", \"accent\": \"#6b6a22\", \"trousers\": \"#47443a\", \"stripe\": \"#47443a\",\r\n│        \"glove\": \"#2c2a2e\", \"cuff\": \"#eff1ff\", \"bag\": \"#3a332a\", \"trim\": \"#29241d\", \"buckle\": \"#d6a748\" },\r\n│      \"pattern\": \"plain\",\r\n│      \"sound\": { \"step\": { \"pitch\": 900, \"ring\": 0.9, \"volume\": 0.4, \"length\": 0.07 },\r\nDone — RESULT: PASS.\n\nWhat I made: skins/candidates/SKN-023.json, a \"Jewel Box\" colour set of 12 oxford schemes around deep emerald, jade, sapphire, ruby, garnet, amber, topaz, plum, amethyst, onyx, peridot and turquoise. Two are `medium` with patterns (Topaz Cut, pinstripe; Amethyst Shift, check), the rest are `low` plain, all charms null, all sounds copied verbatim from the standard issue. Lines are deadpan, under 58 chars, no name or line collides with any other SKN set in candidates.\n\nUnsure about: the checker passed every pairwise look test, but \"Jade Shift\" vs \"Peridot Shift\" and \"Onyx Grade\" vs the standard issue are the closest pairs conceptually — if a human eye-reviewer objects to two greens or the near-black onyx, those are the first to swap.\n\nGame code problems found: none that block the ticket. One small note: the ticket text says \"exactly 12\" skins while the checker allows 8–12, so a spec like this could pass with fewer; harmless, but worth knowing the checker is looser than the ticket."
+}

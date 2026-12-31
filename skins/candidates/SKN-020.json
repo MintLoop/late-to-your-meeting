@@ -1,0 +1,318 @@
+{
+  "name": "Earth and Clay",
+  "kind": "colours",
+  "skins": [
+    {
+      "name": "Loam",
+      "line": "Dug up at dawn. Still smells of the garden.",
+      "shape": "oxford",
+      "shine": 40,
+      "colors": {
+        "shoe": "#3d2b1d",
+        "sole": "#8a6a44",
+        "accent": "#3d2b1d",
+        "trousers": "#67583c",
+        "stripe": "#67583c",
+        "glove": "#2c1f15",
+        "cuff": "#ece2cd",
+        "bag": "#4a382a",
+        "trim": "#241a11",
+        "buckle": "#b08a52"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Sienna Row",
+      "line": "Clay red. Baked hard, still soft inside.",
+      "shape": "oxford",
+      "shine": 70,
+      "colors": {
+        "shoe": "#8f4a2c",
+        "sole": "#4a2c1c",
+        "accent": "#8f4a2c",
+        "trousers": "#c2a878",
+        "stripe": "#c2a878",
+        "glove": "#5e3a28",
+        "cuff": "#f0e6d2",
+        "bag": "#6e4630",
+        "trim": "#3d2618",
+        "buckle": "#d2a45e"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Olive Press",
+      "line": "Olive drab. The press made one of each.",
+      "shape": "oxford",
+      "shine": 35,
+      "colors": {
+        "shoe": "#565b33",
+        "sole": "#8a7a52",
+        "accent": "#565b33",
+        "trousers": "#918c80",
+        "stripe": "#918c80",
+        "glove": "#3f4227",
+        "cuff": "#e9e8d8",
+        "bag": "#5e5a3e",
+        "trim": "#33301f",
+        "buckle": "#b09a5e"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Sand Bank",
+      "line": "Beige of the riverbank. The river kept its own time.",
+      "shape": "oxford",
+      "shine": 25,
+      "colors": {
+        "shoe": "#cbb287",
+        "sole": "#7a6244",
+        "accent": "#cbb287",
+        "trousers": "#5e4a34",
+        "stripe": "#5e4a34",
+        "glove": "#8a7452",
+        "cuff": "#f4eeda",
+        "bag": "#a8906a",
+        "trim": "#5e4c34",
+        "buckle": "#8a6a3e"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Peat Cut",
+      "line": "Cut from the bog. Burns slow, like the meeting.",
+      "shape": "oxford",
+      "shine": 50,
+      "colors": {
+        "shoe": "#4a4238",
+        "sole": "#2e2822",
+        "accent": "#4a4238",
+        "trousers": "#7a7264",
+        "stripe": "#7a7264",
+        "glove": "#332e26",
+        "cuff": "#e4e0d2",
+        "bag": "#55493c",
+        "trim": "#2c2620",
+        "buckle": "#9a8a6a"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Umber Field",
+      "line": "Earth brown. Poured wet, worn dry.",
+      "shape": "oxford",
+      "shine": 60,
+      "colors": {
+        "shoe": "#7a5232",
+        "sole": "#3d2c1c",
+        "accent": "#7a5232",
+        "trousers": "#4a4436",
+        "stripe": "#4a4436",
+        "glove": "#54371f",
+        "cuff": "#ead9bd",
+        "bag": "#63432a",
+        "trim": "#382516",
+        "buckle": "#c09254"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Chalk Stone",
+      "line": "Chalk on the stone. The stone remembers the sea.",
+      "shape": "oxford",
+      "shine": 20,
+      "colors": {
+        "shoe": "#a8a294",
+        "sole": "#6e6a5e",
+        "accent": "#a8a294",
+        "trousers": "#5c5850",
+        "stripe": "#5c5850",
+        "glove": "#726c60",
+        "cuff": "#f2f0e6",
+        "bag": "#8a8478",
+        "trim": "#4e4a42",
+        "buckle": "#7a7466"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Tawny Row",
+      "line": "Camel brown. The desert commutes too.",
+      "shape": "oxford",
+      "shine": 65,
+      "colors": {
+        "shoe": "#b3854e",
+        "sole": "#5e4426",
+        "accent": "#b3854e",
+        "trousers": "#4e3a2a",
+        "stripe": "#4e3a2a",
+        "glove": "#7a5a34",
+        "cuff": "#f0e4cc",
+        "bag": "#96703f",
+        "trim": "#4e3a20",
+        "buckle": "#6e4e28"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Thicket",
+      "line": "Camo for the hedge. The hedge is not hiding.",
+      "shape": "oxford",
+      "shine": 30,
+      "colors": {
+        "shoe": "#54402a",
+        "sole": "#7a6a4a",
+        "accent": "#54402a",
+        "trousers": "#6b6b40",
+        "stripe": "#4a4f2e",
+        "glove": "#3d3524",
+        "cuff": "#e6e2d0",
+        "bag": "#4e4430",
+        "trim": "#2e2718",
+        "buckle": "#a8905a"
+      },
+      "pattern": "camo",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "Hedgerow",
+      "line": "Check pattern. The hedges keep straight lines.",
+      "shape": "oxford",
+      "shine": 45,
+      "colors": {
+        "shoe": "#7a4028",
+        "sole": "#3d2a1a",
+        "accent": "#7a4028",
+        "trousers": "#a06a42",
+        "stripe": "#5e3a24",
+        "glove": "#2c1f16",
+        "cuff": "#e8dcc8",
+        "bag": "#54382a",
+        "trim": "#2e1e14",
+        "buckle": "#b3835a"
+      },
+      "pattern": "check",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "Marl Shelf",
+      "line": "Grey marl. The shelf was full, the seat was not.",
+      "shape": "oxford",
+      "shine": 55,
+      "colors": {
+        "shoe": "#847e70",
+        "sole": "#4e4a40",
+        "accent": "#847e70",
+        "trousers": "#5e5a52",
+        "stripe": "#8a8578",
+        "glove": "#555044",
+        "cuff": "#eceae0",
+        "bag": "#6e6858",
+        "trim": "#3c3830",
+        "buckle": "#a89878"
+      },
+      "pattern": "pinstripe",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "Kiln",
+      "line": "Fired earth. Dots like cooling cracks.",
+      "shape": "oxford",
+      "shine": 75,
+      "colors": {
+        "shoe": "#a0522d",
+        "sole": "#4a2e1e",
+        "accent": "#a0522d",
+        "trousers": "#6e4a34",
+        "stripe": "#c26a3a",
+        "glove": "#5e3c28",
+        "cuff": "#ecdcc4",
+        "bag": "#5e3a26",
+        "trim": "#33201a",
+        "buckle": "#d2944e"
+      },
+      "pattern": "dots",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "medium",
+      "charm": null
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+ "run_id": "run-20261231-1238",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-073",
+  "source": "tickets/backlog/PLC-073-street-monster-insurance-street.md",
+  "board_ref": "t_72850a88"
+ },
+ "started_at": "2026-12-31T20:38:53.155Z",
+ "ended_at": "2026-12-31T20:46:01.699Z",
+ "wall_clock": {
+  "total_seconds": 429,
+  "execution_seconds": 428,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-073.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-073.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 428,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-054.json",
+  "?? places/candidates/PLC-055.json",
+  "?? places/candidates/PLC-056.json",
+  "?? places/candidates/PLC-057.json",
+  "?? places/candidates/PLC-058.json",
+  "?? places/candidates/PLC-059.json",
+  "?? places/candidates/PLC-066.json",
+  "?? places/candidates/PLC-067.json",
+  "?? places/candidates/PLC-068.json",
+  "?? places/candidates/PLC-069.json",
+  "?? skins/candidates/SKN-020.json",
+  "?? skins/candidates/SKN-021.json",
+  "?? skins/candidates/SKN-022.json"
+ ],
+ "worker_note": " monster-footprint slab pressed into the ground at its base — the street's resident giant left here.\n- Props: a glowing green evacuation sign hanging over the sidewalk; a monster footprint (pale snow rim, dark pressed print, three toe boxes) sitting in the snowbank; taped-up wall patches with a red seal; a small insurance kiosk with a glowing amber sign; and paper wards (ofuda) with a red stamp on the building wall.\n- Shops: HOKEN (insurance), TAPE, EVAC — the street's trade is monster damage.\n- Theme: cold steel-blue winter morning, dark ice (#131a2c) against grey pavement, amber/cyan/coral shine accents. Snow heaps and the footprint provide the pale kerb detail.\n- All props stay within x -2.6 to 6.6 for the narrower Arcade district; the kiosk tops out at x 3.9.\n\nUnsure about: the footprint prop sits at x 2.3 with the rim spanning 1.6–3.0, so in the Arcade district it may clip the snowbank edge slightly — I kept it inside the checked bounds but can't preview it. The \"TAPE\" shop sign is the weakest nod; it works as both a hardware shop and a monster-repair joke, but it's subtle.\n\nProblem found in the game code: the sidewalk-clearance check in `tools/check_places.js` uses strict `<`/`>` on floating-point edges, so a box whose edge lands *exactly* on 1.55 (e.g. width 1.5 at x 2.3 → 2.3 − 0.75 = 1.5499999999999998) fails as \"in the way\" even though it only touches the boundary. A tolerance (or comparing rounded values) would avoid that false positive; it cost me one check cycle."
+}

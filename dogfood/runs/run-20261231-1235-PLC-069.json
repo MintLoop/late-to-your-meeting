@@ -1,0 +1,62 @@
+{
+ "run_id": "run-20261231-1235",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-069",
+  "source": "tickets/backlog/PLC-069-street-school-road-in-april.md",
+  "board_ref": "t_8e169b2b"
+ },
+ "started_at": "2026-12-31T20:35:25.094Z",
+ "ended_at": "2026-12-31T20:38:51.412Z",
+ "wall_clock": {
+  "total_seconds": 206,
+  "execution_seconds": 206,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-069.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-069.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 206,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-054.json",
+  "?? places/candidates/PLC-055.json",
+  "?? places/candidates/PLC-056.json",
+  "?? places/candidates/PLC-057.json",
+  "?? places/candidates/PLC-058.json",
+  "?? places/candidates/PLC-059.json",
+  "?? places/candidates/PLC-066.json",
+  "?? places/candidates/PLC-067.json",
+  "?? places/candidates/PLC-068.json",
+  "?? skins/candidates/SKN-020.json",
+  "?? skins/candidates/SKN-021.json",
+  "?? skins/candidates/SKN-022.json"
+ ],
+ "worker_note": "[0.9, 0.8, 0.9], \"at\": [1.55, 3.8, -0.5], \"color\": \"#eaa6bc\", \"glow\": false },\r\n│          { \"size\": [0.5, 0.12, 0.5], \"at\": [2.3, 0.96, 0.6], \"color\": \"#f4d4de\", \"glow\": false }\r\n│        ]\r\n│      },\r\nRESULT: PASS.\n\nWhat I made: `places/candidates/PLC-069.json` — a late-April Sapporo school road. Japan-first set: three real shop types (senbei, furin/wind chimes, hanami flowers) on brick and indigo fronts; props are a blooming cherry tree growing out of the kerb snowbank, parked bicycles with baskets against the wall, a green sports-field net by the school wall, glowing glass wind chimes strung over the sidewalk, and a ploughed chunk of April ice in the road. Landmark is a brick clock tower with a pale stone clock face at x −9. April palette: pale warm sky, grey-blue pavement, dark navy ice (contrast well over 2.2), pink-blossom accents in the shine list and signs. The line is a dry office joke about the clock tower disagreeing with the calendar.\n\nUnsure about: the \"ploughed ice\" prop sits at x 3.4, inside the taxi lane (x 4–6.4 is what must stay clear, so it's legal, but the taxi will clip it visually at ground level) — I kept it small and off to the near edge, but it could be moved onto the snowbank if it looks wrong in-game.\n\nNo problems found in the game's code; the checker and rules files were clear and consistent. One thing worth noting: the cherry-tree canopy first failed only because its lowest box dipped to 2.5 m over the lane — the 2.7 m rule caught it as expected."
+}

@@ -1,0 +1,60 @@
+{
+ "run_id": "run-20261231-1224",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-022",
+  "source": "tickets/backlog/SKN-022-colours-after-dark-neon.md",
+  "board_ref": "t_d04d5bb9"
+ },
+ "started_at": "2026-12-31T20:24:51.892Z",
+ "ended_at": "2026-12-31T20:31:58.737Z",
+ "wall_clock": {
+  "total_seconds": 427,
+  "execution_seconds": 426,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-022.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-022.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 426,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-054.json",
+  "?? places/candidates/PLC-055.json",
+  "?? places/candidates/PLC-056.json",
+  "?? places/candidates/PLC-057.json",
+  "?? places/candidates/PLC-058.json",
+  "?? places/candidates/PLC-059.json",
+  "?? places/candidates/PLC-066.json",
+  "?? places/candidates/PLC-067.json",
+  "?? skins/candidates/SKN-020.json",
+  "?? skins/candidates/SKN-021.json"
+ ],
+ "worker_note": "  \"shine\": 80,\r\n│        \"colors\": {\r\nPASS on the second run. Here's the note:\n\nWhat I made: `skins/candidates/SKN-022.json` — 12 oxford colour sets, one electric hue each (cyan, orange, blue, magenta, lime, red, amber, green, violet, indigo, and two pinks), all dark-based. 8 low-tier plain, 4 medium with patterns (pinstripe, dots, check, stars). Sound objects copied verbatim from the standard skin, `charm: null` throughout. The checker's first complaint was that \"Last Train\" was already used by SKN-002; renamed to \"Blue Line\" with a matching line, then RESULT: PASS.\n\nThings I'm unsure about: the medium tier allows \"a pattern or another shoe shape\" per the checker, but the ticket says colour sets keep oxford — I gave all 4 mediums patterns to stay safely on both readings. \"Static Hum\" pairs lime trousers with dark olive dots; it passes the stripe-distance rule but is the boldest combination in the set.\n\nProblems found in the game code: nothing blocking, two small notes. (1) `check_skins.js:49` compares sounds with `JSON.stringify`, so key order must match exactly — brittle but fine as long as everyone copies the DEFAULT sound verbatim. (2) The tiered-fields rule keys off `+id.slice(4) >= 10`, so a file like `SKN-00A.json` would silently parse as 0 and skip tier checks; also `skins.js` DEFAULT has no `tier`/`charm` fields, so any code comparing a candidate against DEFAULT wholesale would see a field mismatch (the checker avoids this by only requiring tier/charm on candidates)."
+}

@@ -1,0 +1,53 @@
+{
+ "run_id": "run-20261231-1144",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-056",
+  "source": "tickets/backlog/PLC-056-street-toy-box-street.md",
+  "board_ref": "t_0bc53f47"
+ },
+ "started_at": "2026-12-31T19:44:31.292Z",
+ "ended_at": "2026-12-31T19:48:24.718Z",
+ "wall_clock": {
+  "total_seconds": 233,
+  "execution_seconds": 233,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-056.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-056.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 233,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-054.json",
+  "?? places/candidates/PLC-055.json",
+  "?? skins/candidates/SKN-020.json"
+ ],
+ "worker_note": "SULT: PASS. Done.\n\nWhat I made — `places/candidates/PLC-056.json`, \"Wind-Up Ward\", a Hokkaido toy-brick street:\n\n- Props (all within x -2.6 to 6.6): a wind-up toy on a plinth with a glowing belly panel and a winding key, a stack of giant primary-colour building blocks with studs and a glow inset, a daruma (red body, gold band, cream face, one eye left blank), a kokeshi doll, carp streamers (koinobori) hung over the walk, a kerb snow heap, and a glowing wall toy sign on the building side.\n- Shops: DARUMA, TAIYAKI, OMOSIRO — toy-shop signs in red/blue/yellow, glowing goods in the windows.\n- Landmark: a stepped Mount Fuji in blues with a white snow cap, left of the clock tower.\n- Theme: pale winter sky, warm sun, dark navy ice against mid-grey pavement (well over the 2.2 contrast floor), primary-colour shine and walls, light snowfall.\n- Name line: \"Wind me up. I am already running late.\" — the office-wink twist on the wind-up toy.\n\nUnsure about: nothing structural; the \"OMOSIRO\" sign is romaji, which the checker accepts, but I can't hear how it reads on a phone screen.\n\nCode observations (no edits made): check_places.js line 42 allows props out to x 12, while the ticket says keep everything within 6.6 for the Arcade district — the checker doesn't enforce the 6.6 rule, so a set could pass here and get silently clipped in Arcade. Also line 55 re-reads the file inside a try that only catches to a FAIL, so a sibling folder with a malformed JSON would fail the check rather than skip."
+}

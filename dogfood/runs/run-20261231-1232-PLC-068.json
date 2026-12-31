@@ -1,0 +1,61 @@
+{
+ "run_id": "run-20261231-1232",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-068",
+  "source": "tickets/backlog/PLC-068-street-second-hand-book-town.md",
+  "board_ref": "t_a8c811bc"
+ },
+ "started_at": "2026-12-31T20:32:00.508Z",
+ "ended_at": "2026-12-31T20:35:23.366Z",
+ "wall_clock": {
+  "total_seconds": 203,
+  "execution_seconds": 202,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-068.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-068.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 202,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-054.json",
+  "?? places/candidates/PLC-055.json",
+  "?? places/candidates/PLC-056.json",
+  "?? places/candidates/PLC-057.json",
+  "?? places/candidates/PLC-058.json",
+  "?? places/candidates/PLC-059.json",
+  "?? places/candidates/PLC-066.json",
+  "?? places/candidates/PLC-067.json",
+  "?? skins/candidates/SKN-020.json",
+  "?? skins/candidates/SKN-021.json",
+  "?? skins/candidates/SKN-022.json"
+ ],
+ "worker_note": "t I made: `places/candidates/PLC-068.json` — \"Paper Tower Row\", a second-hand book town street. Japan-first set: pavement bookshelves with snow-capped tops, a leaning tower of second-hand paper stacked on the kerb, a curry stall with a glowing window and steam, old blade signs and lantern strings overhead, kerb snow heaps, and a landmark of five giant offset books (a paper tower ~16 m tall) closing the street. Shops are BOOKS / PAPER / CURRY with book-spine and curry colours in the windows. Cool slate-blue overcast theme with warm amber accents; ice is a near-black blue (#141c30) against a mid-grey pavement, so it stands out well. The dry line: \"Every book here is second-hand. So is my excuse.\" All props stay within x -2.6 to 6.6 for the narrower Arcade district.\n\nUnsure about: I kept the wink minimal — the \"books that never get returned\" office joke lives in the line rather than in a named nod prop. If the reviewer wants a stronger pop-culture remix, the obvious hook is a \"borrowed forever\" lending shelf, but I left it clean since the checker passes and the place reads as a real book street first.\n\nGame code problems found: none blocking. One small observation — the checker allows prop x up to 12 while the ticket caps Arcade props at 6.6, so a set could pass the checker but still get props silently dropped in Arcade; worth noting in the ticket template. Also `levels/README.md` mentions right-hand doors are not yet supported, which is consistent with the x-layout assumptions."
+}

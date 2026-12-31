@@ -1,0 +1,54 @@
+{
+ "run_id": "run-20261231-1148",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-057",
+  "source": "tickets/backlog/PLC-057-street-rooftop-laundry.md",
+  "board_ref": "t_95ec4ec9"
+ },
+ "started_at": "2026-12-31T19:48:26.513Z",
+ "ended_at": "2026-12-31T19:58:49.377Z",
+ "wall_clock": {
+  "total_seconds": 623,
+  "execution_seconds": 622,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-057.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-057.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 622,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-054.json",
+  "?? places/candidates/PLC-055.json",
+  "?? places/candidates/PLC-056.json",
+  "?? skins/candidates/SKN-020.json"
+ ],
+ "worker_note": "57.json`, \"Stranger Sheets\": a Sapporo evening-sun district built around rooftop laundry. The theme is a low amber winter sun (distinct from all eight built-in themes and the PLC siblings, per the checker's sky-distance rule). Shops are LAUNDRY, TAIYAKI and SOBA — coin-laundry culture and two real foods. Props: a laundry line with sheets hanging over the sidewalk (bottoms at 2.72 m, just clear of the 2.7 m rule), a rooftop water tank with a snow cap, a TV antenna with a glowing red tip, kerb snow heaps, and a laundry basket with a sheet draped over it. The landmark is a rooftop block at x -9 with its own tank, antenna and drying line. The name is one hint of a famous show twisted into laundry (no real name, no costume), and the line is the office joke: \"The sheets are dry. The reply-all is not.\"\n\nUnsure about: the landmark tops out at ~19 m, which is inside the 15–40 m guidance but at the low end — it reads as a near rooftop rather than a far skyline piece. If Ben wants more distance presence, I can raise the antenna mast.\n\nGame code notes: nothing blocking. Two small observations — `tools/check_places.js:42` enforces prop x up to 12, while the ticket's Arcade rule is 6.6 (mine all sit within 2.9, so it's moot here, but the checker won't catch arcade violations); and in `sim.js:256`, `get machine()` marks purchases by the s value, so two vending machines at the same s would both be consumed by one buy — an edge case only reachable with duplicated vending positions in a level."
+}

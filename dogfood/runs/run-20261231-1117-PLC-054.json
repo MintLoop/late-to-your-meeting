@@ -1,0 +1,72 @@
+{
+ "run_id": "run-20261231-1117",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-054",
+  "source": "tickets/backlog/PLC-054-street-wizard-high-street.md",
+  "board_ref": "t_16413db5"
+ },
+ "started_at": "2026-12-31T19:17:45.240Z",
+ "ended_at": "2026-12-31T19:23:02.313Z",
+ "wall_clock": {
+  "total_seconds": 317,
+  "execution_seconds": 316,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-054.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-054.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 69,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 316,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-027.json",
+  "?? places/candidates/PLC-028.json",
+  "?? places/candidates/PLC-029.json",
+  "?? places/candidates/PLC-030.json",
+  "?? places/candidates/PLC-031.json",
+  "?? places/candidates/PLC-032.json",
+  "?? places/candidates/PLC-033.json",
+  "?? places/candidates/PLC-034.json",
+  "?? places/candidates/PLC-035.json",
+  "?? places/candidates/PLC-036.json",
+  "?? places/candidates/PLC-037.json",
+  "?? places/candidates/PLC-038.json",
+  "?? places/candidates/PLC-039.json",
+  "?? places/candidates/PLC-051.json",
+  "?? places/candidates/PLC-052.json",
+  "?? places/candidates/PLC-053.json",
+  "?? skins/candidates/BAG-017.json",
+  "?? skins/candidates/SKN-015.json",
+  "?? skins/candidates/SKN-016.json",
+  "?? skins/candidates/SKN-017.json",
+  "?? skins/candidates/SKN-018.json",
+  "?? skins/candidates/SKN-019.json"
+ ],
+ "worker_note": "cent (`#8ff0c0`) used in the owl eyes, spell banner rune, candle glow and tower beacon; dark navy ice (`#141a2e`) against mid pavement passes the measured contrast, snow is clearly lighter, fog hugs skyLow.\n- Japan-first set (~7 of 11 ideas): a leaning machiya with a snow-capped eave, a taiyaki cart with glowing fish sign, a maneki-neko on a crate, kerb snow banks (Hokkaido snow), shops TAIYAKI / OMAJINAI / MANEKI. The floating candles overhead, owl posts and the crooked five-storey tower with a glowing finial cover the wizard half; the tower leans by shifting each storey slightly in z, and every prop stays within x -2.6 to 6.6 for the narrower Arcade district.\n- 7 props (5 with 4+ boxes), 14 landmark boxes, hanging candles over the sidewalk, both sides used — all within the checker's rules, and I did not reuse the example's shops, props or colours.\n\nUnsure about: the \"leaning\" of the machiya is a subtle z-shift per box rather than a dramatic tilt — at chunky low-res it may read as a normal shop; if the reviewer wants it obviously crooked I can push the offset further. Also the owl post's glowing eyes are tiny 6 cm boxes, which may vanish on a phone screen.\n\nGame code problem found: `tools/check_places.js` line 42 allows prop x up to 12, but the ticket says props must stay within -2.6 to 6.6 for the Arcade district — the checker is more permissive than the stated constraint, so a set could pass here and still get clipped in Arcade. Worth tightening the checker or the message."
+}

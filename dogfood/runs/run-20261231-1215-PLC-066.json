@@ -1,0 +1,58 @@
+{
+ "run_id": "run-20261231-1215",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-066",
+  "source": "tickets/backlog/PLC-066-street-corner-of-convenience.md",
+  "board_ref": "t_6db6e8a2"
+ },
+ "started_at": "2026-12-31T20:15:09.578Z",
+ "ended_at": "2026-12-31T20:21:04.192Z",
+ "wall_clock": {
+  "total_seconds": 355,
+  "execution_seconds": 354,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-066.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-066.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 354,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-054.json",
+  "?? places/candidates/PLC-055.json",
+  "?? places/candidates/PLC-056.json",
+  "?? places/candidates/PLC-057.json",
+  "?? places/candidates/PLC-058.json",
+  "?? places/candidates/PLC-059.json",
+  "?? skins/candidates/SKN-020.json",
+  "?? skins/candidates/SKN-021.json"
+ ],
+ "worker_note": "r shopfronts (YUKI MART, AKARI, HAKOYA, TSUKI 24) with glowing boards and warm window goods; deep-indigo night theme with one bright amber accent. Props: a traffic signal with glowing red/green lenses, an illuminated blade sign on the wall, a drink cooler with a glowing front panel, kerb snow heaps (three boxes, pale, along the right kerb), a corner banner strung over the sidewalk, and a delivery stack with a glowing crate. The landmark is a tower of stacked shop signs with a bright band and a glowing cap, at x -10, ~24 m high. All props stay within x -2.6 to 6.6 for the Arcade district. Line: \"The stores never close. The office does.\" (41 chars, dry, no exclamation).\n\nThings I'm unsure about:\n- The wink is light: \"TSUKI 24\" nods at the 24-hour convenience store and the always-on office worker rather than a specific franchise; I kept all four shop names made-up per the no-real-brands rule.\n- The banner hangs at y 2.8–3.7 over the sidewalk, which is the \"seen best\" zone but does reduce headroom slightly; the checker only requires nothing below 2.7 m there, so it's legal.\n\nProblem found in the game code: the checker's clearance test `y[0] < 2.7` is float-sensitive — a box whose bottom edge is mathematically exactly 2.7 m (3.15 − 0.45) evaluated to 2.6999999999999997 and failed. Designers can hit this by accident; a small epsilon in `check_places.js` (e.g. `y[0] < 2.7 - 1e-9`) would make the boundary behave as documented. I did not edit that file, per the ticket's one-file rule."
+}

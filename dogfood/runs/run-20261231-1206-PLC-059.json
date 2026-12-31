@@ -1,0 +1,57 @@
+{
+ "run_id": "run-20261231-1206",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-059",
+  "source": "tickets/backlog/PLC-059-street-clockwork-district.md",
+  "board_ref": "t_df1b471b"
+ },
+ "started_at": "2026-12-31T20:06:18.535Z",
+ "ended_at": "2026-12-31T20:15:07.789Z",
+ "wall_clock": {
+  "total_seconds": 529,
+  "execution_seconds": 528,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-059.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-059.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 528,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-054.json",
+  "?? places/candidates/PLC-055.json",
+  "?? places/candidates/PLC-056.json",
+  "?? places/candidates/PLC-057.json",
+  "?? places/candidates/PLC-058.json",
+  "?? skins/candidates/SKN-020.json",
+  "?? skins/candidates/SKN-021.json"
+ ],
+ "worker_note": "des, none reused from the example): TOKEI (clock shop), AME (candy shop), KAGI (key cutter).\n- Props (6, all boxes within x -2.6..6.6): a big brass gear with teeth on the wall, a glowing steam vent at the kerb, a street clock post with a glowing face, an overhead pipe with two hanging amber lanterns (satisfies the over-sidewalk rule), a crate of gears dusted with snow, and a red noren banner with a glowing strip.\n- Landmark: a 28 m clock tower at x -10 with a giant pale clock face, dark hands, gear-tooth corners and a glowing finial — left of the clock tower at x 8.5 as required.\n- Line: \"The gears turn on time. My calendar does not.\" (46 chars, dry, no exclamation).\n\nUnsure about: how much pop-culture wink to add — the ticket's clockwork brief (gears, pipes, steam, clock face) already covers the mood, and the idea bank marks the wink as optional, so I kept the set Japan-first (Japanese shop names, noren, steam) with the clock-face landmark as the one borrowed-mood idea. If you want a stronger wink I can twist one prop name or the line.\n\nProblem found in the game's code: `tools/check_places.js` enforces prop x within -2.6..12, but the ticket says the Arcade district drops anything wider than x 6.6 — a place could pass the checker and still lose props in Arcade. The checker doesn't enforce the 6.6 bound (my set respects it manually). Also minor: the checker's \"hanging over the sidewalk\" test and the taxi-lane test are easy to satisfy accidentally; not bugs, just worth knowing."
+}
