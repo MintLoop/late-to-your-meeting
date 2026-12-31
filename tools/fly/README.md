@@ -15,9 +15,18 @@ That sentence is exact, and it is all we claim. This is not a fly's brain and no
 
 ## Does the wiring matter?
 
-Not known yet. With no map at all, the same layer reads the twelve signals directly and does better: it finishes the race from run 2 on, in
-about 25 to 28 s. So the map is a hurdle the layer has to work through, not a source of skill. The fair comparison is with a scrambled
-map (the same neurons and strengths, linked at random), trained in the same way. Results will be added here, whichever way they fall.
+Not in this test. A scrambled map (the same neurons and strengths, linked at random) was trained in exactly the same way, on the same
+streets, for the same six runs, and did at least as well:
+
+| 6 runs each | Race finished | Best race | Falls in the race | New streets finished |
+|---|---|---|---|---|
+| Real wiring | 4 of 6 | 31.22 s | 1 | 11 of 36 |
+| Scrambled wiring | 4 of 6 | 26.67 s | 11 | 23 of 36 |
+| No map, layer alone | 5 of 6 | 25.45 s | 5 | 24 of 36 |
+
+So the skill is in the small trained layer, and the wiring map is something it has to see through. The real map spreads each signal much
+further (9,209 neurons answer, against 490 in the scrambled one), which may be why it is harder to read. It did fall least often, but it
+also ran slowest. One training session of six runs each is far too little to call any of these differences solid.
 
 ## Run it
 
