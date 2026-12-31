@@ -13,6 +13,7 @@ function random(seed) {                         // mulberry32
 //   walk     hold all the way
 //   swipe    swipe as fast as a thumb can, no matter what
 //   careful  sprint on dry ground, small steps on ice, walk the final turn
+//   skilled  careful, but brakes a touch later and flicks into dry doorways without stopping: what practice gets you
 //   clumsy   careful, but charges the first ice and misses the recovery; careful afterwards
 //   greedy   careful, but takes everything after the last safe stretch flat out, then tries to turn back
 // sd: timing error in seconds, applied to every brake point, every new sprint and every recovery tap
@@ -20,7 +21,7 @@ class Bot {
   constructor(kind, rng = null, sd = 0) { this.kind = kind; this.rng = rng; this.sd = sd; this.t = 0; this.touch = null; this.errors = {}; this.skids = 0; }
 
   // One timing error per decision, so the bot does not get to re-roll it every tick.
-  error(key) { return this.errors[key] ??= this.rng ? this.rng.normal() * this.sd : 0; }
+  error(key) { if (this.kind === 'skilled') return key.startsWith('skid') ? 0 : 0.06; return this.errors[key] ??= this.rng ? this.rng.normal() * this.sd : 0; }
 
   // A thumb: 'swipe' = down, flick 4 ticks later, stay down; 'tap' = down for 4 ticks; 'hold'.
   thumb(want, steer = 0) {
@@ -84,6 +85,12 @@ class Bot {
       const settle = Math.max(C.slip_ice + 12 - m.stability - brakeTime * C.regain_step, 0) / C.regain_step * C.step_speed;
       if (inside && patch.s1 > d.door - 1) return this.thumb('tap', this.aim(m, d.side * 0.9, d.door + 0.3));
       if (inside || patch.s0 - seen(key) < stop(1.3) + settle) return this.thumb('tap', centre);
+    }
+    // A dry doorway: arrive on two swipes and flick 3 m early.
+    if (this.kind === 'skilled' && !d.endless && !patch && m.chain <= 2 && m.running) {
+      if (m.guide && m.guide.door) return { press: false, held: false, swipe: false, steer: 0 };
+      if (m.s >= d.door - 3) { this.touch = null; return { press: true, held: true, swipe: false, flick: d.side, steer: 0 }; }
+      if (m.chain === 2) return this.thumb(this.touch ? 'keep' : 'none', centre);
     }
     // The turn: walk it.
     if (d.door - 1.2 - seen('door') < stop(1.7)) return this.thumb('hold', m.s > d.door - 1.6 ? this.aim(m, doorX, d.door) : centre);

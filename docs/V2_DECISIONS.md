@@ -166,11 +166,11 @@ chain. A missed checkpoint deadline or zero HP ends the run and submits its high
 
 ## As built (30 Dec 2026), replaces the numbers above where they differ
 
-- **Clocks count on saved time.** Monday 10.2 s, Tuesday 10, Wednesday 11.6, Thursday 10.6, Friday 11.6. From Tuesday on you
+- **Clocks count on saved time.** Monday 10 s, Tuesday 9.9, Wednesday 11.1, Thursday 10.1, Friday 11.8. From Tuesday on you
   need some of what you saved earlier.
 - **Panic steps slip.** On ice, steps closer than 0.23 s apart cost stability. Calm steps are free.
 - **SP comes back slowly** (8 per second), so coffee costs 0.8 s and only pays off if you have been wasteful.
-- **New weeks:** SP refills, HP does not, and every week starts with 1.5 s saved. Later weeks have longer ice, same clocks.
+- **New weeks:** SP refills, HP does not, and every week starts with 2 s saved. Later weeks have longer ice, same clocks.
 - **Classic:** each meeting gives back 32 SP. Spare time per route shrinks until you live off what you saved.
 - **Sleep Deprivation:** a time check every 30 m resets the clock and keeps up to 1 s. Clean crossing 1, perfect save 2,
   skidding through a time check 3.
@@ -191,5 +191,9 @@ chain. A missed checkpoint deadline or zero HP ends the run and submits its high
   save and 25 for a day without a fall. Meetings in a row without a fall multiply those extras: 1, 1.25, 1.5, 1.75, 2.
   The 500, 1,100 and 1,500 examples above are the minimums.
 - **A perfect save gives back 20 SP.**
-- **OPEN: the 2 to 10% target.** The human-like bot (sd 0.12 s) now finishes 40% of first weeks; a shakier one (sd 0.2 s) about
-  10%. Check 6 in tools/gate.js still uses 2 to 10% and fails until Ben decides.
+- **The week is a bell curve (Ben's decision).** For the human-like bot (sd 0.12 s), few runs end on Monday, most on Wednesday,
+  fewer again after that, and 5 to 10% clear Friday. Check 6 in tools/gate.js tests the shape. The clocks are too tight for a
+  cautious walk through every door from Friday on, so checks 2 and 4 now use a skilled bot that brakes a little later and flicks into
+  dry doorways. It has to clear every day with 0.3 s or more to spare.
+- **Outfit and bag are separate choices.** Bags have their own shapes and are picked apart from the outfit.
+- **Places** (places/README.md) change how a street looks, never how it plays.

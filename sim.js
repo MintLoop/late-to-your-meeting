@@ -114,11 +114,11 @@ const CONFIG = {
 
 // Fixed layouts. Physics never change between days. Patches run s0..s1 and x0..x1; the strip beside one is slush.
 const WEEK = [
-  { name: 'Monday',    clock: 10.2, door: 28, side: -1, ice: [[9, 11]] },
-  { name: 'Tuesday',   clock: 10, door: 29, side: -1, ice: [[9, 11], [27, 29]] },
-  { name: 'Wednesday', clock: 11.6, door: 30, side: -1, ice: [[9, 11.5], [19, 21.5]], vending: 14.5 },
-  { name: 'Thursday',  clock: 10.6, door: 29, side: 1,  ice: [[9, 11.5], [27, 29]] },
-  { name: 'Friday',    clock: 11.6, door: 30, side: 1,  ice: [[9, 11], [17, 19], [28.5, 30.5]] },
+  { name: 'Monday',    clock: 10, door: 28, side: -1, ice: [[9, 11]] },
+  { name: 'Tuesday',   clock: 9.9, door: 29, side: -1, ice: [[9, 11], [27, 29]] },
+  { name: 'Wednesday', clock: 11.1, door: 30, side: -1, ice: [[9, 11.5], [19, 21.5]], vending: 14.5 },
+  { name: 'Thursday',  clock: 10.1, door: 29, side: 1,  ice: [[9, 11.5], [27, 29]] },
+  { name: 'Friday',    clock: 11.8, door: 30, side: 1,  ice: [[9, 11], [17, 19], [28.5, 30.5]] },
 ];
 
 // A layout as written by hand (or in levels/) -> what the simulation needs.

@@ -5,6 +5,8 @@
 const Skins = (() => {
 const SHAPES = ['oxford', 'loafer', 'sneaker', 'boot', 'geta', 'slipper'], PATTERNS = ['plain', 'pinstripe', 'check'], WAVES = ['sine', 'triangle', 'square', 'sawtooth'];
 
+const BAG_SHAPES = ['briefcase', 'suitcase', 'tote', 'paper', 'duffel', 'bundle', 'box'];
+
 const DEFAULT = {
   name: 'Standard Issue', line: 'Regulation shoes. No grip whatsoever.', shape: 'oxford', shine: 90,
   colors: { shoe: '#17151c', sole: '#8a5f38', accent: '#17151c', trousers: '#2d3060', stripe: '#2d3060', glove: '#2b2a33', cuff: '#eff1ff', bag: '#3a2f31', trim: '#282123', buckle: '#d6a748' },
@@ -46,9 +48,44 @@ function paint(M, skin) {
 }
 const OXFORD = [[-.050, -.05], [.05, -.05], [.062, .09], [.058, .18], [.03, .25], [-.02, .255], [-.055, .19], [-.06, .08]];
 const ROUND = [[-.055, -.05], [.055, -.05], [.07, .08], [.072, .17], [.05, .235], [.015, .255], [-.02, .255], [-.055, .23], [-.072, .16], [-.068, .07]];
+// Bags are chosen apart from outfits: { name, line, shape, colors: { bag, trim, buckle } }. No bag means the outfit's own briefcase.
+function paintBag(M, colors) { M.bag.color.setHex(hex(colors.bag)); M.bagD.color.setHex(hex(colors.trim)); M.gold.color.setHex(hex(colors.buckle)); }
+const empty = f => { while (f.children.length) { const o = f.children[0]; f.remove(o); o.geometry.dispose(); } };
+// Fills group f with one bag. The grip is at the origin, z runs along the bag, and you see it from behind and above.
+function bag(f, shape, M) {
+  empty(f);
+  const add = (geometry, m, x, y, z) => { const o = new THREE.Mesh(geometry, m); o.position.set(x, y, z); f.add(o); return o; };
+  const box = (w, h, d, x, y, z, m) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z);
+  const loops = (x, y, half, m) => { for (const k of [-1, 1]) { for (const z of [-half, half]) box(.014, .11, .018, k * x, y, z, m); box(.014, .016, half * 2, k * x, y + .055, 0, m); } };
+  if (shape === 'suitcase') {
+    box(.21, .46, .34, 0, -.34, 0, M.bag); for (const z of [-.1, 0, .1]) box(.222, .4, .022, 0, -.34, z, M.bagD);
+    box(.216, .03, .346, 0, -.2, 0, M.gold); for (const z of [-.06, .06]) box(.016, .13, .016, 0, -.055, z, M.bagD); box(.03, .025, .16, 0, .012, 0, M.bagD);
+    for (const x of [-.08, .08]) for (const z of [-.13, .13]) box(.035, .05, .05, x, -.59, z, M.bagD);
+  } else if (shape === 'tote') {
+    box(.12, .32, .38, 0, -.27, 0, M.bag); box(.124, .05, .384, 0, -.13, 0, M.bagD); box(.126, .1, .12, 0, -.28, 0, M.gold); loops(.045, -.055, .09, M.bagD);
+  } else if (shape === 'paper') {
+    box(.15, .36, .3, 0, -.28, 0, M.bag); box(.154, .07, .304, 0, -.36, 0, M.bagD); box(.156, .09, .1, 0, -.22, 0, M.gold); loops(.055, -.05, .06, M.bagD);
+  } else if (shape === 'duffel') {
+    add(new THREE.CylinderGeometry(.14, .14, .5, 9), M.bag, 0, -.21, 0).rotation.x = Math.PI / 2;
+    for (const z of [-.25, .25]) add(new THREE.CylinderGeometry(.145, .145, .03, 9), M.bagD, 0, -.21, z).rotation.x = Math.PI / 2;
+    for (const z of [-.1, .1]) add(new THREE.CylinderGeometry(.147, .147, .03, 9), M.bagD, 0, -.21, z).rotation.x = Math.PI / 2;
+    box(.02, .02, .3, 0, -.068, 0, M.gold); loops(.03, -.045, .1, M.bagD);
+  } else if (shape === 'bundle') {                            // a cloth wrapped round a lunch box and knotted on top
+    add(new THREE.DodecahedronGeometry(.17, 0), M.bag, 0, -.24, 0).scale.set(.95, .8, 1.25); box(.25, .035, .06, 0, -.22, 0, M.bagD);
+    add(new THREE.DodecahedronGeometry(.045, 0), M.bagD, 0, -.08, 0); for (const k of [-1, 1]) box(.04, .035, .16, 0, -.04, k * .08, M.bag).rotation.x = k * -.6;
+    box(.05, .05, .05, 0, -.075, 0, M.gold);
+  } else if (shape === 'box') {                               // everything from your desk
+    box(.27, .24, .4, 0, -.24, 0, M.bag); box(.275, .245, .05, 0, -.24, 0, M.bagD); box(.29, .03, .42, 0, -.125, 0, M.bag);
+    add(new THREE.CylinderGeometry(.045, .035, .07, 6), M.gold, .02, -.08, -.11); add(new THREE.ConeGeometry(.07, .17, 5), new THREE.MeshLambertMaterial({ color: 0x2f7a45 }), .02, .03, -.11);
+    box(.02, .02, .14, -.08, -.06, .08, M.bagD);
+  } else {
+    box(.15, .3, .44, 0, -.2, 0, M.bag); box(.156, .13, .445, 0, -.09, 0, M.bagD); box(.02, .07, .05, -.08, -.15, .05, M.gold);
+    for (const z of [-.08, .08]) box(.025, .07, .025, 0, -.02, z, M.bagD); box(.03, .025, .19, 0, .02, 0, M.bagD);
+  }
+}
 // Fills group f with one shoe. y points to the toes, z up out of the shoe towards you.
 function foot(f, shape, M) {
-  while (f.children.length) { const o = f.children[0]; f.remove(o); o.geometry.dispose(); }
+  empty(f);
   const add = (geometry, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(geometry, m); o.position.set(x, y, z); f.add(o); return o; };
   const slab = (pts, depth, m, z, size, thick) => add(new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(p => new THREE.Vector2(...p))), { depth, bevelEnabled: true, bevelSize: size, bevelThickness: thick, bevelSegments: 1 }), m, 0, 0, z);
   const box = (w, h, d, x, y, z, m) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z);
@@ -74,6 +111,6 @@ function foot(f, shape, M) {
   }
 }
 
-return { DEFAULT, SHAPES, PATTERNS, WAVES, RANGES, step, paint, foot };
+return { DEFAULT, SHAPES, BAG_SHAPES, PATTERNS, WAVES, RANGES, step, paint, foot, bag, paintBag };
 })();
 if (typeof module !== 'undefined') module.exports = Skins;

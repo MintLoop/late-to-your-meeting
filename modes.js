@@ -13,8 +13,8 @@ const MODE_CONFIG = {
   rest: { base: 12, early: 10 },     // SP you get back in a weekday meeting, and per saved second. Early means a chair
   bonus: { restaurant: 100, karaoke: 200 },
   warrior_penalty: 0.5,              // a failed Weekend Warrior week costs this share of the locked score
-  week_ice: 0.2,                     // each extra week makes the patches between start and door this much longer, metres
-  week_spare: 88,                    // every new week, and every night out, starts with exactly this much time saved, ticks
+  week_ice: 0.1,                     // each extra week makes the patches between start and door this much longer, metres
+  week_spare: 120,                   // every new week, and every night out, starts with exactly this much time saved, ticks
   week_max: 5,                       // weeks stop getting harder here
   after_bonus_hp: 25,                // a disastrous night out still leaves you this much HP on Monday
   classic_rest: 32,                  // Classic's meetings give back this much SP
@@ -166,8 +166,8 @@ function street(seed, segments = 200) {
 }
 
 const BONUS_ROUTES = {
-  restaurant: { name: 'Restaurant', place: 'restaurant', clock: 10.7, door: 30, side: 1, ice: [[9, 11], [17, 19]] },
-  karaoke: { name: 'Karaoke', place: 'karaoke', clock: 12.5, door: 30, side: -1, ice: [[8.5, 11.5], [17, 19.5], [28, 30]] },
+  restaurant: { name: 'Restaurant', place: 'restaurant', clock: 10.3, door: 30, side: 1, ice: [[9, 11], [17, 19]] },
+  karaoke: { name: 'Karaoke', place: 'karaoke', clock: 12, door: 30, side: -1, ice: [[8.5, 11.5], [17, 19.5], [28, 30]] },
 };
 
 // Bests and unlocks. `store` is localStorage or anything with getItem and setItem.

@@ -7,17 +7,17 @@ function play(run, kind, rng, sd, limit = 1e9) {
   while (!m.done && m.tick < limit) { m.update(b.act(m)); if (run.track) run.track(m.events); }
   run.finish(m); return m;
 }
-const friday = (rng, sd) => { const w = new Weekend(); while (w.phase === 'commute') play(w, 'careful', rng, sd); return w; };
+const friday = (rng, sd, kind = 'careful') => { const w = new Weekend(); while (w.phase === 'commute') play(w, kind, rng, sd); return w; };
 
 if (!only || only === 'weekend') {
-console.log('Weekend: a mistake-free player can always go on');
+console.log('Weekend: a skilled player can always go on');
 for (const pick of ['double', 'restaurant', 'karaoke']) {
-  const w = friday(null, 0); let weeks = 1, last = '';
-  while (w.phase === 'friday' && weeks < 6) { w.choose(pick); if (w.phase === 'bonus') { const m = play(w, 'careful'); last += w.pending ? '' : ` (missed ${pick}: ${m.state} at ${m.s.toFixed(0)} m)`; } while (w.phase === 'commute') { const m = play(w, 'careful'); if (w.over) last += ` lost ${m.day.name}, ${m.skids} skids, HP ${m.hp.toFixed(0)}`; } if (w.phase === 'friday') weeks++; }
+  const w = friday(null, 0, 'skilled'); let weeks = 1, last = '';
+  while (w.phase === 'friday' && weeks < 6) { w.choose(pick); if (w.phase === 'bonus') { const m = play(w, 'skilled'); last += w.pending ? '' : ` (missed ${pick}: ${m.state} at ${m.s.toFixed(0)} m)`; } while (w.phase === 'commute') { const m = play(w, 'skilled'); if (w.over) last += ` lost ${m.day.name}, ${m.skids} skids, HP ${m.hp.toFixed(0)}`; } if (w.phase === 'friday') weeks++; }
   check(weeks >= 3 && !last.includes('missed'), `always ${pick}: ${weeks} weeks${last}, score ${w.score}`);
 }
 console.log(`Weekend: from a cleared Friday, how risky is each choice? (${N} human-like runs, sd 0.12 s)`);
-const base = friday(null, 0), odds = {};
+const base = friday(null, 0, 'skilled'), odds = {};
 for (const pick of ['double', 'restaurant', 'karaoke']) {
   let bonus = 0, cleared = 0, sum = 0;
   for (let i = 0; i < N; i++) { const w = new Weekend(), rng = random(i + 1); Object.assign(w, { score: 500, phase: 'friday', fridays: 1, carry: { ...base.carry } }); w.choose(pick); if (w.phase === 'bonus') { play(w, 'careful', rng, 0.12); bonus += w.pending > 0; } while (w.phase === 'commute') play(w, 'careful', rng, 0.12); cleared += w.phase === 'friday'; sum += w.score; }

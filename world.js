@@ -1,6 +1,7 @@
 // The street: everything you see except your own body. Reads a route and a theme, never changes the game.
 //
-// World.build(route, theme, variety)  makes the street for one commute, or the first part of an endless one.
+// World.build(route, look, variety)   makes the street for one commute, or the first part of an endless one.
+//                                     look is a theme (themes.js), or a place: a theme plus its own buildings, shops and props.
 // World.animate(dt, view)             moves snow, doors, taxi and reflections. view = {x, s, heading, left, near, hour}
 //
 // Everything is modelled with the office on the left. For a right-hand office the whole street is mirrored.
@@ -45,6 +46,9 @@ function sign(text, bg, fg, w = 128, h = 32, size = 20) {
 }
 
 // ---------- state of the current street ----------
+// What an ordinary street has. A place (places/README.md) can change any of it.
+const PLAIN = { keep: { trees: true, poles: true, fence: true }, near: { height: [5, 10], width: [6, 12] }, across: { height: [8, 16], width: [8, 14] }, shops: [], props: [], landmark: [] };
+let here = PLAIN, landmark = null;
 let scene, root, iceTex, slushMat, bankMat, tower, towerTex, faceWas, snow, taxi, doors, doorZ, route, chunks, sparks;
 
 function dispose(group) {
@@ -53,7 +57,7 @@ function dispose(group) {
 
 function build(day, look, variety = 1) {
   if (scene) { dispose(scene); for (const t of [iceTex, slushMat && slushMat.map, bankMat && bankMat.map]) if (t) t.dispose(); }
-  route = day; theme = look; mirrored = day.side > 0; seed = 5 + variety * 7919; doors = []; chunks = new Map(); sparks = [];
+  route = day; theme = look.theme || look; here = look.theme ? { ...PLAIN, ...look } : PLAIN; mirrored = day.side > 0; seed = 5 + variety * 7919; doors = []; chunks = new Map(); sparks = [];
   scene = new THREE.Scene(); scene.fog = new THREE.Fog(theme.fog, theme.fogNear, theme.fogFar);
   scene.background = tex(4, 128, (g, w, h) => { const k = g.createLinearGradient(0, 0, 0, h); k.addColorStop(0, theme.skyTop); k.addColorStop(0.55, theme.skyMid); k.addColorStop(1, theme.skyLow); g.fillStyle = k; g.fillRect(0, 0, w, h); });
   scene.add(new THREE.HemisphereLight(theme.light, theme.ground, theme.lightPower));
@@ -82,8 +86,11 @@ function commute(day) {
   const from = -14, to = day.end + 26, wallStart = day.door_s0 - 8;
   street(root, from, to);
   ice(root, day.ice);
-  const shop = day.place ? null : Math.max(-2, Math.round((wallStart - 12) * pick([1, 1, 0.55, 0])));
-  neighbours(root, from, wallStart, shop === null ? [] : [[shop, shop + 12]], [...day.vending]);
+  const shop = day.place || here.shops.length ? null : Math.max(-2, Math.round((wallStart - 12) * pick([1, 1, 0.55, 0])));
+  const taken = shop === null ? [] : [[shop, shop + 12]], own = ownShops(from, wallStart, taken, day.vending);
+  neighbours(root, from, wallStart, [...taken, ...own.map(q => [q.s, q.s + 6])], [...day.vending]);
+  for (const q of own) shopfront(root, q.s, q.shop);
+  props(root, from, to, wallStart, [...taken, ...own.map(q => [q.s, q.s + 6])], day.vending);
   if (shop !== null) friendlyMart(root, shop, 12);
   destination(root, day, wallStart);
   for (const s of day.vending) machine(root, s);
@@ -99,9 +106,12 @@ function addChunk(k) {
   const g = new THREE.Group(), a = k * CHUNK, b = a + CHUNK; chunks.set(k, g); root.add(g);
   street(g, a, b);
   ice(g, route.ice.filter(p => p.s0 >= a && p.s0 < b));
-  const machines = route.vending.filter(s => s >= a && s < b), shop = k % 2 === 0 ? a + pick([2, 15]) : null;
+  const machines = route.vending.filter(s => s >= a && s < b), shop = k % 2 === 0 && !here.shops.length ? a + pick([2, 15]) : null;
   const blocked = shop !== null && machines.some(s => s > shop - 1 && s < shop + 13);
-  neighbours(g, a, b, shop === null || blocked ? [] : [[shop, shop + 12]], machines);
+  const taken = shop === null || blocked ? [] : [[shop, shop + 12]], own = ownShops(a, b, taken, machines);
+  neighbours(g, a, b, [...taken, ...own.map(q => [q.s, q.s + 6])], machines);
+  for (const q of own) shopfront(g, q.s, q.shop);
+  props(g, a, b, b, [...taken, ...own.map(q => [q.s, q.s + 6])], machines);
   if (shop !== null && !blocked) friendlyMart(g, shop, 12);
   for (const s of machines) machine(g, s);
   if (route.gates.some(t => t.s === a)) timeCheck(g, a);
@@ -127,26 +137,27 @@ function street(p, a, b) {
   for (let s = a; s < b; s += 0.95) lump(p, 2.2 + rnd() * 0.25, -s, 0.62 + rnd() * 0.25, 0.5 + rnd() * 0.42);
 
   const green = mat(0x2f5a52), wood = mat(0x5d566c), dark = mat(0x2c2f47), grey = mat(0x868aa4), bark = mat(0x594850), frost = mat(theme.snow);
-  for (const y of [0.55, 0.95]) box(p, 0.07, 0.09, len, 3.05, y, mid, green);
-  for (let s = Math.ceil(a / 2.4) * 2.4; s < b; s += 2.4) box(p, 0.12, 1.1, 0.12, 3.05, 0.55, -s, green);
-  for (let s = a + 3; s < b; s += 15) {
+  if (here.keep.fence) for (const y of [0.55, 0.95]) box(p, 0.07, 0.09, len, 3.05, y, mid, green);
+  if (here.keep.fence) for (let s = Math.ceil(a / 2.4) * 2.4; s < b; s += 2.4) box(p, 0.12, 1.1, 0.12, 3.05, 0.55, -s, green);
+  if (here.keep.poles) for (let s = a + 3; s < b; s += 15) {
     box(p, 0.3, 10, 0.3, 2.75, 5, -s, wood); box(p, 2.2, 0.16, 0.16, 2.75, 9, -s, wood); box(p, 1.6, 0.14, 0.14, 2.75, 8.1, -s, wood); box(p, 0.45, 0.8, 0.45, 3.1, 7.2, -s, grey);
     if (night) {                                            // street lamp and its pool of light
       box(p, 1.3, 0.1, 0.12, 2.1, 4.6, -s, wood); box(p, 0.5, 0.14, 0.3, 1.5, 4.5, -s, glow(0xfff0c0));
       floor(p, 3, 5, 0.1, 0.018, -s, new THREE.MeshBasicMaterial({ map: pool('255,214,140', 0.34), transparent: true, depthWrite: false }));
     }
   }
-  for (const x of [1.8, 2.75, 3.7]) box(p, 0.035, 0.035, len, x, 9.1 + x * 0.05, mid, dark);
-  for (let s = a + 9; s < b; s += 15) {
+  if (here.keep.poles) for (const x of [1.8, 2.75, 3.7]) box(p, 0.035, 0.035, len, x, 9.1 + x * 0.05, mid, dark);
+  if (here.keep.trees) for (let s = a + 9; s < b; s += 15) {
     const tree = new THREE.Group(); tree.position.set(3.7, 0, -s); p.add(tree); box(tree, 0.2, 3, 0.2, 0, 1.5, 0, bark);
     for (let i = 0; i < 6; i++) { const t = box(tree, 0.09, 1.6, 0.09, -Math.sin(i) * 0.5, 3.2, Math.cos(i) * 0.5, i % 2 ? bark : frost); t.rotation.set(Math.cos(i) * 0.7, 0, Math.sin(i) * 0.8); }
   }
   for (let s = a; s < b - 1;) {                             // across the road
-    const w = Math.min(8 + rnd() * 6, b - s), h = 8 + (rnd() * 9 | 0);
+    const f = here.across, w = Math.min(between(f.width), b - s), h = Math.round(between(f.height));
     box(p, 6, h, w, 17, h / 2, -(s + w / 2), wallMat(40, h * 4, pick(theme.walls), 9, 9, 6, 5)); box(p, 6.3, 0.4, w, 17, h + 0.2, -(s + w / 2), frost);
     s += w + 0.4;
   }
 }
+const between = ([lo, hi]) => lo + rnd() * (hi - lo);
 const pool = (colour, strength) => tex(16, 16, g => { for (let x = 0; x < 16; x++) for (let y = 0; y < 16; y++) { const d = Math.hypot(x - 7.5, y - 7.5) / 8; g.fillStyle = `rgba(${colour},${Math.max(0, strength * (1 - d)).toFixed(3)})`; g.fillRect(x, y, 1, 1); } });
 
 function wallMat(w, h, colour, stepX, stepY, ww, wh) {
@@ -172,7 +183,7 @@ function neighbours(p, a, b, shops, machines) {
   const roof = mat(theme.snow);
   for (let s = a; s < b - 0.5;) {
     const shop = shops.find(q => s >= q[0] - 0.01 && s < q[1] - 0.01); if (shop) { s = shop[1]; continue; }
-    const next = shops.filter(q => q[0] > s).map(q => q[0]).concat(b)[0], e = Math.min(s + 6 + rnd() * 6, next), w = e - s, h = 5 + (rnd() * 6 | 0);
+    const next = shops.filter(q => q[0] > s).map(q => q[0]).concat(b)[0], e = Math.min(s + between(here.near.width), next), w = e - s, h = Math.round(between(here.near.height));
     box(p, 6, h, w, -4.95, h / 2, -(s + e) / 2, wallMat(w * 4, h * 4, pick(theme.walls), 13, 14, 8, 7)); box(p, 6.3, 0.3, w + 0.1, -4.95, h + 0.1, -(s + e) / 2, roof);
     s = e;
   }
@@ -192,6 +203,44 @@ function friendlyMart(p, s, len) {
   plane(p, 1.4, 0.55, K + 0.8, 2.95, -(s - 0.12), 0, glow(sign('24H', '#ffffff', '#f26b2c', 40, 16, 13)));
   box(p, 6.5, 0.35, len + 0.3, K - 2.9, 3.9, z, mat(theme.snow));
   if (isNight()) floor(p, 3, len, 0, 0.019, z, new THREE.MeshBasicMaterial({ map: pool('255,205,120', 0.5), transparent: true, depthWrite: false }));
+}
+
+// ---------- a place's own things ----------
+// Where its shops go: 6 m each, in turn, wherever there is room on the near side.
+function ownShops(a, b, taken, machines) {
+  const out = []; if (!here.shops.length) return out;
+  for (let s = Math.ceil(a) + 1; s + 6 <= b;) {
+    const clash = taken.find(q => s < q[1] + 0.5 && s + 6 > q[0] - 0.5), near = machines.find(v => v > s - 1 && v < s + 7);
+    if (clash) { s = Math.ceil(clash[1] + 1); continue; } if (near !== undefined) { s = Math.ceil(near + 1.5); continue; }
+    out.push({ s, shop: here.shops[out.length % here.shops.length] }); s += 6 + 5;
+  }
+  return out;
+}
+function shopfront(p, s, q) {
+  const K = -1.95, z = -(s + 3), h = q.floors * 3 + 0.9;
+  box(p, 6, h, 6, K - 3.04, h / 2, z, wallMat(24, h * 4, q.wall, 13, 14, 8, 7)); box(p, 6.3, 0.3, 6.1, K - 3, h + 0.1, z, mat(theme.snow));
+  plane(p, 5.2, 2.1, K - 0.02, 1.3, z, Math.PI / 2, glow(tex(80, 32, (g, w, y) => {
+    g.fillStyle = q.window; g.fillRect(0, 0, w, y); g.fillStyle = shade(q.window, 0.45); g.fillRect(0, 0, w, 5);
+    for (let x = 3; x < w - 6; x += 9) { g.fillStyle = pick(q.goods); const t = 6 + rnd() * 10 | 0; g.fillRect(x, y - 5 - t, 6, t); }
+    g.fillStyle = shade(q.window, -0.45); g.fillRect(0, y - 5, w, 5); for (let x = 0; x < w; x += 20) g.fillRect(x, 0, 2, y);
+  })));
+  box(p, 0.5, 0.3, 5.8, K + 0.1, 2.6, z, mat(+('0x' + q.awning.slice(1)))); box(p, 0.54, 0.14, 5.9, K + 0.1, 2.82, z, mat(theme.snow));
+  plane(p, 5, 0.75, K + 0.02, 3.3, z, Math.PI / 2, glow(sign(q.sign, q.board, q.text, 100, 15, 12)));
+  box(p, 0.12, 0.72, 0.9, K + 0.35, 3.4, -(s + 0.2), glow(+('0x' + q.board.slice(1))));
+  plane(p, 0.95, 0.5, K + 0.75, 3.4, -(s + 0.1), 0, glow(sign(q.sign, q.board, q.text, 72, 15, Math.min(12, 110 / q.sign.length | 0))));
+}
+// A model is a list of boxes: { size: [w, h, d], at: [x, y, z], color, glow }. x is across, y up, z towards you.
+function model(p, boxes, s) {
+  for (const b of boxes) { const c = +('0x' + b.color.slice(1)); box(p, ...b.size, b.at[0], b.at[1], b.at[2] - s, b.glow ? glow(c) : mat(c)); }
+}
+function props(p, a, b, wallEnd, shops, machines) {
+  for (const q of here.props) {
+    const left = q.boxes.some(k => k.at[0] - k.size[0] / 2 < -1.5), deep = Math.max(...q.boxes.map(k => Math.abs(k.at[2]) + k.size[2] / 2));
+    for (let s = Math.ceil((a - q.first) / q.every) * q.every + q.first; s < b; s += q.every) {
+      if (left && (s + deep > wallEnd || shops.some(k => s + deep > k[0] && s - deep < k[1]) || machines.some(v => Math.abs(v - s) < deep + 1))) continue;
+      model(p, q.boxes, s);
+    }
+  }
 }
 
 // A real vending machine: the only thing on the street you can use.
@@ -251,6 +300,10 @@ function far(end) {
   plane(tower, 10, 3.2, 0, 20.5, 4, 0, new THREE.MeshBasicMaterial({ map: towerTex, fog: false }));
   for (const y of [0, 1, 2]) box(tower, 7, 9 + y * 4, 7, -13.5 + y * 8, 4.5 + y * 2, 20 - y * 9, fogFree(new THREE.Color(theme.skyMid).lerp(new THREE.Color(theme.fog), y * 0.3).multiplyScalar(0.82).getHex()));
 
+  const mark = new THREE.Group(); mark.position.set(0, 0, -(end + 40)); root.add(mark);
+  for (const b of here.landmark) box(mark, ...b.size, ...b.at, fogFree(+('0x' + b.color.slice(1))));
+  if (route.endless && here.landmark.length) landmark = mark; else landmark = null;
+
   taxi = new THREE.Group(); root.add(taxi); const white = mat(0xf1f1f8), dark = mat(0x2c2f47);
   box(taxi, 1.8, 0.7, 4.2, 0, 0.7, 0, white); box(taxi, 1.6, 0.6, 2.2, 0, 1.3, -0.1, mat(0x46507a)); box(taxi, 1.62, 0.12, 2.1, 0, 1.64, -0.1, white); box(taxi, 0.5, 0.2, 0.25, 0, 1.8, -0.1, glow(0xffa53a));
   for (const x of [-0.6, 0.6]) { box(taxi, 0.35, 0.22, 0.06, x, 0.75, 2.12, glow(0xfff0b0)); for (const z of [-1.3, 1.3]) box(taxi, 0.25, 0.6, 0.6, x * 1.35, 0.3, z, dark); }
@@ -275,7 +328,7 @@ function snowfall() {
 let time = 0; const slide = [null, null];
 function animate(dt, { x, s, heading, left, near, hour }) {
   time += dt;
-  if (route.endless) { follow(s); tower.position.z = -(s + 134); }
+  if (route.endless) { follow(s); tower.position.z = -(s + 134); if (landmark) landmark.position.z = -(s + 130); }
   iceTex.offset.set((mirrored ? -x : x) * 0.12, -s * 0.11);
   doors.forEach((d, i) => { const to = doorZ + (i ? 1 : -1) * (near ? 1.5 : 0.5); d.position.z += (to - d.position.z) * (1 - Math.exp(-5 * dt)); });
   taxi.position.set(5.2, 0, (time * 7) % 150 - 110 - (route.endless ? s : 0));
