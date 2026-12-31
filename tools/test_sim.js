@@ -266,3 +266,26 @@ test('corner: run straight on and you hit the snowbank, then a flick still gets 
   for (let i = 0; i < 90; i++) { m.update(idle); bonks += m.events.includes('bonk'); } assert.equal(bonks, 1); assert.equal(m.leg, 0); assert.equal(m.running, false);
   m.update({ ...press, flick: -1 }); for (let i = 0; i < 240 && m.leg === 0; i++) m.update(idle); assert.equal(m.leg, 1);
 });
+
+const inTheWay = o => ({ ...DRY, obstacles: [{ name: 'Thing', half: 0.3, s: 20, x: 0, dir: 1, ...o }] });
+const at = (day, x, v, s = 10) => { const m = new Sim(day); m.s = s; m.x = x; m.vs = v; m.chain = 1; m.running = m.sprintTouch = v > 2; return m; };
+test('obstacles: running into one is a skid you can save, and it gets named', () => {
+  const m = at(inTheWay({ kind: 'still' }), 0, 3.2); while (m.state === 'MOVE' && m.s < 30) m.update(idle);
+  assert.equal(m.state, 'SKID'); assert.equal(m.bumps, 1); assert.equal(m.culprit.kind, 'bump');
+  const fell = m; run(fell, idle, 60); assert.equal(blame(fell), 'Thing.');
+  const s = at(inTheWay({ kind: 'still' }), 0, 3.2); while (s.state === 'MOVE') s.update(idle); run(s, idle, 38); s.update(press); assert.equal(s.recovers, 1); run(s, idle, 60); assert.equal(s.bumps, 1, 'only once');
+});
+test('obstacles: at a walk you only stop, another lane misses it, and passing near at a run is a close call', () => {
+  const walk = at(inTheWay({ kind: 'still' }), 0, 1.7); walk.update(press); while (!walk.bumps && walk.tick < 900) walk.update(held); assert.equal(walk.skids, 0); assert.ok(walk.speed < 0.5);
+  const near = run(at(inTheWay({ kind: 'still' }), 0.75, 3.2), idle, 240); assert.equal(near.bumps, 0); assert.equal(near.closes, 1);
+  const wide = run(at(inTheWay({ kind: 'still', x: -0.7 }), 1.1, 3.2), idle, 240); assert.equal(wide.closes, 0); assert.equal(wide.skids, 0);
+});
+test('obstacles: crossing ones wait until you are near and then walk over; sliding ones come at you', () => {
+  const c = at(inTheWay({ kind: 'crossing' }), 1.1, 0, 5); run(c, idle, 60); assert.equal(c.things[0].x, -C.cross_edge); c.s = 13; run(c, idle, 60); assert.ok(Math.abs(c.things[0].x + C.cross_edge - C.cross_speed) < 0.05);
+  const s = at(inTheWay({ kind: 'sliding' }), 1.1, 0, 6); run(s, idle, 60); assert.ok(Math.abs(s.things[0].s - (20 - C.slide_speed)) < 0.05);
+});
+test('obstacles: a tourist walks ahead of you and stops for a photo when you get close', () => {
+  const m = at(inTheWay({ kind: 'stopping' }), 1.1, 3.2, 5); let photos = 0, stopped = 0;
+  for (let i = 0; i < 300; i++) { m.update(idle); if (m.events.includes('photo')) { photos++; stopped = m.things[0].s; assert.ok(Math.abs(stopped - m.s - C.photo_gap) < 0.2); } }
+  assert.equal(photos, 1); assert.ok(stopped > 20.5); assert.equal(m.things[0].s, stopped);
+});

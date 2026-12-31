@@ -43,6 +43,19 @@ class Bot {
     return Math.abs(d) < 0.03 ? 0 : Math.max(-1, Math.min(1, d * 3));
   }
 
+  // Where to run to miss the next thing in the way, or null. It is noticed about a second and a half ahead, sooner or later by one error.
+  dodge(m) {
+    for (const t of m.things || []) {
+      const ahead = t.s - m.s, close = m.speed + (t.kind === 'sliding' && t.on ? C.slide_speed : 0);
+      if (t.passed || t.hit || ahead < -0.4 || ahead > Math.max(close, 1.5) * (1.5 - 3 * Math.abs(this.error('see' + t.name + m.leg)))) continue;
+      const then = Math.max(ahead, 0) / Math.max(close, 1), x = t.kind === 'crossing' ? Math.max(-C.cross_edge, Math.min(C.cross_edge, t.x + (t.on ? t.dir * C.cross_speed * then : 0))) : t.x, need = t.half + C.body + 0.15;
+      if (Math.abs(m.x - x) >= need) return m.x;
+      const spots = [x - need, x + need].filter(v => Math.abs(v) <= 1.3); if (!spots.length) return x > 0 ? -1.2 : 1.2;
+      return spots.sort((p, q) => Math.abs(p - m.x) - Math.abs(q - m.x))[0];
+    }
+    return null;
+  }
+
   act(m) {
     if (this.kind === 'swipe') return this.thumb('swipe');
     this.onIce = m.ice;
@@ -77,7 +90,8 @@ class Bot {
       if (this.kind === 'greedy' && m.s > d.door - 3) return this.thumb(this.touch ? 'keep' : 'swipe', this.touch && this.touch.age > 5 ? d.side : 0);
       return this.thumb(m.chain < 3 ? 'swipe' : 'keep');
     }
-    const centre = Math.abs(m.heading) > 0.05 || Math.abs(m.x) > 0.6 ? this.aim(m, 0, m.s + 4) : 0;
+    const lane = this.dodge(m), off = lane === null ? Math.abs(m.x) > 0.6 : Math.abs(m.x - lane) > 0.1;
+    const centre = Math.abs(m.heading) > 0.05 || off ? this.aim(m, lane ?? 0, m.s + (lane === null ? 4 : 2.2)) : 0;
     if (patch) {
       const key = 'ice' + patch.s0, inside = m.s >= patch.s0;
       // In a hurry: brake as late as it believes it can. Braking restores stability too; walk off whatever is still missing.

@@ -2,7 +2,7 @@
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
 const root = path.join(__dirname, '..'), port = +process.argv[2] || 8642;
 const files = { '/': ['index.html', 'text/html'] };
-for (const f of ['index.html', 'sim.js', 'pieces.js', 'modes.js', 'routes.js', 'themes.js', 'lines.js', 'world.js', 'skins.js', 'gallery.js', 'lib/three.min.js', 'levels/playtest.js']) files['/' + f] = [f, f.endsWith('html') ? 'text/html' : 'text/javascript'];
+for (const f of ['index.html', 'sim.js', 'pieces.js', 'kept.js', 'obstacles.js', 'modes.js', 'routes.js', 'themes.js', 'scenery.js', 'lines.js', 'world.js', 'skins.js', 'wardrobe.js', 'gallery.js', 'lib/three.min.js', 'levels/playtest.js']) files['/' + f] = [f, f.endsWith('html') ? 'text/html' : 'text/javascript'];
 // The gallery: every submitted outfit, bag and street in one answer, and a place to leave the picks.
 const list = (folder, name) => { const dir = path.join(root, folder); return fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => name.test(f)).sort().map(f => ({ id: f.slice(0, -5), ...JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) })) : []; };
 const sets = () => [...list('skins/candidates', /^SKN-\d{3}\.json$/), ...list('skins/candidates', /^BAG-\d{3}\.json$/), ...list('places/candidates', /^PLC-\d{3}\.json$/).map(p => ({ id: p.id, name: 'Streets', places: [p] })), ...list('obstacles/candidates', /^OBS-\d{3}\.json$/)];

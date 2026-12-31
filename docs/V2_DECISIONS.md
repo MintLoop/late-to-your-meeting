@@ -207,4 +207,18 @@ chain. A missed checkpoint deadline or zero HP ends the run and submits its high
   until corner 24. Never three turns the same way. The scenery changes every 3 corners.
 - **Arcade scoring:** a point per metre, 50 per corner, 25 for taking it at a run, 15 per clean crossing, 10 per save, 50 per perfect
   save. All but the metres are multiplied: 0.25 more per corner, up to 3, back to 1 after a fall.
-- Next: obstacles, Errands with medals, a wardrobe, then a real iPhone.
+- Next: Errands with medals, then a real iPhone.
+
+### Obstacles, wardrobe and scenery (Ben, 30 and 31 Dec 2026)
+
+- **Obstacles have five kinds.** Still; crossing (walks over once you are 8 m away); sliding (comes at you); stopping (a tourist who
+  walks ahead of you, then stops for a photo); works (closes two of three lanes). Hit one at a run and it is a skid you can save with
+  the usual tap. At a walk you only stop. There is always room to pass. Passing within 0.4 m at a run is a close call: 20 points in Arcade.
+- **They turn up as you get deeper.** Arcade: streets 3, 6, 9, 12 and 16, one kind each. Work Week: from week 3, one more kind
+  every week. The first two weeks never have any, so the bell curve is untouched.
+- **Wardrobe.** Standard issue is always there. Everything else is earned over all runs together: Unsuitable Footwear by corners,
+  the colour sets by meetings, the two-offices set by perfect saves, bags by close calls. Clothes never change how you walk.
+- **Scenery** (scenery.js): kept streets mix into Arcade, and into Work Week from week 2. Seasons are a secret for skilled players: from
+  corner 24 in Arcade, and from week 4 in Work Week.
+- `node tools/adopt.js` puts whatever Ben kept in the gallery into the game.
+

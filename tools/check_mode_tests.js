@@ -1,7 +1,7 @@
 // Are the mode tests any good? They must pass on modes.js and fail on broken copies of it.  Run: node tools/check_mode_tests.js
 const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process'), root = path.join(__dirname, '..');
 const code = fs.readFileSync(root + '/modes.js', 'utf8'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'late-modes-')); fs.mkdirSync(tmp + '/tools');
-fs.copyFileSync(root + '/sim.js', tmp + '/sim.js'); for (const f of ['routes.js', 'pieces.js']) if (fs.existsSync(`${root}/${f}`)) fs.copyFileSync(`${root}/${f}`, `${tmp}/${f}`);
+fs.copyFileSync(root + '/sim.js', tmp + '/sim.js'); for (const f of ['routes.js', 'pieces.js', 'obstacles.js', 'kept.js', 'wardrobe.js', 'skins.js', 'scenery.js', 'themes.js']) if (fs.existsSync(`${root}/${f}`)) fs.copyFileSync(`${root}/${f}`, `${tmp}/${f}`);
 fs.copyFileSync(root + '/tools/test_modes.js', tmp + '/tools/test_modes.js');
 const run = src => { fs.writeFileSync(tmp + '/modes.js', src); return spawnSync('node', ['--test', 'tools/test_modes.js'], { cwd: tmp, encoding: 'utf8', timeout: 30000 }); };
 const broken = {

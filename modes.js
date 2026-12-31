@@ -5,11 +5,14 @@
 const Modes = (() => {
 const Rules = typeof require !== 'undefined' ? require('./sim.js') : Late;
 const PIECES = typeof require !== 'undefined' ? require('./pieces.js') : window.PIECES;
+const OBSTACLES = typeof require !== 'undefined' ? require('./obstacles.js') : window.OBSTACLES;
 
 const MODE_CONFIG = {
   arcade: {
     lead: 4, piece: 10, runway: 6,    // metres of clear street after a corner, per piece, and before the next corner
-    points: { corner: 50, sweep: 25, clean: 15, save: 10, perfect: 50 },
+    points: { corner: 50, sweep: 25, clean: 15, save: 10, perfect: 50, close: 20 },
+    from: { still: 2, crossing: 5, sliding: 8, stopping: 11, works: 15 },   // the street where each kind of obstacle first turns up
+    crowd: 3,                         // most obstacles on one street
     times_step: 0.25, times_max: 3,   // the multiplier grows this much per corner without a fall, up to this
     ramp: 24,                         // corners until it is as hard as it gets
     slack: [1.6, -2],                 // spare seconds per street, on the first and once it is that hard
@@ -23,6 +26,7 @@ const MODE_CONFIG = {
   bonus: { restaurant: 100, karaoke: 200 },
   warrior_penalty: 0.5,              // a failed Weekend Warrior week costs this share of the locked score
   week_ice: 0.1,                     // each extra week makes the patches between start and door this much longer, metres
+  crowds: { week: 3, kinds: ['still', 'stopping', 'crossing', 'works', 'sliding'] },   // from this week on there are people about, and one more kind every week
   week_spare: 120,                   // every new week, and every night out, starts with exactly this much time saved, ticks
   week_max: 5,                       // weeks stop getting harder here
   after_bonus_hp: 25,                // a disastrous night out still leaves you this much HP on Monday
@@ -73,6 +77,7 @@ class Weekend {
     return Rules.makeDay({
       ...d,
       ice: d.ice.map(([a, b, strip]) => b > d.door - 1 ? [a, b, strip] : [a, b + n * MODE_CONFIG.week_ice, strip]),
+      obstacles: this.week < MODE_CONFIG.crowds.week ? [] : crowd({ ...d, vending: [].concat(d.vending ?? []) }, MODE_CONFIG.crowds.kinds.slice(0, this.week - MODE_CONFIG.crowds.week + 2), this.week < MODE_CONFIG.crowds.week + 2 ? 1 : 2, dice(this.week * 10 + this.day)),
     }, this.day);
   }
 
@@ -165,14 +170,29 @@ class Arcade {
     let add = 0;
     for (const k of ['corner', 'sweep', 'clean']) if (e.includes(k)) add += p[k];
     if (e.includes('perfect')) add += p.perfect; else if (e.includes('recover')) add += p.save;
+    if (e.includes('close')) add += p.close;
     add = Math.round(add * this.times); this.points += add;
     if (e.includes('corner')) { this.corners++; this.times = Math.min(this.times + c.times_step, c.times_max); }
     return add;
   }
   finish() { this.phase = 'over'; }
 }
-function blocks(seed, pieces, count = 150) {
-  const c = MODE_CONFIG.arcade, rnd = dice(seed), legs = []; let last = null, side = 0, same = 0;
+const halfWidth = q => +Math.max(...q.boxes.map(b => Math.abs(b.at[0]) + b.size[0] / 2)).toFixed(2);
+// Puts up to `many` obstacles on a street: on dry ground, away from machines, the door and each other, with room to pass.
+function crowd({ ice, vending, door }, kinds, many, luck, models = OBSTACLES, first) {
+  const out = [];
+  for (let i = 0; i < many; i++) {
+    const kind = i === 0 && first || kinds[luck() * kinds.length | 0], able = models.filter(q => q.kind === kind), last = door - (kind === 'stopping' ? 13 : 6), spots = [];
+    for (let s = 8; s <= last; s++) if (ice.every(([a, b]) => s < a - 2 || s > b + 3.5) && vending.every(v => Math.abs(v - s) > 2.5) && out.every(o => Math.abs(o.s - s) > 7)) spots.push(s);
+    if (!spots.length || !able.length) continue;
+    const model = able[luck() * able.length | 0], s = spots[luck() * spots.length | 0], dir = luck() < 0.5 ? -1 : 1, half = halfWidth(model);
+    out.push({ kind, name: model.name, half, s, x: kind === 'works' ? dir * (1.5 - half) : [-0.7, 0, 0.7][luck() * 3 | 0], dir });
+  }
+  return out;
+}
+const FIRST = { 2: 'still', 5: 'crossing', 8: 'sliding', 11: 'stopping', 15: 'works' };        // the first of each kind, if that street has one at all
+function blocks(seed, pieces, count = 150, models = OBSTACLES) {
+  const c = MODE_CONFIG.arcade, rnd = dice(seed), luck = dice(seed + 977), legs = []; let last = null, side = 0, same = 0;
   for (let k = 0; k < count; k++) {
     const hard = Math.min(k / c.ramp, 1), n = k === 0 ? 2 : 2 + (rnd() < 0.4 ? 1 : 0), ice = [], vending = [];
     for (let i = 0; i < n; i++) {
@@ -184,7 +204,10 @@ function blocks(seed, pieces, count = 150) {
     }
     const turn = same >= 2 ? -side : rnd() < 0.5 ? -1 : 1; same = turn === side ? same + 1 : 1; side = turn;   // never three the same way: that would run back into itself
     const door = c.lead + n * c.piece + c.runway, time = door / 5 + 1.6 + ice.reduce((t, [a, b]) => t + 1.15 + (b - a) * 0.55, 0);
-    legs.push(Rules.makeLeg({ name: 'Arcade', clock: +(time + c.slack[0] + (c.slack[1] - c.slack[0]) * hard).toFixed(2), door, side: turn, ice, vending, district: Math.floor(k / c.district) }, k));
+    // Obstacles stand on dry ground, away from machines and the corner, and leave room to pass.
+    const kinds = Object.keys(c.from).filter(q => k >= c.from[q]), many = kinds.length ? Math.min(Math.floor(luck() * (2 + hard * 1.8)), c.crowd) : 0;
+    const obstacles = crowd({ ice, vending, door }, kinds, many, luck, models, FIRST[k]);
+    legs.push(Rules.makeLeg({ obstacles, name: 'Arcade', clock: +(time + c.slack[0] + (c.slack[1] - c.slack[0]) * hard).toFixed(2), door, side: turn, ice, vending, district: Math.floor(k / c.district) }, k));
   }
   return { ...legs[0], legs };
 }
@@ -223,17 +246,18 @@ const BONUS_ROUTES = {
 class Save {
   constructor(store) {
     this.store = store;
-    this.data = { best: { weekend: 0, arcade: 0, classic: 0, sleep: 0 }, fridays: 0, perfects: 0 };
+    this.data = { best: { weekend: 0, arcade: 0, classic: 0, sleep: 0 }, fridays: 0, perfects: 0, corners: 0, meetings: 0, closes: 0, outfit: 'standard', bag: 'standard' };
     try { const d = JSON.parse(store.getItem('late.v2.save')); if (d) this.data = { ...this.data, ...d, best: { ...this.data.best, ...d.best } }; } catch (e) { /* first run, or storage is off */ }
   }
   write() { try { this.store.setItem('late.v2.save', JSON.stringify(this.data)); } catch (e) { /* storage is off */ } }
   // A posted best only ever goes up. Returns true for a new best.
   post(mode, score) { const better = score > this.data.best[mode]; if (better) { this.data.best[mode] = score; this.write(); } return better; }
+  add(feat, n = 1) { if (n) { this.data[feat] += n; this.write(); } }                  // corners, meetings, closes
   addFriday() { this.data.fridays++; this.write(); }
   addPerfects(n) { if (n) { this.data.perfects += n; this.write(); } }
   get sleepUnlocked() { return this.data.fridays > 0 && this.data.perfects >= MODE_CONFIG.perfects_to_unlock; }
 }
 
-return { MODE_CONFIG, BONUS_ROUTES, SEGMENT, Weekend, Arcade, Classic, Sleep, Save, street, blocks, settle, meetingPoints, rested };
+return { MODE_CONFIG, BONUS_ROUTES, SEGMENT, Weekend, Arcade, Classic, Sleep, Save, street, blocks, crowd, halfWidth, settle, meetingPoints, rested };
 })();
 if (typeof module !== 'undefined') module.exports = Modes;

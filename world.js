@@ -100,7 +100,7 @@ function build(day, look, variety = 1) {
 // Each street is built as if it turned left, with buildings close on the left and a narrow road on the right, and mirrored if
 // it turns right. `pivot` moves the whole neighbourhood so that the street you are on always starts at the origin.
 const TIGHT = 1.95, OPEN = 7, DEEP = 6;
-let legs, blocks = new Map(), pivot, looks, air;
+let street_things = [], legs, blocks = new Map(), pivot, looks, air;
 function drop(b) { pivot.remove(b.group); const { iceTex: i, slushMat: m, bankMat: k } = b.kit; b.group.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); i.dispose(); for (const q of [m, k]) { q.map.dispose(); q.dispose(); } }
 const lookOf = n => looks[legs[n].district % looks.length];
 function turn(n) {
@@ -116,7 +116,7 @@ function addBlock(k) {
   const t = legs[k], prev = legs[k - 1], next = legs[k + 1] || t, frame = new THREE.Matrix4(), group = new THREE.Group(), p = new THREE.Group();
   if (prev) frame.copy(blocks.get(k - 1).frame).multiply(new THREE.Matrix4().makeTranslation(0, 0, -prev.door)).multiply(new THREE.Matrix4().makeRotationY(-prev.side * Math.PI / 2));
   group.matrixAutoUpdate = false; group.matrix.copy(frame); group.add(p); pivot.add(group);
-  mirrored = t.side > 0; p.scale.x = mirrored ? -1 : 1; wear(lookOf(k)); const kit = surfaces(); blocks.set(k, { group, frame, kit });
+  mirrored = t.side > 0; p.scale.x = mirrored ? -1 : 1; wear(lookOf(k)); const kit = surfaces(); const movers = []; blocks.set(k, { group, frame, kit, movers });
 
   // Where the walls start and stop depends on how the streets on either side of this one lie.
   const L = t.door, on = next.side === t.side, back = prev && prev.side === t.side;
@@ -137,6 +137,7 @@ function addBlock(k) {
   roadside(p, Math.max(open, a2), L + 1.5, 15);
   props(p, Math.max(open, 2), L - 3, room, gaps, machines, OPEN - 0.4);
   ice(p, t.ice); for (const s of machines) machine(p, s);
+  stand(p, t.obstacles, movers);
 
   // The corner: a time check, and arrows on the far side that you cannot miss.
   timeCheck(p, L - 2.4);
@@ -158,6 +159,7 @@ function commute(day) {
   if (shop !== null) friendlyMart(root, shop, 12);
   destination(root, day, wallStart);
   for (const s of day.vending) machine(root, s);
+  street_things = []; stand(root, day.obstacles, street_things);
   // the street is closed after the door
   for (let i = 0; i < 16; i++) lump(root, -1.5 + rnd() * 3.4, -(day.end + 0.9 + rnd() * 1.8), 0.8 + rnd() * 0.5, 0.7 + rnd() * 0.9);
   box(root, 3, 0.16, 0.1, 0, 1.25, -(day.end + 0.55), mat(tex(32, 4, g => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#f7f7ff' : '#e8622c'; g.fillRect(i * 4, 0, 4, 4); } })));
@@ -384,7 +386,7 @@ const story = (ticks, hour = 8) => { const s = Math.ceil(ticks / 60); return s <
 function face(ticks, hour) {
   const v = story(ticks, hour); if (v === faceWas) return; faceWas = v;
   const g = towerTex.image.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#1a1430'; g.fillRect(0, 0, 48, 14);
-  if (mirrored) { g.translate(48, 0); g.scale(-1, 1); }
+  if (mirrored && !route.corner) { g.translate(48, 0); g.scale(-1, 1); }   // on joined streets the tower stands outside the mirror
   g.fillStyle = '#ffb347'; g.font = 'bold 11px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(v, 24, 8); towerTex.needsUpdate = true;
 }
 
@@ -397,8 +399,29 @@ function snowfall(p) {
 
 // ---------- every frame ----------
 let time = 0; const slide = [null, null];
-function animate(dt, { x, s, heading, left, near, hour }) {
+// Builds a street's obstacles into group p, and lists them in `into`, in the order the simulation has them.
+function stand(p, obstacles, into) {
+  for (const o of obstacles || []) {
+    const g = new THREE.Group(), made = OBSTACLES.find(q => q.name === o.name); model(g, made.boxes, 0); p.add(g); into.push(g);
+    floor(g, o.half * 2 + 0.2, 0.7, 0, 0.012, 0, new THREE.MeshBasicMaterial({ map: pool('10,12,30', 0.55), transparent: true, depthWrite: false }));
+    if (o.kind === 'stopping') { const f = box(g, 0.9, 0.9, 0.05, 0.2, 1.66, -0.5, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false })); g.userData.flash = f.material; }
+    g.position.set((mirrored ? -1 : 1) * (o.kind === 'crossing' ? -o.dir * 1.75 : o.x), 0, -o.s);
+  }
+}
+// Obstacles go where the simulation says. One you ran into spins aside, embarrassed.
+function moveThings(things) {
+  const m = mirrored ? -1 : 1;
+  (route.corner ? blocks.get(legs.indexOf(route)).movers : street_things).forEach((g, i) => {
+    const t = things[i], going = t.on && !t.hit && !t.passed && !t.photo; if (t.hit) g.userData.hit = Math.min((g.userData.hit || 0) + 0.03, 1);
+    const h = g.userData.hit || 0, away = (t.x < 0 ? -1 : 1) * h * 0.9;
+    g.position.set(m * (t.x + away), going && t.kind !== 'sliding' ? Math.abs(Math.sin(time * 9)) * 0.05 : 0, -t.s);
+    const f = g.userData.flash; if (f && t.photo) { g.userData.shot = (g.userData.shot ?? 1.2) - 0.05; f.opacity = Math.max(0, Math.min(1, g.userData.shot)) * 0.95; }
+    g.rotation.set(0, (t.kind === 'crossing' && Math.abs(t.x) < 1.74 ? m * t.dir * Math.PI / 2 * 0.8 : 0) + (t.kind === 'sliding' && going ? time * 2.5 : 0) + h * 5, h * (1 - h) * 0.9);
+  });
+}
+function animate(dt, { x, s, heading, left, near, hour, things }) {
   time += dt;
+  if (things && things.length) moveThings(things);
   if (route.endless) { follow(s); tower.position.z = -(s + 134); if (landmark) landmark.position.z = -(s + 130); }
   for (const t of route.corner ? [...blocks.values()].map(b => b.kit.iceTex) : [iceTex]) t.offset.set((mirrored ? -x : x) * 0.12, -s * 0.11);
   doors.forEach((d, i) => { const to = doorZ + (i ? 1 : -1) * (near ? 1.5 : 0.5); d.position.z += (to - d.position.z) * (1 - Math.exp(-5 * dt)); });

@@ -88,6 +88,7 @@ h1{font:clamp(22px,7vw,32px)/1.34 var(--px);margin:0 0 14px;text-shadow:3px 3px 
 dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px}dt{color:var(--warm)}dd{margin:0}
 #line{font-size:24px;line-height:1.35;margin-bottom:10px}
 #at{font:clamp(24px,8vw,38px)/1.25 var(--px);color:var(--warm);margin-bottom:14px;text-shadow:3px 3px 0 #0b0d26}
+#gift{color:#74d13a}#gift:empty{display:none}
 #again{font:17px/1 var(--px);margin:8px 0 20px;color:#ffe14a}
 #banner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 24px;background:#ffdf9f;color:#2a1a10;animation:door .18s steps(4)}
 #banner b{font:clamp(26px,9vw,40px)/1.3 var(--px)}#banner p{font-size:23px;line-height:1.35;margin:0 0 26px}#banner i{font-style:normal;font-size:19px;margin-top:12px}
@@ -97,6 +98,8 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 .money{font:clamp(30px,11vw,48px)/1.2 var(--px);color:var(--warm);text-shadow:3px 3px 0 #0b0d26;margin-bottom:14px}
 #intro{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#031a1a;transition:opacity .35s}
 #intro canvas{position:static;width:152px;height:212px;margin-bottom:26px}#intro b{font:clamp(20px,7.4vw,30px)/1.2 var(--px);color:#4ade80}#intro i{font:15px/1 var(--px);color:#d7ffe5;letter-spacing:.42em;margin:12px 0 0 .42em}#intro.out{opacity:0}
+#wear{background:linear-gradient(#1d2147c0,#1d214700 22%,#1d214700 58%,#1d2147e0 76%,#1d2147)}#shelves{margin-bottom:auto}#shelves .on{border-color:var(--warm);color:var(--warm)}#wearCount{font:12px/1.6 var(--px);opacity:.8}#wear h2{font:20px/1.35 var(--px);margin:4px 0 6px;color:var(--warm)}#wear p{min-height:3em}
+.card .pick{flex-wrap:nowrap;gap:8px;margin-bottom:12px}.card .pick button{margin:0;text-align:center;padding:12px 4px}.card .pick .plain{flex:0 0 52px}.pick .hot:disabled{filter:grayscale(1);opacity:.7}
 #friday{background:linear-gradient(#1d2147b0,#1d2147f0 40%,#1d2147)}
 #boss{font-size:26px;line-height:1.35;margin-bottom:auto;padding-top:14vh;text-shadow:2px 2px 0 #0b0d26}
 #levels{overflow-y:auto;touch-action:pan-y;padding-bottom:6px}
@@ -108,7 +111,13 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
   <button class="hot" id="weekend" disabled>WORK WEEK<em></em><small>Survive Monday to Friday. Then your boss has a question.</small></button>
   <button id="arcade" disabled>ARCADE<em></em><small>Street after street. Flick round the corner before time runs out.</small></button>
   <button class="night" id="sleep" disabled>SLEEP DEPRIVATION<em></em><small></small></button>
-  <div class="row"><button class="plain" id="showHow">How to walk</button><button class="plain" id="muteMenu">Sound: on</button></div>
+  <div class="row"><button class="plain" id="showWear">Wardrobe</button><button class="plain" id="showHow">How to walk</button><button class="plain" id="muteMenu">Sound: on</button></div>
+</section>
+<section class="card" id="wear" hidden>
+  <div class="row" id="shelves"><button class="plain" data-shelf="OUTFITS">Outfits</button><button class="plain" data-shelf="BAGS">Bags</button></div>
+  <div id="wearCount"></div><h2 id="wearName"></h2><p id="wearLine"></p>
+  <div class="row pick"><button class="plain" id="wearPrev" aria-label="Previous">◀</button><button class="hot" id="wearIt">WEAR IT</button><button class="plain" id="wearNext" aria-label="Next">▶</button></div>
+  <div class="row"><button class="plain" id="wearDone">Done</button></div>
 </section>
 <section class="card" id="how" hidden>
   <h1>How to walk</h1>
@@ -122,7 +131,7 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
   <div id="offers"></div>
 </section>
 <section class="card" id="end" hidden>
-  <div id="at"></div><p id="line"></p><p id="stats"></p><div id="again">Tap to go again</div>
+  <div id="at"></div><p id="line"></p><p id="stats"></p><p id="gift"></p><div id="again">Tap to go again</div>
   <div class="row"><button class="plain" id="toMenu">Other modes</button></div>
 </section>
 <section class="card" id="pause" hidden><h1>Paused</h1><p>The meeting has not.</p><button class="hot" id="resume">Keep walking</button><div class="row"><button class="plain" id="quit">Leave this run</button></div></section>
@@ -132,12 +141,16 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 <script src="lib/three.min.js"></script>
 <script src="sim.js"></script>
 <script src="pieces.js"></script>
+<script src="kept.js"></script>
+<script src="obstacles.js"></script>
 <script src="modes.js"></script>
 <script src="routes.js"></script>
 <script src="themes.js"></script>
+<script src="scenery.js"></script>
 <script src="lines.js"></script>
 <script src="world.js"></script>
 <script src="skins.js"></script>
+<script src="wardrobe.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),stage=$('stage'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -230,7 +243,7 @@ $('mute').onclick=$('muteMenu').onclick=mute;$('hold').onclick=pause;$('resume')
 
 // ---------- menu ----------
 let store;try{store=localStorage}catch(e){store={getItem:()=>null,setItem(){}}}
-const save=new Modes.Save(store),screens=['menu','how','friday','end','pause','banner'],show=id=>{for(const s of screens)$(s).hidden=s!==id;$('hud').hidden=id==='menu'||id==='how'||id==='friday'};
+const save=new Modes.Save(store),screens=['menu','how','wear','friday','end','pause','banner'],show=id=>{for(const s of screens)$(s).hidden=s!==id;$('hud').hidden=id==='menu'||id==='how'||id==='friday'};
 let look=0;
 function menu(){mode='menu';run=null;letGo();show('menu');pose={};walk=0;
  day=Late.DAYS[look%5];sim=new Late.Sim(day);was={x:0,s:0,h:0};World.build(day,THEMES[look%THEMES.length],look+1);look+=1+(Math.random()*3|0);
@@ -249,17 +262,33 @@ function fitting(place,next='shoes'){mode='gallery';view=next;run=null;letGo();s
 function stroll(){was={x:sim.x,s:sim.s,h:sim.heading};sim.update({press:sim.tick===0,held:true,swipe:false,steer:0});if(sim.s>45){sim=new Late.Sim(day);was={x:0,s:0,h:0}}}
 
 // ---------- a run ----------
+// The wardrobe. Locked things show as a dark shape and what to do to earn them.
+const feats=()=>({...save.data}),SHADE=(c,k)=>Object.fromEntries(Object.keys(c).map((n,i)=>[n,i%2?'#1a1c30':'#10111f']));
+let shelf='OUTFITS',peg=0;
+function dress(){wear(Wardrobe.worn('outfit',save.data.outfit,save.data).item);shapeBag(Wardrobe.worn('bag',save.data.bag,save.data).item)}
+function browse(to){const list=Wardrobe[shelf];peg=(to+list.length)%list.length;const e=list[peg],d=save.data,has=Wardrobe.open(e,d),isBag=shelf==='BAGS',on=Wardrobe.worn(isBag?'bag':'outfit',isBag?d.bag:d.outfit,d)===e,item=e.item||{name:'Company Briefcase',line:'Comes with the job. So does the ice.',shape:'briefcase'};
+ for(const b of $('shelves').children)b.className='plain'+(b.dataset.shelf===shelf?' on':'');
+ $('wearCount').textContent=`${peg+1} of ${list.length}. ${list.filter(q=>Wardrobe.open(q,d)).length} earned`;
+ $('wearName').textContent=has?item.name:'Locked';$('wearLine').textContent=has?item.line:Wardrobe.task(e,d);
+ $('wearIt').disabled=!has||on;$('wearIt').textContent=on?'WEARING IT':has?(isBag?'CARRY IT':'WEAR IT'):'LOCKED';if(on&&isBag)$('wearIt').textContent='CARRYING IT';
+ if(isBag){view='bag';shapeBag(e.item&&(has?e.item:{...e.item,colors:SHADE(e.item.colors)}))}else{view='shoes';wear(has?item:{...item,shine:0,pattern:'plain',colors:SHADE(item.colors)})}}
+$('showWear').onclick=()=>{fitting();show('wear');$('hud').hidden=true;shelf='OUTFITS';browse(Math.max(Wardrobe.OUTFITS.indexOf(Wardrobe.worn('outfit',save.data.outfit,save.data)),0))};
+for(const b of $('shelves').children)b.onclick=()=>{shelf=b.dataset.shelf;dress();browse(Math.max(Wardrobe[shelf].findIndex(e=>e.id===save.data[shelf==='BAGS'?'bag':'outfit']),0))};
+$('wearPrev').onclick=()=>browse(peg-1);$('wearNext').onclick=()=>browse(peg+1);$('wearDone').onclick=()=>{dress();menu()};
+$('wearIt').onclick=()=>{const e=Wardrobe[shelf][peg];save.data[shelf==='BAGS'?'bag':'outfit']=e.id;save.write();browse(peg);if(shelf==='OUTFITS'){audio();for(let i=0;i<4;i++)setTimeout(()=>footstep(false,i),i*300)}};
+dress();
+
 const DAY_LETTERS=['M','T','W','T','F'],say=(k,n)=>{const l=LINES[k];return l[(n??Math.random()*l.length|0)%l.length]};
 let was={},steps=0,passed=0,chimed=false,cueUntil=0,bonkLine='',plays=0;try{plays=+store.getItem('late.v2.plays')||0}catch(e){}
 function begin(kind,level){audio();
  const rules=kind==='weekend'?new Modes.Weekend():kind==='classic'?new Modes.Classic(ROUTES):kind==='arcade'?new Modes.Arcade(Date.now()%1e6|0):kind==='sleep'?new Modes.Sleep(Date.now()%1e6|0):{carry:{},route:Late.makeDay(level||run.level),phase:'commute',score:0,finish(){this.phase='over'},get over(){return this.phase==='over'}};
- run={kind,rules,level:level||run&&run.level,wipeouts:[],falls:0,saves:0,swipes:0};plays++;try{store.setItem('late.v2.plays',plays)}catch(e){}
+ run={kind,rules,start:feats(),level:level||run&&run.level,wipeouts:[],falls:0,saves:0,swipes:0};plays++;try{store.setItem('late.v2.plays',plays)}catch(e){}
  commute()}
 // Which street to dress up as: weekdays have their own look, and every new week shuffles the shops.
 function themeFor(){const r=run.rules;if(run.kind==='sleep')return 7;if(day.place==='restaurant')return 5;if(day.place==='karaoke')return 6;if(run.kind==='classic')return day.theme;return day.index}
 function commute(){day=run.rules.route;prepare();mode='play';show(null)}
-const DISTRICTS=[0,4,2,3,5,1,6,7].map(i=>THEMES[i]);          // Arcade's scenery, in the order you reach it
-function prepare(){World.build(day,window.__late.place||(run.kind==='arcade'?DISTRICTS:THEMES[themeFor()]),run.kind==='weekend'?run.rules.week*10+run.rules.day:run.kind==='classic'?run.rules.score+1:run.rules.seed%50+1||3);
+function lookFor(){const r=run.rules;return window.__late.place||(run.kind==='arcade'?Scenery.arcade():run.kind==='weekend'&&!day.place?Scenery.workday(r.week,r.day):THEMES[themeFor()])}
+function prepare(){World.build(day,lookFor(),run.kind==='weekend'?run.rules.week*10+run.rules.day:run.kind==='classic'?run.rules.score+1:run.rules.seed%50+1||3);
  sim=new Late.Sim(day,run.rules.carry);was={x:0,s:0,h:0};walk=steps=passed=acc=cueUntil=0;bonkLine='';chimed=false;pose={};letGo();$('pop').className='';$('cue').textContent='';$('where').key=''}
 
 // One line at the door, then straight on.
@@ -272,7 +301,7 @@ function banner(line,title,note,night,then,rows){mode='banner';endAt=performance
 function tally(r){const p=r.last;if(!p)return null;return[...p.rows.map(([k,v])=>[k,'+'+v]),...(p.times>1?[[`No falls, ${r.streak} in a row`,'x'+p.times]]:[]),['Total','+'+points(p.total)]]}
 function arrived(){const r=run.rules,m=sim,won=m.state==='WIN',wasBonus=r.phase==='bonus',spare=m.carry.spare/60;
  run.falls+=m.falls;run.saves+=m.recovers;run.swipes+=m.swipes;r.finish(m);
- if(won)chime();
+ if(won)chime();if(won&&run.kind==='weekend'&&!wasBonus)save.add('meetings');
  if(r.phase==='friday'){save.addFriday();banner(say('made'),'FRIDAY. DONE.','You survived the week.',false,friday,tally(r));return}
  if(r.over){over(m);return}
  const saved=won?`${spare.toFixed(1)} s saved for tomorrow. SP ${Math.round(r.carry.sp)}`:'';
@@ -300,9 +329,10 @@ function over(m){mode='end';endAt=performance.now();if(scrape)scrape.gain.value=
   if(!m){title=points(r.score);line=say('pto')}
   else{const made=`Made it to ${Late.WEEK[r.day].name}`,wager=r.kind!=='first';title=wager?'Unpaid overtime':made;line=(wager?made+'. ':'')+blame+place;note=r.kind==='double'?`${say('doubleLost')} ${points(r.base)} became 0. `:r.kind==='warrior'?`${say('warriorLost')} ${points(r.base)} became ${points(r.score)}. `:`${say(m.state==='REMOTE'?'remote':'late')} Score ${points(r.score)}. `}}
  else if(run.kind==='classic'){title=n(r.score,'meeting');line=blame+place;note=say(m.state==='REMOTE'?'remote':'late')+' '}
- else if(run.kind==='arcade'){title=points(r.score);line=blame+`${n(r.corners,'corner')}, ${Math.round(r.metres)} metres.`;note=say(m.state==='REMOTE'?'remote':LINES.arcade?'arcade':'late')+' '}
+ else if(run.kind==='arcade'){title=points(r.score);line=blame+`${n(r.corners,'corner')}, ${n(Math.round(r.metres),'metre')}.`;note=say(m.state==='REMOTE'?'remote':LINES.arcade?'arcade':'late')+' '}
  else if(run.kind==='sleep'){title=`Combo ${r.score}`;line=blame+place;note=`${say('sleepOver')} ${n(r.checks,'time check')}. `}
  else{title=m.state==='WIN'?World.story(m.left):'Late';line=m.state==='WIN'?say('made'):blame+place}
+ const fresh=run.start?Wardrobe.news(run.start,save.data):[];$('gift').textContent=fresh.length?`New in the wardrobe: ${fresh.map(e=>e.item.name).join(', ')}.`:'';
  $('at').textContent=title;$('line').textContent=line;
  $('stats').textContent=note+[n(run.swipes,'swipe'),n(run.falls,'fall'),n(run.saves,'save')].join(', ')+'. '+(isBest?'New best.':best?`Best ${points(best)}.`:'');
  $('cue').textContent='';$('ring').hidden=$('arrow').hidden=$('coffee').hidden=true;
@@ -325,6 +355,10 @@ function tick(){
   if(e==='window')tone(700,1300,.12,.1);
   if(e==='recover'){hit(300,1,1.2,.09);tone(180,120,.3,.08)}
   if(e==='perfect'){save.addPerfects(1);if(run.kind==='weekend')pop('PERFECT +'+m.c.perfect_sp+' SP',1);tone(880,1320,.14,.16,.05)}
+  if(e==='coming')tone(520,390,.1,.12,0,'square');
+  if(e==='photo')tone(1800,2400,.08,.06,0,'square');
+  if(e==='bump'){hit(420,1,1.1,.12);bonkLine=OBSTACLES.find(q=>q.name===m.bumped.name).line;cueUntil=m.tick+110}
+  if(e==='close'){save.add('closes');if(run.kind==='weekend')pop('CLOSE CALL',1)}
   if(e==='winded')tone(240,150,.16,.3);
   if(e==='buy'){hit(500,2,.7,.1);tone(620,620,.1,.08,.1,'square')}
   if(e==='bought'){pop('+25 SP',2);hit(200,1,1,.1);tone(520,1040,.12,.18)}
@@ -334,8 +368,9 @@ function tick(){
   if(add)pop((e.includes('gate-skid')?'DRIFTED':e.includes('perfect')?'PERFECT':'CLEAN')+' +'+add,Math.min(add,3));else if(e.includes('fall')&&had)pop('COMBO LOST',3);
   if(e.includes('gate')){tone(660,990,.14,.22);if(!add)pop('MORE TIME',1)}}
  if(run.kind==='arcade'){const a=run.rules,had=a.times,add=a.track(m),e=m.events;
-  if(e.includes('corner')){World.turn(m.leg);day=m.day;passed=0;was={x:m.x,s:m.s,h:m.heading};tone(660,990,.14,.22);if(e.includes('sweep'))pop('SWEEP +'+add,2);else pop('+'+add,1)}
-  else if(add)pop((e.includes('perfect')?'PERFECT':e.includes('recover')?'SAVED':'CLEAN')+' +'+add,e.includes('perfect')?2:1);else if(e.includes('fall')&&had>1)pop('x1',3);
+  if(e.includes('corner'))save.add('corners');
+    if(e.includes('corner')){World.turn(m.leg);day=m.day;passed=0;was={x:m.x,s:m.s,h:m.heading};tone(660,990,.14,.22);if(e.includes('sweep'))pop('SWEEP +'+add,2);else pop('+'+add,1)}
+  else if(add)pop((e.includes('close')?'CLOSE CALL':e.includes('perfect')?'PERFECT':e.includes('recover')?'SAVED':'CLEAN')+' +'+add,e.includes('perfect')?2:1);else if(e.includes('fall')&&had>1)pop('x1',3);
   if(e.includes('bonk')){hit(180,1,1,.16);pop('SNOWBANK',1);if(LINES.bonk){cueUntil=m.tick+70;bonkLine=say('bonk')}}}
  const f=Math.floor(walk/Math.PI);if(m.state==='MOVE'&&f!==steps){steps=f;if(m.slush&&!m.ice)hit(700,.8,.6,.13);else footstep(m.ice,f);if(m.running&&m.chain>1)hit(2300,2,.12*m.chain,.08)}
  if(m.left>0&&m.left<=300&&m.left%60===0)tone(1100,1100,.07,.04,0,'square');
@@ -349,13 +384,14 @@ function where(){const r=run.rules,w=$('where');
 function hud(){const m=sim,s=Math.ceil(m.left/60);$('hp').style.width=m.hp+'%';$('hp').style.background=m.limping?'#ff6a4a':'';$('sp').style.width=m.sp+'%';$('hud').classList.toggle('empty',m.winded);$('clock').textContent='00:'+String(s).padStart(2,'0');$('clock').classList.toggle('low',s<=5);
  if(mode!=='play')return;where();const k=m.state==='SKID',c=m.c,go=k&&m.st>=c.skid_open-1,mid=(c.skid_open+c.skid_close)/2,r=$('ring');r.hidden=!k;
  const v=nextMachine(),b=$('coffee');b.hidden=v===undefined||!(m.state==='MOVE'||m.state==='BUY')||m.sp>90;if(!b.hidden){b.className=(buying?'queued ':'')+(day.side>0?'r':'');b.lastChild.textContent=buying?'coming up':'+25 SP, 0.8 s'}
- if(k){r.classList.toggle('go',go);r.lastChild.style.transform=`scale(${Math.max(.55,1+(mid-m.st)/mid*1.15)})`;const stuck=m.dead&&thumb.id!==null;cue(go?'go':'',stuck&&m.st>c.skid_grace_ticks?'LET GO!':go?'TAP TO RECOVER':'WAIT...')}
+ if(k){r.classList.toggle('go',go);r.lastChild.style.transform=`scale(${Math.max(.55,1+(mid-m.st)/mid*1.15)})`;const stuck=m.dead&&thumb.id!==null;cue(go?'go':'',stuck&&m.st>c.skid_grace_ticks?'LET GO!':go?'TAP TO RECOVER':'WAIT...',bonkLine&&m.tick<cueUntil?bonkLine:'')}
  else if(m.falls&&m.tick<cueUntil)cue('bad',Late.blame(m),HOW[m.how]);
  else if(m.state==='BUY')cue('','GULP');
  else if(m.winded)cue('','WINDED');
  else if(plays<=3&&m.tick<240&&!m.swipes)cue('','SWIPE UP TO SPRINT');
  else if(plays<=4&&day.ice.some(p=>p.s0-m.s<4&&p.s0>m.s))cue('','ICE. TAP TO SLOW DOWN');
- else if(run.kind==='arcade'){if(bonkLine&&m.tick<cueUntil)cue('',bonkLine);else if(day.door-m.s<9&&!m.guide?.door)cue('',day.side<0?'\u25C0 FLICK LEFT':'FLICK RIGHT \u25B6');else cue('','')}
+ else if(bonkLine&&m.tick<cueUntil)cue('',bonkLine);
+ else if(run.kind==='arcade'){if(day.door-m.s<9&&!m.guide?.door)cue('',day.side<0?'\u25C0 FLICK LEFT':'FLICK RIGHT \u25B6');else cue('','')}
  else if(run.kind!=='sleep'&&m.tick<110)cue('',day.side<0?'\u25C0 OFFICE ON THE LEFT':'OFFICE ON THE RIGHT \u25B6'.replace('OFFICE',day.place?'IT IS':'OFFICE'),run.rules.carry.spare>5?`+${(run.rules.carry.spare/60).toFixed(1)} s you saved`:'');
  else if(plays<=4&&day.door-m.s<m.c.door_reach+.5&&m.s<day.door_s1&&!(m.guide&&m.guide.door))cue('',day.side<0?'\u25C0 FLICK LEFT':'FLICK RIGHT \u25B6');
  else cue('','');
@@ -372,7 +408,7 @@ function draw(dt,k){
  const fov=pull('fov',75+(calm?0:Math.max(m.speed-1.7,0)*3.6)*(fast||skid),7,dt);if(Math.abs(fov-cam.fov)>.05){cam.fov=fov;cam.updateProjectionMatrix()}
  cam.position.set(x,y+bob,-s);cam.rotation.set(pit,-h,roll);
  if(st==='WIN'){const to=-day.side*Math.PI/2;cam.position.x=pull('wx',x+day.side*.5,2,dt);cam.rotation.y=pull('wh',to+Math.round((-h-to)/(2*Math.PI))*2*Math.PI,4,dt)}else pose.wh=-h;
- World.animate(dt,{x,s,heading:h,left:m.left,hour:run&&run.kind==='sleep'?2:8,near:st==='WIN'||m.s>day.door_s0-3.5&&m.s<day.door_s1+2});
+ World.animate(dt,{things:mode==='menu'||mode==='gallery'?null:m.things,x,s,heading:h,left:m.left,hour:run&&run.kind==='sleep'?2:8,near:st==='WIN'||m.s>day.door_s0-3.5&&m.s<day.door_s1+2});
  if(scrape&&mode==='play'){const on=skid||st==='FALL'&&m.speed>.2;scrape.gain.setTargetAtTime(on?(skid?.5:.18):0,A.currentTime,.03);scrape.f.frequency.value=skid?1500+m.speed*350:600}
  renderer.clear();renderer.render(World.scene,cam);renderer.clearDepth();if(!idle&&mode!=='friday'&&!(mode==='gallery'&&view==='street'))renderer.render(body,vcam)}
 function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000||0,.1);last=now;time+=dt;if(mode==='play'){acc+=dt;while(acc>=1/60&&mode==='play'){acc-=1/60;tick()}}

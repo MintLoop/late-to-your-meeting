@@ -270,3 +270,30 @@ test('weekend: you rest in the meeting, longer if you were early, and saved time
   assert.equal(after(0, 0).sp, 12); assert.equal(after(0, 120).sp, 32); assert.equal(after(95, 120).sp, 100);
   assert.equal(after(0, 120).spare, 120); assert.equal(after(0, 120).hp, 80);
 });
+
+test('wardrobe: standard issue is always there, the rest is earned, and nothing unearned can be worn', () => {
+  const W = require('../wardrobe.js'), none = {}, all = { corners: 1e6, meetings: 1e6, perfects: 1e6, closes: 1e6 };
+  assert.deepEqual(W.OUTFITS.filter(e => W.open(e, none)).map(e => e.id), ['standard']); assert.ok(W.OUTFITS.every(e => W.open(e, all)));
+  assert.equal(new Set(W.OUTFITS.map(e => e.id)).size, W.OUTFITS.length);
+  const e = W.OUTFITS[1], just = { [e.per]: e.need }, short = { [e.per]: e.need - 1 };
+  assert.ok(W.open(e, just)); assert.ok(!W.open(e, short)); assert.ok(W.news(short, just).includes(e)); assert.equal(W.news(just, just).length, 0);
+  assert.equal(W.worn('outfit', e.id, short).id, 'standard'); assert.equal(W.worn('outfit', e.id, just), e); assert.equal(W.worn('bag', 'gone', all).id, 'standard');
+  const s = new Save(memoryStore()); s.add('corners', 3); s.add('corners'); assert.equal(s.data.corners, 4);
+});
+
+test('obstacles: every street leaves room to pass, and Work Week has none before the third week', () => {
+  const { Arcade } = require('../modes.js');
+  for (let seed = 0; seed < 40; seed++) for (const leg of new Arcade(seed).route.legs) for (const o of leg.obstacles) {
+    const left = (o.kind === 'crossing' ? 0 : o.x) - o.half + 1.5, right = 1.5 - (o.kind === 'crossing' ? 0 : o.x) - o.half;
+    assert.ok(Math.max(left, right) >= 0.6, `${o.name} leaves ${left.toFixed(2)} and ${right.toFixed(2)}`); assert.ok(o.s >= 8 && o.s <= leg.door - 6);
+  }
+  const w = new Weekend(), seen = []; for (let week = 1; week <= 9; week++) { let n = 0; for (let d = 0; d < 5; d++) { n += (w.route.obstacles || []).length; w.finish(win()); } seen.push(n); w.choose('double'); }
+  assert.equal(seen[0] + seen[1], 0); assert.ok(seen[2] > 0); assert.ok(seen[8] > seen[2]);
+});
+
+test('scenery: every day and district has a look, and the plain ones come first', () => {
+  const S = require('../scenery.js'), T = require('../themes.js');
+  for (let d = 0; d < 5; d++) assert.equal(S.workday(1, d), T[d]);
+  for (let w = 1; w <= 60; w++) for (let d = 0; d < 5; d++) assert.ok(S.workday(w, d));
+  assert.ok(S.arcade().length >= 8 && S.arcade().every(Boolean)); assert.equal(S.arcade()[0], T[0]);
+});

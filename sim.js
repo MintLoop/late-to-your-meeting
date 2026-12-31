@@ -111,6 +111,16 @@ const CONFIG = {
   carry_ticks: 180,         // spare time carried to the next day
   gate_carry_ticks: 60,     // spare time kept at a time check
 
+  // Things in the way. Each one has a kind: still, works (still, but closes two lanes),
+  // crossing (walks across once you are near), sliding (comes at you) or stopping (walks ahead of you, then stops for a photo)
+  cross_trigger: 8, cross_speed: 1, cross_edge: 1.75,
+  slide_trigger: 16, slide_speed: 2.2,
+  stroll_trigger: 13, stroll_speed: 1.1, photo_gap: 5.5,
+  body: 0.2,                // your half width, metres
+  bump_reach: 0.45,         // how near in front or behind counts as touching
+  bump_speed: 2.2,          // faster than this and a bump is a skid; slower and you just stop
+  close_call: 0.4,          // pass at a run with less room than this and it is a close call
+
   // Corners
   corner_sp: 25,            // SP you get back at each one
   corner_reach: 5,          // like door_reach, from the middle of the corner
@@ -221,6 +231,12 @@ class Sim {
     this.skids = this.recovers = this.perfects = this.falls = this.swipes = this.cleans = 0;
     this.lastStep = -99; this.bought = []; this.gate = 0;
     this.crossing = null; this.crossedClean = true;
+    this.closes = this.bumps = 0; this.bumped = null; this.meet();
+  }
+
+  // The obstacles of this street, where they stand before you come near. They move by the same rules every time.
+  meet() {
+    this.things = (this.day.obstacles || []).map(o => ({ ...o, on: false, hit: false, passed: false, x: o.kind === 'crossing' ? -o.dir * this.c.cross_edge : o.x }));
   }
 
   get metres() { return this.walked + this.s; }
@@ -305,6 +321,7 @@ class Sim {
     let worst = null;
     for (const k of this.costs) if (k.kind !== 'speed' && (!worst || k.cost >= worst.cost)) worst = k;
     this.culprit = { kind: worst ? worst.kind : 'speed', n: worst ? worst.n || 0 : 0, ice: onIce };
+    if (worst && worst.name) this.culprit.name = worst.name;
     this.skidSpeed = this.speed;
     this.skids++; this.step = 0; this.chain = 0;
     this.running = this.sprintTouch = false;
@@ -449,6 +466,28 @@ class Sim {
   }
 
   // Crossing a whole patch without a skid is a clean crossing. Each patch counts once.
+  watchThings(dt) {
+    const c = this.c;
+    for (const t of this.things) {
+      const ahead = t.s - this.s;
+      const from = { crossing: c.cross_trigger, sliding: c.slide_trigger, stopping: c.stroll_trigger }[t.kind];
+      if (!t.on && ahead < from) { t.on = true; if (t.kind !== 'stopping') this.events.push('coming'); }
+      if (t.kind === 'stopping' && t.on && !t.photo) { if (ahead < c.photo_gap || t.hit) { t.photo = true; this.events.push('photo'); } else t.s += c.stroll_speed * dt; }
+      else if (t.on && !t.hit && t.kind !== 'stopping') { if (t.kind === 'crossing') t.x = t.dir > 0 ? Math.min(t.x + c.cross_speed * dt, c.cross_edge) : Math.max(t.x - c.cross_speed * dt, -c.cross_edge); else t.s -= c.slide_speed * dt; }
+      const room = Math.abs(t.x - this.x) - t.half - c.body;
+      if (this.state === 'MOVE' && !t.hit && !t.passed && room < 0 && Math.abs(ahead) < c.bump_reach) this.bump(t);
+      if (!t.passed && ahead < -c.bump_reach) {
+        t.passed = true;
+        if (!t.hit && this.state === 'MOVE' && room < c.close_call && this.speed > c.bump_speed) { this.closes++; this.events.push('close'); }
+      }
+    }
+  }
+  bump(t) {
+    t.hit = true; this.bumps++; this.bumped = t; this.events.push('bump');
+    if (this.speed > this.c.bump_speed) { this.costs.push({ kind: 'bump', name: t.name, cost: 1e6 }); this.skid(this.ice); }
+    else { this.setSpeed(this.speed * 0.2); this.running = false; this.step = 0; }
+  }
+
   watchIce() {
     const p = this.patch;
     if (p && this.crossing !== p) { this.crossing = p; this.crossedClean = true; }
@@ -475,7 +514,7 @@ class Sim {
     this.walked += d.door; this.day = this.legs[++this.leg];
     this.s = k * x; this.x = clamp(-k * (s - d.door), -c.half_width, c.half_width);
     this.vs = k * vx; this.vx = -k * vs; this.heading = wrap(this.heading - k * Math.PI / 2);
-    this.maxS = this.s; this.crossing = null; this.lastCrossed = -1; this.bought = [];
+    this.maxS = this.s; this.crossing = null; this.lastCrossed = -1; this.bought = []; this.meet();
     if (this.guide || this.running) this.guide = { lane: Math.abs(this.x) < c.lane / 2 ? 0 : Math.sign(this.x) * c.lane };
     this.clock = this.tick + Math.round(this.day.clock * c.hz) + Math.min(this.left, c.gate_carry_ticks);
     this.sp = Math.min(this.sp + c.corner_sp, 100);
@@ -487,6 +526,7 @@ class Sim {
     this.x += this.vx * dt; this.s += this.vs * dt;
     this.maxS = Math.max(this.maxS, this.s);
     this.watchIce();
+    this.watchThings(dt);
     this.checkTime();
     // The door beats the clock, even on your back.
     const inside = this.x * d.side - w;
@@ -510,6 +550,7 @@ class Sim {
 function blame(sim) {
   const k = sim.fallCulprit || sim.culprit;
   if (!k) return '';
+  if (k.kind === 'bump') return `${k.name}.`;
   const what = k.kind === 'swipe' ? `Swipe ${k.n}.` : k.kind === 'turn' ? 'That turn.' : k.kind === 'mash' ? 'Panic steps.' : 'Too fast.';
   return `${what} ${k.ice ? 'On ice.' : 'On dry ground.'}`;
 }

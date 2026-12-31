@@ -1,7 +1,7 @@
 // Are the Arcade tests any good? They must pass on modes.js and fail on broken copies of it.  Run: node tools/check_arcade_tests.js
 const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process'), root = path.join(__dirname, '..');
 const code = fs.readFileSync(root + '/modes.js', 'utf8'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'late-arcade-')); fs.mkdirSync(tmp + '/tools');
-for (const f of ['sim.js', 'pieces.js', 'routes.js', 'tools/test_arcade.js']) fs.copyFileSync(`${root}/${f}`, `${tmp}/${f}`);
+for (const f of ['sim.js', 'pieces.js', 'obstacles.js', 'kept.js', 'routes.js', 'tools/test_arcade.js']) fs.copyFileSync(`${root}/${f}`, `${tmp}/${f}`);
 const run = src => { fs.writeFileSync(tmp + '/modes.js', src); return spawnSync('node', ['--test', 'tools/test_arcade.js'], { cwd: tmp, encoding: 'utf8', timeout: 30000 }); };
 const broken = {
   'a fall keeps the multiplier': ["if (e.includes('fall')) { this.times = 1; return 0; }", "if (e.includes('fall')) return 0;"],

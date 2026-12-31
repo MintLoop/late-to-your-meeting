@@ -49,7 +49,9 @@ Work in the current directory. README notes are in levels/README.md, the rules o
 
 ${ticket}
 Create or edit only ${spec.output}. Check your work with: ${spec.check}
-Read every FAIL line, fix it, and run the check again until it prints RESULT: PASS.
+Write a complete first version of the file within your first few steps, even if it is wrong. The check command measures
+everything for you, so do not write calculators or helper scripts of your own. Then improve it:
+read every FAIL line, fix it, and run the check again until it prints RESULT: PASS.
 Do not edit any other file in this directory, do not use git, and do not use the network. When it passes, reply with a
 short note: what you made, anything you are unsure about, and any problem you found in the game's code.
 ${feedback}`;
@@ -62,7 +64,7 @@ ${feedback}`;
     const seconds = Math.round((Date.now() - t0) / 1000), session = (r.stderr + r.stdout).match(/session_id: (\S+)/);
     lowest = Math.min(lowest, freeMemory());
     if (session) try { sh('hermes', ['sessions', 'rename', session[1], `${title} (${stamp.slice(4, 12)}, try ${n})`]); } catch (e) { console.log('could not name the session: ' + e.message.split('\n')[0]); }
-    if (r.status !== 0 && !fs.existsSync(inTree)) {        // never got going: not the worker's fault
+    if (r.status !== 0 && !fs.existsSync(inTree) && seconds < 60) {        // never got going: not the worker's fault
       blocked = (r.stdout.trim().replace(/\s+/g, ' ') || r.stderr.trim() || `exit ${r.status}`).slice(-400);
       attempts.push({ try: n, seconds, exit: r.status, blocked }); break;
     }
