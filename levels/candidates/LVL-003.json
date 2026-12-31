@@ -1,0 +1,19 @@
+{
+ "name": "Almost There",
+ "idea": "Two sheets with dry ground after each: slow down early and still make the turn.",
+ "clock": 11.5,
+ "door": 28,
+ "side": -1,
+ "ice": [
+  [
+   9,
+   11,
+   "right"
+  ],
+  [
+   21,
+   23,
+   "left"
+  ]
+ ]
+}
