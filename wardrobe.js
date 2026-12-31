@@ -28,7 +28,9 @@ function shelf(items, kind) {
     const set = kind === 'bag' ? 'bags' : item.set in SETS ? item.set : 'other', n = seen[set] = (seen[set] ?? -1) + 1;
     return { id, kind, item, price: price(SETS[set].from, SETS[set].grow, n) };
   });
-  return all.sort((a, b) => a.price - b.price);              // cheapest first, so the special ones wait at the end
+  // Set by set, the cheapest set first, and cheapest first within a set. With this many, that is how you find anything.
+  const least = {}; for (const e of all) least[e.item.set] = Math.min(least[e.item.set] ?? Infinity, e.price);
+  return all.sort((a, b) => least[a.item.set] - least[b.item.set] || (a.item.set < b.item.set ? -1 : a.item.set > b.item.set ? 1 : a.price - b.price));
 }
 // Absurd luxury, for whoever keeps doubling. No skill check, no discount, no reason.
 const suit = (name, line, price, o) => ({ id: 'luxury/' + name, kind: 'outfit', luxury: true, price, item: { ...Suits.DEFAULT, set: 'luxury', name, line, ...o, colors: { ...Suits.DEFAULT.colors, ...o.colors }, sound: { ...Suits.DEFAULT.sound, extra: o.extra } } });
@@ -57,11 +59,13 @@ const packs = (kind, data) => {
   const by = {}; for (const e of kind === 'bag' ? BAGS : OUTFITS) if (e.price && !e.signature && !e.luxury && !open(e, data)) (by[e.item.set] ??= []).push(e);
   return Object.entries(by).filter(([, l]) => l.length >= 3).map(([set, items]) => ({ id: 'pack/' + set, name: items[0].item.pack || set, items, full: items.reduce((n, e) => n + e.price, 0) })).map(p => ({ ...p, price: Math.round(p.full * 0.75 / 1000) * 1000 - 20 }));
 };
+// Where the next set starts, going round. Standard issue and the luxuries count as sets of their own.
+const nextSet = (list, at) => { const set = e => e.item && e.item.set; let i = at; do i = (i + 1) % list.length; while (i !== at && set(list[i]) === set(list[at])); return i; };
 // Raises come with cleared Fridays, over all runs. Each one adds 10% to what Work Week pays.
 const RANKS = [[0, 'Trainee'], [1, 'Regular'], [3, 'Senior'], [6, 'Team Lead'], [10, 'Section Chief'], [16, 'Department Head'], [25, 'Seat by the Window']];
 const rank = data => { let n = 0; RANKS.forEach(([need], i) => { if ((data.fridays || 0) >= need) n = i; }); return { level: n, title: RANKS[n][1], bonus: 1 + n * 0.1, next: RANKS[n + 1] ? RANKS[n + 1][0] - (data.fridays || 0) : 0 }; };
 // What is worn, falling back to standard issue if it is not yours or no longer exists.
 const worn = (kind, id, data) => { const list = kind === 'bag' ? BAGS : OUTFITS, e = list.find(q => q.id === id); return e && open(e, data) ? e : list[0]; };
-return { OUTFITS, BAGS, SIGNATURE, open, earned, news, task, dream, packs, rank, worn };
+return { OUTFITS, BAGS, SIGNATURE, open, earned, news, task, dream, packs, nextSet, rank, worn };
 })();
 if (typeof module !== 'undefined') module.exports = Wardrobe;

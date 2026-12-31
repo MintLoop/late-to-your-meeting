@@ -341,3 +341,17 @@ test('packs, raises, and mixing shoes, suit and gloves', () => {
   assert.deepEqual([0, 1, 2, 3, 25, 99].map(fridays => W.rank({ fridays }).level), [0, 1, 1, 2, 6, 6]); assert.equal(W.rank({ fridays: 3 }).bonus, 1.2);
   const [a, b, c] = W.OUTFITS.slice(1).map(e => e.item), m = S.mix(a, b, c); assert.equal(m.shape, a.shape); assert.equal(m.colors.shoe, a.colors.shoe); assert.equal(m.sound, a.sound); assert.equal(m.colors.trousers, b.colors.trousers); assert.equal(m.pattern, b.pattern); assert.equal(m.colors.glove, c.colors.glove);
 });
+
+test('every kept street gets its turn in Arcade, and a seed always gives the same order', () => {
+  const S = require('../scenery.js'), T = require('../themes.js'), K = require('../kept.js'), a = S.arcade(5);
+  for (const p of K.places) assert.ok(a.includes(p), p.name); assert.equal(a[0], T[0]);
+  assert.deepEqual(S.arcade(5), a); assert.notDeepEqual(S.arcade(6), a);
+});
+test('the shop keeps sets together, and the set button visits each one once', () => {
+  const W = require('../wardrobe.js');
+  for (const list of [W.OUTFITS, W.BAGS]) {
+    const set = e => e.item && e.item.set, sets = new Set(list.map(set)), seen = [];
+    let at = 0; do { seen.push(set(list[at])); at = W.nextSet(list, at); } while (at !== 0 && seen.length < 500);
+    assert.equal(seen.length, sets.size); assert.equal(new Set(seen).size, sets.size);
+  }
+});
