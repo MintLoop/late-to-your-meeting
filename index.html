@@ -63,7 +63,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 h1{font:clamp(24px,7.6vw,34px)/1.32 var(--px);margin:0 0 14px;text-shadow:3px 3px 0 #0b0d26;text-wrap:balance}
 .card p{margin:0 0 14px;max-width:34em}
 dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px}dt{color:var(--warm)}dd{margin:0}
-.pick{display:grid}
+.pick{display:grid;gap:10px}
+#levels{overflow-y:auto;touch-action:pan-y;padding-bottom:6px}#levels button{min-height:62px}
+#menu{align-self:flex-start;min-height:44px;margin-top:-6px;background:none;border:2px solid #ffffff70;padding:6px 14px}
 .pick button{min-height:66px;border:0;background:var(--hot);color:#1b0a02;font:13px/1.5 var(--px);box-shadow:0 5px 0 #a33a0c}
 .pick button:active{transform:translateY(4px);box-shadow:none}
 .pick small{display:block;font:15px/1.3 var(--jp)}
@@ -78,6 +80,7 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px
 </section>
 <section class="card" id="end" hidden>
   <div id="at"></div><p id="line"></p><p id="stats"></p><div id="again">Tap to go again</div>
+  <button id="menu" hidden>Pick another level</button>
 </section>
 <section class="card" id="pause" hidden><h1>Paused</h1><p>Tap to keep walking.</p></section>
 </main>
@@ -87,7 +90,7 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px
 <script>
 {
 const $=i=>document.getElementById(i),stage=$('stage'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const DAY=Late.DAYS[1];   // the one playable block for now: first ice at 9 m, more ice just before a left-hand door
+let DAY=Late.DAYS[1];   // the one playable block for now: first ice at 9 m, more ice just before a left-hand door
 let sim=null,mode='start',endAt=0,seed=5;
 const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647, lerp=(a,b,k)=>a+(b-a)*k;
 
@@ -254,10 +257,16 @@ let was={},steps=0,passed=0,chimed=false,cueUntil=0,runs=[];try{runs=JSON.parse(
 function start(quiet){if(!scene)build(DAY);sim=new Late.Sim(DAY);was={x:0,s:0,h:0};walk=steps=passed=acc=cueUntil=0;chimed=false;pose={};thumb.reset();$('pop').className='';
  if(!quiet){mode='play';$('start').hidden=$('end').hidden=true;$('hud').hidden=false;$('cue').textContent=''}}
 $('go').onclick=()=>{audio();start()};$('redo').onclick=()=>{if(mode==='play'){audio();start()}};
+const bestKey=()=>'late.v2.best'+(DAY.id?'.'+DAY.id:'');
+// /?test lists unapproved levels from levels/playtest.js
+function testMenu(){const box=document.createElement('div');box.id='levels';box.className='pick';document.querySelector('#start dl').replaceWith(box);$('go').parentNode.hidden=true;document.querySelector('#start h1').textContent='Pick a level';
+ for(const l of Late.PLAYTEST||[]){const b=document.createElement('button'),i=document.createElement('small');b.textContent=l.name;i.textContent=l.tier+', '+l.clock+' s, '+l.id;b.append(i);b.onclick=()=>{audio();DAY=Late.makeDay(l);scene=null;start()};box.append(b)}
+ $('menu').hidden=false;$('menu').onclick=()=>{mode='start';$('end').hidden=$('hud').hidden=true;$('start').hidden=false}}
+if(new URLSearchParams(location.search).has('test')){const s=document.createElement('script');s.src='levels/playtest.js';s.onload=s.onerror=testMenu;document.head.append(s)}
 const HOW={early:'You tapped too soon.',late:'You tapped too late.'};
 function finish(){mode='end';endAt=performance.now();if(scrape)scrape.gain.value=0;const m=sim,left=m.left,s=Math.ceil(left/60),win=m.state==='WIN';
- let best=0;try{best=+localStorage.getItem('late.v2.best')||0;if(win&&left>best)localStorage.setItem('late.v2.best',best=left);
-  runs.push({result:m.state,ticks:m.tick,swipes:m.swipes,skids:m.skids,saves:m.recovers,falls:m.falls,why:m.falls?Late.blame(m):'',s:+m.s.toFixed(1)});runs=runs.slice(-60);localStorage.setItem('late.v2.runs',JSON.stringify(runs))}catch(e){}
+ let best=0;try{best=+localStorage.getItem(bestKey())||0;if(win&&left>best)localStorage.setItem(bestKey(),best=left);
+  runs.push({...(DAY.id&&{level:DAY.id}),result:m.state,ticks:m.tick,swipes:m.swipes,skids:m.skids,saves:m.recovers,falls:m.falls,why:m.falls?Late.blame(m):'',s:+m.s.toFixed(1)});runs=runs.slice(-60);localStorage.setItem('late.v2.runs',JSON.stringify(runs))}catch(e){}
  $('at').textContent=m.state==='REMOTE'?'No HP left':story(win?left:0);
  const where=Late.distance(m);
  $('line').textContent=win?(s<=1?"Morning. We're waiting for Tanaka.":s<=3?"You're on time. Sit anywhere.":"Oh. You're early. The room's still booked."):[m.falls?Late.blame(m):'Late.',where+'.'].join(' ');

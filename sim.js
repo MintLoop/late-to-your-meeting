@@ -95,20 +95,25 @@ const CONFIG = {
 };
 
 // Fixed layouts. Physics never change between days. Patches run s0..s1 and x0..x1; the strip beside one is slush.
-const DAYS = [
+const WEEK = [
   { name: 'Monday',    clock: 11.0, door: 29, side: -1, ice: [[9, 11]] },
   { name: 'Tuesday',   clock: 11.5, door: 29, side: -1, ice: [[9, 11], [27, 29]] },
   { name: 'Wednesday', clock: 12.0, door: 29, side: -1, ice: [[9, 11], [18.5, 20]] },
   { name: 'Thursday',  clock: 10.8, door: 29, side: 1,  ice: [[9, 11], [27, 29]] },
   { name: 'Friday',    clock: 12.0, door: 28, side: 1,  ice: [[9, 11], [18, 19], [26, 28]] },
-].map((d, i) => ({
-  ...d, index: i, door_s0: d.door - 1, door_s1: d.door + 1, end: d.door + 11,
-  // The slush strip is on the right for the first patch, then alternates. Ice at the door always covers the door side.
-  ice: d.ice.map(([s0, s1], k) => {
-    const left = s1 > d.door - 1 ? d.side < 0 : k % 2 === 0;
-    return left ? { s0, s1, x0: -1.5, x1: 0.7 } : { s0, s1, x0: -0.7, x1: 1.5 };
-  }),
-}));
+];
+
+// A layout as written by hand (or in levels/) -> what the simulation needs.
+// Ice is [s0, s1] or [s0, s1, 'left' | 'right'], where the word is the side with the slush strip.
+// Without the word the strip alternates, starting on the right. Ice at the door always covers the door side.
+function makeDay(d, index = 0) {
+  const ice = d.ice.map(([s0, s1, strip], k) => {
+    const right = s1 > d.door - 1 ? d.side < 0 : strip ? strip === 'right' : k % 2 === 0;
+    return right ? { s0, s1, x0: -1.5, x1: 0.7 } : { s0, s1, x0: -0.7, x1: 1.5 };
+  });
+  return { ...d, index, door_s0: d.door - 1, door_s1: d.door + 1, end: d.door + 11, ice };
+}
+const DAYS = WEEK.map(makeDay);
 
 const toward = (v, to, d) => v < to ? Math.min(v + d, to) : Math.max(v - d, to);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -395,6 +400,6 @@ function distance(sim) {
   return `${m} metre${m === 1 ? '' : 's'} ${sim.s > sim.day.door_s1 ? 'past' : 'from'} the door`;
 }
 
-return { CONFIG, DAYS, Gestures, Sim, blame, distance };
+return { CONFIG, DAYS, makeDay, Gestures, Sim, blame, distance };
 })();
 if (typeof module !== 'undefined') module.exports = Late;

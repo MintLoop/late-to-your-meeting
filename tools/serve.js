@@ -1,10 +1,10 @@
 // Serves the game (and only the game) on the local network so a phone can open it.  Run: node tools/serve.js [port]
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
 const root = path.join(__dirname, '..'), port = +process.argv[2] || 8642;
-const files = { '/': ['index.html', 'text/html'], '/index.html': ['index.html', 'text/html'], '/sim.js': ['sim.js', 'text/javascript'], '/lib/three.min.js': ['lib/three.min.js', 'text/javascript'] };
+const files = { '/': ['index.html', 'text/html'], '/index.html': ['index.html', 'text/html'], '/sim.js': ['sim.js', 'text/javascript'], '/lib/three.min.js': ['lib/three.min.js', 'text/javascript'], '/levels/playtest.js': ['levels/playtest.js', 'text/javascript'] };
 http.createServer((req, res) => {
   const f = files[req.url.split('?')[0]];
-  if (!f) { res.writeHead(404); res.end(); return; }
+  if (!f || !fs.existsSync(path.join(root, f[0]))) { res.writeHead(404); res.end(); return; }
   res.writeHead(200, { 'Content-Type': f[1] + '; charset=utf-8', 'Cache-Control': 'no-store' });
   fs.createReadStream(path.join(root, f[0])).pipe(res);
 }).listen(port, '0.0.0.0', () => {
