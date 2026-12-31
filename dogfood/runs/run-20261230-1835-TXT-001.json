@@ -1,0 +1,50 @@
+{
+ "run_id": "run-20261230-1835",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "TXT-001",
+  "source": "tickets/backlog/TXT-001-office-lines.md",
+  "board_ref": "t_6494d4d9"
+ },
+ "started_at": "2026-12-31T02:35:50.026Z",
+ "ended_at": "2026-12-31T02:36:39.814Z",
+ "wall_clock": {
+  "total_seconds": 50,
+  "execution_seconds": 50,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "copywriting",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "lines.js"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_lines.js",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "result": "PASS-WITH-EDIT",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 50,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [],
+ "worker_note": "5, late 8, remote 4 with \"Please join remotely.\" first, doubleLost/warriorLost/bonusWon/bonusLost/pto 4 each, sleepOver 6). All lines are 4–58 chars, unique, deadpan office-disappointment tone, no exclamation marks, emoji, dashes, brands, injury, death or swearing.\n\nUnsure bits:\n- `sleepOver` reads as end-of-3-a.m.-run; I kept one line (\"Somewhere it is still morning.\") slightly abstract in case the mode's framing differs from what sim.js suggests.\n- `bonusWon`/`bonusLost` are shared between restaurant and karaoke nights, so I wrote them to fit either.\n\nProblems noticed in the game code (not fixed, not in scope):\n- `tools/check_lines.js` bans em dashes (U+2014) but allows en dashes (U+2013); if tone is strict, the regex could be widened.\n- In `sim.js` `travel()`, the comment says \"The door beats the clock, even on your back,\" but the `this.tick >= this.clock` LATE check in `update()` runs after `travel()`, so a tick that ends exactly at `clock` while crossing the door is still decided by `travel()`'s WIN — that ordering looks intentional but is subtle.\n- `modes.js` `settle('double', true, ...)` gives `base * 2 + earned`, but `earned` resets to 0 when the week starts, so a winning double week scores only from the doubled base plus that week's meeting points — worth confirming that matches the intent of \"double\".\n- `check_lines.js` line 6 pushes every string into `all` even for a failed length check, so an invalid line can still affect the uniqueness test; harmless in practice.",
+ "human_correction": "minor",
+ "notes": "Supervisor rewrote 6 lines: venue mix-ups and one contradiction."
+}

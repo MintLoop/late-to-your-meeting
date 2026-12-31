@@ -163,3 +163,15 @@ chain. A missed checkpoint deadline or zero HP ends the run and submits its high
   still wants to retry after losing it.
 - Build Classic next, then Sleep Deprivation. Save each mode's best separately. Keep the handoff's dependency and
   testing rules.
+
+## As built (30 Dec 2026), replaces the numbers above where they differ
+
+- **Clocks count on saved time.** Monday 9.7 s, Tuesday 10.2, Wednesday 12.4, Thursday 11.7, Friday 12.5. From Tuesday on you
+  need some of what you saved earlier. This is what lets time carry over and still keeps a full week at 2 to 10% for the bot.
+- **Panic steps slip.** On ice, steps closer than 0.23 s apart cost stability. Calm steps are free.
+- **SP comes back slowly** (8 per second), so Wednesday's coffee is a real choice: 0.8 s now against a tired Thursday.
+- **New weeks:** SP refills, HP does not, and every week starts with 1 s saved. Later weeks have longer ice, same clocks.
+- **Classic:** each meeting gives back 30 SP. Spare time per route shrinks until you live off what you saved.
+- **Sleep Deprivation:** a time check every 30 m resets the clock and keeps up to 1 s. Clean crossing 1, perfect save 2,
+  skidding through a time check 3.
+- **Open question for Ben:** Weekend Warrior can never lose points, so TAKE PTO is never the better score. Is that intended?

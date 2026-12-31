@@ -8,11 +8,12 @@ const Rules = typeof require !== 'undefined' ? require('./sim.js') : Late;
 const MODE_CONFIG = {
   meeting: 100,                      // points per meeting made
   bonus: { restaurant: 100, karaoke: 200 },
-  week_clock: 0.15,                  // each extra week takes this many seconds off every day...
-  week_ice: 0.25,                    // ...and makes the patches between start and door this much longer, metres
+  week_ice: 0.25,                    // each extra week makes the patches between start and door this much longer, metres
+  week_spare: 60,                    // every new week, and every night out, starts with exactly this much time saved, ticks
   week_max: 5,                       // weeks stop getting harder here
   after_bonus_hp: 25,                // a disastrous night out still leaves you this much HP on Monday
-  classic_slack: [1.0, 0.05, 0.1],   // spare seconds on route 1, less per route, never below
+  classic_rest: 30,                  // SP you get back sitting in each meeting. Weekend meetings are not restful
+  classic_slack: [0.6, 0.07, -0.1],  // spare seconds on route 1, less per route, never below. Below 0 you live off saved time
   perfects_to_unlock: 3,
   combo: { clean: 1, perfect: 2, 'gate-skid': 3 },
 };
@@ -36,7 +37,7 @@ class Weekend {
     if (this.phase === 'bonus') return Rules.makeDay(this.bonusRoutes[this.night]);
     const n = Math.min(this.week, MODE_CONFIG.week_max) - 1, d = Rules.WEEK[this.day];
     return Rules.makeDay({
-      ...d, clock: d.clock - n * MODE_CONFIG.week_clock,
+      ...d,
       ice: d.ice.map(([a, b, strip]) => b > d.door - 1 ? [a, b, strip] : [a, b + n * MODE_CONFIG.week_ice, strip]),
     }, this.day);
   }
@@ -48,7 +49,7 @@ class Weekend {
     if (this.phase === 'bonus') {
       this.pending = won ? MODE_CONFIG.bonus[this.night] : 0;
       this.carry.hp = Math.max(this.carry.hp, MODE_CONFIG.after_bonus_hp);
-      this.phase = 'commute'; this.day = 0;
+      this.newWeek(); this.phase = 'commute'; this.day = 0;
       return;
     }
     if (!won) { this.score = settle(this.kind, false, this.base, this.earned, this.pending); this.phase = 'over'; return; }
@@ -57,6 +58,9 @@ class Weekend {
     this.score = settle(this.kind, true, this.base, this.earned, this.pending);
     this.fridays++; this.phase = 'friday';
   }
+
+  // You slept, or at least sat down. Injuries stay.
+  newWeek() { this.carry.sp = 100; this.carry.spare = MODE_CONFIG.week_spare; }
 
   // What the Friday screen has to show before the player picks.
   get offers() {
@@ -72,6 +76,7 @@ class Weekend {
     this.kind = pick === 'double' ? 'double' : 'warrior';
     this.base = this.score; this.earned = this.pending = 0; this.week++; this.day = 0;
     this.night = pick === 'double' ? null : pick;
+    this.newWeek();
     this.phase = this.night ? 'bonus' : 'commute';
     return true;
   }
@@ -88,6 +93,7 @@ class Classic {
   finish(sim) {
     if (this.over) return;
     this.carry = sim.carry;
+    this.carry.sp = Math.min(this.carry.sp + MODE_CONFIG.classic_rest, 100);
     if (sim.state === 'WIN') this.score++; else this.phase = 'over';
   }
 }
@@ -132,8 +138,8 @@ function street(seed, segments = 200) {
 }
 
 const BONUS_ROUTES = {
-  restaurant: { name: 'Restaurant', place: 'restaurant', clock: 12.5, door: 30, side: 1, ice: [[9, 11], [17, 19]] },
-  karaoke: { name: 'Karaoke', place: 'karaoke', clock: 12.5, door: 30, side: -1, ice: [[8.5, 11.5], [17, 19.5], [28, 30]] },
+  restaurant: { name: 'Restaurant', place: 'restaurant', clock: 10.4, door: 30, side: 1, ice: [[9, 11], [17, 19]] },
+  karaoke: { name: 'Karaoke', place: 'karaoke', clock: 13.5, door: 30, side: -1, ice: [[8.5, 11.5], [17, 19.5], [28, 30]] },
 };
 
 // Bests and unlocks. `store` is localStorage or anything with getItem and setItem.

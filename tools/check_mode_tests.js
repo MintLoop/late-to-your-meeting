@@ -10,7 +10,7 @@ const broken = {
   'warrior loses the locked score': ['base + earned + bonus : base', 'base + earned + bonus : 0'],
   'warrior forgets the bonus': ['base + earned + bonus : base', 'base + earned : base'],
   'failed bonus still pays': ['won ? MODE_CONFIG.bonus[this.night] : 0', 'MODE_CONFIG.bonus[this.night]'],
-  'failed bonus ends the run': ["this.phase = 'commute'; this.day = 0;\n      return;", "this.phase = won ? 'commute' : 'over'; this.day = 0;\n      return;"],
+  'failed bonus ends the run': ["this.newWeek(); this.phase = 'commute'; this.day = 0;\n      return;", "this.newWeek(); this.phase = won ? 'commute' : 'over'; this.day = 0;\n      return;"],
   'Friday can be chosen twice': ["if (this.phase !== 'friday') return false;", ''],
   'second week does not stake the total': ['this.base = this.score;', 'this.base = 500;'],
   'best can go down': ['score > this.data.best[mode]', 'score !== this.data.best[mode]'],

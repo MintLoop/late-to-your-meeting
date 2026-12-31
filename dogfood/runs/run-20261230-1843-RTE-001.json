@@ -1,0 +1,48 @@
+{
+ "run_id": "run-20261230-1843",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "RTE-001",
+  "source": "tickets/backlog/RTE-001-classic-routes.md",
+  "board_ref": "t_c19f8b8e"
+ },
+ "started_at": "2026-12-31T02:43:02.066Z",
+ "ended_at": "2026-12-31T03:02:25.627Z",
+ "wall_clock": {
+  "total_seconds": 1164,
+  "execution_seconds": 1161,
+  "verification_seconds": 2
+ },
+ "assignment": {
+  "capability": "level designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "routes.js"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_routes.js",
+   "outcome": "PASS",
+   "evidence": "PASS  16 routes (16)\nPASS  0 Cold Start: par 7.9, bot wins 97% with 0.4 s to spare\nPASS  1 Second Coffee: par 8.1, bot wins 97% with 0.4 s to spare\nPASS  2 Thin Ice: par 7.6, bot wins 86% with 0.4 s to spare\nPASS  3 Frostbite: par 10.1, bot wins 94% with 0.4 s to spare\nPASS  4 Iced Over: par 12.9, bot wins 90% with 0.4 s to spare\nPASS  5 Deadline: par 10.2, bot wins 87% with 0.4 s to spare\nPASS  6 Black Ice: par 10.6, bot wins 86% with 0.4 s to spare\nPASS  7 Boss Text: par 9.5, bot wins 82% with 0.4 s to spare\nPASS  8 White Knuckles: par 9.9, bot wins 71% with 0.4 s to spare\nPASS  9 Early Winter: par 9.6, bot wins 65% with 0.4 s to spare\nPASS  10 Slip Hazard: par 10.2, bot wins 62% with 0.4 s to spare\nPASS  11 Crunch Time: par 11.6, bot wins 81% with 0.4 s to spare\nPASS  12 Mind the Gap: par 11.7, bot wins 74% with 0.4 s to spare\nPASS  13 Overtime: par 11.1, bot wins 66% with 0.4 s to spare\nPASS  14 Last Train: par 11.4, bot wins 65% with 0.4 s to spare\nPASS  15 Home Straight: par 11.4, bot wins 60% with 0.4 s to spare\nPASS  each side at least 6 times\nPASS  4 to 7 vending machines\nPASS  at least 7 different first-ice distances (8)\nPASS  at least 5 different door distances (9)\nPASS  16 different names\nPASS  gets harder: bot wins 93% on the first five, 69% on the last five (needs a gap over 5)\nRESULT: PASS"
+  }
+ ],
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 1161,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [],
+ "worker_note": "copied from the measured numbers. Highlights:\n\n- Doors span 24–32 m (9 distinct), first-ice starts span 6–13 m (8 distinct), sides 7 left / 9 right, 6 vending machines, themes cycle 0–7 twice so no neighbours repeat.\n- Names are dry office-voice (\"Cold Start\", \"Deadline\", \"Slip Hazard\", \"Home Straight\"…), no brands.\n- Difficulty: bot wins 93% on the first five vs 69% on the last five (needs >5 gap); clumsy is always slower than careful; no route is within similarity 3.0 of another.\n\nThings I'm unsure about:\n\n- The mid-file gradient isn't perfectly monotonic: Crunch Time (81%) sits between Slip Hazard (62%) and Mind the Gap (74%). The checker only grades first-five vs last-five averages, and the overall arc is clearly easy→hard, but if Ben wants strict per-route ordering I'd need to re-tune the middle six.\n- The vending machines never triggered a purchase in any bot run (SP doesn't drop below the 45 thirst threshold on routes this short), so as far as the bots go they're decorative. They're legal and within the 4–7 count, but a human player may rarely feel them either.\n\nProblem found in the game's code: in tools/bots.js line 102, `playDay` does `if (m.turnSpeed === undefined && m.s > day.door - 3) m.turnSpeed = m.speed;` — `turnSpeed` is not a property Sim ever defines, so this is dead leftover code that just attaches an unused field to the sim object. Harmless, but it looks like a debugging remnant worth deleting. (I did not touch it — the ticket forbids editing other files.)"
+}
