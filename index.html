@@ -62,7 +62,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     <button id="mute" aria-label="Sound on"><svg viewBox="0 0 24 24" fill="#fff" stroke="#000" stroke-width="1.2"><path d="M3 9v6h4l6 5V4L7 9z"/><path id="wave" d="M16 8q3 4 0 8M18.500 5q5 7 0 14" fill="none" stroke="#fff" stroke-width="2"/></svg></button>
   </div>
   <div id="arrow" hidden></div>
-  <div id="pop" aria-hidden="true"></div>
+  <div id="tips" aria-hidden="true"></div><div id="pop" aria-hidden="true"></div>
   <div id="ring" hidden><u></u><s></s></div>
   <button id="coffee" hidden>COFFEE<small></small></button>
   <div id="cue" role="status"></div>
@@ -83,7 +83,53 @@ h1{font:clamp(22px,7vw,32px)/1.34 var(--px);margin:0 0 14px;text-shadow:3px 3px 
 .card button[aria-disabled=true]{filter:saturate(.5);opacity:.8}
 .row{display:flex;flex-wrap:wrap;gap:4px}
 #menu{background:linear-gradient(#1d214700 22%,#1d2147a8 58%,#1d2147e8)}
-#menu h1{margin-bottom:auto}
+#morningView{position:relative;flex:1 0 116px;margin:-20px -20px 12px;overflow:hidden}
+#morning{object-fit:cover;object-position:center 58%}
+#morningView h1{position:relative;padding:16px 20px 32px;background:linear-gradient(#151734df,#15173466,transparent);font-size:clamp(17px,5vw,24px);color:white}
+#menu{background:#1d2147}
+#menu #openHome{font-size:14px}
+#menu .row{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+#menu .row button{grid-column:span 3}
+#menu .row button:nth-last-child(-n+3){grid-column:span 2}
+#menu .row .plain,#lifeTabs .plain{font-size:15px;padding:6px 7px;margin:0;text-align:center}
+#menu #showWear{grid-column:1/-1}
+#menu #openHome,#menu #openLost{background:#333865;color:#ffe990}
+#menu #myTitle{border:none;margin:4px 0 0;padding:3px 0;text-align:center;color:#93f1c7;font-size:15px}
+#menu #rank,#menu #build{text-align:center;margin-top:1px;font-size:13px}
+#menu>button:not(.plain){padding:9px 12px;margin-bottom:10px}
+#life{background:#191e40;overflow:auto;touch-action:pan-y;justify-content:flex-start}
+#life>*{flex-shrink:0}
+#lifeTabs{display:grid;grid-template-columns:1fr 1.8fr 1fr;gap:5px}
+#lifeTabs .active{background:var(--warm);color:#191e40;border-color:var(--warm)}
+#account{color:#a5efda;margin:14px 0 12px;font:13px/1.4 var(--px)}
+#life canvas{display:block;position:static;height:auto;width:100%;border:3px solid #858ec5}
+#life h2{font:17px/1.45 var(--px);color:var(--warm);margin:10px 0}
+#life .pick{justify-content:space-between;align-items:center;margin:8px 0}
+#life .pick button{margin:0;padding:5px 12px}
+#lifeBack{align-self:center;margin:auto 0 0}
+#life button:disabled{opacity:.65}
+#life #roomLine{color:#c0caef}
+#life button:not(.plain){font-size:13px}
+#deals button small{font-size:15px;margin-top:4px}
+#deals button b{color:#375295}
+#wear #winterSets{margin-left:auto;margin-right:3px;font-size:14px;padding:4px 8px}#wear #secrets{margin-right:0;font-size:14px;padding:4px 8px;color:var(--warm)}
+#wear #shelves{display:grid;grid-template-columns:repeat(5,1fr)}
+#wear #shelves button{font-size:14px;padding:7px 0;margin:0;text-align:center}
+@media(max-height:720px){#wear #wearLine{min-height:0;font-size:15px}#wear #wearName{font-size:16px}#wear .plain{padding:5px 8px}}
+#decorLabel{display:flex;align-items:center;gap:10px;margin-top:9px}
+#decor{flex:1;font:inherit;color:var(--warm);background:#282e54;border:1px solid #858ec5;padding:6px}
+#tiny{background:linear-gradient(155deg,#42205ef5,#131537f5 65%);justify-content:safe center;overflow-y:auto;touch-action:pan-y}
+#tiny h1,#tinyStatus{color:#ffde72}
+#tinyList button{border-left:7px solid #ff7ca9}
+#tinyList button.cleared{border-color:#41dca2;background:#ddfff0}
+#tinyList strong{display:block;font: bold 15px/1.45 sans-serif;margin-top:6px;color:#54297b}
+#menu #slop{grid-column:1/-1;background:#492961;color:#ffde72;border-color:#ff93be}#tinyList button{color:#1d2147}#tinyList button small{margin-top:7px}
+#life progress{accent-color:#86e6be;width:100%;height:16px}
+#payPanel dl{margin-top:12px}#payPanel dd{text-align:right}
+#tips{position:absolute;top:39%;width:100%;text-align:center;color:#a5ffd3;font:14px var(--px);text-shadow:2px 2px #121537;opacity:0}
+#tips.on{animation:pop .85s steps(8) both}
+@media(max-height:760px){#menu>button:not(.plain) small{display:none}#menu h1{font-size:21px}#menu .row .plain{padding:4px}}
+
 #menu,#wear{overflow-y:auto;touch-action:pan-y;justify-content:safe flex-end}
 #menu #daily,#wear #gold{color:var(--warm);border-color:var(--warm)}
 #boardList button{font-size:13px}
@@ -112,7 +158,7 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 #trips{background:#1d2147f2;justify-content:flex-start}#tripList{flex:1;overflow-y:auto;touch-action:pan-y;margin:0 -6px 12px;padding:0 6px 6px}.card #tripList button{display:grid;grid-template-columns:34px 1fr;gap:2px 12px;align-items:center;padding:10px 12px;margin-bottom:12px}#tripList button u{grid-row:1/3;width:30px;height:30px;border-radius:50%;border:3px solid #8f9ad0;background:#c3cbf0}
 .m1{background:#c07a44!important;border-color:#7e4a22!important}.m2{background:#d5dbe8!important;border-color:#8a93a8!important}.m3{background:#ffd23f!important;border-color:#b8860b!important}#tripList button[aria-disabled=true]{opacity:.55}
 #vote{display:flex;gap:8px;align-items:center;margin:0 0 14px;font-size:16px}.card #vote button{width:auto;margin:0;padding:8px 12px;font:16px/1.3 var(--jp);text-align:center}.card #vote button.on{background:#74d13a;color:#10240a;border-color:#74d13a}
-#wear{background:linear-gradient(#1d2147c0,#1d214700 22%,#1d214700 58%,#1d2147e0 76%,#1d2147)}#shelves{margin-bottom:auto}#wearSet{font:13px/1.4 var(--px);margin:0 0 6px;padding:8px 12px;background:#1d2147b0}#wallet{order:0;margin:0 0 4px;font:15px/1.3 var(--px);color:var(--warm);text-shadow:2px 2px 0 #0b0d26}#shelves .on{border-color:var(--warm);color:var(--warm)}#wearCount{font:12px/1.6 var(--px);opacity:.8}#wear h2{font:20px/1.35 var(--px);margin:4px 0 6px;color:var(--warm)}#wear p{min-height:3em;margin-bottom:6px}#wear #wearTask{min-height:0;color:#8ff0a8}#wearTask:empty{display:none}#tag{display:inline-block;font:11px/1 var(--px);padding:5px 7px;margin-top:6px;background:#6b4bd8;color:#fff}#tag.won{background:#ffd23f;color:#2a1a10}#tag.both{background:linear-gradient(90deg,#ffd23f 50%,#8ff0a8 50%);color:#1a1406;box-shadow:0 0 0 2px #fff}#tag.paid{background:#4a5078}
+#wear{background:linear-gradient(#1d2147c0,#1d214700 22%,#1d214700 58%,#1d2147e0 76%,#1d2147)}#shelves{margin-bottom:auto}#wearSet{font:11px/1.4 var(--px);margin:0 0 6px;padding:8px 12px;background:#1d2147b0}#wallet{order:0;margin:0 0 4px;font:15px/1.3 var(--px);color:var(--warm);text-shadow:2px 2px 0 #0b0d26}#shelves .on{border-color:var(--warm);color:var(--warm)}#wearCount{font:10px/1.6 var(--px);opacity:.8}#wear h2{font:20px/1.35 var(--px);margin:4px 0 6px;color:var(--warm)}#wear p{min-height:3em;margin-bottom:6px}#wear #wearTask{min-height:0;color:#8ff0a8}#wearTask:empty{display:none}#tag{display:inline-block;font:11px/1 var(--px);padding:5px 7px;margin-top:6px;background:#6b4bd8;color:#fff}#tag.won{background:#ffd23f;color:#2a1a10}#tag.both{background:linear-gradient(90deg,#ffd23f 50%,#8ff0a8 50%);color:#1a1406;box-shadow:0 0 0 2px #fff}#tag.paid{background:#4a5078}
 .card .pick{flex-wrap:nowrap;gap:8px;margin-bottom:12px}.card .pick button{margin:0;text-align:center;padding:12px 4px}.card .pick .plain{flex:0 0 52px}.pick .hot:disabled{filter:grayscale(1);opacity:.7}
 #friday{background:linear-gradient(#1d2147b0,#1d2147f0 40%,#1d2147)}
 #boss{font-size:26px;line-height:1.35;margin-bottom:auto;padding-top:14vh;text-shadow:2px 2px 0 #0b0d26}
@@ -121,21 +167,35 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 </style>
 <div id="intro" aria-label="MintLoop Games" hidden><canvas width="38" height="53"></canvas><b>MINTLOOP</b><i>GAMES</i></div>
 <section class="card" id="menu">
-  <h1>You are late to your meeting</h1>
+  <div id="morningView"><canvas id="morning" width="200" height="136"></canvas><h1>You are late to your meeting</h1></div>
   <button class="hot" id="weekend" disabled>WORK WEEK<em></em><small>Survive Monday to Friday. Then your boss has a question.</small></button>
   <button id="arcade" disabled>ARCADE<em></em><small>Street after street. Flick round the corner before time runs out.</small></button>
   <button id="errand" disabled>ERRANDS<em></em><small>Short trips, medals, no meetings. Still late.</small></button>
   <button class="night" id="sleep" disabled>SLEEP DEPRIVATION<em></em><small></small></button>
-  <div class="row"><button class="plain" id="daily">Daily commute</button><button class="plain" id="showWear">Wardrobe <span id="purse"></span></button><button class="plain" id="showHow">How to walk</button><button class="plain" id="showBoards">Scoreboard</button><button class="plain" id="muteMenu">Sound: on</button></div><div id="rank"></div><div id="build"></div>
+  <div class="row"><button class="plain" id="openHome">Apartment</button><button class="plain" id="openLost">Lost &amp; Found</button><button class="plain" id="daily">Daily commute</button><button class="plain" id="cases">Briefcases</button><button class="plain" id="slop">AI Slop Arcade · 3 daily sprints</button><button class="plain" id="showWear">Wardrobe <span id="purse"></span></button><button class="plain" id="showHow">How to walk</button><button class="plain" id="showBoards">Scoreboard</button><button class="plain" id="muteMenu">Sound: on</button></div><button class="plain" id="myTitle"></button><div id="rank"></div><div id="build"></div>
+</section>
+<section class="card" id="life" hidden>
+  <div class="row" id="lifeTabs"><button class="plain" id="myHome">Home</button><button class="plain" id="lost">Lost &amp; Found</button><button class="plain" id="wealth">Pay</button></div>
+  <div id="account"></div>
+  <div id="homePanel">
+    <canvas id="roomView" width="200" height="136"></canvas>
+    <label id="decorLabel">Interior <select id="decor"><option value="">Original</option></select></label>
+    <div class="row pick"><button id="prevRoom" class="plain" aria-label="Previous apartment">◀</button><b id="roomNo"></b><button id="nextRoom" class="plain" aria-label="Next apartment">▶</button></div>
+    <h2 id="roomName"></h2><p id="roomFeature"></p><p id="roomLine"></p>
+    <button id="moveIn" class="hot"></button><button id="leaveHome">Start Work Week</button>
+  </div>
+  <div id="deals" hidden></div><div id="payPanel" hidden></div>
+  <button id="lifeBack" class="plain">Back to menu</button>
 </section>
 <section class="card" id="wear" hidden>
   <div class="row" id="shelves"><button class="plain" data-shelf="OUTFITS">Outfits</button><button class="plain" data-shelf="SHOES">Shoes</button><button class="plain" data-shelf="SUITS">Suits</button><button class="plain" data-shelf="GLOVES">Gloves</button><button class="plain" data-shelf="BAGS">Bags</button></div>
-  <b id="wallet"></b><div><button class="plain" id="wearSet" aria-label="Next set"></button></div><div id="wearCount"></div><button class="plain" id="gold" hidden></button><div><b id="tag" hidden></b></div><h2 id="wearName"></h2><p id="wearLine"></p><p id="wearTask"></p>
+  <div class="row"><b id="wallet"></b><button class="plain" id="winterSets">New sets</button><button class="plain" id="secrets">Secrets</button></div><div><button class="plain" id="wearSet" aria-label="Next set"></button></div><div id="wearCount"></div><button class="plain" id="gold" hidden></button><div><b id="tag" hidden></b></div><h2 id="wearName"></h2><p id="wearLine"></p><p id="wearTask"></p>
   <div class="row pick"><button class="plain" id="wearPrev" aria-label="Previous">◀</button><button class="hot" id="wearIt">WEAR IT</button><button class="plain" id="wearNext" aria-label="Next">▶</button></div>
   <div class="row"><button class="plain" id="wearDone">Done</button><button class="plain" id="wish"></button><button class="plain" id="buyToo" hidden></button><button class="plain" id="buyPack" hidden></button></div>
 </section>
 <section class="card" id="flyRoom" hidden><h1>Are you smarter than a fly?</h1><div id="flyBars" role="img"></div><p id="flyText"></p><button class="hot" id="flyRace">RACE IT</button><p class="fine">These replays use a controller trained on signals routed through fruit fly connections. Scrambled wiring did just as well. Adapted from HHMI Janelia FlyEM Hemibrain v1.2, CC BY 4.0. <a href="NOTICES.txt" target="_blank" rel="noopener">Credits &amp; licenses</a></p><div class="row"><button class="plain" id="flyBack">Back</button></div></section>
 <section class="card" id="boards" hidden><h1>Scoreboard</h1><div class="row" id="boardTabs"></div><div id="boardList"></div><div class="row"><button class="plain" id="boardsBack">Back</button></div></section>
+<section class="card" id="tiny" hidden><h1>AI Slop Arcade</h1><p id="tinyRules"></p><p id="tinyStatus"></p><div id="tinyList"></div><button class="plain" id="tinyBack">Main menu</button></section>
 <section class="card" id="trips" hidden><h1>Errands</h1><div id="tripList"></div><div class="row"><button class="plain" id="tripsBack">Back</button></div></section>
 <section class="card" id="how" hidden>
   <h1>How to walk</h1>
@@ -170,6 +230,7 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 <script src="lines.js"></script>
 <script src="world.js"></script>
 <script src="skins.js"></script>
+<script src="home.js"></script>
 <script src="wardrobe.js"></script>
 <script src="replay.js"></script>
 <script>
@@ -206,7 +267,7 @@ const shell=new THREE.Group(),trinket=new THREE.Group();bag.add(shell,trinket);t
 const arm=new THREE.Group();body.add(arm);{const c=new THREE.Mesh(new THREE.CylinderGeometry(.05,.085,.5,7),M.pant);c.rotation.x=Math.PI/2-.2;c.position.set(.03,-.03,.34);arm.add(c);box(arm,.1,.1,.05,.005,.005,.08,M.cuff);box(arm,.09,.055,.1,0,.015,0,M.glove);
  arm.f=[-.036,-.012,.012,.036].map(x=>{const b=box(arm,.02,.024,.1,x,.02,-.085,M.glove);return b});const th=box(arm,.022,.025,.08,-.058,0,-.03,M.glove);th.rotation.y=.7}
 Skins.paint(M,skin);Skins.foot(legR.foot,skin.shape,M);Skins.foot(legL.foot,skin.shape,M);
-const shapeBag=next=>{carry(next);Skins.bag(shell,next?next.shape:'briefcase',M);hang()};
+const shapeBag=next=>{carry(next);Skins.bag(shell,next?next.shape:'briefcase',M,next?.detail);hang()};
 let pose={},walk=0;
 function pull(k,to,rate,dt){const c=pose[k]??to;return pose[k]=c+(to-c)*(1-Math.exp(-rate*dt))}
 function bodyPose(dt){
@@ -221,7 +282,10 @@ function bodyPose(dt){
  const up=skid?1:fall?.5:0;
  const wild=st==='MOVE'&&m.running?Math.min(m.chain,3):0,fly=wild===3,sw=[.1,.16,.42,1.15][wild]*(calm?.4:1);
  if(hand){arm.position.set(pull('ax',0,9,dt),pull('ay',.02,9,dt),pull('az',-.42,9,dt));arm.rotation.set(.9,Math.sin(time*.8)*.5,.1);arm.f.forEach((b,i)=>b.rotation.x=-.15-Math.max(Math.sin(time*2-i*.5),0)*.5);bag.position.set(9,0,0);legR.position.x=legL.position.x=9;return}
- if(showing){bag.position.set(pull('bx',0,9,dt),pull('by',.13,9,dt),pull('bz',-.95,9,dt));bag.rotation.set(.12,time*.9,0);arm.position.set(9,0,0);legR.position.x=legL.position.x=9;return}
+ if(showing){
+  const display=ownBag?.detail&&!$('wear').hidden;
+  bag.position.set(pull('bx',0,9,dt),pull('by',display?.49:.13,9,dt),pull('bz',display?-1.08:-.95,9,dt));
+  bag.rotation.set(.12,display?Math.PI/2+(calm?0:Math.sin(time*1.2)*.42):time*.9,0);arm.position.set(9,0,0);legR.position.x=legL.position.x=9;return}
  bag.position.set(pull('bx',trying?.31:fly?.24:.2,9,dt),pull('by',(skid?-.3:fly?-.17:wild===2?-.31:-.36)+amp*Math.abs(a)*.02*(1+wild),9,dt),pull('bz',-.55,9,dt));bag.rotation.set(pull('ba',skid?.5:amp*a*sw,fly?14:8,dt),pull('bc',skid?.55:.12+wild*.1,8,dt),pull('bb',skid?-.5+j*3:fly?-.75+a*.25:0,8,dt));
  trinket.rotation.set(Math.sin(time*5)*.25*(calm?.3:1)-bag.rotation.x,0,Math.sin(time*3.7)*.2-bag.rotation.z);
  arm.position.set(pull('ax',trying?.32:skid?.2:.21,12,dt),pull('ay',skid?-.05+j:fall?-.16:fly?-.17:-.315,12,dt),pull('az',-.5,12,dt));arm.rotation.set(pull('ar',skid?.75:0,12,dt),pull('as',skid?.3:0,12,dt),pull('at',skid?.35:0,12,dt));arm.f.forEach((b,i)=>b.rotation.x=skid||fall?.25+i*.08:-1.1);
@@ -243,18 +307,18 @@ const thumb=new Late.Gestures(),keys={};let buying=false;
 const resume=()=>{if(mode!=='pause')return false;mode='play';$('pause').hidden=true;return true};
 const again=()=>{if(mode!=='end')return false;if(performance.now()-endAt>400)begin(run.kind);return true};
 const skip=()=>{if(mode!=='banner')return false;if(performance.now()-endAt>250)bannerDone();return true};
-stage.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,a'))return;e.preventDefault();if(resume()||again()||skip()||mode!=='play')return;   // that tap is never a step
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,select,a'))return;e.preventDefault();if(resume()||again()||skip()||mode!=='play')return;   // that tap is never a step
  if(thumb.down(e.pointerId,e.clientX,e.clientY,e.timeStamp))try{stage.setPointerCapture(e.pointerId)}catch(_){}});
 stage.addEventListener('pointermove',e=>thumb.move(e.pointerId,e.clientX,e.clientY,e.timeStamp));
 for(const n of['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(n,e=>thumb.up(e.pointerId));
 for(const n of['pointerup','touchend'])addEventListener(n,()=>audio());                     // Safari only allows sound after a finished tap
-for(const n of['touchstart','touchmove'])stage.addEventListener(n,e=>{if(!e.target.closest('button,input,a,#levels,#tripList,#boardList,#menu,#wear,#flyRoom'))e.preventDefault()},{passive:false});
+for(const n of['touchstart','touchmove'])stage.addEventListener(n,e=>{if(!e.target.closest('button,input,select,a,#levels,#tripList,#boardList,#menu,#wear,#flyRoom,#life'))e.preventDefault()},{passive:false});
 stage.addEventListener('contextmenu',e=>e.preventDefault());
 // Coffee is bought the moment the finger lands, and that touch is never a step
 $('coffee').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();buying=true});
 // Desktop: space = touch, up = swipe, left/right = drag, E = coffee
 const keySteer=()=>{if(thumb.id==='key')thumb.steer=!keys[' ']?0:keys.ArrowLeft?-1:keys.ArrowRight?1:0};
-addEventListener('keydown',e=>{if(mode!=='play'&&e.target.closest&&e.target.closest('button,input,a'))return;if(![' ','ArrowLeft','ArrowRight','ArrowUp','e','E','Escape'].includes(e.key))return;e.preventDefault();if(e.repeat)return;audio();
+addEventListener('keydown',e=>{if(mode!=='play'&&e.target.closest&&e.target.closest('button,input,select,a'))return;if(![' ','ArrowLeft','ArrowRight','ArrowUp','e','E','Escape'].includes(e.key))return;e.preventDefault();if(e.repeat)return;audio();
  if(e.key==='Escape'){if(!resume())pause();return}
  if(resume()||again()||skip()||mode!=='play')return;if(e.key==='e'||e.key==='E'){buying=!$('coffee').hidden;return}keys[e.key]=true;
  if(e.key!==' '&&e.key!=='ArrowUp'&&!keys[' ']){thumb.up('key');thumb.down('key',0,500,0);thumb.flick=e.key==='ArrowLeft'?-1:1;thumb.up('key');return}
@@ -268,16 +332,19 @@ $('mute').onclick=$('muteMenu').onclick=mute;$('hold').onclick=pause;$('resume')
 
 // ---------- menu ----------
 let store;try{store=localStorage}catch(e){store={getItem:()=>null,setItem(){}}}
-const save=new Modes.Save(store),screens=['menu','how','wear','trips','flyRoom','boards','friday','end','pause','banner'],show=id=>{for(const s of screens)$(s).hidden=s!==id;$('hud').hidden=id==='menu'||id==='how'||id==='friday'||id==='trips'||id==='flyRoom'||id==='boards'};
+const save=new Modes.Save(store),screens=['tiny','life','menu','how','wear','trips','flyRoom','boards','friday','end','pause','banner'],show=id=>{for(const s of screens)$(s).hidden=s!==id;$('hud').hidden=id==='tiny'||id==='life'||id==='menu'||id==='how'||id==='friday'||id==='trips'||id==='flyRoom'||id==='boards'};
 let look=0;
 function menu(){mode='menu';run=null;letGo();show('menu');pose={};walk=0;
  day=Late.DAYS[look%5];sim=new Late.Sim(day);was={x:0,s:0,h:0};World.build(day,THEMES[look%THEMES.length],look+1);look+=1+(Math.random()*3|0);
  const b=save.data.best,need=Modes.MODE_CONFIG.perfects_to_unlock,best=(id,v)=>$(id).querySelector('em').textContent=v?'BEST '+v:'';for(const id of['weekend'])$(id).querySelector('em').textContent=b[id]?'BEST '+cash(Modes.toYen(id,b[id])):'';$('purse').textContent=goalLabel()||cash(save.data.yen);{const k=Wardrobe.rank(save.data);$('rank').textContent=k.level?`${k.title}. Pay +${Math.round((k.bonus-1)*100)}%`:''}best('arcade',b.arcade);$('errand').querySelector('em').textContent=save.medalCount?save.medalCount+' MEDAL'+(save.medalCount>1?'S':''):'';best('sleep',b.sleep);
+ const newSecret=Wardrobe.SECRETS.find(e=>Wardrobe.open(e,save.data)&&!save.data.seenSecrets?.includes(e.id));
+ if(newSecret)$('purse').textContent='· New secret outfit';
+ $('myTitle').textContent=Modes.wealth(save.data.lifetime).title+' · '+cash(save.data.lifetime)+' earned ▶';
  $('sleep').setAttribute('aria-disabled',!save.sleepUnlocked);
  $('sleep').querySelector('small').textContent=save.sleepUnlocked?'3 a.m. One endless street. Chain your saves.':`Locked. Clear a Friday (${Math.min(save.data.fridays,1)}/1) and make perfect saves (${Math.min(save.data.perfects,need)}/${need}).`}
 for(const k of['weekend','arcade'])$(k).onclick=()=>begin(k);
 $('sleep').onclick=()=>{if(save.sleepUnlocked)begin('sleep')};
-$('showHow').onclick=()=>show('how');$('hideHow').onclick=()=>show('menu');$('toMenu').onclick=$('quit').onclick=()=>run?.rules.errand?.day?dailyRoom():run&&run.kind==='errand'?trips():menu();$('errand').onclick=()=>trips();$('tripsBack').onclick=()=>menu();$('desk').hidden=!matchMedia('(pointer:fine)').matches;
+$('showHow').onclick=()=>show('how');$('hideHow').onclick=()=>show('menu');$('toMenu').onclick=$('quit').onclick=()=>run?.level?.tiny?tinyRoom():run?.rules.errand?.day?dailyRoom():run&&run.kind==='errand'?trips():menu();$('errand').onclick=()=>trips();$('tripsBack').onclick=()=>menu();$('desk').hidden=!matchMedia('(pointer:fine)').matches;
 
 // The fitting room, for /?gallery: walk down an empty street for ever, without a clock.
 const EMPTY=Late.makeDay({name:'Fitting room',clock:99,door:60,side:-1,ice:[]});
@@ -288,7 +355,7 @@ function stroll(){was={x:sim.x,s:sim.s,h:sim.heading};sim.update({press:sim.tick
 
 // ---------- a run ----------
 // The wardrobe and shop. Signature pieces can be earned with a skill check instead of paid for, and the tag remembers which.
-const feats=()=>({...save.data});
+const feats=()=>({...save.data,owned:[...save.data.owned]});
 let shelf='OUTFITS',peg=0;const money=y=>'\u00A5'+y.toLocaleString('en-US');
 // Shoes, suit and gloves can come from three outfits. `outfit` is the shoes; `suit` and `gloves` are empty while they match it.
 const piece=id=>Wardrobe.worn('outfit',id||save.data.outfit,save.data),wornShoes=()=>piece(),wornSuit=()=>piece(save.data.suit),wornGloves=()=>piece(save.data.gloves);
@@ -296,15 +363,20 @@ const finished=e=>Wardrobe.finish(e,save.data);
 function dress(){wear(Skins.mix(finished(wornShoes()),finished(wornSuit()),finished(wornGloves())));shapeBag(finished(Wardrobe.worn('bag',save.data.bag,save.data)))}
 function goalLabel(){
  const goal=Wardrobe.goal(save.data);
+ if(goal)goal.remaining=Math.max(0,(dealFor(goal.entry)?.price??goal.entry.price)-save.data.yen);
  return goal ? goal.entry.item.name+' · '+(goal.remaining?money(goal.remaining)+' to go':'Ready to buy') : '';
 }
+let fromDeals=false,quoted;
+const dealFor=e=>Wardrobe.offers(save).find(q=>q.entry===e);
 function browse(to){const isBag=shelf==='BAGS',list=isBag?Wardrobe.BAGS:Wardrobe.OUTFITS;peg=(to+list.length)%list.length;
  const e=list[peg],d=save.data,has=Wardrobe.open(e,d),same=isBag?[Wardrobe.worn('bag',d.bag,d)]:shelf==='SHOES'?[wornShoes()]:shelf==='SUITS'?[wornSuit()]:shelf==='GLOVES'?[wornGloves()]:[wornShoes(),wornSuit(),wornGloves()],on=same.every(q=>q===e),item=finished(e)||{name:'Company Briefcase',line:'Comes with the job. So does the ice.',shape:'briefcase'};
  for(const b of $('shelves').children)b.className='plain'+(b.dataset.shelf===shelf?' on':'');
- const mine=Wardrobe.earned(e,d),both=mine&&d.owned.includes(e.id),short=!has&&d.yen<e.price;
+ const deal=dealFor(e);quoted=deal?.price??e.price;
+ const mine=Wardrobe.earned(e,d),both=mine&&d.owned.includes(e.id),short=!has&&d.yen<quoted;
+ $('wearDone').textContent=fromDeals?'Back to deals':'Done';
  $('wearCount').textContent=`${peg+1} of ${list.length}. ${list.filter(q=>Wardrobe.open(q,d)).length} yours`;$('wallet').textContent=money(d.yen);
  $('tag').hidden=!e.signature&&!e.luxury&&!(item.tier==='extra'||item.tier==='high');$('tag').className=!e.signature?'paid':both?'both':mine?'won':has?'paid':'';$('tag').textContent=e.luxury?'ABSURD':!e.signature?(item.tier==='extra'?'LIMITED':'SPECIAL'):both?'EARNED + BOUGHT':mine?'EARNED':has?'BOUGHT':'SIGNATURE';
- $('wearSet').textContent=(e.luxury?'Absurd luxury':item.pack||'Standard issue')+' \u25B6';$('wearSet').onclick=()=>browse(Wardrobe.nextSet(list,peg));$('wearName').textContent=item.name;$('wearLine').textContent=item.line+(short&&!e.signature?` You are ${money(e.price-d.yen)} short.`:'');$('wearTask').textContent=e.signature&&!mine?(has?'Still to prove: ':'Free if you can: ')+Wardrobe.task(e,d):'';
+ $('wearSet').textContent=(e.luxury?'Absurd luxury':item.pack||'Standard issue')+' \u25B6';$('wearSet').onclick=()=>browse(Wardrobe.nextSet(list,peg));$('wearName').textContent=item.name;$('wearLine').textContent=(deal?'Lost & Found · '+deal.off+'% off '+money(e.price)+'. ':'')+item.line+(short&&!e.signature?` You are ${money(quoted-d.yen)} short.`:'');$('wearTask').textContent=e.signature&&!mine?(has?'Still to prove: ':'Free if you can: ')+Wardrobe.task(e,d):'';
  const set=Wardrobe.collection(e,d),gold=$('gold');
  gold.hidden=!set?.complete;
  if(set){
@@ -313,26 +385,181 @@ function browse(to){const isBag=shelf==='BAGS',list=isBag?Wardrobe.BAGS:Wardrobe
   gold.onclick=()=>{(d.gold??={})[set.key]=!set.gold;save.write();browse(peg)};
  }
  const wish=$('wish');
- wish.hidden=has;
+ wish.hidden=has||!!e.secret;
  wish.textContent=d.wish===e.id?'Unpin':Wardrobe.goal(d)?'Replace goal':'Pin goal';
  wish.onclick=()=>{d.wish=d.wish===e.id?null:e.id;save.write();browse(peg)};
- $('wearIt').disabled=on||short;$('wearIt').textContent=on?(isBag?'CARRYING IT':'WEARING IT'):has?(isBag?'CARRY IT':'WEAR IT'):(short?'':'BUY ')+money(e.price);
- $('buyToo').hidden=!mine||both||d.yen<e.price;$('buyToo').textContent='Buy it too, '+money(e.price||0);
+ $('wearIt').disabled=on||short;$('wearIt').textContent=on?(isBag?'CARRYING IT':'WEARING IT'):has?(isBag?'CARRY IT':'WEAR IT'):e.secret?'LOCKED':(short?'':'BUY ')+money(quoted);
+ $('buyToo').hidden=!!e.secret||!mine||both||d.yen<e.price;$('buyToo').textContent='Buy it too, '+money(e.price||0);
+ $('secrets').textContent='Secrets '+Wardrobe.SECRETS.filter(q=>Wardrobe.open(q,d)).length+'/7';
+ if(e.secret){
+  if(has&&!d.seenSecrets?.includes(e.id)){(d.seenSecrets??=[]).push(e.id);save.write()}
+  $('tag').hidden=false;$('tag').className=has?'won':'';$('tag').textContent=has?'EARNED':'SECRET';
+  $('wearName').textContent=has?item.name:'Secret '+(Wardrobe.SECRETS.indexOf(e)+1);
+  $('wearLine').textContent=has?item.line:e.task;
+  $('wearTask').textContent=has?'':Wardrobe.progress(e,d).toLocaleString('en-US')+' / '+e.need.toLocaleString('en-US');
+  if(!has){
+   $('wearIt').disabled=true;$('wearIt').textContent='LOCKED';$('buyPack').hidden=true;
+   dress();view='shoes';return;
+  }
+ }
  if(isBag){view='bag';shapeBag(finished(e))}else{view=shelf==='GLOVES'?'glove':'shoes';wear(shelf==='SHOES'?Skins.mix(item,finished(wornSuit()),finished(wornGloves())):shelf==='SUITS'?Skins.mix(finished(wornShoes()),item,finished(wornGloves())):shelf==='GLOVES'?Skins.mix(finished(wornShoes()),finished(wornSuit()),item):item)}
  const pack=e.item&&Wardrobe.packs(isBag?'bag':'outfit',d).find(p=>p.items.includes(e)),B=$('buyPack');B.hidden=!pack;if(pack){B.disabled=d.yen<pack.price;B.textContent=`${pack.name} pack: all ${pack.items.length}, ${money(pack.price)}`;B.onclick=()=>{if(save.buyAll(pack.items.map(q=>q.id),pack.price)){audio();[990,1180,1320,1760].forEach((f,i)=>tone(f,f,.12,.12,i*.08,'square'));browse(peg)}}}}
+const winterSets=['SKN-033','SKN-034','SKN-035','BAG-023','BAG-024'];
+$('winterSets').onclick=()=>{
+ const current=(shelf==='BAGS'?Wardrobe.BAGS:Wardrobe.OUTFITS)[peg].item?.set;
+ const next=winterSets[(winterSets.indexOf(current)+1)%winterSets.length];
+ shelf=next.startsWith('BAG')?'BAGS':'OUTFITS';
+ const list=shelf==='BAGS'?Wardrobe.BAGS:Wardrobe.OUTFITS;
+ browse(list.findIndex(e=>e.item?.set===next));
+};
+$('secrets').onclick=()=>{shelf='OUTFITS';browse(Wardrobe.OUTFITS.indexOf(Wardrobe.SECRETS[0]))};
+$('cases').onclick=()=>{
+ fromDeals=false;fitting();show('wear');$('hud').hidden=true;shelf='BAGS';
+ browse(Math.max(0,Wardrobe.BAGS.findIndex(e=>e.item?.set==='BAG-022')));
+};
 $('showWear').onclick=()=>{
+ fromDeals=false;
  fitting();show('wear');$('hud').hidden=true;
- const d=save.data,target=Wardrobe.goal(d)?.entry||Wardrobe.worn('outfit',d.outfit,d);
+ const d=save.data,target=Wardrobe.SECRETS.find(e=>Wardrobe.open(e,d)&&!d.seenSecrets?.includes(e.id))||Wardrobe.goal(d)?.entry||Wardrobe.worn('outfit',d.outfit,d);
  shelf=target.kind==='bag'?'BAGS':'OUTFITS';
  browse((shelf==='BAGS'?Wardrobe.BAGS:Wardrobe.OUTFITS).indexOf(target));
 };
 for(const b of $('shelves').children)b.onclick=()=>{shelf=b.dataset.shelf;dress();browse(Math.max(shelf==='BAGS'?Wardrobe.BAGS.indexOf(Wardrobe.worn('bag',save.data.bag,save.data)):Wardrobe.OUTFITS.indexOf(shelf==='SUITS'?wornSuit():shelf==='GLOVES'?wornGloves():wornShoes()),0))};
-$('wearPrev').onclick=()=>browse(peg-1);$('wearNext').onclick=()=>browse(peg+1);$('wearDone').onclick=()=>{dress();menu()};
+$('wearPrev').onclick=()=>browse(peg-1);$('wearNext').onclick=()=>browse(peg+1);$('wearDone').onclick=()=>{dress();menu();if(fromDeals)life('lost')};
 $('buyToo').onclick=()=>{const e=(shelf==='BAGS'?Wardrobe.BAGS:Wardrobe.OUTFITS)[peg];if(save.buy(e.id,e.price)){audio();tone(990,990,.12,.07,0,'square');tone(1320,1320,.12,.22,.08,'square');browse(peg)}};
-$('wearIt').onclick=()=>{const e=(shelf==='BAGS'?Wardrobe.BAGS:Wardrobe.OUTFITS)[peg];if(!Wardrobe.open(e,save.data)){if(!save.buy(e.id,e.price))return;audio();tone(990,990,.12,.07,0,'square');tone(1320,1320,.12,.22,.08,'square')}{const d=save.data;if(shelf==='BAGS')d.bag=e.id;else if(shelf==='SHOES'){d.suit=d.suit||d.outfit;d.gloves=d.gloves||d.outfit;d.outfit=e.id}else if(shelf==='SUITS')d.suit=e.id;else if(shelf==='GLOVES')d.gloves=e.id;else{d.outfit=e.id;d.suit=d.gloves=null}}save.write();browse(peg);if(shelf==='OUTFITS'||shelf==='SHOES'){audio();for(let i=0;i<4;i++)setTimeout(()=>footstep(false,i),i*300)}};
+$('wearIt').onclick=()=>{const e=(shelf==='BAGS'?Wardrobe.BAGS:Wardrobe.OUTFITS)[peg];if(!Wardrobe.open(e,save.data)){if(e.secret)return;if((dealFor(e)?.price??e.price)!==quoted)return browse(peg);if(!save.buy(e.id,quoted))return;audio();tone(990,990,.12,.07,0,'square');tone(1320,1320,.12,.22,.08,'square')}{const d=save.data;if(shelf==='BAGS')d.bag=e.id;else if(shelf==='SHOES'){d.suit=d.suit||d.outfit;d.gloves=d.gloves||d.outfit;d.outfit=e.id}else if(shelf==='SUITS')d.suit=e.id;else if(shelf==='GLOVES')d.gloves=e.id;else{d.outfit=e.id;d.suit=d.gloves=null}}save.write();browse(peg);if(shelf==='OUTFITS'||shelf==='SHOES'){audio();for(let i=0;i<4;i++)setTimeout(()=>footstep(false,i),i*300)}};
 dress();
 
 const points=n=>n.toLocaleString('en-US'),cash=y=>'\u00A5'+points(Math.round(y)),pay=n=>cash(Modes.toYen('weekend',n));   // Work Week is counted in yen from start to end
+// Apartment, daily consignment rack and pay history.
+let rooms=[],roomIndex=0,styles=[];
+const styleChoice=()=>styles.find(s=>s.name===save.data.decor);
+fetch('interiors.json').then(r=>r.json()).then(list=>{
+ styles=list;
+ for(const s of list)$('decor').add(new Option(s.name,s.name));
+ $('decor').value=save.data.decor||'';
+ homeCard();if(rooms.length&&!$('homePanel').hidden)previewRoom(roomIndex);
+}).catch(()=>{$('decorLabel').hidden=true});
+$('decor').onchange=()=>{
+ save.data.decor=$('decor').value;save.write();homeCard();previewRoom(roomIndex);
+};
+fetch('apartments.json').then(r=>r.json()).then(list=>{
+ rooms=list;
+ homeCard();if(!$('life').hidden&&$('myHome').classList.contains('active'))life('myHome');
+}).catch(()=>{$('openHome').textContent='Home unavailable';$('openHome').disabled=$('myHome').disabled=true;$('account').textContent='Reload to try again.'});
+function homeCard(){
+ if(!rooms.length)return;
+ const room=rooms[save.data.residence];
+ $('openHome').textContent='Apartment · '+(save.data.residence+1);
+ Apartment.draw($('morning'),room,styleChoice(),save.data.residence);
+}
+function life(tab){
+ show('life');$('life').scrollTop=0;
+ for(const b of $('lifeTabs').children)b.classList.toggle('active',b.id===tab);
+ $('account').textContent='Wallet '+cash(save.data.yen);
+ $('homePanel').hidden=tab!=='myHome';$('deals').hidden=tab!=='lost';$('payPanel').hidden=tab!=='wealth';
+ if(tab==='myHome'){
+  if(!rooms.length){$('account').textContent='Loading your apartment…';$('homePanel').hidden=true;return}
+  previewRoom(save.data.residence);
+ }else if(tab==='lost')deals();else payHistory();
+}
+function previewRoom(i){
+ roomIndex=(i+rooms.length)%rooms.length;
+ const r=rooms[roomIndex],d=save.data,owned=roomIndex<=d.home,current=roomIndex===d.residence,next=roomIndex===d.home+1;
+ Apartment.draw($('roomView'),r,styleChoice(),roomIndex);
+ $('roomNo').textContent=(roomIndex+1)+' / '+rooms.length+(current?' · Home':owned?' · Owned':' · '+cash(r.price));
+ $('roomName').textContent=r.name;$('roomFeature').textContent=styleChoice()?.feature||r.upgrade;$('roomLine').textContent=styleChoice()?.line||r.line;
+ const buy=$('moveIn');
+ buy.disabled=current||!owned&&(!next||r.price>d.yen);
+ buy.textContent=current?'Living here':owned?'Move back · Free':!next?'Unlock home '+roomIndex+' first':r.price>d.yen?cash(r.price-d.yen)+' to go':'Move in · '+cash(r.price);
+ $('leaveHome').hidden=!current;
+}
+$('moveIn').onclick=()=>{if(save.moveIn(rooms,roomIndex)){homeCard();life('myHome');audio();chime()}};
+$('leaveHome').onclick=()=>begin('weekend');
+$('prevRoom').onclick=()=>previewRoom(roomIndex-1);
+$('nextRoom').onclick=()=>previewRoom(roomIndex+1);
+function deals(){
+ const panel=$('deals'),offers=Wardrobe.offers(save);
+ panel.replaceChildren();
+ const info=document.createElement('p');
+ info.textContent=offers.length?'Tap to try on. New finds at 00:00 UTC.':'All claimed. Check back at 00:00 UTC.';
+ panel.append(info);
+ for(const {entry,off,price} of offers){
+  const b=document.createElement('button'),sub=document.createElement('small'),was=document.createElement('s');
+  b.textContent=entry.item.name;
+  was.textContent=cash(entry.price);
+  sub.append(entry.kind==='bag'?'Bag · ':'Outfit · ',was,' → '+cash(price)+'  (−'+off+'%)');
+  b.append(sub);panel.append(b);
+  b.onclick=()=>{
+   fromDeals=true;fitting();show('wear');$('hud').hidden=true;
+   shelf=entry.kind==='bag'?'BAGS':'OUTFITS';
+   browse((shelf==='BAGS'?Wardrobe.BAGS:Wardrobe.OUTFITS).indexOf(entry));
+  };
+ }
+}
+function payHistory(){
+ const panel=$('payPanel'),d=save.data,w=Modes.wealth(d.lifetime);
+ panel.replaceChildren();
+ function add(tag,text){const e=document.createElement(tag);e.textContent=text;panel.append(e);return e}
+ add('h2',w.title);add('p',cash(d.lifetime)+' earned · Spending keeps your title.');
+ const bar=add('progress','');bar.value=w.progress;bar.setAttribute('aria-label','Next wealth title');
+ add('p',w.next?cash(w.target-d.lifetime)+' to '+w.next:'The whole sidewalk is yours.');
+ const lines=Object.entries(d.lastSlip||{});
+ function table(entries){
+  const dl=add('dl','');
+  for(const [key,amount] of entries){
+   const label=document.createElement('dt'),value=document.createElement('dd');
+   label.textContent=key;value.textContent=cash(amount);dl.append(label,value);
+  }
+ }
+ if(lines.length){add('h2','Last run bonuses');table(lines)}
+ add('h2','Bonus rates');
+ table([['Perfect save',100],['Close call',150],['Clean corner',200],['Every third clean corner',500],['Finish without falling',750],['Improve a best',1000],['Beat a daily rival',500],['Fall-free work week',5000]]);
+ add('p','A skid, fall, bump or snowbank breaks the corner streak. Bonuses pay at the results screen and never change ranked scores.');
+}
+$('lifeBack').onclick=menu;
+$('openHome').onclick=$('myHome').onclick=()=>life('myHome');
+$('openLost').onclick=$('lost').onclick=()=>life('lost');
+$('myTitle').onclick=$('wealth').onclick=()=>life('wealth');
+
+// URL-only short course lab. No wallet, feats, medals or leaderboard writes.
+function tinyRoom(){
+ menu();show('tiny');
+ const list=$('tinyList');list.replaceChildren();
+ const {n,maps}=Modes.slopDaily(),pay=Modes.slopPay;
+ list.dataset.day=n;
+ const wins=save.data.slop?.n===n?save.data.slop.wins:{};
+ const count=maps.filter(e=>wins[e.id]).length;
+ $('tinyRules').textContent='Finish +'+money(pay.finish)+' · Hit target +'+money(pay.target)+'. Each pays once per map. Unranked.';
+ $('tinyStatus').textContent=count+'/3 · '+(count===3?'Sweep paid':'Clear all three')+' +'+money(pay.sweep)+' · Resets 00:00 UTC';
+ for(const e of maps){
+  const b=document.createElement('button'),s=document.createElement('small'),t=tinyBest(e),info=document.createElement('strong');
+  b.textContent=e.name;s.textContent=e.line;
+  const rank=wins[e.id];
+  if(rank)b.className='cleared';
+  info.textContent=(rank===2?'★ Target hit':rank?'✓ Finished':'Target')+' · '+e.routes.A.medals[0]+' s'+(t?' · Best '+t.toFixed(2)+' s':'');
+  b.append(s,info);b.onclick=()=>Modes.slopDaily().n===n?begin('errand',{...e,rotation:n}):tinyRoom();list.append(b);
+ }
+}
+$('slop').onclick=tinyRoom;
+setInterval(()=>{if(!$('tiny').hidden && $('tinyList').dataset.day!==String(Modes.slopDaily().n))tinyRoom()},10000);
+function tinyBest(e){try{return Number(store.getItem('late.lab.'+e.id))||0}catch{return 0}}
+function tinyOver(r){
+ mode='end';endAt=performance.now();show('end');
+ const e=r.errand,old=tinyBest(e),newBest=r.time!==null&&(!old||r.time<old);
+ if(newBest){try{store.setItem('late.lab.'+e.id,String(r.time))}catch{}}
+ $('at').textContent=r.time===null?'Missed it':r.time.toFixed(2)+' s';
+ $('line').textContent=e.line;
+ $('stats').textContent=(newBest?'New best. ':old?'Best '+old.toFixed(2)+' s. ':'')+'Target '+r.medals[0]+' s.';
+ const paid=save.slopResult(e.id,r.time,e.rotation);
+ $('earned').textContent=paid?'+'+money(paid)+' · '+money(save.data.yen)+' in wallet':'AI Slop Arcade · Unranked';
+ $('gift').textContent=e.rotation!==Modes.slopDaily().n?'New lineup available':r.time===null?'':r.time<=r.medals[0]?'★ Target hit':'Finish cleared. Try for the target.';
+ for(const id of ['post','vote','ring','arrow','coffee'])$(id).hidden=true;
+ $('cue').textContent='';$('toMenu').textContent='More daily sprints';
+ if(r.time!==null)chime();
+}
+$('tinyBack').onclick=menu;
+
 // ---------- errands ----------
 const MEDALS=['No medal','Bronze','Silver','Gold'],PLACE_NAMES={bus:'bus stop',tour:'tour bus',station:'station',office:'office',mart:'FriendlyMart',cafe:'cafe',home:'home',restaurant:'restaurant',karaoke:'karaoke'};
 // ?ab=A or ?ab=B shows one version of everything, for testing
@@ -408,6 +635,7 @@ function ask(item,version,result){const key=item+'/'+version,v=$('vote');v.hidde
 const DAY_LETTERS=['M','T','W','T','F'],say=(k,n)=>{const l=LINES[k];return l[(n??Math.random()*l.length|0)%l.length]};
 let was={},steps=0,passed=0,chimed=false,cueUntil=0,bonkLine='',plays=0;try{plays=+store.getItem('late.v2.plays')||0}catch(e){}
 function begin(kind,level){
+ if(kind==='errand'&&!level&&run?.level?.tiny&&run.level.rotation!==Modes.slopDaily().n)return tinyRoom();
  if(kind==='errand'&&!level&&run?.level?.day){
   if(Replay.daily().day!==run.level.day)return dailyRoom();
   level=run.level;
@@ -415,12 +643,17 @@ function begin(kind,level){
  }
  audio();
  const rules=kind==='weekend'?new Modes.Weekend():kind==='classic'?new Modes.Classic(ROUTES):kind==='errand'?new Modes.Errand(level||run.level,versionOf(level||run.level)):kind==='arcade'?new Modes.Arcade(Date.now()%1e6|0):kind==='sleep'?new Modes.Sleep(Date.now()%1e6|0):{carry:{},route:Late.makeDay(level||run.level),phase:'commute',score:0,finish(){this.phase='over'},get over(){return this.phase==='over'}};
- run={kind,rules,start:feats(),tapes:[],picks:[],feats:new Modes.Feats(),level:level||run&&run.level,wipeouts:[],falls:0,saves:0,swipes:0};plays++;try{store.setItem('late.v2.plays',plays)}catch(e){}
+ run={kind,rules,start:feats(),tapes:[],picks:[],slip:new Modes.PaySlip(),feats:new Modes.Feats(),level:level||run&&run.level,wipeouts:[],falls:0,saves:0,swipes:0};plays++;try{store.setItem('late.v2.plays',plays)}catch(e){}
  commute()}
 // Which street to dress up as: weekdays have their own look, and every new week shuffles the shops.
 function themeFor(){const r=run.rules;if(run.kind==='sleep')return 7;if(day.place==='restaurant')return 5;if(day.place==='karaoke')return 6;if(run.kind==='classic')return day.theme;return day.index}
 function commute(){day=run.rules.route;prepare();mode='play';show(null)}
-function lookFor(){const r=run.rules;return window.__late.place||(run.kind==='arcade'?Scenery.arcade(r.seed):run.kind==='errand'?Scenery.street(r.errand.look):run.kind==='weekend'&&!day.place?Scenery.workday(r.week,r.day,run.look??=Math.random()*1e6|0):THEMES[themeFor()])}
+function lookFor(){const r=run.rules;
+ if(r.errand?.icon){
+  const e=r.errand,base=Scenery.street(e.look);
+  return {...base,icon:e.icon,props:[],theme:{...base.theme,skyTop:e.sky,skyMid:e.sky,walls:[e.wall]}};
+ }
+ return window.__late.place||(run.kind==='arcade'?Scenery.arcade(r.seed):run.kind==='errand'?Scenery.street(r.errand.look):run.kind==='weekend'&&!day.place?Scenery.workday(r.week,r.day,run.look??=Math.random()*1e6|0):THEMES[themeFor()])}
 function prepare(){World.build(day,lookFor(),run.kind==='weekend'?run.rules.week*10+run.rules.day:run.kind==='classic'?run.rules.score+1:run.rules.seed%50+1||3);
  sim=new Late.Sim(day,run.rules.carry);run.tape=null;if(['arcade','errand','weekend'].includes(run.kind)&&!window.__late.place){run.tape=new Replay.Tape();run.tapes.push(run.tape)}run.fly=run.kind==='errand'&&run.rules.errand.id==='fly'?flyGhost(rival()):null;run.ghost=run.fly;
  const opponent=run.rules.errand?.opponent;
@@ -437,6 +670,9 @@ function banner(line,title,note,night,then,rows){mode='banner';endAt=performance
 function tally(r){const p=r.last;if(!p)return null;const rate=Modes.payRate(r.week),k=v=>'+'+pay(v);return[...p.rows.map(([n,v])=>[n,k(v)]),...(p.times>1?[[`No falls, ${r.streak} in a row`,'x'+p.times]]:[]),...(rate>1?[[`Week ${r.week} rate`,'x'+rate]]:[]),['Paid',k(Math.round(p.total*rate))]]}
 function arrived(){const r=run.rules,m=sim,won=m.state==='WIN',wasBonus=r.phase==='bonus',spare=m.carry.spare/60;
  run.falls+=m.falls;run.saves+=m.recovers;run.swipes+=m.swipes;r.finish(m);
+ if(r.errand?.tiny)return tinyOver(r);
+ save.miss(run.kind,m,wasBonus);
+ run.slip.finishLeg(won,m.falls,r.phase==='friday',run.feats.fell);
  if(won)chime();if(won&&run.kind==='weekend'&&!wasBonus)save.add('meetings');
  if(wasBonus)run.feats.monday();
  if(r.phase==='friday'){run.feats.friday(r.kind);run.feats.monday();save.addFriday();banner(say('made'),'FRIDAY. DONE.','You survived the week.',false,friday,tally(r));return}
@@ -461,7 +697,7 @@ function nightOut(){endAt=performance.now();const r=run.rules,o=r.offers,c=Modes
 
 // ---------- the end ----------
 const HOW={early:'You tapped too soon.',late:'You tapped too late.'};
-function over(m){mode='end';endAt=performance.now();if(scrape)scrape.gain.value=0;show('end');$('hud').hidden=!m;
+function over(m){$('toMenu').textContent='Other modes';mode='end';endAt=performance.now();if(scrape)scrape.gain.value=0;show('end');$('hud').hidden=!m;
  const r=run.rules,best=save.data.best[run.kind]||0,isBest=run.kind in save.data.best&&save.post(run.kind,r.score),blame=m&&m.falls?Late.blame(m)+' ':'',n=(k,w)=>k+' '+w+(k===1?'':'s');
  const place=!m?'':m.state==='WIN'?'':day.endless?`${Math.round(m.s)} metres into the night.`:Late.distance(m).replace(/^/,'')+'.';
  let title,line,note='';
@@ -479,11 +715,16 @@ function over(m){mode='end';endAt=performance.now();if(scrape)scrape.gain.value=
   const next=run.fly||r.medal===3?null:r.medal===2?['Gold',g]:r.medal===1?['Silver',sv]:['Bronze',br];note=(next?`${next[0]} is ${next[1].toFixed(1)} s. `:'')+(r.time!==null&&old&&r.time<old.time?'New best. ':old?`Best ${old.time.toFixed(2)} s. `:'')}
  else if(run.kind==='sleep'){title=`Combo ${r.score}`;line=blame+place;note=`${say('sleepOver')} ${n(r.checks,'time check')}. `}
  else{title=m.state==='WIN'?World.story(m.left):'Late';line=m.state==='WIN'?say('made'):blame+place}
- save.record(run.feats.best);const paid=run.paid?0:run.kind==='errand'?r.errand.day?save.postDaily(r.errand.day,r.time,run.tape?.text):run.fly?run.prize||0:save.postErrand(r.errand.id,r.time,r.medal):save.earn(Math.round(Modes.toYen(run.kind,r.score)*(run.kind==='weekend'&&run.start?Wardrobe.rank(run.start).bonus:1))),lost=run.kind==='weekend'&&m&&r.kind!=='first'?dream(r.base):'',canBuy=paid&&Wardrobe.dream(save.data.yen,save.data);run.paid=true;
+ const err=r.errand,prior=err?.day?(save.data.daily?.day===err.day?save.data.daily:null):save.data.errands[err?.id];
+ const improved=err?!!prior&&r.time!==null&&r.time<prior.time:isBest&&best>0;
+ const beat=err?.opponent&&err.opponent.name!=='Your best'&&err.opponent.tape!==prior?.tape&&r.time!==null&&r.time<err.opponent.time;
+ const extra=run.slip.settle(save,improved,beat);
+ save.data.lastSlip=run.slip.lines;save.write();
+ save.record(run.feats.best);const basePay=run.paid?0:run.kind==='errand'?r.errand.day?save.postDaily(r.errand.day,r.time,run.tape?.text):run.fly?run.prize||0:save.postErrand(r.errand.id,r.time,r.medal):save.earn(Math.round(Modes.toYen(run.kind,r.score)*(run.kind==='weekend'&&run.start?Wardrobe.rank(run.start).bonus:1))),paid=basePay+extra,lost=run.kind==='weekend'&&m&&r.kind!=='first'?dream(r.base):'',canBuy=paid&&Wardrobe.dream(save.data.yen,save.data);run.paid=true;
  const was_=Wardrobe.rank(run.start||save.data),is_=Wardrobe.rank(save.data),raise=is_.level>was_.level?` You got a raise: ${is_.title}. Work Week now pays ${Math.round((is_.bonus-1)*100)}% more.`:'';
  if(lost)note+=`It could have been ${lost}. `;
  const fresh=run.start?Wardrobe.news(run.start,save.data):[];$('gift').textContent=fresh.length?`Skill check passed. ${fresh.map(e=>e.item.name).join(', ')} ${fresh.length>1?'are':'is'} yours.`:'';
- $('earned').textContent=`Paid ${cash(paid)}. You have ${cash(save.data.yen)}`+(goalLabel()?'. '+goalLabel()+'.':canBuy?`, enough for ${canBuy.item.name}.`:'.')+raise;
+ $('earned').textContent=`Paid ${cash(paid)}${extra?" ("+cash(extra)+" bonus)":""}. You have ${cash(save.data.yen)}`+(goalLabel()?'. '+goalLabel()+'.':canBuy?`, enough for ${canBuy.item.name}.`:'.')+raise;
  offerBoard(run.kind==='errand'?r.time!==null:r.score>0);$('vote').hidden=true;if(run.kind==='errand'&&!r.errand.day)ask(r.errand.id,r.version,r.time===null?'missed':MEDALS[r.medal].toLowerCase());else if(['weekend','arcade','sleep'].includes(run.kind))ask(run.kind,'A',run.kind==='errand'?'':String(r.score));
  $('at').textContent=title;$('line').textContent=line;
  $('stats').textContent=note+[n(run.swipes,'swipe'),n(run.falls,'fall'),n(run.saves,'save')].join(', ')+'. '+(isBest?'New best.':best?`Best ${run.kind==='weekend'?pay(best):points(best)}.`:'');
@@ -503,16 +744,18 @@ function tick(){
  input=Replay.tidy(input);if(run.tape)run.tape.add(input);if(run.ghost)run.ghost.step();
  m.update(input);
  run.feats.track(m.events);
+ const tip=run.level?.tiny?0:run.slip.track(m.events);
+ if(tip){const p=$('tips');p.textContent='+'+cash(tip);p.className='';void p.offsetWidth;p.className='on'}
  for(const e of m.events){
   if(e==='swipe')swiped(m.swipeNumber);
   if(e==='skid')hit(2600,1.5,.7,.16);
   if(e==='window')tone(700,1300,.12,.1);
   if(e==='recover'){hit(300,1,1.2,.09);tone(180,120,.3,.08)}
-  if(e==='perfect'){save.addPerfects(1);if(run.kind==='weekend'||run.kind==='errand')pop('PERFECT +'+m.c.perfect_sp+' SP',1);tone(880,1320,.14,.16,.05)}
+  if(e==='perfect'){if(!run.level?.tiny)save.addPerfects(1);if(run.kind==='weekend'||run.kind==='errand')pop('PERFECT +'+m.c.perfect_sp+' SP',1);tone(880,1320,.14,.16,.05)}
   if(e==='coming')tone(520,390,.1,.12,0,'square');
   if(e==='photo')tone(1800,2400,.08,.06,0,'square');
   if(e==='bump'){hit(420,1,1.1,.12);bonkLine=OBSTACLES.find(q=>q.name===m.bumped.name).line;cueUntil=m.tick+110}
-  if(e==='close'){save.add('closes');if(run.kind==='weekend')pop('CLOSE CALL',1)}
+  if(e==='close'){if(!run.level?.tiny)save.add('closes');if(run.kind==='weekend')pop('CLOSE CALL',1)}
   if(e==='winded')tone(240,150,.16,.3);
   if(e==='buy'){hit(500,2,.7,.1);tone(620,620,.1,.08,.1,'square')}
   if(e==='bought'){pop('+25 SP',2);hit(200,1,1,.1);tone(520,1040,.12,.18)}
@@ -574,6 +817,7 @@ function draw(dt,k){
  renderer.clear();renderer.render(World.scene,cam);renderer.clearDepth();if(!idle&&mode!=='friday'&&!(mode==='gallery'&&view==='street'))renderer.render(body,vcam)}
 function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000||0,.1);last=now;time+=dt;if(mode==='play'){acc+=dt;while(acc>=1/60&&mode==='play'){acc-=1/60;tick()}}
  if(mode==='gallery'){acc+=dt;while(acc>=1/60){acc-=1/60;stroll()}}
+ if(mode==='menu'&&(!$('menu').hidden||!$('life').hidden))return;
  if(mode!=='pause'&&mode!=='banner')draw(dt,mode==='play'||mode==='gallery'?acc*60:1);if(mode==='play'||mode==='end')hud()}
 
 // /?test lists unapproved levels from levels/playtest.js. /?unlock opens Sleep Deprivation for testing.
@@ -644,7 +888,7 @@ let seen=false;try{seen=sessionStorage.getItem('late.intro');sessionStorage.setI
 if(!seen&&!new URLSearchParams(location.search).has('gallery'))intro();
 sendPolls();
 fetch('version').then(r=>r.ok?r.text():'').then(t=>{if(t.length<60)$('build').textContent=t}).catch(()=>{});
-size();menu();for(const k of['weekend','arcade','errand','sleep'])$(k).disabled=false;requestAnimationFrame(frame);
+size();menu();if(query.has('tiny'))tinyRoom();for(const k of['weekend','arcade','errand','sleep'])$(k).disabled=false;requestAnimationFrame(frame);
 window.__late={plain:THEMES[0],wear,shapeBag,footstep,fitting,audio,get skin(){return skin},begin,menu,next:commute,thumb,tick,draw,hud,save,get sim(){return sim},get mode(){return mode},get run(){return run}};
 if(query.has('gallery')){const s=document.createElement('script');s.src='gallery.js';document.head.append(s)}
 }

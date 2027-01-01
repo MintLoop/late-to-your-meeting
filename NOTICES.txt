@@ -2,9 +2,11 @@ YOU ARE LATE TO YOUR MEETING!
 Created and directed by Benjamin Diaz (MintLoop).
 
 Menta (Qwen 4, running locally through Hermes) contributed skins, themes,
-levels, dialogue, routes, small builds and tests.
+levels, dialogue, routes, small builds, tests, apartment designs and upgrades,
+briefcases, the 80 winter designs and nine AI Slop Arcade map designs.
 ChatGPT helped Benjamin develop the game specification. Codex implemented
-daily races, rival ghosts, wardrobe goals, set rewards and the Hemibrain migration.
+daily races, rival ghosts, wardrobe goals, set rewards, the Hemibrain migration,
+apartment and shop systems, secret outfits, arcade landmarks, rotation and rewards.
 Claude contributed game logic, integration, balancing and review.
 
 FLY RACE

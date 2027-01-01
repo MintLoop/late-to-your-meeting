@@ -32,7 +32,7 @@ function shelf(items, kind) {
   const least = {}; for (const e of all) least[e.item.set] = Math.min(least[e.item.set] ?? Infinity, e.price);
   return all.sort((a, b) => least[a.item.set] - least[b.item.set] || (a.item.set < b.item.set ? -1 : a.item.set > b.item.set ? 1 : a.price - b.price));
 }
-// Absurd luxury, for whoever keeps doubling. No skill check, no discount, no reason.
+// Absurd luxury, for whoever keeps doubling. No skill check. Occasionally found at Lost & Found.
 const suit = (name, line, price, o) => ({ id: 'luxury/' + name, kind: 'outfit', luxury: true, price, item: { ...Suits.DEFAULT, set: 'luxury', name, line, ...o, colors: { ...Suits.DEFAULT.colors, ...o.colors }, sound: { ...Suits.DEFAULT.sound, extra: o.extra } } });
 const LUXURY = [
   suit('Gold Standard', 'Heavier than it looks. It looks heavy.', 1000000, { shape: 'loafer', shine: 100, pattern: 'pinstripe', charm: 'bell', extra: { from: 1760, to: 1760, volume: 0.05, length: 0.12, every: 2, wave: 'sine' }, colors: { shoe: '#e8b830', sole: '#8a6410', accent: '#fff2b0', trousers: '#2a2418', stripe: '#c89a28', glove: '#fff6d8', cuff: '#8a6410', bag: '#d8a828', trim: '#7a5810', buckle: '#fffbe0' } }),
@@ -43,12 +43,28 @@ const LUXURY_BAGS = [
   { id: 'luxury/Bullion', kind: 'bag', luxury: true, price: 8000000, item: { set: 'luxury', name: 'Bullion', line: 'It swings once. Then it does not.', shape: 'box', charm: 'bell', colors: { bag: '#e8b830', trim: '#a87a18', buckle: '#fff2b0' } } },
   { id: 'luxury/Deed to Mount Fuji', kind: 'bag', luxury: true, price: 3776000000, item: { set: 'luxury', name: 'Deed to Mount Fuji', line: 'One million yen per metre. Parking not included.', shape: 'bundle', charm: 'fuji', colors: { bag: '#3f5fa8', trim: '#f7f7ff', buckle: '#d23b3b' } } },
 ];
-const OUTFITS = [{ id: 'standard', kind: 'outfit', item: Suits.DEFAULT }, ...shelf(Kept.outfits, 'outfit'), ...LUXURY];
+// Each secret is earned only. Collection counts exclude these and luxury pieces.
+function secret(name,line,task,need,count,shape,pattern,charm,palette) {
+  const colors=Object.fromEntries(Object.keys(Suits.DEFAULT.colors).map((key,i)=>[key,'#'+palette.split(' ')[i]]));
+  return {id:'secret/'+name,kind:'outfit',secret:true,task,need,count,
+    item:{...Suits.DEFAULT,name,line,set:'secret',pack:'Secret outfits',shape,pattern,charm,colors}};
+}
+const SECRETS = [
+  secret('The Unemployed','Your calendar has never looked so good.','Miss 20 Work Week or Classic meetings',20,d=>d.missed,'slipper','check','bear','a96246 492d3a e8bf95 35485d 6d8597 673547 bcc7af b48c56 473042 f2e7c2'),
+  secret('Black Ice Royalty','The sidewalk bows first.','Make 100 perfect saves',100,d=>d.perfects,'boot','stars','star','141931 81ecfa d7ffff 403a91 80bffd b8eefe 141931 142039 7ab5ff fdfacf'),
+  secret('The Landlord','The cat still collects rent.','Own all six apartments',6,d=>(d.home||0)+1,'geta','hemp','cat','94502c 402a22 f4bf60 205950 c7b269 efdec7 762d38 893e34 311e23 edc473'),
+  secret('The Entomologist','There is a fly on your expense report.','Beat all three Hemibrain ghosts',3,d=>d.hemibrainWins,'sneaker','dots','leaf','8abc4c 19252c 15384b 1e3d46 58cc87 235765 f9d65b 264348 87b452 f2595a'),
+  secret('The Collector','The spare room is now a walk-in receipt.','Complete ten outfit or bag sets',10,d=>[...collections.values()].filter(list=>list.every(e=>open(e,d))).length,'loafer','arrows','daruma','df5136 4c1f33 f6c263 273976 80cce8 ffcf61 9f3045 982d67 451f3e e6d285'),
+  secret('The CEO','You scheduled this meeting.','Earn ¥1,000,000,000 over your career',1e9,d=>d.lifetime,'oxford','pinstripe','bell','f8efe0 513228 b59442 1d192f b08a49 181427 f2cb69 151421 83532e fff2a6'),
+  secret('Still Late','The second hand filed a complaint.','Miss a door by 0.01 s at your final speed',1,d=>d.photoFinish,'sneaker','flames','bolt','fa4828 321d39 fbd154 f3edcf da3a30 222543 ff5038 342444 f55325 fedd54'),
+];
+function progress(e,d){return Math.min(e.need,e.count(d)||0)}
+const OUTFITS = [{ id: 'standard', kind: 'outfit', item: Suits.DEFAULT }, ...shelf(Kept.outfits, 'outfit'), ...LUXURY, ...SECRETS];
 const BAGS = [{ id: 'standard', kind: 'bag', item: null }, ...shelf(Kept.bags, 'bag'), ...LUXURY_BAGS];
 const ALL = [...OUTFITS, ...BAGS];
 const done = (e, data) => Math.min((data.records || {})[e.feat] || 0, e.need);
-const earned = (e, data) => !!e.signature && done(e, data) >= e.need;
-const open = (e, data) => !e.price || (data.owned || []).includes(e.id) || earned(e, data);
+const earned = (e, data) => e.secret ? progress(e,data)>=e.need : !!e.signature && done(e, data) >= e.need;
+const open = (e, data) => e.secret ? earned(e,data) : !e.price || (data.owned || []).includes(e.id) || earned(e, data);
 // What was earned between two moments, whether or not it had been bought.
 const news = (before, after) => ALL.filter(e => !earned(e, before) && earned(e, after));
 const task = (e, data) => `${e.task}${e.need > 1 ? ` (best ${done(e, data)})` : ''}.`;
@@ -84,12 +100,39 @@ function finish(e, data) {
   const gold = '#ffd23f';
   return { ...e.item, colors: { ...e.item.colors, accent: gold, sole: gold, stripe: gold, cuff: gold, trim: gold, buckle: gold } };
 }
+// Freeze today's offer IDs so buying something never rerolls the shop.
+function offers(save, day = new Date().toISOString().slice(0,10)) {
+  const data = save.data;
+  if (data.sale?.day !== day) {
+    let seed = Number(day.replaceAll('-', ''));
+    const roll = n => {
+      seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
+      return Math.floor(seed / 4294967296 * n);
+    };
+    const stock = ALL.filter(e => e.price && !e.signature && !open(e,data));
+    const picks = [];
+    const tier = e => e.luxury ? 2 : ['high','extra'].includes(e.item.tier) ? 1 : 0;
+    for (const t of [0,0,0,1,1,2]) {
+      const pool = stock.filter(e => tier(e) === t);
+      if (!pool.length) continue;
+      const e = pool[roll(pool.length)];
+      stock.splice(stock.indexOf(e),1);
+      picks.push({id:e.id, off:15+5*roll(8)});
+    }
+    data.sale = {day,picks};
+    save.write();
+  }
+  return data.sale.picks.flatMap(({id,off}) => {
+    const entry = ALL.find(e => e.id === id);
+    return entry && !open(entry,data) ? [{entry, off, price:Math.round(entry.price*(100-off)/100)}] : [];
+  });
+}
 function goal(data) {
   if (!data.wish) return null;
   const entry = ALL.find(e => e.id === data.wish);
-  if (!entry || open(entry, data)) return null;
+  if (!entry || entry.secret || open(entry, data)) return null;
   return { entry, remaining: Math.max(0, entry.price - data.yen) };
 }
-return { collection, finish, goal, OUTFITS, BAGS, SIGNATURE, open, earned, news, task, dream, packs, nextSet, rank, worn };
+return { SECRETS, progress, offers, collection, finish, goal, OUTFITS, BAGS, SIGNATURE, open, earned, news, task, dream, packs, nextSet, rank, worn };
 })();
 if (typeof module !== 'undefined') module.exports = Wardrobe;

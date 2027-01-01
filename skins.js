@@ -69,7 +69,7 @@ const ROUND = [[-.055, -.05], [.055, -.05], [.07, .08], [.072, .17], [.05, .235]
 function paintBag(M, colors) { M.bag.color.setHex(hex(colors.bag)); M.bagD.color.setHex(hex(colors.trim)); M.gold.color.setHex(hex(colors.buckle)); }
 const empty = f => { while (f.children.length) { const o = f.children[0]; f.remove(o); o.geometry.dispose(); } };
 // Fills group f with one bag. The grip is at the origin, z runs along the bag, and you see it from behind and above.
-function bag(f, shape, M) {
+function bag(f, shape, M, detail) {
   empty(f);
   const add = (geometry, m, x, y, z) => { const o = new THREE.Mesh(geometry, m); o.position.set(x, y, z); f.add(o); return o; };
   const box = (w, h, d, x, y, z, m) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z);
@@ -97,6 +97,47 @@ function bag(f, shape, M) {
     box(.02, .02, .14, -.08, -.06, .08, M.bagD);
   } else {
     box(.15, .3, .44, 0, -.2, 0, M.bag); box(.156, .13, .445, 0, -.09, 0, M.bagD); box(.02, .07, .05, -.08, -.15, .05, M.gold);
+    // The broad face is visible in the fitting room and the top edge while running.
+    const panel = (z,y,w,h,m=M.gold,angle=0) => {
+      const o=box(.009,h,w,-.084,y,z,m);o.rotation.x=angle;
+    };
+    switch(detail) {
+      case 'straps':
+        for(const z of [-.14,.14]){box(.166,.314,.034,0,-.2,z,M.bagD);panel(z,-.19,.047,.045)}
+        break;
+      case 'corners':
+        for(const z of [-.19,.19])for(const y of [-.075,-.325])box(.169,.053,.064,0,y,z,M.gold);
+        break;
+      case 'envelope':
+        for(const side of [-1,1])panel(side*.105,-.147,.23,.014,M.gold,-side*.45);
+        panel(0,-.207,.05,.05,M.bagD,Math.PI/4);break;
+      case 'racing':
+        for(const z of [-.13,-.075])box(.164,.31,.032,0,-.2,z,M.gold);
+        break;
+      case 'check':
+        for(let i=0;i<7;i++)for(let j=0;j<3;j++)if((i+j)%2===0)panel((i-3)*.06,-.19-j*.06,.059,.058,M.bagD);
+        break;
+      case 'pocket':
+        box(.035,.128,.29,-.085,-.25,0,M.bagD);box(.04,.016,.26,-.086,-.21,0,M.gold);break;
+      case 'ribs':
+        for(let j=-4;j<=4;j++)box(.166,.295,.014,0,-.2,j*.045,M.bagD);
+        break;
+      case 'lock':
+        panel(0,-.2,.145,.09);box(.012,.038,.106,-.093,-.2,0,M.bagD);
+        for(const z of [-.035,0,.035])box(.012,.03,.014,-.103,-.2,z,M.gold);
+        break;
+      case 'studs':
+        for(const y of [-.069,-.325])for(let i=-5;i<=5;i++)panel(i*.039,y,.014,.014);
+        break;
+      case 'sash':panel(0,-.2,.46,.054,M.gold,.51);break;
+      case 'tiles':
+        for(let i=-3;i<=3;i++)panel(i*.055,-.23,.039,.039,i%2?M.gold:M.bagD,Math.PI/4);
+        break;
+      case 'sunrise':
+        add(new THREE.CylinderGeometry(.062,.062,.015,14),M.gold,-.085,-.221,0).rotation.z=Math.PI/2;
+        for(let i=0;i<3;i++)box(.012,.018,.38,-.097,-.24-.035*i,0,M.bagD);
+        break;
+    }
     for (const z of [-.08, .08]) box(.025, .07, .025, 0, -.02, z, M.bagD); box(.03, .025, .19, 0, .02, 0, M.bagD);
   }
 }

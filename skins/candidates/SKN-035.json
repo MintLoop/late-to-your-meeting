@@ -1,0 +1,480 @@
+{
+ "name": "Midnight Jazz",
+ "kind": "variety",
+ "skins": [
+  {
+   "name": "Alto Sax",
+   "line": "Leaks sorrow into every puddle",
+   "shape": "oxford",
+   "pattern": "pinstripe",
+   "shine": 30,
+   "colors": {
+    "shoe": "#1b263b",
+    "sole": "#fff7ea",
+    "accent": "#e0a458",
+    "trousers": "#fff7ea",
+    "stripe": "#e0a458",
+    "glove": "#192237",
+    "cuff": "#fff7ea",
+    "bag": "#fff7ea",
+    "trim": "#e0a458",
+    "buckle": "#15162e"
+   },
+   "sound": {
+    "step": {
+     "pitch": 1145,
+     "length": 0.05,
+     "volume": 0.36,
+     "ring": 3
+    },
+    "ice": {
+     "pitch": 3400,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": null
+   },
+   "tier": "low",
+   "charm": null
+  },
+  {
+   "name": "Bass Walker",
+   "line": "Carries the low end and the groceries",
+   "shape": "boot",
+   "pattern": "check",
+   "shine": 36,
+   "colors": {
+    "shoe": "#5e5046",
+    "sole": "#fff7ea",
+    "accent": "#f0a202",
+    "trousers": "#0d1b2a",
+    "stripe": "#f0a202",
+    "glove": "#4a403f",
+    "cuff": "#fff7ea",
+    "bag": "#0d1b2a",
+    "trim": "#f0a202",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 266,
+     "length": 0.07400000000000001,
+     "volume": 0.36,
+     "ring": 3
+    },
+    "ice": {
+     "pitch": 3500,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": null
+   },
+   "tier": "low",
+   "charm": null
+  },
+  {
+   "name": "Brush Drummer",
+   "line": "Sweeps in time and avoids the cracks",
+   "shape": "sneaker",
+   "pattern": "dots",
+   "shine": 42,
+   "colors": {
+    "shoe": "#212529",
+    "sole": "#fff7ea",
+    "accent": "#f77f00",
+    "trousers": "#495057",
+    "stripe": "#f77f00",
+    "glove": "#1e212a",
+    "cuff": "#fff7ea",
+    "bag": "#495057",
+    "trim": "#f77f00",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 578,
+     "length": 0.098,
+     "volume": 0.36,
+     "ring": 3
+    },
+    "ice": {
+     "pitch": 3600,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": null
+   },
+   "tier": "low",
+   "charm": null
+  },
+  {
+   "name": "Night Piano",
+   "line": "Hammers the blues at crossing speed",
+   "shape": "loafer",
+   "pattern": "waves",
+   "shine": 48,
+   "colors": {
+    "shoe": "#2b2d42",
+    "sole": "#fff7ea",
+    "accent": "#61a0a8",
+    "trousers": "#8d0801",
+    "stripe": "#61a0a8",
+    "glove": "#25273c",
+    "cuff": "#fff7ea",
+    "bag": "#8d0801",
+    "trim": "#61a0a8",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 802,
+     "length": 0.16999999999999998,
+     "volume": 0.36,
+     "ring": 3
+    },
+    "ice": {
+     "pitch": 3700,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": null
+   },
+   "tier": "medium",
+   "charm": null
+  },
+  {
+   "name": "Torch Singer",
+   "line": "Holds one note past the last train home",
+   "shape": "slipper",
+   "pattern": "hemp",
+   "shine": 54,
+   "colors": {
+    "shoe": "#6a2c70",
+    "sole": "#fff7ea",
+    "accent": "#d95d39",
+    "trousers": "#1c0a2a",
+    "stripe": "#d95d39",
+    "glove": "#52265e",
+    "cuff": "#fff7ea",
+    "bag": "#1c0a2a",
+    "trim": "#d95d39",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 395,
+     "length": 0.16999999999999998,
+     "volume": 0.36,
+     "ring": 3
+    },
+    "ice": {
+     "pitch": 3800,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": null
+   },
+   "tier": "medium",
+   "charm": null
+  },
+  {
+   "name": "Mute Trumpet",
+   "line": "Practices softly in the stairwell",
+   "shape": "geta",
+   "pattern": "arrows",
+   "shine": 60,
+   "colors": {
+    "shoe": "#333533",
+    "sole": "#fff7ea",
+    "accent": "#ee6000",
+    "trousers": "#61802d",
+    "stripe": "#ee6000",
+    "glove": "#2b2c32",
+    "cuff": "#fff7ea",
+    "bag": "#61802d",
+    "trim": "#ee6000",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 1687,
+     "length": 0.16999999999999998,
+     "volume": 0.36,
+     "ring": 3
+    },
+    "ice": {
+     "pitch": 3900,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": null
+   },
+   "tier": "medium",
+   "charm": null
+  },
+  {
+   "name": "Bartender",
+   "line": "Pours slowly, like the last tram",
+   "shape": "oxford",
+   "pattern": "camo",
+   "shine": 66,
+   "colors": {
+    "shoe": "#4a3f35",
+    "sole": "#fff7ea",
+    "accent": "#c9a227",
+    "trousers": "#fff7ea",
+    "stripe": "#c9a227",
+    "glove": "#3b3433",
+    "cuff": "#fff7ea",
+    "bag": "#fff7ea",
+    "trim": "#c9a227",
+    "buckle": "#15162e"
+   },
+   "sound": {
+    "step": {
+     "pitch": 1145,
+     "length": 0.05,
+     "volume": 0.36,
+     "ring": 3
+    },
+    "ice": {
+     "pitch": 4000,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": {
+     "from": 280,
+     "to": 1590,
+     "wave": "square",
+     "length": 0.06,
+     "volume": 0.035,
+     "every": 3
+    }
+   },
+   "tier": "high",
+   "charm": "bolt"
+  },
+  {
+   "name": "Door Bouncer",
+   "line": "Checks the list twice and lets no one in",
+   "shape": "boot",
+   "pattern": "pinstripe",
+   "shine": 72,
+   "colors": {
+    "shoe": "#222831",
+    "sole": "#fff7ea",
+    "accent": "#e84545",
+    "trousers": "#fff7ea",
+    "stripe": "#e84545",
+    "glove": "#1e2330",
+    "cuff": "#fff7ea",
+    "bag": "#fff7ea",
+    "trim": "#e84545",
+    "buckle": "#15162e"
+   },
+   "sound": {
+    "step": {
+     "pitch": 266,
+     "length": 0.07400000000000001,
+     "volume": 0.36,
+     "ring": 3
+    },
+    "ice": {
+     "pitch": 4100,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": {
+     "from": 450,
+     "to": 1645,
+     "wave": "square",
+     "length": 0.06,
+     "volume": 0.035,
+     "every": 3
+    }
+   },
+   "tier": "high",
+   "charm": "fox"
+  },
+  {
+   "name": "Sound Engineer",
+   "line": "Fades the fuss out at the crossroads",
+   "shape": "sneaker",
+   "pattern": "waves",
+   "shine": 78,
+   "colors": {
+    "shoe": "#37474f",
+    "sole": "#fff7ea",
+    "accent": "#00b894",
+    "trousers": "#fff7ea",
+    "stripe": "#00b894",
+    "glove": "#2d3946",
+    "cuff": "#fff7ea",
+    "bag": "#fff7ea",
+    "trim": "#00b894",
+    "buckle": "#15162e"
+   },
+   "sound": {
+    "step": {
+     "pitch": 578,
+     "length": 0.098,
+     "volume": 0.36,
+     "ring": 3
+    },
+    "ice": {
+     "pitch": 4200,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": {
+     "from": 620,
+     "to": 1700,
+     "wave": "square",
+     "length": 0.06,
+     "volume": 0.035,
+     "every": 3
+    }
+   },
+   "tier": "high",
+   "charm": "bear"
+  },
+  {
+   "name": "Late Listener",
+   "line": "Misses the set, owns the encore",
+   "shape": "loafer",
+   "pattern": "flames",
+   "shine": 84,
+   "colors": {
+    "shoe": "#721817",
+    "sole": "#fff7ea",
+    "accent": "#f45b69",
+    "trousers": "#2c003e",
+    "stripe": "#f45b69",
+    "glove": "#58171d",
+    "cuff": "#fff7ea",
+    "bag": "#2c003e",
+    "trim": "#f45b69",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 802,
+     "length": 0.12200000000000001,
+     "volume": 0.36,
+     "ring": 3
+    },
+    "ice": {
+     "pitch": 4300,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": {
+     "from": 790,
+     "to": 1755,
+     "wave": "square",
+     "length": 0.06,
+     "volume": 0.035,
+     "every": 3
+    }
+   },
+   "tier": "extra",
+   "charm": "daruma"
+  },
+  {
+   "name": "Closing Time",
+   "line": "The band packs up, the commute begins",
+   "shape": "slipper",
+   "pattern": "stars",
+   "shine": 90,
+   "colors": {
+    "shoe": "#3c0753",
+    "sole": "#fff7ea",
+    "accent": "#f72585",
+    "trousers": "#fff7ea",
+    "stripe": "#f72585",
+    "glove": "#310b49",
+    "cuff": "#fff7ea",
+    "bag": "#fff7ea",
+    "trim": "#f72585",
+    "buckle": "#15162e"
+   },
+   "sound": {
+    "step": {
+     "pitch": 395,
+     "length": 0.14600000000000002,
+     "volume": 0.36,
+     "ring": 3
+    },
+    "ice": {
+     "pitch": 4400,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": {
+     "from": 960,
+     "to": 1810,
+     "wave": "square",
+     "length": 0.06,
+     "volume": 0.035,
+     "every": 3
+    }
+   },
+   "tier": "extra",
+   "charm": "lantern"
+  },
+  {
+   "name": "Club Owner",
+   "line": "Counts the tips and the empty chairs",
+   "shape": "geta",
+   "pattern": "flames",
+   "shine": 96,
+   "colors": {
+    "shoe": "#9b1d20",
+    "sole": "#fff7ea",
+    "accent": "#f9c80e",
+    "trousers": "#3d0066",
+    "stripe": "#f9c80e",
+    "glove": "#751b24",
+    "cuff": "#fff7ea",
+    "bag": "#3d0066",
+    "trim": "#f9c80e",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 1687,
+     "length": 0.16999999999999998,
+     "volume": 0.36,
+     "ring": 3
+    },
+    "ice": {
+     "pitch": 4500,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": {
+     "from": 1130,
+     "to": 1865,
+     "wave": "square",
+     "length": 0.06,
+     "volume": 0.035,
+     "every": 3
+    }
+   },
+   "tier": "extra",
+   "charm": "fuji"
+  }
+ ]
+}

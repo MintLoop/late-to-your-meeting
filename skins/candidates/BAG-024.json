@@ -1,0 +1,150 @@
+{
+ "name": "Boardroom to Bebop",
+ "kind": "bags",
+ "bags": [
+  {
+   "name": "Bailout Case",
+   "line": "Lands soft, lands on someone",
+   "shape": "suitcase",
+   "colors": {
+    "bag": "#ffd700",
+    "trim": "#1a1a1a",
+    "buckle": "#ffffff"
+   },
+   "tier": "low",
+   "charm": null
+  },
+  {
+   "name": "Corner Office",
+   "line": "Window view of your own back",
+   "shape": "briefcase",
+   "colors": {
+    "bag": "#f4f1de",
+    "trim": "#3d405b",
+    "buckle": "#81b29a"
+   },
+   "tier": "low",
+   "charm": null
+  },
+  {
+   "name": "Retainer Fee",
+   "line": "Paid monthly in other people's time",
+   "shape": "tote",
+   "colors": {
+    "bag": "#e63946",
+    "trim": "#f1faee",
+    "buckle": "#1d3557"
+   },
+   "tier": "low",
+   "charm": null
+  },
+  {
+   "name": "Synergy Stack",
+   "line": "Eleven meetings held on one stapler",
+   "shape": "bundle",
+   "colors": {
+    "bag": "#7209a7",
+    "trim": "#3a0ca3",
+    "buckle": "#4cc9f0"
+   },
+   "tier": "medium",
+   "charm": null
+  },
+  {
+   "name": "Stock Option",
+   "line": "Worthless until the ribbon is cut",
+   "shape": "box",
+   "colors": {
+    "bag": "#06d6a0",
+    "trim": "#073b36",
+    "buckle": "#ffd166"
+   },
+   "tier": "medium",
+   "charm": null
+  },
+  {
+   "name": "Expense Account",
+   "line": "Anything is deductible if you believe",
+   "shape": "duffel",
+   "colors": {
+    "bag": "#118ab2",
+    "trim": "#073b36",
+    "buckle": "#ef233c"
+   },
+   "tier": "medium",
+   "charm": null
+  },
+  {
+   "name": "Saxophone Case",
+   "line": "Squeaks only when the mood is right",
+   "shape": "bundle",
+   "colors": {
+    "bag": "#2b2d42",
+    "trim": "#f4a261",
+    "buckle": "#e0e1dd"
+   },
+   "tier": "high",
+   "charm": "bell"
+  },
+  {
+   "name": "Muted Solo",
+   "line": "Volume set to almost honest",
+   "shape": "tote",
+   "colors": {
+    "bag": "#264653",
+    "trim": "#e9c46a",
+    "buckle": "#2a9d8f"
+   },
+   "tier": "high",
+   "charm": "moon"
+  },
+  {
+   "name": "Double Bass",
+   "line": "Stands all night, sleeps in a box",
+   "shape": "box",
+   "colors": {
+    "bag": "#8338ec",
+    "trim": "#ffbe0b",
+    "buckle": "#fb5607"
+   },
+   "tier": "high",
+   "charm": "star"
+  },
+  {
+   "name": "Blue Hour",
+   "line": "Admission is free, the regrets are not",
+   "shape": "paper",
+   "colors": {
+    "bag": "#03071e",
+    "trim": "#ffba08",
+    "buckle": "#dc2f02"
+   },
+   "tier": "extra",
+   "charm": "fish"
+  },
+  {
+   "name": "Nightcap",
+   "line": "Closes at four, opens for you",
+   "shape": "duffel",
+   "colors": {
+    "bag": "#100027",
+    "trim": "#00b4d8",
+    "buckle": "#9ef01a"
+   },
+   "tier": "extra",
+   "charm": "lantern"
+  },
+  {
+   "name": "Rainy Encore",
+   "line": "The rain claps on a slower beat",
+   "shape": "suitcase",
+   "colors": {
+    "bag": "#d90429",
+    "trim": "#edf2f4",
+    "buckle": "#2b2d42"
+   },
+   "tier": "extra",
+   "charm": "bear"
+  }
+ ]
+}

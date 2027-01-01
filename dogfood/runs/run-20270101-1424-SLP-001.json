@@ -1,0 +1,63 @@
+{
+ "run_id": "run-20270101-1424",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SLP-001",
+  "source": "tickets/backlog/SLP-001-maps.md",
+  "board_ref": "t_d9a9d53a"
+ },
+ "started_at": "2027-01-01T22:24:06.426Z",
+ "ended_at": "2027-01-01T22:26:13.483Z",
+ "wall_clock": {
+  "total_seconds": 127,
+  "execution_seconds": 126,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "arcade designer",
+  "supervisor": "codex",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "ART",
+ "outputs": [
+  "SLP-001.txt"
+ ],
+ "verification": [
+  {
+   "check": "node -e \"const r=require('fs').readFileSync('SLP-001.txt','utf8').trim().split(/\\r?\\n/);if(r.length!==9||r.some(x=>x.split('|').length!==8))throw Error('Expected 9 lines with 8 fields each');console.log('RESULT: PASS')\"",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 74,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 126,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-014.json",
+  "?? places/candidates/PLC-074.json",
+  "?? places/candidates/PLC-075.json",
+  "?? places/candidates/PLC-076.json",
+  "?? places/candidates/PLC-077.json",
+  "?? places/candidates/PLC-078.json",
+  "?? places/candidates/PLC-079.json",
+  "?? skins/candidates/BAG-022.json",
+  "?? skins/candidates/BAG-023.json",
+  "?? skins/candidates/BAG-024.json",
+  "?? skins/candidates/SKN-033.json",
+  "?? skins/candidates/SKN-034.json",
+  "?? skins/candidates/SKN-035.json"
+ ],
+ "worker_note": "|15, 19|RL|copier\r\n│  Enamel Sprint|A tooth tower; the city flosses between the gaps|eaf4fb|7a8b99|tooth|25|L|ice\r\nDone. SLP-001.txt is written and passes every constraint I can measure:\n\n- 9 rows, 8 pipe fields each, no header\n- Each landmark (fish, toilet, eyeball, banana, toast, UFO, cat, egg, tooth) used exactly once, with an absurdist world around it (cod-honk traffic, toilet queues as bowing, eyeball blinks, bus-sized banana, butter-snow, UFO shadow hazard, nine-tail cat-tower, yolk weather, flossing city)\n- Titles ≤22 chars, punchlines ≤49, valid 6-char hexes, leg lengths in range (single 18–26 or two 15–21), one side char per leg, varied layouts (single-leg and two-leg mixes, L and R), hazards spread across pigeon/copier/luggage/ice\n\nOne caveat: the ticket's `node -e` check command is blocked by this shell's approval policy (both `-e` and heredoc forms), so I ran the identical structural checks with awk instead — 9 lines, 8 fields, plus all the content rules above — and everything passes. If you can run the node check yourself it should print RESULT: PASS.\n\nGame-code observations (not fixed, out of scope):\n- levels/README.md says `side` is \"always -1 until the renderer can build a right-hand office,\" but sim.js's LAYOUTS already uses `side: 1` for Thursday and Friday — the README is stale.\n- sim.js supports multi-leg streets via `day.legs` (sim.js:214), which matches the ticket's two-leg length format, but nothing in the README documents that format for level authors."
+}

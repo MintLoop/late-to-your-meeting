@@ -1,0 +1,9 @@
+Codfish Commuter|A cod honks; the traffic honks back, salty|9fb4c7|6d5f7a|fish|20|R|pigeon
+Porcelain Throne Run|The toilet wants a queue; sprints count as bows|c9d8e0|8a6f5c|toilet|18, 21|RL|ice
+Iris Boulevard|The giant eyeball blinks; sprint inside the blink|e8e3d9|4a5a6b|eyeball|24|L|copier
+Slip Peel Avenue|A bus-sized banana; peel it at your own risk|f2e7c9|b7643f|banana|19, 16|LR|ice
+Browned In|Toast towers overhead; butter-snow drifts at noon|f6d48a|a9713d|toast|22|R|luggage
+Hover Late|A UFO idles overhead; its shadow is the hazard|7fd4c1|3d4f66|UFO|21, 18|RL|luggage
+Ninefold Familiar|A cat-tower; nine tails block nine red lights|dcd3e8|5c4a63|cat|17, 20|LR|pigeon
+Oval Crossing|A giant egg rocks; yolk weather warning today|fdf6e3|c98d5a|egg|15, 19|RL|copier
+Enamel Sprint|A tooth tower; the city flosses between the gaps|eaf4fb|7a8b99|tooth|25|L|ice

@@ -1,0 +1,68 @@
+[
+ {
+  "name": "Showa Nostalgia",
+  "line": "The futon remembers every all-nighter",
+  "colors": [
+   "#8A6E4B",
+   "#6B4A32",
+   "#C4574E",
+   "#D9A441"
+  ],
+  "feature": "Low kotatsu table"
+ },
+ {
+  "name": "Tokyo Minimalist",
+  "line": "Nothing in here, including the concept of comfort",
+  "colors": [
+   "#E8E4DC",
+   "#D8D2C6",
+   "#F4F1EA",
+   "#9A9A94"
+  ],
+  "feature": "One floating shelf"
+ },
+ {
+  "name": "Gamer Cave",
+  "line": "RGB lighting cannot fix a deadline",
+  "colors": [
+   "#1B1B2A",
+   "#2E2E48",
+   "#4B3F72",
+   "#00E5A0"
+  ],
+  "feature": "Desk chair throne"
+ },
+ {
+  "name": "Cat Landlord",
+  "line": "Rent is paid in fur and silent judgment",
+  "colors": [
+   "#6E5A4E",
+   "#8C7B6B",
+   "#B7A48F",
+   "#E0B36A"
+  ],
+  "feature": "Cat tower throne"
+ },
+ {
+  "name": "Corporate Nightmare",
+  "line": "The bed is a conference table, obviously",
+  "colors": [
+   "#2F3A45",
+   "#4A5560",
+   "#7C8794",
+   "#C0392B"
+  ],
+  "feature": "Standing desk bunk"
+ },
+ {
+  "name": "Ridiculous Luxury",
+  "line": "Gold-plated everything, including the doorknob",
+  "colors": [
+   "#F2E3C2",
+   "#C9A86A",
+   "#FFF6E3",
+   "#B8860B"
+  ],
+  "feature": "Chandelier footrest"
+ }
+]

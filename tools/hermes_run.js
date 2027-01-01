@@ -9,6 +9,7 @@
 // Each try shows up in Hermes as a normal session named after the ticket. Its card is on the late-to-your-meeting board.
 const fs = require('fs'), path = require('path'), { spawnSync, execFileSync } = require('child_process');
 const root = path.join(__dirname, '..');
+const supervisor = process.env.HERMES_SUPERVISOR || 'claude-code';
 const MODEL = 'qwen4:35b-a3b', PROVIDER = 'ollama-core', PROJECT = 'late-to-your-meeting', TRIES = 3, BUDGET = 1200;
 const sh = (cmd, args, cwd = root) => execFileSync(cmd, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 const kanban = (...args) => sh('hermes', ['kanban', '--board', PROJECT, ...args]);
@@ -30,7 +31,7 @@ function runTicket(id) {
 
   if (!sh('hermes', ['kanban', 'boards', 'list']).includes(PROJECT)) sh('hermes', ['kanban', 'boards', 'create', PROJECT, '--name', 'Late to Your Meeting']);
   const card = kanban('create', title, '--body-file', path.join(root, ticketFile), '--assignee', worker, '--idempotency-key', id,
-    '--model', MODEL, '--provider', PROVIDER, '--created-by', 'claude-code').match(/t_[0-9a-f]+/)[0];
+    '--model', MODEL, '--provider', PROVIDER, '--created-by', supervisor).match(/t_[0-9a-f]+/)[0];
 
   const tree = path.join(root, '.worktrees', id), head = sh('git', ['rev-parse', 'HEAD']).trim();
   if (fs.existsSync(tree)) { sh('git', ['checkout', '--', '.'], tree); sh('git', ['checkout', '--detach', head], tree); } else sh('git', ['worktree', 'add', '--detach', tree]);
@@ -88,13 +89,13 @@ ${feedback}`;
     run_id: runId, project: PROJECT, ticket: { id, source: ticketFile, board_ref: card },
     started_at: started.toISOString(), ended_at: ended.toISOString(),
     wall_clock: { total_seconds: Math.round((ended - started) / 1000), execution_seconds: attempts.reduce((a, b) => a + b.seconds, 0), verification_seconds: Math.round(checking) },
-    assignment: { capability: spec.capability, supervisor: 'claude-code', worker_model: MODEL, tools_used: ['file', 'terminal'] },
+    assignment: { capability: spec.capability, supervisor, worker_model: MODEL, tools_used: ['file', 'terminal'] },
     task_type: spec.type, outputs: result.ok ? [spec.output] : [],
     verification: [{ check: spec.check, outcome: blocked ? 'SKIP' : result.ok ? 'PASS' : 'FAIL', evidence: result.out.slice(-1500) }],
     free_memory_after_tries_percent: lowest,
     result: verdict, attempts, stray_edits: [...stray], worker_note: note,
   }, null, 1) + '\n');
-  kanban('comment', card, `${verdict}${blocked ? ': ' + blocked : ''}. Waiting for review. Record: ${record}`, '--author', 'claude-code');
+  kanban('comment', card, `${verdict}${blocked ? ': ' + blocked : ''}. Waiting for review. Record: ${record}`, '--author', supervisor);
   console.log(`${id}: ${verdict}, card ${card}${stray.size ? ', also touched (ignored): ' + [...stray].join(', ') : ''}`);
   return result.ok;
 }

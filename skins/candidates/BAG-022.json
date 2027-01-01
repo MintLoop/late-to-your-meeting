@@ -1,0 +1,30 @@
+{
+  "name": "Sapporo Briefcase Dozen",
+  "kind": "bags",
+  "bags": [
+    { "name": "Belt and Braces", "line": "Held by four straps. The agenda by none.", "shape": "briefcase", "detail": "straps",
+      "colors": { "bag": "#7a4a26", "trim": "#f0e2c8", "buckle": "#2f9f8f" }, "tier": "low", "charm": null },
+    { "name": "Blank Envelope", "line": "White and sealed. The contents are lunch.", "shape": "briefcase", "detail": "envelope",
+      "colors": { "bag": "#ece4d0", "trim": "#6b3a6b", "buckle": "#2c3a72" }, "tier": "low", "charm": null },
+    { "name": "Double Check", "line": "Checked twice. The totals still disagree.", "shape": "briefcase", "detail": "check",
+      "colors": { "bag": "#2f9f8f", "trim": "#f0ead8", "buckle": "#c03636" }, "tier": "low", "charm": null },
+    { "name": "Armored Corners", "line": "Reinforced corners. The schedule is not.", "shape": "briefcase", "detail": "corners",
+      "colors": { "bag": "#2a2422", "trim": "#8a8f98", "buckle": "#c03636" }, "tier": "medium", "charm": null },
+    { "name": "Pocket Budget", "line": "Many pockets. One budget. Zero receipts.", "shape": "briefcase", "detail": "pocket",
+      "colors": { "bag": "#7a8a44", "trim": "#f0ead8", "buckle": "#2a2422" }, "tier": "medium", "charm": null },
+    { "name": "Rib Count", "line": "Counting the ribs while the bus pulls away.", "shape": "briefcase", "detail": "ribs",
+      "colors": { "bag": "#5a7391", "trim": "#f0ead8", "buckle": "#c9a227" }, "tier": "medium", "charm": null },
+    { "name": "Pit Lane", "line": "Built for the straights between stations.", "shape": "briefcase", "detail": "racing",
+      "colors": { "bag": "#c03636", "trim": "#f0ead8", "buckle": "#2a2422" }, "tier": "high", "charm": "bolt" },
+    { "name": "Combination Lock", "line": "Locked tight. The password is on a sticky note.", "shape": "briefcase", "detail": "lock",
+      "colors": { "bag": "#c9a227", "trim": "#2a2422", "buckle": "#6b3a6b" }, "tier": "high", "charm": "star" },
+    { "name": "Studded Calm", "line": "Studs on the outside. Sighs on the inside.", "shape": "briefcase", "detail": "studs",
+      "colors": { "bag": "#6b3a6b", "trim": "#f0ead8", "buckle": "#c9a227" }, "tier": "high", "charm": "daruma" },
+    { "name": "Festival Sash", "line": "Dressed for the parade. Kept for the quarterly.", "shape": "briefcase", "detail": "sash",
+      "colors": { "bag": "#2c3a72", "trim": "#f0ead8", "buckle": "#7a8a44" }, "tier": "extra", "charm": "lantern" },
+    { "name": "Bath House Tiles", "line": "Cool tiles. Warmer meetings. Same grey light.", "shape": "briefcase", "detail": "tiles",
+      "colors": { "bag": "#7fc9b0", "trim": "#2a2422", "buckle": "#c03636" }, "tier": "extra", "charm": "bell" },
+    { "name": "Dawn Patrol", "line": "Painted at dawn. The sun is also late.", "shape": "briefcase", "detail": "sunrise",
+      "colors": { "bag": "#f0925e", "trim": "#2a2422", "buckle": "#2c3a72" }, "tier": "extra", "charm": "fuji" }
+  ]
+}

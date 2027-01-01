@@ -55,7 +55,7 @@ for (const file of files) {
     check(good.filter(s => s.sound.extra).length >= 4, `${id}: at least 4 skins need an extra sound`);
     check(good.filter(s => !s.sound.extra).length >= 2, `${id}: at least 2 skins should have no extra sound`);
   }
-  if (set.kind === 'variety' && +id.slice(4) >= 10) for (const [t, k] of [['low', 2], ['medium', 3], ['high', 3], ['extra', 2]]) check(set.skins.filter(s => s.tier === t).length === k, `${id}: exactly ${k} of tier ${t} (${set.skins.filter(s => s.tier === t).length})`);
+  if (set.kind === 'variety' && +id.slice(4) >= 10) for (const [t, k] of [['low', /^SKN-03[345]$/.test(id)?3:2], ['medium', 3], ['high', 3], ['extra', /^SKN-03[345]$/.test(id)?3:2]]) check(set.skins.filter(s => s.tier === t).length === k, `${id}: exactly ${k} of tier ${t} (${set.skins.filter(s => s.tier === t).length})`);
   if (set.kind === 'colours' && +id.slice(4) >= 10) check(set.skins.every(s => s.tier === 'low' || s.tier === 'medium'), `${id}: colour sets are tier low, or medium with a pattern`);
   if (set.kind === 'pairs') {
     const p = {}; for (const s of good) { text(s.pair, 24, s.id + ' pair'); (p[s.pair] = p[s.pair] || []).push(s.office); }

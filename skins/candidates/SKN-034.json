@@ -1,0 +1,480 @@
+{
+ "name": "Airport Security",
+ "kind": "variety",
+ "skins": [
+  {
+   "name": "Gate Agent",
+   "line": "Waves the boarding pass like a wand",
+   "shape": "oxford",
+   "pattern": "pinstripe",
+   "shine": 30,
+   "colors": {
+    "shoe": "#14213d",
+    "sole": "#fff7ea",
+    "accent": "#8d99ae",
+    "trousers": "#fca311",
+    "stripe": "#8d99ae",
+    "glove": "#141e39",
+    "cuff": "#fff7ea",
+    "bag": "#fca311",
+    "trim": "#8d99ae",
+    "buckle": "#15162e"
+   },
+   "sound": {
+    "step": {
+     "pitch": 1057,
+     "length": 0.05,
+     "volume": 0.36,
+     "ring": 2
+    },
+    "ice": {
+     "pitch": 3400,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": null
+   },
+   "tier": "low",
+   "charm": null
+  },
+  {
+   "name": "Checkpoint Hero",
+   "line": "Finds one sad granola bar in a coat",
+   "shape": "boot",
+   "pattern": "check",
+   "shine": 36,
+   "colors": {
+    "shoe": "#3d5a80",
+    "sole": "#fff7ea",
+    "accent": "#ee6c4d",
+    "trousers": "#98c1d9",
+    "stripe": "#ee6c4d",
+    "glove": "#324769",
+    "cuff": "#fff7ea",
+    "bag": "#98c1d9",
+    "trim": "#ee6c4d",
+    "buckle": "#15162e"
+   },
+   "sound": {
+    "step": {
+     "pitch": 245,
+     "length": 0.07400000000000001,
+     "volume": 0.36,
+     "ring": 2
+    },
+    "ice": {
+     "pitch": 3500,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": null
+   },
+   "tier": "low",
+   "charm": null
+  },
+  {
+   "name": "Jet Lagged",
+   "line": "Arrives in three time zones at once",
+   "shape": "sneaker",
+   "pattern": "waves",
+   "shine": 42,
+   "colors": {
+    "shoe": "#011627",
+    "sole": "#fff7ea",
+    "accent": "#ff9f1c",
+    "trousers": "#2ec4b6",
+    "stripe": "#ff9f1c",
+    "glove": "#071629",
+    "cuff": "#fff7ea",
+    "bag": "#2ec4b6",
+    "trim": "#ff9f1c",
+    "buckle": "#15162e"
+   },
+   "sound": {
+    "step": {
+     "pitch": 534,
+     "length": 0.098,
+     "volume": 0.36,
+     "ring": 2
+    },
+    "ice": {
+     "pitch": 3600,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": null
+   },
+   "tier": "low",
+   "charm": null
+  },
+  {
+   "name": "Frequent Flyer",
+   "line": "Dreams in seat numbers and snack carts",
+   "shape": "loafer",
+   "pattern": "dots",
+   "shine": 48,
+   "colors": {
+    "shoe": "#778da9",
+    "sole": "#fff7ea",
+    "accent": "#e5383b",
+    "trousers": "#0b132b",
+    "stripe": "#e5383b",
+    "glove": "#5c6c87",
+    "cuff": "#fff7ea",
+    "bag": "#0b132b",
+    "trim": "#e5383b",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 741,
+     "length": 0.11,
+     "volume": 0.36,
+     "ring": 2
+    },
+    "ice": {
+     "pitch": 3700,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": null
+   },
+   "tier": "medium",
+   "charm": null
+  },
+  {
+   "name": "Cabin Crew",
+   "line": "Smiles through hour eighteen of the tea urn",
+   "shape": "slipper",
+   "pattern": "hemp",
+   "shine": 54,
+   "colors": {
+    "shoe": "#1d3557",
+    "sole": "#fff7ea",
+    "accent": "#e63946",
+    "trousers": "#457b9d",
+    "stripe": "#e63946",
+    "glove": "#1b2c4c",
+    "cuff": "#fff7ea",
+    "bag": "#457b9d",
+    "trim": "#e63946",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 365,
+     "length": 0.11,
+     "volume": 0.36,
+     "ring": 2
+    },
+    "ice": {
+     "pitch": 3800,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": null
+   },
+   "tier": "medium",
+   "charm": null
+  },
+  {
+   "name": "Metal Detector",
+   "line": "Beeps once and reroutes a whole life",
+   "shape": "geta",
+   "pattern": "arrows",
+   "shine": 60,
+   "colors": {
+    "shoe": "#212121",
+    "sole": "#fff7ea",
+    "accent": "#00c2a8",
+    "trousers": "#fff7ea",
+    "stripe": "#00c2a8",
+    "glove": "#1e1e25",
+    "cuff": "#fff7ea",
+    "bag": "#fff7ea",
+    "trim": "#00c2a8",
+    "buckle": "#15162e"
+   },
+   "sound": {
+    "step": {
+     "pitch": 1559,
+     "length": 0.11,
+     "volume": 0.36,
+     "ring": 2
+    },
+    "ice": {
+     "pitch": 3900,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": null
+   },
+   "tier": "medium",
+   "charm": null
+  },
+  {
+   "name": "Queue Jumper",
+   "line": "Cuts in line, then apologizes to the floor",
+   "shape": "oxford",
+   "pattern": "camo",
+   "shine": 66,
+   "colors": {
+    "shoe": "#6d6875",
+    "sole": "#fff7ea",
+    "accent": "#ffb703",
+    "trousers": "#2b2d42",
+    "stripe": "#ffb703",
+    "glove": "#545161",
+    "cuff": "#fff7ea",
+    "bag": "#2b2d42",
+    "trim": "#ffb703",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 1057,
+     "length": 0.05,
+     "volume": 0.36,
+     "ring": 2
+    },
+    "ice": {
+     "pitch": 4000,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": {
+     "from": 280,
+     "to": 1210,
+     "wave": "sine",
+     "length": 0.06,
+     "volume": 0.035,
+     "every": 3
+    }
+   },
+   "tier": "high",
+   "charm": "leaf"
+  },
+  {
+   "name": "Aisle Seat",
+   "line": "Knees folded like a parking receipt",
+   "shape": "boot",
+   "pattern": "pinstripe",
+   "shine": 72,
+   "colors": {
+    "shoe": "#8d99ae",
+    "sole": "#15162e",
+    "accent": "#ef233c",
+    "trousers": "#3d405b",
+    "stripe": "#ef233c",
+    "glove": "#6b748a",
+    "cuff": "#fff7ea",
+    "bag": "#3d405b",
+    "trim": "#ef233c",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 245,
+     "length": 0.07400000000000001,
+     "volume": 0.36,
+     "ring": 2
+    },
+    "ice": {
+     "pitch": 4100,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": {
+     "from": 450,
+     "to": 1265,
+     "wave": "sine",
+     "length": 0.06,
+     "volume": 0.035,
+     "every": 3
+    }
+   },
+   "tier": "high",
+   "charm": "bear"
+  },
+  {
+   "name": "Window Seat",
+   "line": "Writes memoirs on the fogged glass",
+   "shape": "sneaker",
+   "pattern": "dots",
+   "shine": 78,
+   "colors": {
+    "shoe": "#33658a",
+    "sole": "#fff7ea",
+    "accent": "#f6ae2d",
+    "trousers": "#fff7ea",
+    "stripe": "#f6ae2d",
+    "glove": "#2b4f70",
+    "cuff": "#fff7ea",
+    "bag": "#fff7ea",
+    "trim": "#f6ae2d",
+    "buckle": "#15162e"
+   },
+   "sound": {
+    "step": {
+     "pitch": 534,
+     "length": 0.098,
+     "volume": 0.36,
+     "ring": 2
+    },
+    "ice": {
+     "pitch": 4200,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": {
+     "from": 620,
+     "to": 1320,
+     "wave": "sine",
+     "length": 0.06,
+     "volume": 0.035,
+     "every": 3
+    }
+   },
+   "tier": "high",
+   "charm": "bolt"
+  },
+  {
+   "name": "Rebooked",
+   "line": "Banned from the flight, thriving in the lounge",
+   "shape": "loafer",
+   "pattern": "stars",
+   "shine": 84,
+   "colors": {
+    "shoe": "#7b2cbf",
+    "sole": "#fff7ea",
+    "accent": "#ff5d8f",
+    "trousers": "#240046",
+    "stripe": "#ff5d8f",
+    "glove": "#5e2696",
+    "cuff": "#fff7ea",
+    "bag": "#240046",
+    "trim": "#ff5d8f",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 741,
+     "length": 0.12200000000000001,
+     "volume": 0.36,
+     "ring": 2
+    },
+    "ice": {
+     "pitch": 4300,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": {
+     "from": 790,
+     "to": 1375,
+     "wave": "sine",
+     "length": 0.06,
+     "volume": 0.035,
+     "every": 3
+    }
+   },
+   "tier": "extra",
+   "charm": "daruma"
+  },
+  {
+   "name": "Last Call",
+   "line": "Sprints for the gate and loses anyway",
+   "shape": "slipper",
+   "pattern": "flames",
+   "shine": 90,
+   "colors": {
+    "shoe": "#d00000",
+    "sole": "#fff7ea",
+    "accent": "#ffba08",
+    "trousers": "#03071e",
+    "stripe": "#ffba08",
+    "glove": "#9c060d",
+    "cuff": "#fff7ea",
+    "bag": "#03071e",
+    "trim": "#ffba08",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 365,
+     "length": 0.14600000000000002,
+     "volume": 0.36,
+     "ring": 2
+    },
+    "ice": {
+     "pitch": 4400,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": {
+     "from": 960,
+     "to": 1430,
+     "wave": "sine",
+     "length": 0.06,
+     "volume": 0.035,
+     "every": 3
+    }
+   },
+   "tier": "extra",
+   "charm": "lantern"
+  },
+  {
+   "name": "Baggage King",
+   "line": "Checked his ego as oversized luggage",
+   "shape": "geta",
+   "pattern": "flames",
+   "shine": 96,
+   "colors": {
+    "shoe": "#38b000",
+    "sole": "#15162e",
+    "accent": "#ffd166",
+    "trousers": "#720028",
+    "stripe": "#ffd166",
+    "glove": "#2e850d",
+    "cuff": "#fff7ea",
+    "bag": "#720028",
+    "trim": "#ffd166",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 1559,
+     "length": 0.16999999999999998,
+     "volume": 0.36,
+     "ring": 2
+    },
+    "ice": {
+     "pitch": 4500,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": {
+     "from": 1130,
+     "to": 1485,
+     "wave": "sine",
+     "length": 0.06,
+     "volume": 0.035,
+     "every": 3
+    }
+   },
+   "tier": "extra",
+   "charm": "fuji"
+  }
+ ]
+}

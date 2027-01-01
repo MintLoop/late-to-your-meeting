@@ -220,11 +220,55 @@ function blocks(seed, pieces, count = 150, models = OBSTACLES) {
 }
 
 // ---------- errands ----------
+// A separate, unranked playtest. These routes never enter the errand catalog.
+const TINY = [
+  ['Boarding Group Z','PLC-074','bus','Your luggage has a head start.',[
+    [21,1,[],['Luggage Trolley',9,-1]]]],
+  ['Pigeon Payroll','PLC-075','office','The pigeons have voted to pay you in crumbs.',[
+    [17,-1,[],['Pigeon Conference',8,1]],[16,1,[],['Salary Envelope',8,-1]]]],
+  ['Copy Jam','PLC-079','mart','The copier escaped. Bring it back before lunch.',[
+    [18,1,[[6,8,'left']]],[19,-1,[],['Escaped Photocopier',9,1]]]],
+].map(([name,look,to,line,parts],i)=>({
+  id:'tiny-'+i,tiny:true,name,look,to,line,from:'Break room',
+  routes:{A:{medals:[[5.8,7,9],[9,11,14],[11,12,15]][i],legs:parts.map(([door,side,ice,o])=>({
+    door,side,ice,obstacles:o?[[OBSTACLES.find(q=>q.name===o[0])?.kind,o[1],o[2],o[0]]]:[]
+  }))}}
+}));
+// Menta's SLP-001 sheet, with edited captions and playtested target times.
+const slopMaps = [
+  ['Codfish Commuter','The cod honks. Traffic honks back in fluent fish.','9fb4c7','6d5f7a','fish',[20],'R','pigeon',6],
+  ['Porcelain Throne Run','The toilet demands a queue. Sprint respectfully.','c9d8e0','8a6f5c','toilet',[18,21],'RL','ice',13],
+  ['Iris Boulevard','Cross the street before the city blinks.','e8e3d9','4a5a6b','eyeball',[24],'L','copier',7],
+  ['Slip Peel Avenue','The banana has its own bus stop.','f2e7c9','b7643f','banana',[19,16],'LR','ice',13],
+  ['Browned In','Butter snow is forecast through lunch.','f6d48a','a9713d','toast',[22],'R','luggage',6.5],
+  ['Hover Late','Your luggage was abducted. Again.','7fd4c1','3d4f66','UFO',[21,18],'RL','luggage',12],
+  ['Ninefold Familiar','Nine lives. Nine red lights.','dcd3e8','5c4a63','cat',[17,20],'LR','pigeon',10],
+  ['Oval Crossing','The egg is rocking. Yolk warning in effect.','fdf6e3','c98d5a','egg',[15,19],'RL','copier',10],
+  ['Enamel Sprint','The city flosses between towers.','eaf4fb','7a8b99','tooth',[25],'L','ice',9]
+];
+const hazards={pigeon:'Pigeon Conference',copier:'Escaped Photocopier',luggage:'Luggage Trolley'};
+for(const [name,line,sky,wall,icon,lengths,sides,hazard,target] of slopMaps){
+  const legs=lengths.map((door,i)=>{
+    const side=sides[i]==='R'?1:-1, at=Math.floor(door*.43);
+    const model=OBSTACLES.find(o=>o.name===hazards[hazard]);
+    return {door,side,ice:model?[]:[[at-2,at+1,side===1?'left':'right']],
+      obstacles:model?[[model.kind,at,-side,model.name]]:[]};
+  });
+  TINY.push({id:'slop-'+icon,tiny:true,name,line,icon,sky:'#'+sky,wall:'#'+wall,
+    from:'Break room',to:'office',look:'PLC-075',routes:{A:{legs,medals:[target,target+2,target+5]}}});
+}
+// Deal one sprint from each column. All twelve appear in four UTC days.
+function slopDaily(now=Date.now()){
+  const n=Math.floor(now/86400000);
+  const maps=[0,1,2].map((col)=>TINY[3*((n*(col===1?3:1)+col)%4)+col]);
+  return {n,maps};
+}
+const slopPay={finish:300,target:200,sweep:600};
 // Streets joined by corners like Arcade's, but one clock for the whole way and a door at the end.
 function course(errand, version = 'A') {
   const route = errand.routes[version] || errand.routes.A, last = route.legs.length - 1, clock = route.medals ? +(route.medals[2] * MODE_CONFIG.errands.patience).toFixed(1) : 90;
   const legs = route.legs.map((l, i) => {
-    const obstacles = (l.obstacles || []).map(([kind, s, lane]) => { const model = OBSTACLES.find(q => q.kind === kind), half = halfWidth(model); return { kind, name: model.name, half, s, dir: lane || 1, x: kind === 'works' ? (lane || 1) * (1.5 - half) : lane * 0.7 }; });
+    const obstacles = (l.obstacles || []).map(([kind, s, lane, name]) => { const model = OBSTACLES.find(q => q.kind === kind && (!name || name === q.name)), half = halfWidth(model); return { kind, name: model.name, half, s, dir: lane || 1, x: kind === 'works' ? (lane || 1) * (1.5 - half) : lane * 0.7 }; });
     return i < last ? Rules.makeLeg({ ...l, name: errand.name, obstacles, clock: i ? 0 : clock, district: 0 }, i) : Rules.makeDay({ ...l, name: errand.name, obstacles, clock: i ? 0 : clock, place: errand.to, district: 0 }, i);
   });
   return { ...legs[0], legs };
@@ -289,12 +333,91 @@ class Feats {
   friday(kind) { this.add('weeks'); if (!this.fell) this.set('tidy', 1); if (kind === 'double') this.set('doubles', 1); }
 }
 
+// A separate pay slip. Nothing here feeds the simulation or the ranked score.
+class PaySlip {
+  constructor() { this.total = 0; this.streak = 0; this.dirty = false; this.lines = {}; }
+  add(label, amount) {
+    this.lines[label] = (this.lines[label] || 0) + amount;
+    this.total += amount;
+  }
+  track(events) {
+    if (!events.length) return 0;
+    const before = this.total;
+    if (events.includes('perfect')) this.add('Perfect save', 100);
+    if (events.includes('close')) this.add('Close call', 150);
+    if (events.some(e => ['fall','bump','bonk','skid'].includes(e))) {
+      this.dirty = true;
+      this.streak = 0;
+    }
+    if (events.includes('corner')) {
+      if (!this.dirty) {
+        this.add('Clean corner', 200);
+        if (++this.streak % 3 === 0) this.add('Three in a row', 500);
+      }
+      this.dirty = false;
+    }
+    return this.total - before;
+  }
+  finishLeg(won, falls, friday, weekFell) {
+    if (won && !falls) this.add('No falls', 750);
+    if (friday && !weekFell) this.add('Spotless week', 5000);
+    this.streak = 0;
+    this.dirty = false;
+  }
+  settle(save, improved, beatRival) {
+    if (this.settled) return 0;
+    this.settled = true;
+    if (improved) this.add('Personal best', 1000);
+    if (beatRival) this.add('Beat a rival', 500);
+    return save.earn(this.total);
+  }
+}
+const TITLES = [[0,'New hire'],[10000,'Salaried Employee'],[100000,'Comfortable'],[1e6,'Millionaire'],
+  [1e7,'Financially Irresponsible'],[1e8,'Board Member'],[1e9,'Owns the Company'],[1e10,'Owns the Sidewalk']];
+function wealth(total) {
+  let i = 0;
+  while (i+1 < TITLES.length && total >= TITLES[i+1][0]) i++;
+  const [start,title] = TITLES[i], [target,next] = TITLES[i+1] || [];
+  return { title, next, target, progress: next ? (total-start)/(target-start) : 1 };
+}
+
 // Bests and unlocks. `store` is localStorage or anything with getItem and setItem.
 class Save {
   constructor(store) {
     this.store = store;
     this.data = { best: { weekend: 0, arcade: 0, classic: 0, sleep: 0 }, fridays: 0, perfects: 0, corners: 0, meetings: 0, closes: 0, outfit: 'standard', suit: null, gloves: null, bag: 'standard', yen: MODE_CONFIG.first_pay, owned: [], records: {}, errands: {}, versions: {}, fly: 0 };
     try { const d = JSON.parse(store.getItem('late.v2.save')); if (d) this.data = { ...this.data, ...d, best: { ...this.data.best, ...d.best } }; } catch (e) { /* first run, or storage is off */ }
+    // Earlier saves only recorded the remaining balance. Exclude the starter grant.
+    this.data.lifetime ??= Math.max(0, this.data.yen - MODE_CONFIG.first_pay);
+    this.data.home ??= 0;
+    this.data.residence ??= this.data.home;
+  }
+  // The 60 Hz clock stops on expiry. Estimate the remaining crossing time
+  // inside the actual doorway without advancing the ranked simulation.
+  miss(kind, sim, bonus = false) {
+    if (!['weekend','classic','errand'].includes(kind) || bonus ||
+        !['LATE','REMOTE'].includes(sim.state)) return;
+    if (kind !== 'errand') this.data.missed = (this.data.missed || 0) + 1;
+    const d = sim.day, speed = sim.vx*d.side;
+    if (sim.state === 'LATE' && !d.corner && speed > 0 && sim.s >= d.door_s0 && sim.s <= d.door_s1) {
+      const inside = sim.x*d.side - sim.c.half_width;
+      if (inside > 0 && Math.round(100*(sim.c.door_depth-inside)/speed) === 1)
+        this.data.photoFinish = 1;
+    }
+    this.write();
+  }
+  moveIn(rooms, index) {
+    const d = this.data;
+    if (!Number.isInteger(index) || !rooms[index] || index > d.home + 1) return false;
+    if (index > d.home) {
+      const price = rooms[index].price;
+      if (!Number.isSafeInteger(price) || price <= 0 || d.yen < price) return false;
+      d.yen -= price;
+      d.home = index;
+    }
+    d.residence = index;
+    this.write();
+    return true;
   }
   write() { try { this.store.setItem('late.v2.save', JSON.stringify(this.data)); } catch (e) { /* storage is off */ } }
   // A posted best only ever goes up. Returns true for a new best.
@@ -321,15 +444,26 @@ class Save {
     return this.earn(Math.max(prize[medal] - prize[old.medal], again));
   }
   // Money only ever comes from a finished run, and only leaves through the shop.
-  earn(yen) { if (yen > 0) { this.data.yen += yen; this.write(); } return yen; }
-  buy(id, price) { if (!(price > 0) || this.data.yen < price || this.data.owned.includes(id)) return false; this.data.yen -= price; this.data.owned.push(id); this.write(); return true; }
+  slopResult(id,time,n,now=Date.now()) {
+    const today=slopDaily(now), map=today.maps.find(e=>e.id===id);
+    if(!map || n!==today.n || !Number.isFinite(time) || time<=0 || this.data.slop?.n>n)return 0;
+    const day=this.data.slop?.n===n?this.data.slop:{n,wins:{}};
+    const old=day.wins[id]||0, rank=time<=map.routes.A.medals[0]?2:1;
+    if(rank<=old)return 0;
+    day.wins[id]=rank;
+    this.data.slop=day;
+    const sweep=!old && today.maps.every(e=>day.wins[e.id]);
+    return this.earn((old?0:slopPay.finish)+(rank===2?slopPay.target:0)+(sweep?slopPay.sweep:0));
+  }
+  earn(yen) { if (yen > 0) { this.data.yen += yen; this.data.lifetime += yen; this.write(); } return yen; }
+  buy(id, price) { if (id.startsWith("secret/") || !(price > 0) || this.data.yen < price || this.data.owned.includes(id)) return false; this.data.yen -= price; this.data.owned.push(id); this.write(); return true; }
   // All of it or nothing. Returns whether it was bought.
-  buyAll(ids, price) { const fresh = ids.filter(id => !this.data.owned.includes(id)); if (!(price > 0) || !fresh.length || this.data.yen < price) return false; this.data.yen -= price; this.data.owned.push(...fresh); this.write(); return true; }
+  buyAll(ids, price) { if (ids.some(id=>id.startsWith("secret/"))) return false; const fresh = ids.filter(id => !this.data.owned.includes(id)); if (!(price > 0) || !fresh.length || this.data.yen < price) return false; this.data.yen -= price; this.data.owned.push(...fresh); this.write(); return true; }
   addFriday() { this.data.fridays++; this.write(); }
   addPerfects(n) { if (n) { this.data.perfects += n; this.write(); } }
   get sleepUnlocked() { return this.data.fridays > 0 && this.data.perfects >= MODE_CONFIG.perfects_to_unlock; }
 }
 
-return { MODE_CONFIG, BONUS_ROUTES, SEGMENT, Weekend, Arcade, Errand, Classic, Sleep, Feats, course, medalFor, errandOpen, Save, street, blocks, crowd, halfWidth, settle, meetingPoints, rested, payRate, toYen };
+return { slopDaily, slopPay, TINY, MODE_CONFIG, BONUS_ROUTES, SEGMENT, Weekend, Arcade, Errand, Classic, Sleep, Feats, PaySlip, wealth, course, medalFor, errandOpen, Save, street, blocks, crowd, halfWidth, settle, meetingPoints, rested, payRate, toYen };
 })();
 if (typeof module !== 'undefined') module.exports = Modes;

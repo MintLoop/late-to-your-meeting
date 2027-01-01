@@ -1,0 +1,150 @@
+{
+ "name": "Cabin Baggage",
+ "kind": "bags",
+ "bags": [
+  {
+   "name": "Tray Table",
+   "line": "Carries snacks and a mild sense of shame",
+   "shape": "briefcase",
+   "colors": {
+    "bag": "#1a1a1a",
+    "trim": "#d4af37",
+    "buckle": "#c0c0c0"
+   },
+   "tier": "low",
+   "charm": null
+  },
+  {
+   "name": "X-Ray Snack",
+   "line": "Passes through, but the gel sits it out",
+   "shape": "suitcase",
+   "colors": {
+    "bag": "#0d1b2a",
+    "trim": "#ff6b00",
+    "buckle": "#ffe600"
+   },
+   "tier": "low",
+   "charm": null
+  },
+  {
+   "name": "Scanner Tote",
+   "line": "Beeps at nothing and earns its salary",
+   "shape": "tote",
+   "colors": {
+    "bag": "#14213d",
+    "trim": "#fca311",
+    "buckle": "#e5e5e5"
+   },
+   "tier": "low",
+   "charm": null
+  },
+  {
+   "name": "Liquids Ban",
+   "line": "The shampoo died so you could live",
+   "shape": "paper",
+   "colors": {
+    "bag": "#f8f9fa",
+    "trim": "#d90429",
+    "buckle": "#2b2d42"
+   },
+   "tier": "medium",
+   "charm": null
+  },
+  {
+   "name": "Red Flag",
+   "line": "Every zipper is a possible weapon",
+   "shape": "duffel",
+   "colors": {
+    "bag": "#3a0ca3",
+    "trim": "#f72585",
+    "buckle": "#4cc9f0"
+   },
+   "tier": "medium",
+   "charm": null
+  },
+  {
+   "name": "Boarding Pass",
+   "line": "Seating is between rows K and cold",
+   "shape": "box",
+   "colors": {
+    "bag": "#023e8a",
+    "trim": "#ffba08",
+    "buckle": "#fff3b0"
+   },
+   "tier": "medium",
+   "charm": null
+  },
+  {
+   "name": "Hold Bag",
+   "line": "Waved goodbye at gate two long ago",
+   "shape": "bundle",
+   "colors": {
+    "bag": "#212529",
+    "trim": "#ff9f1c",
+    "buckle": "#f1faee"
+   },
+   "tier": "high",
+   "charm": "leaf"
+  },
+  {
+   "name": "Queue Jump Kit",
+   "line": "The line moves, the legend does not",
+   "shape": "suitcase",
+   "colors": {
+    "bag": "#6a040f",
+    "trim": "#f8961e",
+    "buckle": "#fff7ea"
+   },
+   "tier": "high",
+   "charm": "moon"
+  },
+  {
+   "name": "Belt Rider",
+   "line": "Conveyor of regrets, one shoe at a time",
+   "shape": "tote",
+   "colors": {
+    "bag": "#495057",
+    "trim": "#ffd60a",
+    "buckle": "#adb5bd"
+   },
+   "tier": "high",
+   "charm": "bolt"
+  },
+  {
+   "name": "Gate Desk Duffel",
+   "line": "Kindly tells you the seat is a dream",
+   "shape": "duffel",
+   "colors": {
+    "bag": "#003049",
+    "trim": "#d62828",
+    "buckle": "#f77f00"
+   },
+   "tier": "extra",
+   "charm": "lantern"
+  },
+  {
+   "name": "Flight Case",
+   "line": "Hums show tunes it never got to sing",
+   "shape": "box",
+   "colors": {
+    "bag": "#1b4332",
+    "trim": "#ffbd00",
+    "buckle": "#d8f3dc"
+   },
+   "tier": "extra",
+   "charm": "bear"
+  },
+  {
+   "name": "Security Plus",
+   "line": "More strips than an airport buffet",
+   "shape": "paper",
+   "colors": {
+    "bag": "#5f0f40",
+    "trim": "#fb8b24",
+    "buckle": "#9a031e"
+   },
+   "tier": "extra",
+   "charm": "cat"
+  }
+ ]
+}

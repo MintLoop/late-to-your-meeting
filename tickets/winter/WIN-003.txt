@@ -1,0 +1,24 @@
+Tray Table|Carries snacks and a mild sense of shame|briefcase|1a1a1a|d4af37|c0c0c0|cat
+X-Ray Snack|Passes through, but the gel sits it out|suitcase|0d1b2a|ff6b00|ffe600|bell
+Metal Detector|Beeps at nothing and earns its salary|tote|14213d|fca311|e5e5e5|fox
+Liquids Ban|The shampoo died so you could live|paper|f8f9fa|d90429|2b2d42|daruma
+Red Flag|Every zipper is a possible weapon|duffel|3a0ca3|f72585|4cc9f0|star
+Boarding Pass|Seating is between rows K and cold|box|023e8a|ffba08|fff3b0|fish
+Hold Bag|Waved goodbye at gate two long ago|bundle|212529|ff9f1c|f1faee|leaf
+Queue Jumper|The line moves, the legend does not|suitcase|6a040f|f8961e|9d0208|moon
+Belt Rider|Conveyor of regrets, one shoe at a time|tote|495057|ffd60a|adb5bd|bolt
+Gate Agent|Kindly tells you the seat is a dream|duffel|003049|d62828|f77f00|lantern
+Flight Case|Hums show tunes it never got to sing|box|1b4332|ffbd00|d8f3dc|bear
+Security Plus|More strips than an airport buffet|paper|5f0f40|fb8b24|9a031e|cat
+Golden Parachute|Lands soft, lands on someone|suitcase|ffd700|1a1a1a|ffffff|star
+Corner Office|Window view of your own back|briefcase|f4f1de|3d405b|81b29a|moon
+Retainer Fee|Paid monthly in other people's time|tote|e63946|f1faee|1d3557|bolt
+Synergy Stack|Eleven meetings held on one stapler|bundle|7209a7|3a0ca3|4cc9f0|fuji
+Stock Option|Worthless until the ribbon is cut|box|06d6a0|073b36|ffd166|daruma
+Expense Account|Anything is deductible if you believe|duffel|118ab2|073b36|ef233c|fox
+Saxophone Case|Squeaks only when the mood is right|bundle|2b2d42|f4a261|e0e1dd|bell
+Muted Solo|Volume set to almost honest|tote|264653|e9c46a|2a9d8f|moon
+Double Bass|Stands all night, sleeps in a box|box|8338ec|ffbe0b|fb5607|star
+Blue Note|Admission is free, the regrets are not|paper|03071e|ffba08|dc2f02|fish
+Nightcap|Closes at four, opens for you|duffel|100027|00b4d8|9ef01a|lantern
+Encore|The rain claps on a slower beat|suitcase|d90429|edf2f4|2b2d42|bear

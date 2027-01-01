@@ -112,6 +112,34 @@ function turn(n) {
   if (n && theme !== old && legs[n].district !== legs[n - 1].district) mood();
   if (tower && n) { tower.position.z = -(route.end + 44); faceWas = ''; }
 }
+// Oversized floating voxel mascots stay above the road, outside the playable lanes.
+const slopArt={
+ fish:['    oo   ','   oooo o','  oowoo oo',' oookooooo','poooooo oo','  yyyy  o','    oo   '],
+ toilet:['      www','      wcw','      www','wwwwwwwww',' ccccccc ','  wwwww  ','    ww   ','   wwww  '],
+ eyeball:['   kkk   ',' kkwwwkk ','kwwcccwwk','kwcckkcwk','kwcckkcwk','kwwcccwwk',' kkwwwkk ','   kkk   '],
+ banana:['       k ','      yy ','     yyy ','    yyyy ','  yyyyy  ','kyyyyo   ',' oooo    '],
+ toast:[' ooooooo ','owwwwwwwo','owwwwwwwo',' owwyywo ',' owwyywo ',' owkwwko ',' owwppwo ',' ooooooo '],
+ UFO:['   ccc   ','  cwwcc  ',' ccccccc ','kkkkkkkkk','pypypypyp','  kkkkk  ','   y y   '],
+ cat:['o       o','opo   opo','ooooooooo','owkoookwo','oooowoooo','wwopppoww',' ooooooo '],
+ egg:['   www   ','  wwwww  ',' wwwwwww ',' wyyyyyw ','wwyoyoyww','wwyyyyyww',' wwwwwww ','  wwwww  '],
+ tooth:[' ww   ww ','wwwwwwwww','wwwwwwwww','wwkwwwkww',' wwwpwww ',' www www ',' ww   ww ',' w     w ']
+};
+function slopSign(p,icon,L){
+  const colors={k:0x201933,w:0xfff9ee,p:0xff467f,y:0xffde38,o:0xf78527,c:0x37cddb};
+  const sign=new THREE.Group();p.add(sign);
+  sign.position.set(2.9,4.6,-(L-2));
+  slopArt[icon].forEach((row,y)=>{
+    for(const m of row.matchAll(/([a-z])\1*/g)){
+      const w=m[0].length;
+      box(sign,w*.45,.46,.62,(m.index+w/2-4.5)*.45,(3.5-y)*.45,0,mat(colors[m[1]]));
+    }
+  });
+  (p.userData.streetMotion??=[]).push(t=>{
+    sign.position.y=4.6+.32*Math.sin(t*2);
+    sign.rotation.z=.12*Math.sin(t*3);
+    sign.rotation.y=.3*Math.sin(t*1.5);
+  });
+}
 function addBlock(k) {
   const t = legs[k], prev = legs[k - 1], next = legs[k + 1] || t, frame = new THREE.Matrix4(), group = new THREE.Group(), p = new THREE.Group();
   if (prev) frame.copy(blocks.get(k - 1).frame).multiply(new THREE.Matrix4().makeTranslation(0, 0, -prev.door)).multiply(new THREE.Matrix4().makeRotationY(-prev.side * Math.PI / 2));
@@ -122,6 +150,7 @@ function addBlock(k) {
   const last = !t.corner, wall = t.door_s0 - 8;            // the last street of an errand ends at a door instead of a corner
   const L = last ? t.end : t.door, on = next.side === t.side, back = prev && prev.side === t.side;
   let a1 = !prev ? -14 : back ? TIGHT + DEEP : -OPEN, a2 = !prev ? -14 : back ? -OPEN : TIGHT + DEEP; const b1 = last ? Math.max(wall, a1 + 1) : L - (on ? TIGHT : OPEN), b2 = last ? L + 12 : L + (on ? OPEN : TIGHT), from = prev ? -1.5 : -14, open = prev ? 2 : -14;
+  if(here.icon)slopSign(p,here.icon,L);
   const strip = (w, a, b, x, y, m) => floor(p, w, b - a, x, y, -(a + b) / 2, m);
   strip(3, from, last ? L + 4 : L + 1.5, 0, 0, mat(tex(48, 64, (g, w, h) => { speck(theme.pavement, grain(theme.pavement), 420)(g, w, h); g.fillStyle = shade(theme.pavement, -0.18); g.fillRect(0, 0, w, 1); g.fillRect(w / 2 | 0, 0, 1, h); }, 1, (L + 1.5 - from) / 3)));
   strip(21, Math.min(a1, a2), L + 9, 2.5, -0.08 - k % 3 * 0.01, mat(tex(32, 32, speck(theme.snow, grain(theme.snow, 0.14), 260), 6, 10)));
@@ -314,13 +343,46 @@ function shopfront(p, s, q) {
 function model(p, boxes, s) {
   for (const b of boxes) { const c = +('0x' + b.color.slice(1)); box(p, ...b.size, b.at[0], b.at[1], b.at[2] - s, b.glow ? glow(c) : mat(c)); }
 }
+// In joined streets the far pavement is closer. Keep decorative geometry
+// within its block. Animation callbacks live and die with their parent group.
+function winterFeature(p,q,s,compact) {
+  const g=new THREE.Group(), scale=compact?.53:1;
+  p.add(g);
+  g.scale.setScalar(scale);
+  const x=compact?4.75:8.5;
+  g.position.set(x,0,-s);
+  model(g,q.boxes.map(b=>({...b,at:[b.at[0]-8.5,b.at[1],b.at[2]]})),0);
+  const motion={
+    Jet(t){
+      const phase=(t*.14+s*.05)%1;
+      g.position.y=phase**2*15;g.position.z=-s-18*phase;
+      g.rotation.x=phase*.36;g.rotation.z=.13*Math.sin(phase*5);
+    },
+    'Stock chart'(t){
+      for(let j=2;j<g.children.length;j++){
+        const bar=g.children[j],ratio=.75+.24*Math.sin(t*3+j*1.2);
+        bar.scale.y=ratio;bar.position.y=2+q.boxes[j].size[1]*ratio/2;
+      }
+    },
+    Trawler(t){g.position.y=.13+.09*Math.sin(t*1.6+s);g.rotation.z=.06*Math.cos(t*1.6+s)},
+    'Eighth notes'(t){g.position.y=.36+.32*Math.sin(t*2+s);g.rotation.z=.11*Math.sin(t*2+s)},
+    Workstation(t){g.children[3].visible=Math.floor(t*2+s)%13!==0},
+    Sakura(t){g.rotation.z=Math.sin(t+s)*.025},
+  }[q.name];
+  (p.userData.streetMotion??=[]).push(motion);
+}
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function animateFurniture(group){
+  for(const update of group.userData.streetMotion||[])update(time);
+}
 function props(p, a, b, wallEnd, shops, machines, widest = 99) {
   for (const q of here.props) {
-    if (q.boxes.some(k => k.at[0] + k.size[0] / 2 > widest)) continue;
+    const special=/^PLC-07[4-9]$/.test(here.id)&&q===here.props[3];
+    if (!special&&q.boxes.some(k => k.at[0] + k.size[0] / 2 > widest)) continue;
     const left = q.boxes.some(k => k.at[0] - k.size[0] / 2 < -1.5), deep = Math.max(...q.boxes.map(k => Math.abs(k.at[2]) + k.size[2] / 2));
     for (let s = Math.ceil((a - q.first) / q.every) * q.every + q.first; s < b; s += q.every) {
       if (left && (s + deep > wallEnd || shops.some(k => s + deep > k[0] && s - deep < k[1]) || machines.some(v => Math.abs(v - s) < deep + 1))) continue;
-      model(p, q.boxes, s);
+      if(special)winterFeature(p,q,s,widest<8);else model(p, q.boxes, s);
     }
   }
 }
@@ -471,6 +533,10 @@ function chase(f, human = false, overlap = false) {                             
 }
 function animate(dt, { x, s, heading, left, near, hour, things }) {
   time += dt;
+  if(!reduceMotion.matches){
+    if(joined)for(const b of blocks.values())animateFurniture(b.group.children[0]);
+    else animateFurniture(root);
+  }
   if (things && things.length) moveThings(things);
   if (route.endless) { follow(s); tower.position.z = -(s + 134); if (landmark) landmark.position.z = -(s + 130); }
   for (const t of joined ? [...blocks.values()].map(b => b.kit.iceTex) : [iceTex]) t.offset.set((mirrored ? -x : x) * 0.12, -s * 0.11);
@@ -479,6 +545,7 @@ function animate(dt, { x, s, heading, left, near, hour, things }) {
   sparks.forEach((l, i) => { l.visible = route.place !== 'karaoke' || (time * 3 + i) % 7 > 0.6; if (route.place === 'restaurant') l.rotation.x = Math.sin(time * 2 + i) * 0.12; });
   const p = snow.geometry.attributes.position, a = p.array, wind = 0.25 + 0.35 * theme.snowfall;
   for (let i = 0; i < a.length; i += 3) { a[i + 1] -= dt * (0.9 + i % 7 * 0.08 + theme.snowfall * 0.3); a[i] += dt * wind; if (a[i + 1] < 0) a[i + 1] += 9; if (a[i] > 8) a[i] -= 16; }
+  snow.material.color.setHex(here.id==="PLC-076"?0xffb7da:0xffffff);
   p.needsUpdate = true; snow.position.set(x, 0, -s + (Math.cos(heading) < 0 ? 20 : 0));
   face(left, hour);
 }

@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Hillside Cold Room",
+    "line": "Rent is cheap because the sidewalk out front is a skating rink.",
+    "upgrade": "A kerosene heater and a ramen-stained futon.",
+    "colors": ["#a8a394", "#8d8577", "#6e5b46", "#7f93a8", "#c2b8a3", "#d97a3d", "#33415f", "#e59a83"],
+    "bed": "futon",
+    "window": "small",
+    "floor": "boards",
+    "props": ["heater", "ramen", "cat"],
+    "price": 0
+  },
+  {
+    "name": "Powder Blue Walk-Up",
+    "line": "First place with a door that locks. Second problem solved.",
+    "upgrade": "A real single bed, mountain-facing window.",
+    "colors": ["#a9c0d4", "#b08a5e", "#7a5638", "#e9e2d2", "#4f7d8c", "#d9a441", "#3c4f74", "#f2a97e"],
+    "bed": "single",
+    "window": "small",
+    "floor": "boards",
+    "props": ["books", "coffee", "lamp"],
+    "price": 15000
+  },
+  {
+    "name": "Tatami Teahouse Flat",
+    "line": "The fish has a better view. It also works from home.",
+    "upgrade": "Tatami mats, a low table and a goldfish.",
+    "colors": ["#c9bfa4", "#a8a06b", "#5f4a35", "#e6e0cf", "#8a6f4d", "#b0563f", "#46557a", "#f0b184"],
+    "bed": "single",
+    "window": "tall",
+    "floor": "tatami",
+    "props": ["plant", "fish", "coffee"],
+    "price": 60000
+  },
+  {
+    "name": "Frost Fern Apartment",
+    "line": "Double bed, twice the trouble getting out of it.",
+    "upgrade": "Marble entry, double bed, heated mattress.",
+    "colors": ["#d5d0c6", "#dfe2e4", "#7c5a3e", "#4f6d84", "#9db9a8", "#caa04a", "#35486e", "#eda07a"],
+    "bed": "double",
+    "window": "wide",
+    "floor": "marble",
+    "props": ["laptop", "coffee", "record"],
+    "price": 200000
+  },
+  {
+    "name": "Aurora Sky Residence",
+    "line": "The view is so nice you forget to check the time.",
+    "upgrade": "Tall windows and a canopy bed with warm down.",
+    "colors": ["#46617a", "#9a8d7e", "#5a4030", "#d9c7a8", "#2f8f83", "#58b09a", "#1f2c4e", "#d98f6c"],
+    "bed": "canopy",
+    "window": "tall",
+    "floor": "tile",
+    "props": ["bonsai", "guitar", "record"],
+    "price": 650000
+  },
+  {
+    "name": "Cloudline Penthouse",
+    "line": "So high up the snow looks like it falls upward.",
+    "upgrade": "Panoramic glass, marble floor, a chandelier.",
+    "colors": ["#e8e4dc", "#e6e8ea", "#a98860", "#dfe6ee", "#b7c3cf", "#cfa54c", "#27375c", "#f6b489"],
+    "bed": "canopy",
+    "window": "panoramic",
+    "floor": "marble",
+    "props": ["chandelier", "telescope", "cat"],
+    "price": 2000000
+  }
+]

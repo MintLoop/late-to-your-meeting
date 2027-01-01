@@ -7,7 +7,7 @@ test('Commercial release includes the reviewed Three.js, race recordings and not
   for (const [file, digest] of Object.entries({
     'lib/three.min.js': '9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2',
     'fly.js': 'fee08f657d0f0f343a839498b15e1819336d654c963511132ed3011fc0279f5e',
-    'NOTICES.txt': 'a2fd0dbbed5d8cdd4090682e0abe8eeb9482d9b24c24582d95a5e934776ca9f5',
+    'NOTICES.txt': '8edcf4b2b1122ee3d0d97fa63c80242b105b2d988bc973358878d84ad1cbd48c',
   })) {
     assert.equal(crypto.createHash('sha256').update(read(file)).digest('hex'), digest, 'Review changes to ' + file);
   }

@@ -1,0 +1,480 @@
+{
+ "name": "Hostile Takeover",
+ "kind": "variety",
+ "skins": [
+  {
+   "name": "Synergy Shark",
+   "line": "Smiles first, renegotiates later",
+   "shape": "oxford",
+   "pattern": "pinstripe",
+   "shine": 30,
+   "colors": {
+    "shoe": "#101828",
+    "sole": "#fff7ea",
+    "accent": "#c23b22",
+    "trousers": "#33415c",
+    "stripe": "#c23b22",
+    "glove": "#11172a",
+    "cuff": "#fff7ea",
+    "bag": "#33415c",
+    "trim": "#c23b22",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 970,
+     "length": 0.05,
+     "volume": 0.36,
+     "ring": 1
+    },
+    "ice": {
+     "pitch": 3400,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": null
+   },
+   "tier": "low",
+   "charm": null
+  },
+  {
+   "name": "Severance Box",
+   "line": "The only promotion he takes home",
+   "shape": "boot",
+   "pattern": "check",
+   "shine": 36,
+   "colors": {
+    "shoe": "#4b2e13",
+    "sole": "#fff7ea",
+    "accent": "#e07b39",
+    "trousers": "#7d8a99",
+    "stripe": "#e07b39",
+    "glove": "#3c271b",
+    "cuff": "#fff7ea",
+    "bag": "#7d8a99",
+    "trim": "#e07b39",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 225,
+     "length": 0.07400000000000001,
+     "volume": 0.36,
+     "ring": 1
+    },
+    "ice": {
+     "pitch": 3500,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": null
+   },
+   "tier": "low",
+   "charm": null
+  },
+  {
+   "name": "Golden Parachute",
+   "line": "Lands softly on someone else's budget",
+   "shape": "sneaker",
+   "pattern": "dots",
+   "shine": 42,
+   "colors": {
+    "shoe": "#8a6d1f",
+    "sole": "#fff7ea",
+    "accent": "#f2c14e",
+    "trousers": "#2f4858",
+    "stripe": "#f2c14e",
+    "glove": "#695523",
+    "cuff": "#fff7ea",
+    "bag": "#2f4858",
+    "trim": "#f2c14e",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 490,
+     "length": 0.098,
+     "volume": 0.36,
+     "ring": 1
+    },
+    "ice": {
+     "pitch": 3600,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": null
+   },
+   "tier": "low",
+   "charm": null
+  },
+  {
+   "name": "Meeting Whisperer",
+   "line": "Turns panic into a friendly calendar hold",
+   "shape": "loafer",
+   "pattern": "arrows",
+   "shine": 48,
+   "colors": {
+    "shoe": "#1f6e8b",
+    "sole": "#fff7ea",
+    "accent": "#e34f2a",
+    "trousers": "#8fa3ad",
+    "stripe": "#e34f2a",
+    "glove": "#1c5571",
+    "cuff": "#fff7ea",
+    "bag": "#8fa3ad",
+    "trim": "#e34f2a",
+    "buckle": "#15162e"
+   },
+   "sound": {
+    "step": {
+     "pitch": 680,
+     "length": 0.05,
+     "volume": 0.36,
+     "ring": 1
+    },
+    "ice": {
+     "pitch": 3700,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": null
+   },
+   "tier": "medium",
+   "charm": null
+  },
+  {
+   "name": "Q3 Forecaster",
+   "line": "Reads the tea leaves and calls it data",
+   "shape": "slipper",
+   "pattern": "waves",
+   "shine": 54,
+   "colors": {
+    "shoe": "#0f7a5e",
+    "sole": "#fff7ea",
+    "accent": "#f4a300",
+    "trousers": "#fff7ea",
+    "stripe": "#f4a300",
+    "glove": "#115e51",
+    "cuff": "#fff7ea",
+    "bag": "#fff7ea",
+    "trim": "#f4a300",
+    "buckle": "#15162e"
+   },
+   "sound": {
+    "step": {
+     "pitch": 335,
+     "length": 0.05,
+     "volume": 0.36,
+     "ring": 1
+    },
+    "ice": {
+     "pitch": 3800,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": null
+   },
+   "tier": "medium",
+   "charm": null
+  },
+  {
+   "name": "Downsizer",
+   "line": "Fired his wardrobe, kept the best blazer",
+   "shape": "geta",
+   "pattern": "camo",
+   "shine": 60,
+   "colors": {
+    "shoe": "#5c4433",
+    "sole": "#fff7ea",
+    "accent": "#b7410e",
+    "trousers": "#6b7b8c",
+    "stripe": "#b7410e",
+    "glove": "#483732",
+    "cuff": "#fff7ea",
+    "bag": "#6b7b8c",
+    "trim": "#b7410e",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 1430,
+     "length": 0.05,
+     "volume": 0.36,
+     "ring": 1
+    },
+    "ice": {
+     "pitch": 3900,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": null
+   },
+   "tier": "medium",
+   "charm": null
+  },
+  {
+   "name": "Silver Fox",
+   "line": "Grey hair priced at a premium by the hour",
+   "shape": "oxford",
+   "pattern": "pinstripe",
+   "shine": 66,
+   "colors": {
+    "shoe": "#aab4bd",
+    "sole": "#15162e",
+    "accent": "#d2691e",
+    "trousers": "#3a4a5a",
+    "stripe": "#d2691e",
+    "glove": "#808895",
+    "cuff": "#fff7ea",
+    "bag": "#3a4a5a",
+    "trim": "#d2691e",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 970,
+     "length": 0.05,
+     "volume": 0.36,
+     "ring": 1
+    },
+    "ice": {
+     "pitch": 4000,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": {
+     "from": 280,
+     "to": 830,
+     "wave": "triangle",
+     "length": 0.06,
+     "volume": 0.035,
+     "every": 3
+    }
+   },
+   "tier": "high",
+   "charm": "bolt"
+  },
+  {
+   "name": "Boardroom Minnow",
+   "line": "Swims upstream on borrowed confidence",
+   "shape": "boot",
+   "pattern": "hemp",
+   "shine": 72,
+   "colors": {
+    "shoe": "#6e7b8b",
+    "sole": "#fff7ea",
+    "accent": "#00b7c2",
+    "trousers": "#fff7ea",
+    "stripe": "#00b7c2",
+    "glove": "#555f71",
+    "cuff": "#fff7ea",
+    "bag": "#fff7ea",
+    "trim": "#00b7c2",
+    "buckle": "#15162e"
+   },
+   "sound": {
+    "step": {
+     "pitch": 225,
+     "length": 0.07400000000000001,
+     "volume": 0.36,
+     "ring": 1
+    },
+    "ice": {
+     "pitch": 4100,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": {
+     "from": 450,
+     "to": 885,
+     "wave": "triangle",
+     "length": 0.06,
+     "volume": 0.035,
+     "every": 3
+    }
+   },
+   "tier": "high",
+   "charm": "fish"
+  },
+  {
+   "name": "Exit Strategy",
+   "line": "Practiced his farewell swing on the green",
+   "shape": "sneaker",
+   "pattern": "stars",
+   "shine": 78,
+   "colors": {
+    "shoe": "#3b3fa0",
+    "sole": "#fff7ea",
+    "accent": "#ffd23f",
+    "trousers": "#2b3440",
+    "stripe": "#ffd23f",
+    "glove": "#303480",
+    "cuff": "#fff7ea",
+    "bag": "#2b3440",
+    "trim": "#ffd23f",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 490,
+     "length": 0.098,
+     "volume": 0.36,
+     "ring": 1
+    },
+    "ice": {
+     "pitch": 4200,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": {
+     "from": 620,
+     "to": 940,
+     "wave": "triangle",
+     "length": 0.06,
+     "volume": 0.035,
+     "every": 3
+    }
+   },
+   "tier": "high",
+   "charm": "lantern"
+  },
+  {
+   "name": "Hostile Bidder",
+   "line": "Bought the firm out of pure spite",
+   "shape": "loafer",
+   "pattern": "flames",
+   "shine": 84,
+   "colors": {
+    "shoe": "#d7263d",
+    "sole": "#fff7ea",
+    "accent": "#ff9f1c",
+    "trousers": "#1b1b2f",
+    "stripe": "#ff9f1c",
+    "glove": "#a12239",
+    "cuff": "#fff7ea",
+    "bag": "#1b1b2f",
+    "trim": "#ff9f1c",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 680,
+     "length": 0.12200000000000001,
+     "volume": 0.36,
+     "ring": 1
+    },
+    "ice": {
+     "pitch": 4300,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": {
+     "from": 790,
+     "to": 995,
+     "wave": "triangle",
+     "length": 0.06,
+     "volume": 0.035,
+     "every": 3
+    }
+   },
+   "tier": "extra",
+   "charm": "bear"
+  },
+  {
+   "name": "Merger Menace",
+   "line": "Signs deals with a practiced shark grin",
+   "shape": "slipper",
+   "pattern": "stars",
+   "shine": 90,
+   "colors": {
+    "shoe": "#6f2da8",
+    "sole": "#fff7ea",
+    "accent": "#f7ca18",
+    "trousers": "#0e7c7b",
+    "stripe": "#f7ca18",
+    "glove": "#562786",
+    "cuff": "#fff7ea",
+    "bag": "#0e7c7b",
+    "trim": "#f7ca18",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 335,
+     "length": 0.14600000000000002,
+     "volume": 0.36,
+     "ring": 1
+    },
+    "ice": {
+     "pitch": 4400,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": {
+     "from": 960,
+     "to": 1050,
+     "wave": "triangle",
+     "length": 0.06,
+     "volume": 0.035,
+     "every": 3
+    }
+   },
+   "tier": "extra",
+   "charm": "daruma"
+  },
+  {
+   "name": "Takeover King",
+   "line": "Arrives late, leaves owning the building",
+   "shape": "geta",
+   "pattern": "flames",
+   "shine": 96,
+   "colors": {
+    "shoe": "#c3073f",
+    "sole": "#fff7ea",
+    "accent": "#ffe400",
+    "trousers": "#0f969c",
+    "stripe": "#ffe400",
+    "glove": "#920b3a",
+    "cuff": "#fff7ea",
+    "bag": "#0f969c",
+    "trim": "#ffe400",
+    "buckle": "#fff7ea"
+   },
+   "sound": {
+    "step": {
+     "pitch": 1430,
+     "length": 0.16999999999999998,
+     "volume": 0.36,
+     "ring": 1
+    },
+    "ice": {
+     "pitch": 4500,
+     "length": 0.08,
+     "volume": 0.4,
+     "ring": 5
+    },
+    "extra": {
+     "from": 1130,
+     "to": 1105,
+     "wave": "triangle",
+     "length": 0.06,
+     "volume": 0.035,
+     "every": 3
+    }
+   },
+   "tier": "extra",
+   "charm": "fuji"
+  }
+ ]
+}
