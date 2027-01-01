@@ -1,0 +1,186 @@
+{
+  "name": "Two offices, one commute",
+  "kind": "pairs",
+  "skins": [
+    {
+      "name": "Forwarded On",
+      "line": "One thank you note, now thirty replies deep.",
+      "shape": "loafer",
+      "shine": 55,
+      "colors": {
+        "shoe": "#5a3b2e", "sole": "#2b2118", "accent": "#d0b060", "trousers": "#39415c", "stripe": "#39415c",
+        "glove": "#23222a", "cuff": "#eceef8", "bag": "#43302a", "trim": "#221a17", "buckle": "#d0b060"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 1050, "ring": 2.2, "volume": 0.35, "length": 0.06 },
+        "ice": { "pitch": 3800, "ring": 6, "volume": 0.5, "length": 0.05 },
+        "extra": { "from": 1500, "to": 1900, "volume": 0.04, "length": 0.05, "every": 3, "wave": "sine" }
+      },
+      "pair": "The reply all thread",
+      "office": "Japan"
+    },
+    {
+      "name": "Reply All",
+      "line": "One thank you note, now thirty replies deep.",
+      "shape": "sneaker",
+      "shine": 20,
+      "colors": {
+        "shoe": "#d8d4cc", "sole": "#37343a", "accent": "#7a8699", "trousers": "#303646", "stripe": "#46506a",
+        "glove": "#3a3f4d", "cuff": "#f2f0e8", "bag": "#4c5568", "trim": "#262b36", "buckle": "#d8d4cc"
+      },
+      "pattern": "pinstripe",
+      "sound": {
+        "step": { "pitch": 1300, "ring": 1.2, "volume": 0.38, "length": 0.05 },
+        "ice": { "pitch": 4600, "ring": 8, "volume": 0.52, "length": 0.05 },
+        "extra": null
+      },
+      "pair": "The reply all thread",
+      "office": "US"
+    },
+    {
+      "name": "The Alignment",
+      "line": "We meet to plan a meeting. The meeting is agreed.",
+      "shape": "boot",
+      "shine": 30,
+      "colors": {
+        "shoe": "#23262b", "sole": "#6b5a3f", "accent": "#8a4b32", "trousers": "#4a4238", "stripe": "#4a4238",
+        "glove": "#2e2a26", "cuff": "#dfe3ea", "bag": "#33302c", "trim": "#171512", "buckle": "#b08d4a"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 220, "ring": 0.8, "volume": 0.52, "length": 0.15 },
+        "ice": { "pitch": 2400, "ring": 3, "volume": 0.45, "length": 0.08 },
+        "extra": null
+      },
+      "pair": "The alignment meeting",
+      "office": "Japan"
+    },
+    {
+      "name": "The Sync Up",
+      "line": "We meet to plan a meeting. The meeting is agreed.",
+      "shape": "boot",
+      "shine": 25,
+      "colors": {
+        "shoe": "#4d3a2a", "sole": "#1c1a18", "accent": "#2f6d5e", "trousers": "#26303f", "stripe": "#26303f",
+        "glove": "#383330", "cuff": "#e6e2d4", "bag": "#5a4632", "trim": "#2b211a", "buckle": "#c9c2b0"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 170, "ring": 0.6, "volume": 0.55, "length": 0.17 },
+        "ice": { "pitch": 2300, "ring": 2, "volume": 0.4, "length": 0.07 },
+        "extra": null
+      },
+      "pair": "The alignment meeting",
+      "office": "US"
+    },
+    {
+      "name": "Feedback Loop",
+      "line": "Twelve months of work, scored in fifteen minutes.",
+      "shape": "oxford",
+      "shine": 80,
+      "colors": {
+        "shoe": "#2e2440", "sole": "#7a5c3a", "accent": "#2e2440", "trousers": "#55504a", "stripe": "#736d63",
+        "glove": "#23202b", "cuff": "#f4f2ea", "bag": "#241f1c", "trim": "#3d352e", "buckle": "#8f8577"
+      },
+      "pattern": "pinstripe",
+      "sound": {
+        "step": { "pitch": 620, "ring": 3.5, "volume": 0.32, "length": 0.07 },
+        "ice": { "pitch": 3300, "ring": 7, "volume": 0.48, "length": 0.05 },
+        "extra": null
+      },
+      "pair": "The annual review",
+      "office": "Japan"
+    },
+    {
+      "name": "Circle Back",
+      "line": "Twelve months of work, scored in fifteen minutes.",
+      "shape": "loafer",
+      "shine": 45,
+      "colors": {
+        "shoe": "#7a3d3d", "sole": "#2c2320", "accent": "#d9c9a3", "trousers": "#3a4a3f", "stripe": "#3a4a3f",
+        "glove": "#332e2c", "cuff": "#e9e6da", "bag": "#4b3a33", "trim": "#271e1b", "buckle": "#d9c9a3"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 760, "ring": 1.8, "volume": 0.3, "length": 0.06 },
+        "ice": { "pitch": 4200, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": { "from": 1900, "to": 2300, "volume": 0.035, "length": 0.045, "every": 4, "wave": "triangle" }
+      },
+      "pair": "The annual review",
+      "office": "US"
+    },
+    {
+      "name": "Paper Jam",
+      "line": "Out of paper. The fix is a meeting about the fix.",
+      "shape": "geta",
+      "shine": 60,
+      "colors": {
+        "shoe": "#a87c4f", "sole": "#5c3d22", "accent": "#b03a48", "trousers": "#3f4a5a", "stripe": "#56637a",
+        "glove": "#2c2a31", "cuff": "#f0ede2", "bag": "#33302e", "trim": "#191715", "buckle": "#8a8f98"
+      },
+      "pattern": "check",
+      "sound": {
+        "step": { "pitch": 1500, "ring": 6.5, "volume": 0.45, "length": 0.05 },
+        "ice": { "pitch": 5200, "ring": 9, "volume": 0.55, "length": 0.05 },
+        "extra": { "from": 620, "to": 380, "volume": 0.05, "length": 0.05, "every": 2, "wave": "triangle" }
+      },
+      "pair": "The office printer",
+      "office": "Japan"
+    },
+    {
+      "name": "Toner Jam",
+      "line": "Out of toner. The fix is a meeting about the fix.",
+      "shape": "sneaker",
+      "shine": 15,
+      "colors": {
+        "shoe": "#2e3138", "sole": "#cfd3d8", "accent": "#e0b23f", "trousers": "#5a4a63", "stripe": "#5a4a63",
+        "glove": "#3a3d45", "cuff": "#e8e6df", "bag": "#45403c", "trim": "#211e1c", "buckle": "#9aa0a8"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 1250, "ring": 0.9, "volume": 0.36, "length": 0.045 },
+        "ice": { "pitch": 4800, "ring": 10, "volume": 0.5, "length": 0.06 },
+        "extra": { "from": 950, "to": 1600, "volume": 0.045, "length": 0.06, "every": 3, "wave": "sine" }
+      },
+      "pair": "The office printer",
+      "office": "US"
+    },
+    {
+      "name": "Cardigan Vote",
+      "line": "The office is freezing. Someone owns a cardigan.",
+      "shape": "oxford",
+      "shine": 75,
+      "colors": {
+        "shoe": "#4f3826", "sole": "#2a2019", "accent": "#4f3826", "trousers": "#6d6a5c", "stripe": "#6d6a5c",
+        "glove": "#2a2724", "cuff": "#efece2", "bag": "#3b332c", "trim": "#1d1915", "buckle": "#a89468"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 880, "ring": 2.8, "volume": 0.33, "length": 0.065 },
+        "ice": { "pitch": 3600, "ring": 6, "volume": 0.46, "length": 0.055 },
+        "extra": null
+      },
+      "pair": "The thermostat war",
+      "office": "Japan"
+    },
+    {
+      "name": "Hoodie Vote",
+      "line": "The office is freezing. Someone owns a hoodie.",
+      "shape": "slipper",
+      "shine": 5,
+      "colors": {
+        "shoe": "#6f7a88", "sole": "#3a3f47", "accent": "#d9d4c8", "trousers": "#4a4038", "stripe": "#665a4e",
+        "glove": "#33302d", "cuff": "#e5e1d6", "bag": "#2f3a44", "trim": "#14181c", "buckle": "#8d949c"
+      },
+      "pattern": "check",
+      "sound": {
+        "step": { "pitch": 380, "ring": 0.7, "volume": 0.24, "length": 0.13 },
+        "ice": { "pitch": 2600, "ring": 2.5, "volume": 0.38, "length": 0.09 },
+        "extra": null
+      },
+      "pair": "The thermostat war",
+      "office": "US"
+    }
+  ]
+}

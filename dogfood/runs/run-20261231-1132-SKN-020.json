@@ -1,0 +1,52 @@
+{
+ "run_id": "run-20261231-1132",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-020",
+  "source": "tickets/backlog/SKN-020-colours-earth-and-clay.md",
+  "board_ref": "t_3b83563d"
+ },
+ "started_at": "2026-12-31T19:32:53.457Z",
+ "ended_at": "2026-12-31T19:44:29.474Z",
+ "wall_clock": {
+  "total_seconds": 696,
+  "execution_seconds": 695,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-020.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-020.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 695,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-054.json",
+  "?? places/candidates/PLC-055.json"
+ ],
+ "worker_note": "\"length\": 0.06 },\r\n│ +        \"extra\": null\r\n│ … omitted 240 diff line(s) across 1 additional file(s)/section(s)\r\nRESULT: PASS on the first run.\n\nWhat I made: `skins/candidates/SKN-020.json`, \"Earth and Clay\" — 12 oxford colour sets in the browns/rust/olive/sand/stone family, 8 low plain and 4 medium with patterns (camo \"Thicket\", check \"Hedgerow\", pinstripe \"Marl Shelf\", dots \"Kiln\"), all charms null, standard sound copied exactly. Names and lines avoid everything already used in the other SKN candidate sets (the checker's sibling scan confirmed no collisions), and no name/line is near the owned-brands list.\n\nUncertain about: the checker only enforces pairwise \"look\" distance, so I spread lightness and hue deliberately (dark loam → pale chalk → rust → olive) rather than by eye in the 3D renderer; a couple of the mid-browns (Umber Field vs Hedgerow) may read closer on screen than the numeric distance suggests. Easy to nudge if Ben's gallery pass says so.\n\nProblems found in the game code:\n- `tools/check_skins.js:45` uses `numbers(...) & numbers(...)` — bitwise AND on booleans, which coerces to 0/1 and works, but would silently break if a check ever returned a truthy non-boolean. Cosmetic, not a bug today.\n- `skins.js:27` (`mix`) sets `sock: shoes.colors.cuff`, matching the ticket's rule that geta/slipper socks use the cuff colour — consistent, just worth knowing the sock has no independent field.\n- `sim.js` and the rest looked fine; nothing else worth flagging for this ticket."
+}

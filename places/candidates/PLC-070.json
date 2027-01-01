@@ -1,0 +1,294 @@
+{
+  "name": "Gargoyle Rain Row",
+  "line": "The stone cat waves. The schedule does not.",
+  "theme": {
+    "skyTop": "#0b0d14",
+    "skyMid": "#16202a",
+    "skyLow": "#2f4a3e",
+    "fog": "#2c443c",
+    "fogNear": 10,
+    "fogFar": 70,
+    "light": "#8fa8b8",
+    "ground": "#232a30",
+    "lightPower": 0.55,
+    "sun": "#cfe0e8",
+    "sunPower": 0.08,
+    "road": "#262c33",
+    "pavement": "#3a424a",
+    "snow": "#d8dde2",
+    "ice": "#a8d8e8",
+    "shine": [
+      "#7ef0d0",
+      "#ff5e8a",
+      "#9fd8ff"
+    ],
+    "walls": [
+      "#3a4148",
+      "#2e343c",
+      "#454c52",
+      "#333a3e"
+    ],
+    "windows": "#ffbe6a",
+    "lit": 0.65,
+    "snowfall": 1,
+    "office": "#3c434c"
+  },
+  "keep": {
+    "trees": true,
+    "poles": true,
+    "fence": false
+  },
+  "near": {
+    "height": [10, 22],
+    "width": [3, 6]
+  },
+  "across": {
+    "height": [6, 16],
+    "width": [8, 18]
+  },
+  "shops": [
+    {
+      "sign": "NEKO",
+      "board": "#7a2438",
+      "text": "#ffe8d0",
+      "wall": "#3a4148",
+      "awning": "#5c2436",
+      "window": "#ffdf9e",
+      "goods": [
+        "#f0e4d0",
+        "#e05a6a",
+        "#ffd27a"
+      ],
+      "floors": 2
+    },
+    {
+      "sign": "TAIYAKI",
+      "board": "#23483a",
+      "text": "#f2e8c0",
+      "wall": "#454c52",
+      "awning": "#2f6b4f",
+      "window": "#ffeab8",
+      "goods": [
+        "#d8a05a",
+        "#8a5a3a",
+        "#f0e0c0"
+      ],
+      "floors": 1
+    },
+    {
+      "sign": "UMBRELLA",
+      "board": "#2a3a66",
+      "text": "#d8e8ff",
+      "wall": "#333a3e",
+      "awning": "#3a5a8a",
+      "window": "#cfe4ff",
+      "goods": [
+        "#4a6a9a",
+        "#7a9ac0",
+        "#2a3a5a"
+      ],
+      "floors": 3
+    }
+  ],
+  "props": [
+    {
+      "name": "gargoyle perch",
+      "every": 9,
+      "first": 3,
+      "boxes": [
+        {
+          "size": [0.5, 0.12, 0.4],
+          "at": [-1.95, 2.95, 0],
+          "color": "#4a5058",
+          "glow": false
+        },
+        {
+          "size": [0.34, 0.42, 0.3],
+          "at": [-1.95, 3.22, 0],
+          "color": "#565e66",
+          "glow": false
+        },
+        {
+          "size": [0.26, 0.22, 0.24],
+          "at": [-1.95, 3.54, 0.04],
+          "color": "#606870",
+          "glow": false
+        },
+        {
+          "size": [0.08, 0.44, 0.3],
+          "at": [-1.95, 3.3, -0.22],
+          "color": "#4a525a",
+          "glow": false
+        },
+        {
+          "size": [0.1, 0.08, 0.1],
+          "at": [-1.95, 3.68, 0.04],
+          "color": "#7ef0d0",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "neon sign",
+      "every": 13,
+      "first": 5,
+      "boxes": [
+        {
+          "size": [0.1, 2.6, 0.5],
+          "at": [-1.9, 4.2, 0],
+          "color": "#20242c",
+          "glow": false
+        },
+        {
+          "size": [0.08, 2.2, 0.14],
+          "at": [-1.83, 4.2, 0],
+          "color": "#7ef0d0",
+          "glow": true
+        },
+        {
+          "size": [0.12, 0.24, 0.34],
+          "at": [-1.9, 5.62, 0],
+          "color": "#ff5e8a",
+          "glow": false
+        },
+        {
+          "size": [0.12, 0.16, 0.2],
+          "at": [-1.9, 2.78, 0],
+          "color": "#3a4148",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "iron arch",
+      "every": 11,
+      "first": 4,
+      "boxes": [
+        {
+          "size": [4.8, 0.06, 0.06],
+          "at": [0.5, 3.4, 0],
+          "color": "#2a2f38",
+          "glow": false
+        },
+        {
+          "size": [0.24, 0.3, 0.24],
+          "at": [-1.0, 3.1, 0],
+          "color": "#9fd8ff",
+          "glow": true
+        },
+        {
+          "size": [0.24, 0.3, 0.24],
+          "at": [0.5, 3.1, 0],
+          "color": "#ff5e8a",
+          "glow": true
+        },
+        {
+          "size": [0.24, 0.3, 0.24],
+          "at": [2.0, 3.1, 0],
+          "color": "#9fd8ff",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "stone cat",
+      "every": 17,
+      "first": 8,
+      "boxes": [
+        {
+          "size": [0.55, 0.35, 0.55],
+          "at": [2.25, 1.05, 0],
+          "color": "#3a4148",
+          "glow": false
+        },
+        {
+          "size": [0.34, 0.42, 0.3],
+          "at": [2.25, 1.44, 0],
+          "color": "#e8e2d4",
+          "glow": false
+        },
+        {
+          "size": [0.3, 0.26, 0.26],
+          "at": [2.25, 1.78, 0],
+          "color": "#e8e2d4",
+          "glow": false
+        },
+        {
+          "size": [0.1, 0.24, 0.1],
+          "at": [2.38, 1.86, 0.1],
+          "color": "#e8e2d4",
+          "glow": false
+        },
+        {
+          "size": [0.14, 0.1, 0.14],
+          "at": [2.25, 1.96, 0],
+          "color": "#d8d0c0",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "searchlight",
+      "every": 21,
+      "first": 10,
+      "boxes": [
+        {
+          "size": [0.4, 0.3, 0.4],
+          "at": [-1.8, 3.05, 0],
+          "color": "#2a3038",
+          "glow": false
+        },
+        {
+          "size": [0.5, 0.5, 0.5],
+          "at": [-1.8, 3.45, 0],
+          "color": "#ffbe6a",
+          "glow": true
+        },
+        {
+          "size": [0.3, 6, 0.3],
+          "at": [-1.8, 6.7, 0],
+          "color": "#cfe4ff",
+          "glow": true
+        },
+        {
+          "size": [0.5, 0.2, 0.5],
+          "at": [-1.8, 9.8, 0],
+          "color": "#cfe4ff",
+          "glow": true
+        }
+      ]
+    }
+  ],
+  "landmark": [
+    {
+      "size": [3, 20, 3],
+      "at": [-9, 10, 0],
+      "color": "#3a4148"
+    },
+    {
+      "size": [3.4, 1.2, 3.4],
+      "at": [-9, 17, 0],
+      "color": "#2a3038"
+    },
+    {
+      "size": [3.6, 3, 3.6],
+      "at": [-9, 21.5, 0],
+      "color": "#454c52"
+    },
+    {
+      "size": [2, 2, 0.2],
+      "at": [-9, 21.6, -1.85],
+      "color": "#ffd98a"
+    },
+    {
+      "size": [1.6, 3.5, 1.6],
+      "at": [-9, 24.7, 0],
+      "color": "#2a3038"
+    },
+    {
+      "size": [0.5, 2.5, 0.5],
+      "at": [-9, 27.6, 0],
+      "color": "#454c52"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+ "run_id": "run-20261231-0130",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-011",
+  "source": "tickets/backlog/PLC-011-new-years-eve.md",
+  "board_ref": "t_369b38c5"
+ },
+ "started_at": "2026-12-31T09:30:02.213Z",
+ "ended_at": "2026-12-31T09:33:21.241Z",
+ "wall_clock": {
+  "total_seconds": 199,
+  "execution_seconds": 198,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-011.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-011.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 73,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 198,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json"
+ ],
+ "worker_note": "\"awning\": \"#a03a2a\",\r\n│ +      \"window\": \"#ffe6ae\",\r\n│ +      \"goods\": [\r\n│ +        \"#f2ecdc\",\r\n│ +        \"#e8b060\",\r\n│ +        \"#c05a4a\"\r\n│ +      ],\r\n│ +      \"floors\": 1\r\n│ +    },\r\n│ +    {\r\n│ … omitted 232 diff line(s) across 1 additional file(s)/section(s)\r\nRESULT: PASS on the first run.\n\nWhat I made: `places/candidates/PLC-011.json` — \"Joya Bell Street\", a New Year's Eve night place. Deep blue sky with gold lantern light, dark near-black ice against a mid-grey pavement (contrast ~2.9, checked). Five props: a red-and-white lantern string overhead, an amazake stall with a glowing lantern, kadomatsu pine door decorations, a small bonfire, and an indigo noren curtain with a white crest. Three shopfronts (AMAZAKE, MOCHI, OSECHI) with red/indigo boards and gold text. The landmark is the bronze bell in its wooden tower at x -9, left of the clock tower, ~18 m tall with a snow cap. All props stay within x -2.6 to 6.6 for the narrower Arcade district. Name is 16 chars, line is 48, no exclamation marks or brands.\n\nUnsure about: the line \"Everyone is counting down. I am counting steps.\" is dry but slightly wry — if that's too playful for an office worker it's a one-word swap. Also the bonfire sits at x 3.3 near the taxi lane, which the checker allows (it's above the 2.2 m exclusion zone only at the flame boxes; the stone base is at y < 2.2 but x 2.7–3.9, clear of the 4–6.4 lane).\n\nNo problems found in the game's code — the checker and theme rules are consistent with the README."
+}

@@ -1,0 +1,109 @@
+{
+ "run_id": "run-20261231-0748",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-025",
+  "source": "tickets/backlog/PLC-025-street-mountain-cable-car.md",
+  "board_ref": "t_54a70492"
+ },
+ "started_at": "2026-12-31T15:48:42.252Z",
+ "ended_at": "2026-12-31T15:52:29.135Z",
+ "wall_clock": {
+  "total_seconds": 227,
+  "execution_seconds": 226,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-025.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-025.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 61,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 226,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-020.json",
+  "?? places/candidates/PLC-021.json",
+  "?? places/candidates/PLC-022.json",
+  "?? places/candidates/PLC-023.json",
+  "?? places/candidates/PLC-024.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-049.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-061.json",
+  "?? places/candidates/PLC-062.json",
+  "?? places/candidates/PLC-063.json",
+  "?? places/candidates/PLC-064.json",
+  "?? places/candidates/PLC-065.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? places/candidates/PLC-072.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-012.json",
+  "?? skins/candidates/BAG-013.json",
+  "?? skins/candidates/BAG-014.json",
+  "?? skins/candidates/BAG-015.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-010.json",
+  "?? skins/candidates/SKN-011.json",
+  "?? skins/candidates/SKN-012.json",
+  "?? skins/candidates/SKN-013.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "mall shrine-style top and two red cable cars riding a cable down to the street. The wink is the spirit-bathhouse climb — a red gondola hanging over the sidewalk carrying you up the mountain, with one glowing window box as the bright accent. Props: ticket booth, red cable car on an overhead cable, cable pylon, steaming pool, kerb snow heap — five props, all boxes between x -2.6 and 3.55, so nothing is cut in the narrow Arcade district. Theme is a cold blue-violet dawn with warm window light; ice #141c34 against pavement #7c8094 clears the contrast check.\n\nUncertain: the landmark cable at x -3 with cars at y 13.8 is tall and thin — should read fine from far away, but I can't see it rendered. The \"red cable car\" prop's cable spans x -2.4 to 3.6 at y 4.1, safely above head height and over the taxi lane's clear zone.\n\nProblems found in the game's code:\n- `tools/check_places.js:42` says \"x must stay within -2.6 and 12\" but the message and the ticket's Arcade note disagree about the upper bound (checker allows 12, ticket says keep props ≤ 6.6 for the narrow district). Not a bug per se, just worth noting the checker won't catch props that would be dropped in Arcade.\n- `tools/check_places.js:41` uses strict `x[0] < 1.55 && x[1] > -1.55`, but the sim's sidewalk is `half_width: 1.5` and the player's body half-width is 0.2 (so the player occupies up to x 1.7). A prop edge at exactly 1.55–1.7 could visually clip the runner without failing the check. Minor; my set stays clear of it anyway."
+}

@@ -1,0 +1,319 @@
+{
+  "name": "Danchi Block Four",
+  "line": "Every balcony has a number. Mine has a meeting.",
+  "theme": {
+    "skyTop": "#5a6478",
+    "skyMid": "#98a0b0",
+    "skyLow": "#c8c6bc",
+    "fog": "#c2c0b4",
+    "fogNear": 15,
+    "fogFar": 85,
+    "light": "#e8e6dc",
+    "ground": "#6a6c74",
+    "lightPower": 0.85,
+    "sun": "#f0e8d8",
+    "sunPower": 0.15,
+    "road": "#565862",
+    "pavement": "#7c7e86",
+    "snow": "#eef0ee",
+    "ice": "#14202e",
+    "shine": [
+      "#f4c060",
+      "#d87848",
+      "#cfe0e8"
+    ],
+    "walls": [
+      "#b0aca2",
+      "#9a968e",
+      "#c2beb4",
+      "#88847e"
+    ],
+    "windows": "#ffd894",
+    "lit": 0.55,
+    "snowfall": 1.5,
+    "office": "#787a84"
+  },
+  "keep": {
+    "trees": false,
+    "poles": true,
+    "fence": false
+  },
+  "near": {
+    "height": [4, 7],
+    "width": [5, 9]
+  },
+  "across": {
+    "height": [5, 9],
+    "width": [9, 16]
+  },
+  "shops": [
+    {
+      "sign": "COIN",
+      "board": "#2e4a66",
+      "text": "#f2ead2",
+      "wall": "#8a867e",
+      "awning": "#3f6a8a",
+      "window": "#ffe9b8",
+      "goods": [
+        "#e8e4da",
+        "#6a8ab0",
+        "#d8a048"
+      ],
+      "floors": 1
+    },
+    {
+      "sign": "TOFU",
+      "board": "#e8e2d0",
+      "text": "#3a4a3e",
+      "wall": "#9a968e",
+      "awning": "#b05a4a",
+      "window": "#fff0c8",
+      "goods": [
+        "#f0ece0",
+        "#6a4a34",
+        "#7a9a68"
+      ],
+      "floors": 2
+    },
+    {
+      "sign": "MILK",
+      "board": "#b03a3a",
+      "text": "#fff4e0",
+      "wall": "#88847e",
+      "awning": "#4a6a8a",
+      "window": "#ffe9b8",
+      "goods": [
+        "#eef0ea",
+        "#4a6a9a",
+        "#e8d8b0"
+      ],
+      "floors": 1
+    }
+  ],
+  "props": [
+    {
+      "name": "balcony bedding",
+      "every": 7,
+      "first": 2,
+      "boxes": [
+        {
+          "size": [0.5, 0.5, 1.6],
+          "at": [-1.8, 3.4, 0],
+          "color": "#8a867e",
+          "glow": false
+        },
+        {
+          "size": [0.35, 0.6, 0.9],
+          "at": [-1.8, 3.35, -0.2],
+          "color": "#e8e4da",
+          "glow": false
+        },
+        {
+          "size": [0.36, 0.2, 0.5],
+          "at": [-1.8, 3.3, 0.45],
+          "color": "#c85a48",
+          "glow": false
+        },
+        {
+          "size": [0.1, 0.9, 0.1],
+          "at": [-1.8, 3.75, 0.7],
+          "color": "#6e6a62",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "apartment numbers",
+      "every": 8,
+      "first": 4,
+      "boxes": [
+        {
+          "size": [0.08, 0.5, 0.9],
+          "at": [-1.78, 2.6, 0],
+          "color": "#3a3d46",
+          "glow": false
+        },
+        {
+          "size": [0.06, 0.3, 0.12],
+          "at": [-1.74, 2.6, -0.2],
+          "color": "#ffcf8a",
+          "glow": true
+        },
+        {
+          "size": [0.06, 0.3, 0.12],
+          "at": [-1.74, 2.6, 0.2],
+          "color": "#ffcf8a",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "clothesline",
+      "every": 11,
+      "first": 5,
+      "boxes": [
+        {
+          "size": [3.4, 0.05, 0.05],
+          "at": [0, 3.55, 0],
+          "color": "#4a4d56",
+          "glow": false
+        },
+        {
+          "size": [0.6, 0.7, 0.08],
+          "at": [-0.8, 3.15, 0],
+          "color": "#e4e0d4",
+          "glow": false
+        },
+        {
+          "size": [0.5, 0.6, 0.08],
+          "at": [0.9, 3.2, 0],
+          "color": "#9ab0c0",
+          "glow": false
+        },
+        {
+          "size": [0.08, 0.08, 0.08],
+          "at": [0, 3.48, 0],
+          "color": "#ffd98a",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "water tower",
+      "every": 30,
+      "first": 4,
+      "boxes": [
+        {
+          "size": [0.4, 3.6, 0.4],
+          "at": [2.3, 1.8, 0],
+          "color": "#7a766e",
+          "glow": false
+        },
+        {
+          "size": [1.4, 1.2, 1.4],
+          "at": [2.3, 4.3, 0],
+          "color": "#b4b0a6",
+          "glow": false
+        },
+        {
+          "size": [1.5, 0.25, 1.5],
+          "at": [2.3, 5.05, 0],
+          "color": "#5a5e66",
+          "glow": false
+        },
+        {
+          "size": [1.44, 0.15, 1.44],
+          "at": [2.3, 4.3, 0.72],
+          "color": "#8a867e",
+          "glow": false
+        },
+        {
+          "size": [0.12, 0.12, 0.12],
+          "at": [2.3, 5.25, 0],
+          "color": "#e05a3a",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "block stack",
+      "every": 14,
+      "first": 6,
+      "boxes": [
+        {
+          "size": [0.8, 0.5, 0.8],
+          "at": [3.4, 0.25, 0],
+          "color": "#9a968e",
+          "glow": false
+        },
+        {
+          "size": [0.7, 0.5, 0.7],
+          "at": [3.4, 0.75, 0],
+          "color": "#4a7a9a",
+          "glow": false
+        },
+        {
+          "size": [0.7, 0.5, 0.7],
+          "at": [3.4, 1.25, 0.1],
+          "color": "#d8a048",
+          "glow": false
+        },
+        {
+          "size": [0.7, 0.5, 0.7],
+          "at": [3.3, 1.75, -0.1],
+          "color": "#b05a4a",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "park slide",
+      "every": 22,
+      "first": 8,
+      "boxes": [
+        {
+          "size": [0.7, 0.9, 0.7],
+          "at": [3.3, 0.45, -0.4],
+          "color": "#8a5f46",
+          "glow": false
+        },
+        {
+          "size": [0.12, 0.9, 0.5],
+          "at": [3.3, 0.45, -0.95],
+          "color": "#6e4a38",
+          "glow": false
+        },
+        {
+          "size": [0.5, 0.12, 0.5],
+          "at": [3.3, 0.6, 0.35],
+          "color": "#d8dce0",
+          "glow": false
+        },
+        {
+          "size": [0.5, 0.12, 0.5],
+          "at": [3.3, 0.4, 0.8],
+          "color": "#c8ccd2",
+          "glow": false
+        },
+        {
+          "size": [0.5, 0.12, 0.5],
+          "at": [3.3, 0.2, 1.25],
+          "color": "#d8dce0",
+          "glow": false
+        }
+      ]
+    }
+  ],
+  "landmark": [
+    {
+      "size": [6, 26, 5],
+      "at": [-10, 13, 0],
+      "color": "#b0aca2"
+    },
+    {
+      "size": [6.05, 0.8, 5.05],
+      "at": [-10, 12, 0],
+      "color": "#ffd894"
+    },
+    {
+      "size": [6.3, 1.2, 5.3],
+      "at": [-10, 20, 0],
+      "color": "#8a867e"
+    },
+    {
+      "size": [4, 3, 4],
+      "at": [-10, 27.5, 0],
+      "color": "#c2beb4"
+    },
+    {
+      "size": [2, 1.6, 2],
+      "at": [-10, 29.8, 0],
+      "color": "#7a766e"
+    },
+    {
+      "size": [2.1, 0.3, 2.1],
+      "at": [-10, 30.75, 0],
+      "color": "#5a5e66"
+    }
+  ]
+}

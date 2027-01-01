@@ -1,0 +1,355 @@
+{
+ "name": "Brass Hour Quarter",
+ "line": "The gears turn on time. My calendar does not.",
+ "theme": {
+  "skyTop": "#3a2c22",
+  "skyMid": "#8a6a3e",
+  "skyLow": "#d8b878",
+  "fog": "#d2b478",
+  "fogNear": 16,
+  "fogFar": 90,
+  "light": "#f0d8a8",
+  "ground": "#5c5248",
+  "lightPower": 0.8,
+  "sun": "#ffe8b0",
+  "sunPower": 0.2,
+  "road": "#4a4238",
+  "pavement": "#8a8070",
+  "snow": "#f4ecda",
+  "ice": "#182430",
+  "shine": [
+   "#ffcf6e",
+   "#e0913a",
+   "#cfe4e8"
+  ],
+  "walls": [
+   "#8a6a42",
+   "#6e5a44",
+   "#9a7a50",
+   "#5c5044"
+  ],
+  "windows": "#ffd890",
+  "lit": 0.55,
+  "snowfall": 1,
+  "office": "#6a6258"
+ },
+ "keep": {
+  "trees": false,
+  "poles": true,
+  "fence": false
+ },
+ "near": {
+  "height": [
+   4,
+   7
+  ],
+  "width": [
+   5,
+   9
+  ]
+ },
+ "across": {
+  "height": [
+   5,
+   9
+  ],
+  "width": [
+   10,
+   18
+  ]
+ },
+ "shops": [
+  {
+   "sign": "TOKEI",
+   "board": "#5c3a1e",
+   "text": "#ffe9b0",
+   "wall": "#6e5a44",
+   "awning": "#8a5a2a",
+   "window": "#ffe6a8",
+   "goods": [
+    "#c8963e",
+    "#8a6a42",
+    "#f0e4c8",
+    "#4a4438"
+   ],
+   "floors": 2
+  },
+  {
+   "sign": "AME",
+   "board": "#7a2c3a",
+   "text": "#ffe9c8",
+   "wall": "#6a5a4e",
+   "awning": "#b04a5a",
+   "window": "#ffecb8",
+   "goods": [
+    "#e05a6a",
+    "#f0b040",
+    "#7ac0a0",
+    "#f4ead8"
+   ],
+   "floors": 1
+  },
+  {
+   "sign": "KAGI",
+   "board": "#2e4a3a",
+   "text": "#f4e8c8",
+   "wall": "#5c5a50",
+   "awning": "#3a6a52",
+   "window": "#ffe9b4",
+   "goods": [
+    "#c8a850",
+    "#9aa0a8",
+    "#e8e0d0"
+   ],
+   "floors": 2
+  }
+ ],
+ "props": [
+  {
+   "name": "brass gear",
+   "every": 15,
+   "first": 5,
+   "boxes": [
+    {
+     "size": [0.28, 2.6, 2.6],
+     "at": [-1.86, 3.9, 0],
+     "color": "#b08a3e",
+     "glow": false
+    },
+    {
+     "size": [0.34, 0.8, 0.8],
+     "at": [-1.84, 3.9, 0],
+     "color": "#6e5a44",
+     "glow": false
+    },
+    {
+     "size": [0.3, 0.5, 0.5],
+     "at": [-1.86, 5.35, 0],
+     "color": "#8a6a32",
+     "glow": false
+    },
+    {
+     "size": [0.3, 0.5, 0.5],
+     "at": [-1.86, 2.45, 0],
+     "color": "#8a6a32",
+     "glow": false
+    },
+    {
+     "size": [0.3, 0.5, 0.5],
+     "at": [-1.86, 3.9, 1.55],
+     "color": "#8a6a32",
+     "glow": false
+    },
+    {
+     "size": [0.3, 0.5, 0.5],
+     "at": [-1.86, 3.9, -1.55],
+     "color": "#8a6a32",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "steam vent",
+   "every": 10,
+   "first": 3,
+   "boxes": [
+    {
+     "size": [0.9, 0.16, 0.9],
+     "at": [3.3, 0.08, 0],
+     "color": "#4a4438",
+     "glow": false
+    },
+    {
+     "size": [0.55, 0.5, 0.55],
+     "at": [3.3, 0.55, 0],
+     "color": "#e8e2d2",
+     "glow": true
+    },
+    {
+     "size": [0.35, 0.35, 0.35],
+     "at": [3.45, 0.95, 0.1],
+     "color": "#f2ece0",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "name": "clock post",
+   "every": 18,
+   "first": 7,
+   "boxes": [
+    {
+     "size": [0.16, 3.0, 0.16],
+     "at": [2.3, 1.5, 0],
+     "color": "#4a4438",
+     "glow": false
+    },
+    {
+     "size": [0.9, 0.9, 0.34],
+     "at": [2.3, 3.35, 0],
+     "color": "#8a6a32",
+     "glow": false
+    },
+    {
+     "size": [0.66, 0.66, 0.1],
+     "at": [2.3, 3.35, -0.2],
+     "color": "#fff0c0",
+     "glow": true
+    },
+    {
+     "size": [1.0, 0.12, 0.44],
+     "at": [2.3, 3.86, 0],
+     "color": "#3a352c",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "overhead pipe",
+   "every": 12,
+   "first": 4,
+   "boxes": [
+    {
+     "size": [4.6, 0.24, 0.24],
+     "at": [0.2, 3.6, 0],
+     "color": "#5c5248",
+     "glow": false
+    },
+    {
+     "size": [0.4, 0.14, 0.14],
+     "at": [-1.9, 3.6, 0],
+     "color": "#4a4438",
+     "glow": false
+    },
+    {
+     "size": [0.3, 0.42, 0.3],
+     "at": [0.9, 3.2, 0],
+     "color": "#ffb050",
+     "glow": true
+    },
+    {
+     "size": [0.3, 0.42, 0.3],
+     "at": [-0.6, 3.2, 0],
+     "color": "#ffd890",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "name": "gear crate",
+   "every": 13,
+   "first": 6,
+   "boxes": [
+    {
+     "size": [0.85, 0.55, 0.85],
+     "at": [-2.1, 0.27, 0],
+     "color": "#7a5a38",
+     "glow": false
+    },
+    {
+     "size": [0.9, 0.08, 0.9],
+     "at": [-2.1, 0.58, 0],
+     "color": "#e8e2d2",
+     "glow": false
+    },
+    {
+     "size": [0.55, 0.14, 0.55],
+     "at": [-2.1, 0.68, 0],
+     "color": "#b08a3e",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "noren banner",
+   "every": 20,
+   "first": 8,
+   "boxes": [
+    {
+     "size": [0.06, 1.5, 0.7],
+     "at": [-1.78, 3.4, 0],
+     "color": "#8a3226",
+     "glow": false
+    },
+    {
+     "size": [0.08, 0.3, 0.72],
+     "at": [-1.78, 2.5, 0],
+     "color": "#ffcf6e",
+     "glow": true
+    }
+   ]
+  }
+ ],
+ "landmark": [
+  {
+   "size": [5, 2, 5],
+   "at": [-10, 1, 0],
+   "color": "#4a4038"
+  },
+  {
+   "size": [3.6, 14, 3.6],
+   "at": [-10, 9, 0],
+   "color": "#5c5248"
+  },
+  {
+   "size": [8.4, 8.4, 2.6],
+   "at": [-10, 20, 0],
+   "color": "#8a6a32"
+  },
+  {
+   "size": [6.8, 6.8, 0.4],
+   "at": [-10, 20, 1.45],
+   "color": "#f6ecd0"
+  },
+  {
+   "size": [0.42, 3.2, 0.26],
+   "at": [-10, 21.4, 1.75],
+   "color": "#3a352c"
+  },
+  {
+   "size": [3.0, 0.4, 0.26],
+   "at": [-8.8, 20, 1.75],
+   "color": "#3a352c"
+  },
+  {
+   "size": [0.7, 0.7, 0.3],
+   "at": [-10, 20, 1.8],
+   "color": "#b08a3e"
+  },
+  {
+   "size": [1.1, 1.1, 1.1],
+   "at": [-14.2, 23.4, 0],
+   "color": "#6e5a30"
+  },
+  {
+   "size": [1.1, 1.1, 1.1],
+   "at": [-5.8, 23.4, 0],
+   "color": "#6e5a30"
+  },
+  {
+   "size": [1.1, 1.1, 1.1],
+   "at": [-14.2, 16.6, 0],
+   "color": "#6e5a30"
+  },
+  {
+   "size": [1.1, 1.1, 1.1],
+   "at": [-5.8, 16.6, 0],
+   "color": "#6e5a30"
+  },
+  {
+   "size": [9.2, 0.9, 3.2],
+   "at": [-10, 24.6, 0],
+   "color": "#3a352c"
+  },
+  {
+   "size": [0.5, 2.6, 0.5],
+   "at": [-10, 26.3, 0],
+   "color": "#b08a3e"
+  },
+  {
+   "size": [0.8, 0.8, 0.8],
+   "at": [-10, 28, 0],
+   "color": "#ffcf6e"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Winter Commute",
+  "kind": "bags",
+  "bags": [
+    { "name": "Hanko Rush", "line": "Stamp it, run, stamp it on the train.", "shape": "paper",
+      "colors": { "bag": "#f2ede2", "trim": "#b03a2e", "buckle": "#2b2b33" }, "tier": "low", "charm": null },
+    { "name": "Level Crossing", "line": "The bell rings twice. I am already gone.", "shape": "duffel",
+      "colors": { "bag": "#3a3f47", "trim": "#e8e2d4", "buckle": "#b03a2e" }, "tier": "low", "charm": null },
+    { "name": "Maze Commute", "line": "Turn, eat, turn. The exit is the office.", "shape": "box",
+      "colors": { "bag": "#8f6b45", "trim": "#e3d9c4", "buckle": "#3f8a3a" }, "tier": "low", "charm": null },
+    { "name": "Coin Laundry", "line": "Spinning all night. The load is unchanged.", "shape": "suitcase",
+      "colors": { "bag": "#dfe6ea", "trim": "#3f6b8f", "buckle": "#e0762a" }, "tier": "medium", "charm": null },
+    { "name": "Curry Bread", "line": "Warm and round. The meeting is neither.", "shape": "bundle",
+      "colors": { "bag": "#8a5a2b", "trim": "#f0e6d2", "buckle": "#d64545" }, "tier": "medium", "charm": null },
+    { "name": "Shotengai", "line": "The roof keeps the rain off. The plan does not.", "shape": "tote",
+      "colors": { "bag": "#c04a3e", "trim": "#f2ead8", "buckle": "#2b2b33" }, "tier": "medium", "charm": null },
+    { "name": "Kitsune Temp", "line": "It nods at the boss. The boss nods back.", "shape": "briefcase",
+      "colors": { "bag": "#f2ede2", "trim": "#b03a2e", "buckle": "#d6a748" }, "tier": "high", "charm": "fox" },
+    { "name": "Koinobori", "line": "It swims upstream. So does the schedule.", "shape": "duffel",
+      "colors": { "bag": "#7a1f2b", "trim": "#e8e2d4", "buckle": "#d64545" }, "tier": "high", "charm": "fish" },
+    { "name": "Setsubun Beans", "line": "Throw the beans at the year. The demon files a report.", "shape": "box",
+      "colors": { "bag": "#5a2f35", "trim": "#d9b23a", "buckle": "#e8e2d4" }, "tier": "high", "charm": "daruma" },
+    { "name": "Blizzard Commute", "line": "She is late too. The snow was not moving.", "shape": "suitcase",
+      "colors": { "bag": "#9fc4d8", "trim": "#2c4a6e", "buckle": "#b03a2e" }, "tier": "extra", "charm": "moon" },
+    { "name": "Spirit Bath", "line": "Warm water. The spirits file their expenses.", "shape": "paper",
+      "colors": { "bag": "#31456e", "trim": "#f0e6d2", "buckle": "#d64545" }, "tier": "extra", "charm": "bell" },
+    { "name": "Idol Debut", "line": "Selling photocards of the quarterly report.", "shape": "tote",
+      "colors": { "bag": "#2b2b45", "trim": "#ff5f9e", "buckle": "#e8c04a" }, "tier": "extra", "charm": "star" }
+  ]
+}

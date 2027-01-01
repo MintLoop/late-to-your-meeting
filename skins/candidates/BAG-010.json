@@ -1,0 +1,30 @@
+{
+  "name": "Retro Orbit",
+  "kind": "bags",
+  "bags": [
+    { "name": "Moon Rabbit Case", "line": "Packed for the moon view. The rabbit files the report.", "shape": "briefcase",
+      "colors": { "bag": "#232a52", "trim": "#101433", "buckle": "#e9e6c8" }, "tier": "extra", "charm": "moon" },
+    { "name": "Kintsugi Cabin Case", "line": "It fell from orbit once. The gold seams held.", "shape": "suitcase",
+      "colors": { "bag": "#1f1b1d", "trim": "#c9a227", "buckle": "#b03a2e" }, "tier": "extra", "charm": "daruma" },
+    { "name": "Tanabata Tote", "line": "One wish written in ink. The rest is a spreadsheet.", "shape": "tote",
+      "colors": { "bag": "#274d3a", "trim": "#efe9d8", "buckle": "#d2536e" }, "tier": "extra", "charm": "star" },
+    { "name": "Maneki Briefcase", "line": "The paw goes up. So does the overtime.", "shape": "briefcase",
+      "colors": { "bag": "#efe8dc", "trim": "#23201f", "buckle": "#c0392b" }, "tier": "high", "charm": "cat" },
+    { "name": "Drift Ice Duffel", "line": "Cold to the hand. Something white is sleeping inside.", "shape": "duffel",
+      "colors": { "bag": "#cfe3ea", "trim": "#2c5a78", "buckle": "#6b4a2f" }, "tier": "high", "charm": "bear" },
+    { "name": "Oden Paper", "line": "Steaming from the stall. Lukewarm by the lift.", "shape": "paper",
+      "colors": { "bag": "#d8b483", "trim": "#c8452c", "buckle": "#4a2f1e" }, "tier": "high", "charm": "lantern" },
+    { "name": "Furoshiki Bundle", "line": "One cloth, one knot. The knot is load bearing.", "shape": "bundle",
+      "colors": { "bag": "#31456e", "trim": "#e6dcc0", "buckle": "#d6a748" }, "tier": "medium", "charm": null },
+    { "name": "Melon Bread Duffel", "line": "Golden crust colour. The bread is not included.", "shape": "duffel",
+      "colors": { "bag": "#e0a83c", "trim": "#8a5a20", "buckle": "#f2ead8" }, "tier": "medium", "charm": null },
+    { "name": "Sakura Tote", "line": "Pink for one week. The print outlives the tree.", "shape": "tote",
+      "colors": { "bag": "#eec2cd", "trim": "#7a3b4a", "buckle": "#3f6b4f" }, "tier": "medium", "charm": null },
+    { "name": "Moving Box", "line": "Everything from the desk, including the sighs.", "shape": "box",
+      "colors": { "bag": "#a5825c", "trim": "#e3d9c4", "buckle": "#cf5326" }, "tier": "low", "charm": null },
+    { "name": "Convenience Paper", "line": "Open all night. Like the office. Not by choice.", "shape": "paper",
+      "colors": { "bag": "#f4f2ec", "trim": "#e0762a", "buckle": "#2e8b57" }, "tier": "low", "charm": null },
+    { "name": "Last Train Case", "line": "Packed last night. Regretted it at the gate.", "shape": "suitcase",
+      "colors": { "bag": "#33414f", "trim": "#171c26", "buckle": "#cfd6e0" }, "tier": "low", "charm": null }
+  ]
+}

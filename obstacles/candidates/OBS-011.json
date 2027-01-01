@@ -1,0 +1,158 @@
+{
+  "name": "Moves on Ice",
+  "obstacles": [
+    {
+      "name": "Vending Machine",
+      "line": "It hums. It sells no excuses for being late.",
+      "kind": "still",
+      "boxes": [
+        { "size": [0.9, 1.7, 0.6], "at": [0, 0.85, 0], "color": "#d64545", "glow": false },
+        { "size": [0.9, 0.1, 0.62], "at": [0, 1.75, 0], "color": "#f2f2ee", "glow": true },
+        { "size": [0.72, 0.95, 0.04], "at": [0, 1.15, 0.31], "color": "#eaf4ff", "glow": false },
+        { "size": [0.14, 0.2, 0.05], "at": [-0.22, 1.4, 0.33], "color": "#2450c8", "glow": false },
+        { "size": [0.14, 0.2, 0.05], "at": [0, 1.4, 0.33], "color": "#ffd23f", "glow": false },
+        { "size": [0.14, 0.2, 0.05], "at": [0.22, 1.4, 0.33], "color": "#2e9e3f", "glow": false },
+        { "size": [0.14, 0.2, 0.05], "at": [-0.22, 1.05, 0.33], "color": "#f0567e", "glow": false },
+        { "size": [0.14, 0.2, 0.05], "at": [0, 1.05, 0.33], "color": "#17c3b2", "glow": false },
+        { "size": [0.12, 0.14, 0.04], "at": [0.28, 0.7, 0.31], "color": "#23262e", "glow": false },
+        { "size": [0.5, 0.22, 0.05], "at": [-0.1, 0.3, 0.31], "color": "#23262e", "glow": false }
+      ]
+    },
+    {
+      "name": "Maneki-neko",
+      "line": "The paw waves you on. You are already late.",
+      "kind": "still",
+      "boxes": [
+        { "size": [0.5, 0.08, 0.45], "at": [0, 0.04, 0], "color": "#8a5a2b", "glow": false },
+        { "size": [0.42, 0.45, 0.36], "at": [0, 0.3, 0], "color": "#f2f2ee", "glow": false },
+        { "size": [0.34, 0.3, 0.3], "at": [0, 0.68, 0], "color": "#f2f2ee", "glow": false },
+        { "size": [0.09, 0.1, 0.07], "at": [-0.12, 0.87, 0], "color": "#f2f2ee", "glow": false },
+        { "size": [0.09, 0.1, 0.07], "at": [0.12, 0.87, 0], "color": "#f2f2ee", "glow": false },
+        { "size": [0.1, 0.32, 0.1], "at": [0.2, 0.72, 0.08], "color": "#f2f2ee", "glow": false },
+        { "size": [0.38, 0.07, 0.32], "at": [0, 0.5, 0], "color": "#d64545", "glow": false },
+        { "size": [0.09, 0.09, 0.07], "at": [0, 0.44, 0.17], "color": "#ffd23f", "glow": false },
+        { "size": [0.05, 0.05, 0.03], "at": [-0.08, 0.7, 0.155], "color": "#23262e", "glow": false },
+        { "size": [0.05, 0.05, 0.03], "at": [0.08, 0.7, 0.155], "color": "#23262e", "glow": false }
+      ]
+    },
+    {
+      "name": "Stone Lantern",
+      "line": "It has lit this corner for years.",
+      "kind": "still",
+      "boxes": [
+        { "size": [0.5, 0.14, 0.5], "at": [0, 0.07, 0], "color": "#b8bec9", "glow": false },
+        { "size": [0.2, 0.66, 0.2], "at": [0, 0.47, 0], "color": "#b8bec9", "glow": false },
+        { "size": [0.42, 0.34, 0.42], "at": [0, 0.97, 0], "color": "#b8bec9", "glow": false },
+        { "size": [0.26, 0.2, 0.04], "at": [0, 0.97, 0.22], "color": "#ffd23f", "glow": true },
+        { "size": [0.56, 0.12, 0.56], "at": [0, 1.2, 0], "color": "#82839a", "glow": false },
+        { "size": [0.58, 0.07, 0.58], "at": [0, 1.29, 0], "color": "#f2f2ee", "glow": false },
+        { "size": [0.09, 0.12, 0.09], "at": [0, 1.38, 0], "color": "#b8bec9", "glow": false }
+      ]
+    },
+    {
+      "name": "Shrine Cat",
+      "line": "The cat crosses. It judges your pace.",
+      "kind": "crossing",
+      "boxes": [
+        { "size": [0.46, 0.24, 0.2], "at": [-0.02, 0.34, 0], "color": "#e8621a", "glow": false },
+        { "size": [0.2, 0.14, 0.06], "at": [0.06, 0.3, 0.11], "color": "#f2f2ee", "glow": false },
+        { "size": [0.18, 0.05, 0.16], "at": [0.2, 0.42, 0], "color": "#d64545", "glow": false },
+        { "size": [0.07, 0.22, 0.07], "at": [-0.18, 0.11, -0.06], "color": "#e8621a", "glow": false },
+        { "size": [0.07, 0.22, 0.07], "at": [-0.18, 0.11, 0.06], "color": "#e8621a", "glow": false },
+        { "size": [0.07, 0.22, 0.07], "at": [0.14, 0.11, -0.06], "color": "#e8621a", "glow": false },
+        { "size": [0.07, 0.22, 0.07], "at": [0.14, 0.11, 0.06], "color": "#e8621a", "glow": false },
+        { "size": [0.22, 0.2, 0.2], "at": [0.28, 0.5, 0], "color": "#e8621a", "glow": false },
+        { "size": [0.06, 0.08, 0.05], "at": [0.22, 0.62, 0], "color": "#e8621a", "glow": false },
+        { "size": [0.06, 0.08, 0.05], "at": [0.34, 0.62, 0], "color": "#e8621a", "glow": false },
+        { "size": [0.06, 0.06, 0.28], "at": [-0.32, 0.5, 0], "color": "#e8621a", "glow": false },
+        { "size": [0.16, 0.03, 0.02], "at": [0.28, 0.56, 0.11], "color": "#23262e", "glow": false },
+        { "size": [0.04, 0.04, 0.02], "at": [0.23, 0.5, 0.11], "color": "#23262e", "glow": false },
+        { "size": [0.04, 0.04, 0.02], "at": [0.33, 0.5, 0.11], "color": "#23262e", "glow": false }
+      ]
+    },
+    {
+      "name": "Kokeshi Waddle",
+      "line": "It waddles. It has nowhere to be.",
+      "kind": "crossing",
+      "boxes": [
+        { "size": [0.08, 0.16, 0.08], "at": [-0.08, 0.08, 0], "color": "#e8b98f", "glow": false },
+        { "size": [0.08, 0.16, 0.08], "at": [0.08, 0.08, 0], "color": "#e8b98f", "glow": false },
+        { "size": [0.3, 0.5, 0.3], "at": [0, 0.41, 0], "color": "#d64545", "glow": false },
+        { "size": [0.32, 0.09, 0.32], "at": [0, 0.5, 0], "color": "#ffd23f", "glow": false },
+        { "size": [0.1, 0.1, 0.04], "at": [0, 0.33, 0.16], "color": "#f2f2ee", "glow": false },
+        { "size": [0.26, 0.26, 0.26], "at": [0, 0.79, 0], "color": "#e8b98f", "glow": false },
+        { "size": [0.28, 0.09, 0.28], "at": [0, 0.95, 0], "color": "#23262e", "glow": false },
+        { "size": [0.04, 0.04, 0.02], "at": [-0.06, 0.81, 0.14], "color": "#23262e", "glow": false },
+        { "size": [0.04, 0.04, 0.02], "at": [0.06, 0.81, 0.14], "color": "#23262e", "glow": false },
+        { "size": [0.06, 0.22, 0.06], "at": [-0.18, 0.45, 0], "color": "#d64545", "glow": false },
+        { "size": [0.06, 0.22, 0.06], "at": [0.18, 0.45, 0], "color": "#d64545", "glow": false }
+      ]
+    },
+    {
+      "name": "Small Detective",
+      "line": "The suspect is the last train.",
+      "kind": "crossing",
+      "boxes": [
+        { "size": [0.12, 0.08, 0.2], "at": [-0.1, 0.04, 0], "color": "#23262e", "glow": false },
+        { "size": [0.12, 0.08, 0.2], "at": [0.1, 0.04, 0], "color": "#23262e", "glow": false },
+        { "size": [0.1, 0.34, 0.12], "at": [-0.1, 0.25, 0], "color": "#3a3f4d", "glow": false },
+        { "size": [0.1, 0.34, 0.12], "at": [0.1, 0.25, 0], "color": "#3a3f4d", "glow": false },
+        { "size": [0.4, 0.46, 0.28], "at": [0, 0.65, 0], "color": "#e8621a", "glow": false },
+        { "size": [0.08, 0.3, 0.08], "at": [-0.24, 0.66, 0], "color": "#e8621a", "glow": false },
+        { "size": [0.08, 0.3, 0.08], "at": [0.24, 0.66, 0], "color": "#e8621a", "glow": false },
+        { "size": [0.22, 0.22, 0.22], "at": [0, 1.0, 0], "color": "#e8b98f", "glow": false },
+        { "size": [0.26, 0.09, 0.3], "at": [0, 1.15, 0], "color": "#8a5a2b", "glow": false },
+        { "size": [0.2, 0.03, 0.1], "at": [0, 1.12, 0.17], "color": "#8a5a2b", "glow": false },
+        { "size": [0.04, 0.26, 0.04], "at": [0.3, 0.62, 0.08], "color": "#6b4f35", "glow": false },
+        { "size": [0.14, 0.14, 0.03], "at": [0.3, 0.82, 0.08], "color": "#b8bec9", "glow": false },
+        { "size": [0.1, 0.1, 0.02], "at": [0.3, 0.82, 0.1], "color": "#eaf4ff", "glow": true }
+      ]
+    },
+    {
+      "name": "Runaway Kotatsu",
+      "line": "It was warm indoors. Now it commutes.",
+      "kind": "sliding",
+      "boxes": [
+        { "size": [0.07, 0.3, 0.07], "at": [-0.34, 0.15, -0.24], "color": "#6b4f35", "glow": false },
+        { "size": [0.07, 0.3, 0.07], "at": [-0.34, 0.15, 0.24], "color": "#6b4f35", "glow": false },
+        { "size": [0.07, 0.3, 0.07], "at": [0.34, 0.15, -0.24], "color": "#6b4f35", "glow": false },
+        { "size": [0.07, 0.3, 0.07], "at": [0.34, 0.15, 0.24], "color": "#6b4f35", "glow": false },
+        { "size": [0.84, 0.26, 0.64], "at": [0, 0.2, 0], "color": "#2450c8", "glow": false },
+        { "size": [0.8, 0.07, 0.6], "at": [0, 0.365, 0], "color": "#6b4f35", "glow": false },
+        { "size": [0.4, 0.05, 0.3], "at": [0, 0.04, 0], "color": "#e8621a", "glow": true },
+        { "size": [0.26, 0.04, 0.18], "at": [0, 0.42, 0], "color": "#f2f2ee", "glow": false },
+        { "size": [0.07, 0.07, 0.07], "at": [-0.08, 0.475, 0.02], "color": "#f2f2ee", "glow": false },
+        { "size": [0.09, 0.09, 0.09], "at": [0.08, 0.465, 0.05], "color": "#e8621a", "glow": false }
+      ]
+    },
+    {
+      "name": "Block Stack",
+      "line": "The blocks slide. The row is not cleared.",
+      "kind": "sliding",
+      "boxes": [
+        { "size": [0.3, 0.3, 0.3], "at": [-0.16, 0.15, 0], "color": "#2450c8", "glow": false },
+        { "size": [0.3, 0.3, 0.3], "at": [0.16, 0.15, 0], "color": "#d64545", "glow": false },
+        { "size": [0.3, 0.3, 0.3], "at": [-0.16, 0.45, 0], "color": "#ffd23f", "glow": false },
+        { "size": [0.3, 0.3, 0.3], "at": [-0.16, 0.75, 0], "color": "#2e9e3f", "glow": false },
+        { "size": [0.15, 0.15, 0.15], "at": [0.16, 0.6, 0.06], "color": "#f2f2ee", "glow": false },
+        { "size": [0.3, 0.3, 0.3], "at": [0.16, 0.9, 0], "color": "#f0567e", "glow": false }
+      ]
+    },
+    {
+      "name": "Teru Bōzu",
+      "line": "It wished for sun. The ice disagrees.",
+      "kind": "sliding",
+      "boxes": [
+        { "size": [0.4, 0.16, 0.34], "at": [0, 0.08, 0], "color": "#d64545", "glow": false },
+        { "size": [0.34, 0.36, 0.3], "at": [0, 0.34, 0], "color": "#f2f2ee", "glow": false },
+        { "size": [0.3, 0.3, 0.28], "at": [0, 0.67, 0], "color": "#f2f2ee", "glow": false },
+        { "size": [0.12, 0.08, 0.08], "at": [-0.23, 0.44, 0], "color": "#f2f2ee", "glow": false },
+        { "size": [0.12, 0.08, 0.08], "at": [0.23, 0.44, 0], "color": "#f2f2ee", "glow": false },
+        { "size": [0.05, 0.04, 0.02], "at": [-0.07, 0.71, 0.15], "color": "#23262e", "glow": false },
+        { "size": [0.05, 0.04, 0.02], "at": [0.07, 0.71, 0.15], "color": "#23262e", "glow": false },
+        { "size": [0.06, 0.02, 0.02], "at": [0, 0.62, 0.15], "color": "#23262e", "glow": false },
+        { "size": [0.32, 0.05, 0.3], "at": [0, 0.84, 0], "color": "#eaf4ff", "glow": false }
+      ]
+    }
+  ]
+}

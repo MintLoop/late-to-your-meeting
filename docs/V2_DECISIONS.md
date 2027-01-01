@@ -125,14 +125,14 @@ On that screen, show the current payout and the amount at risk before the player
   is unaffected.
 - **WEEKEND WARRIOR.** Lock the current run score. Bonus route to a restaurant or karaoke, then a harder workweek.
   Clearing that week adds its points and any earned weekend bonus to the locked score. Failing the bonus route skips its
-  reward and still starts Monday. Failing the workweek submits the locked score. The next Friday offers all three again.
+  reward and still starts Monday. Failing the workweek submits half of the locked score (Ben, 30 Dec 2026). The next Friday offers all three again.
 
 PROPOSED scoring for the first test: 100 points per meeting. One restaurant route and one harder karaoke route, with
 karaoke offering the larger bonus. Keep bonus values in config. Gear and health carry by the existing run rules. Any
 weekend reward is pending until the following Friday.
 
 Example: at 500 points, PTO submits 500. Double Overtime pays 1,500 on a clear, zero on a fail. Weekend Warrior with a
-100-point bonus pays 1,100 on a clear, 500 on a failed workweek.
+100-point bonus pays 1,100 on a clear, 250 on a failed workweek.
 
 ## 2. Classic: endless meeting streak
 
@@ -163,3 +163,123 @@ chain. A missed checkpoint deadline or zero HP ends the run and submits its high
   still wants to retry after losing it.
 - Build Classic next, then Sleep Deprivation. Save each mode's best separately. Keep the handoff's dependency and
   testing rules.
+
+## As built (30 Dec 2026), replaces the numbers above where they differ
+
+- **Clocks count on saved time.** Monday 10 s, Tuesday 9.9, Wednesday 11.1, Thursday 10.1, Friday 11.8. From Tuesday on you
+  need some of what you saved earlier.
+- **Panic steps slip.** On ice, steps closer than 0.23 s apart cost stability. Calm steps are free.
+- **SP comes back slowly** (8 per second), so coffee costs 0.8 s and only pays off if you have been wasteful.
+- **New weeks:** SP refills, HP does not, and every week starts with 2 s saved. Later weeks have longer ice, same clocks.
+- **Classic (off the menu since Arcade; its 16 routes are meant for Errands):** each meeting gives back 32 SP. Spare time per route shrinks until you live off what you saved.
+- **Sleep Deprivation:** a time check every 30 m resets the clock and keeps up to 1 s. Clean crossing 1, perfect save 2,
+  skidding through a time check 3.
+- **Weekend Warrior penalty (Ben's decision):** a failed workweek costs 50% of the locked score, so TAKE PTO is a real choice.
+  Losing any wager week, Double Overtime included, is titled "Unpaid overtime".
+  A failed bonus route on its own costs nothing.
+
+### After Ben's playtest (30 Dec 2026)
+
+- **A swipe keeps you running** with the thumb off the screen. A tap plants a step and slows you; a hold walks. This replaces
+  gesture rule 4.
+- **A sideways flick turns for you.** Mid-street it moves you over one lane. From 4 m before the door, or past it, it turns you
+  in and walks you there. At a jog a flick 1 to 3 m early sweeps straight in. At full speed you still slide past. Dragging still
+  steers by hand.
+- **Early is worth something.** Saved time carries over as before (up to 3 s) and is now shown. You also rest in the meeting:
+  12 SP, plus 10 per second saved, so you no longer start a day winded.
+- **Weekend scoring.** Each meeting pays 100, plus 20 per second left, 15 per clean ice crossing, 10 per save, 50 per perfect
+  save and 25 for a day without a fall. Meetings in a row without a fall multiply those extras: 1, 1.25, 1.5, 1.75, 2.
+  The 500, 1,100 and 1,500 examples above are the minimums.
+- **A perfect save gives back 20 SP.**
+- **The week is a bell curve (Ben's decision).** For the human-like bot (sd 0.12 s), few runs end on Monday, most on Wednesday,
+  fewer again after that, and 5 to 10% clear Friday. Check 6 in tools/gate.js tests the shape. The clocks are too tight for a
+  cautious walk through every door from Friday on, so checks 2 and 4 now use a skilled bot that brakes a little later and flicks into
+  dry doorways. It has to clear every day with 0.3 s or more to spare.
+- **Outfit and bag are separate choices.** Bags have their own shapes and are picked apart from the outfit.
+- **Places** (places/README.md) change how a street looks, never how it plays.
+
+### Arcade, and new names (Ben, 30 Dec 2026)
+
+- **Weekend is now called Work Week.** The code still says `weekend`, and saved bests carry over.
+- **Arcade replaces Classic on the menu.** Endless streets joined by corners. A corner is a doorway as wide as the sidewalk: flick
+  towards it and you are on the next street, with new time and 25 SP. Miss it and you run into the snowbank.
+- Streets are shuffled from 10 m pieces (`pieces.js`), rated by how much time the bots lose on them. Harder pieces and less time
+  until corner 24. Never three turns the same way. The scenery changes every 3 corners.
+- **Arcade scoring:** a point per metre, 50 per corner, 25 for taking it at a run, 15 per clean crossing, 10 per save, 50 per perfect
+  save. All but the metres are multiplied: 0.25 more per corner, up to 3, back to 1 after a fall.
+- Next: Errands with medals, then a real iPhone.
+
+### Obstacles, wardrobe and scenery (Ben, 30 and 31 Dec 2026)
+
+- **Obstacles have five kinds.** Still; crossing (walks over once you are 8 m away); sliding (comes at you); stopping (a tourist who
+  walks ahead of you, then stops for a photo); works (closes two of three lanes). Hit one at a run and it is a skid you can save with
+  the usual tap. At a walk you only stop. There is always room to pass. Passing within 0.4 m at a run is a close call: 20 points in Arcade.
+- **They turn up as you get deeper.** Arcade: streets 3, 6, 9, 12 and 16, one kind each. Work Week: from week 3, one more kind
+  every week. The first two weeks never have any, so the bell curve is untouched.
+- **Wardrobe.** Standard issue is always there. Everything else is earned over all runs together: Unsuitable Footwear by corners,
+  the colour sets by meetings, the two-offices set by perfect saves, bags by close calls. Clothes never change how you walk.
+- **Scenery** (scenery.js): kept streets mix into Arcade, and into Work Week from week 2. Seasons are a secret for skilled players: from
+  corner 24 in Arcade, and from week 4 in Work Week.
+- `node tools/adopt.js` puts whatever Ben kept in the gallery into the game.
+
+### Yen (Ben, 31 Dec 2026)
+
+- **Runs pay yen, and yen buys clothes.** Work Week is counted in yen from start to end: 10 per point. Arcade pays 3 per point and
+  Sleep Deprivation 100 per combo point, when the run ends. A run you leave pays nothing. New players start with 3,000.
+- **Harder weeks pay more:** 1x, 1.5x, 2x, 2.5x, then 3x for every week after that. So from a 500 point Friday, Double Overtime now brings
+  1,750 points or more, and Weekend Warrior with the restaurant 1,350 (these replace the 1,500 and 1,100 above).
+- **The wager is about real shopping money.** The Friday screen names the best thing the money would buy, and a lost wager names it
+  again. Money already in the wallet is never at stake.
+- **Two ways to get dressed (Ben, 31 Dec 2026).** 22 ordinary outfits cost 2,980 to 14,980. Ten hand-picked signature outfits each have a
+  skill check, passed within one run, that makes them free. Or pay 34,980 to 69,980, 5 to 10 times the usual price. The tag says EARNED
+  or BOUGHT, and a bought one can still be earned. The list is in wardrobe.js, and `node tools/gate_feats.js` measures each check.
+- Yen can only be earned by playing. Real money stays out, as decided above (v4 at the earliest).
+
+### Errands, votes and builds (Ben, 31 Dec 2026)
+
+- **Errands:** short trips from somewhere to somewhere, one clock for the whole way. Gold is a skilled run, silver a careful run without a
+  mistake, bronze has room for a fall. `node tools/medals.js write` measures the times. Three are open at first, and every medal opens
+  one more. First medals pay 500, 1,500 and 4,000 yen; a better one pays the difference; doing it again pays 200.
+- **A and B:** some errands exist as a straight dash and as a winding route. A player is given one at random and keeps it. Add `?ab=A` or
+  `?ab=B` to the address to choose. `node tools/feedback.js` compares the votes, and says so when there are too few to decide.
+- **Like or not:** asked at the end of a run. Only a tap sends anything: what was played, A or B, the result and the vote. No name, no
+  device, no tracking. The test server keeps votes in feedback/, which stays off GitHub. A public version needs its own place to send them.
+- **EARNED + BOUGHT:** a signature outfit you earned can also be bought, for the double badge.
+- **Two addresses:** port 8642 plays the last finished build, port 8643 the work in progress. `node tools/release.js` moves 8642 on.
+  The menu shows which build it is.
+
+### The fly and the scoreboards (Ben, 31 Dec 2026)
+
+- **"Are you smarter than a fly?"** A race against recorded training runs, shown with every run, the current one and the best. The controller
+  uses a projection through Hemibrain connections. Details and comparisons are in tools/fly/README.md.
+- **Scoreboards:** Arcade, best payday, top earners (all checked runs of a player together) and errands. Three letters, sent only when
+  the player asks. The run is sent as its input and played again (replay.js), so a made up number does not count.
+
+
+### Fly opponent (Ben, 31 Dec 2026)
+
+Use Janelia FlyEM Hemibrain v1.2. Rebuild all race recordings from this graph and the game's own teacher.
+Keep the source attribution, transformation details and license in NOTICES.txt. See tools/fly/README.md for the controls.
+The new ladder has independent progress. Existing currency and completed legacy races remain in the save.
+
+### Mix and match, packs and raises (Ben, 31 Dec 2026)
+
+- **Shoes, suit, gloves and bag are worn separately.** Buying an outfit gives all of its pieces. The step sound goes with the shoes, the
+  charm with the suit, unless the bag has its own.
+- **Tiers:** low 1,980 to 3,980 (colour swaps), medium 5,980 to 9,980 (a pattern or another shoe), high 14,980 to 24,980 (its own sound), extra
+  39,980 to 64,980 (a charm). They apply to everything Qwen makes from set 010 on.
+- **Packs:** whatever is missing from a set, 25% off, from three pieces up. Never signature pieces.
+- **Raises:** cleared Fridays over all runs move you from Trainee to a Seat by the Window. Each raise adds 10% to Work Week pay. The scoreboard
+  counts pay without raises, so that everyone is compared fairly.
+- **Absurd luxury:** five pieces from 1,000,000 to 3,776,000,000 yen, the deed to Mount Fuji at a million a metre. In reach only by doubling again
+  and again. Ben wants a shop where people can spend billions.
+
+## Everything Menta made is in
+
+Ben kept all of it: every candidate is in the game. Arcade shows a winter look, then two kept streets, in an order that belongs to
+the run, until every street has had a turn. The shop lists set by set, with a button that jumps to the next set.
+
+## Who gets credit
+
+Ben directs and is the author. Commits name whoever did the work: Menta (`Menta (Qwen4 35B) <menta@localhost>`) on anything Menta
+made, Claude on anything Claude wrote. A commit with Menta's work in it always names Menta. ChatGPT helped with the spec.

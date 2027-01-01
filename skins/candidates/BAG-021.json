@@ -1,0 +1,30 @@
+{
+  "name": "The Outdoor Commute",
+  "kind": "bags",
+  "bags": [
+    { "name": "Hanami Wrap", "line": "A picnic cloth. The picnic has become a meeting.", "shape": "bundle",
+      "colors": { "bag": "#eccdd4", "trim": "#3a4a7e", "buckle": "#d8a838" }, "tier": "low", "charm": null },
+    { "name": "Oden Tote", "line": "Smells of dashi since the last traffic light.", "shape": "tote",
+      "colors": { "bag": "#c05a2e", "trim": "#f2e8d5", "buckle": "#2e5a3a" }, "tier": "low", "charm": null },
+    { "name": "Reply All", "line": "Sent to everyone. Read by absolutely no one.", "shape": "paper",
+      "colors": { "bag": "#f2f2ee", "trim": "#c03a30", "buckle": "#2a3a5a" }, "tier": "low", "charm": null },
+    { "name": "Kamikochi Pack", "line": "Mountain air. The office is not on this map.", "shape": "duffel",
+      "colors": { "bag": "#3e5a3a", "trim": "#c8a860", "buckle": "#e07830" }, "tier": "medium", "charm": null },
+    { "name": "Sled Run", "line": "Wheels for the city. The city is mostly ice.", "shape": "suitcase",
+      "colors": { "bag": "#b8d4e0", "trim": "#2a3a5a", "buckle": "#d04038" }, "tier": "medium", "charm": null },
+    { "name": "Second Microphone", "line": "The boss always insists on a duet.", "shape": "tote",
+      "colors": { "bag": "#3a2a4e", "trim": "#f0a0c0", "buckle": "#f0c848" }, "tier": "medium", "charm": null },
+    { "name": "Inari Case", "line": "Foxes deliver the mail. I deliver the excuses.", "shape": "briefcase",
+      "colors": { "bag": "#c8452c", "trim": "#f0ead8", "buckle": "#2a6a8a" }, "tier": "high", "charm": "fox" },
+    { "name": "Carp Creel", "line": "For the fish that got away from the calendar.", "shape": "duffel",
+      "colors": { "bag": "#96703c", "trim": "#3a2a16", "buckle": "#e08030" }, "tier": "high", "charm": "fish" },
+    { "name": "Lantern Walk", "line": "Guiding the spirits home. Missing the deadline.", "shape": "briefcase",
+      "colors": { "bag": "#333f63", "trim": "#f0e0b0", "buckle": "#d04030" }, "tier": "high", "charm": "lantern" },
+    { "name": "Bath House", "line": "Hot water, quiet voices, zero reception.", "shape": "suitcase",
+      "colors": { "bag": "#35608c", "trim": "#f0e8d8", "buckle": "#e8b04a" }, "tier": "extra", "charm": "bell" },
+    { "name": "Dot Commute", "line": "Eats every dot. Including the ones on the screen.", "shape": "paper",
+      "colors": { "bag": "#2a3a6a", "trim": "#f078a0", "buckle": "#ffd23f" }, "tier": "extra", "charm": "star" },
+    { "name": "Year End Box", "line": "Packed during year end cleaning. Never unpacked.", "shape": "box",
+      "colors": { "bag": "#b08a5a", "trim": "#d8c8a0", "buckle": "#4a7a3a" }, "tier": "extra", "charm": "leaf" }
+  ]
+}

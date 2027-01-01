@@ -1,0 +1,65 @@
+{
+ "run_id": "run-20261231-1249",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-024",
+  "source": "tickets/backlog/SKN-024-colours-paper-and-ink.md",
+  "board_ref": "t_f8a18f32"
+ },
+ "started_at": "2026-12-31T20:49:53.274Z",
+ "ended_at": "2026-12-31T20:55:36.228Z",
+ "wall_clock": {
+  "total_seconds": 343,
+  "execution_seconds": 342,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-024.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-024.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 71,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 342,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-054.json",
+  "?? places/candidates/PLC-055.json",
+  "?? places/candidates/PLC-056.json",
+  "?? places/candidates/PLC-057.json",
+  "?? places/candidates/PLC-058.json",
+  "?? places/candidates/PLC-059.json",
+  "?? places/candidates/PLC-066.json",
+  "?? places/candidates/PLC-067.json",
+  "?? places/candidates/PLC-068.json",
+  "?? places/candidates/PLC-069.json",
+  "?? places/candidates/PLC-073.json",
+  "?? skins/candidates/SKN-020.json",
+  "?? skins/candidates/SKN-021.json",
+  "?? skins/candidates/SKN-022.json",
+  "?? skins/candidates/SKN-023.json"
+ ],
+ "worker_note": "-tier ones with a pattern (Fine Stripe/pinstripe, Square Check/check, Small Dots/dots, Sea Waves/waves). All keep the standard sound copied exactly, `charm` null, deadpan lines under 58 chars, and every scheme is far enough from the standard skin and its neighbours per the checker's look/distance rules.\n\nThings I'm unsure about:\n- I read \"one tiny accent\" as the accent-colour slot (laces/trim) being the single note of colour in each scheme. Several of my accents are quiet greys rather than one bright pop; if the intent was a small saturated accent per skin, that's an easy follow-up pass.\n- The ticket said \"up to 4 medium\"; I used exactly 4. If the shop wants more plain low-tier shelf space, that's a matter of taste, not a rule.\n\nProblems found in the game's code:\n- `tools/check_skins.js:44` — the sound field check uses `!keys(...) || !keys(...) || !keys(...)`, so if the first `keys` fails, the step/ice key checks short-circuit and never run. Harmless for output, but a skin with a malformed sound block only ever reports the outer failure.\n- `skins.js` `mix()` sets `sock` from the shoes' `cuff`, but colour sets define no separate sock concept — fine here since colour sets stay oxford, just worth knowing if a non-oxford colour set is ever allowed.\n- Minor: `check_skins.js` prints `RESULT: PASS`/`FAIL` but exits 0 only when everything passed; that works, though the `snd` bit-AND pattern on line 45-48 relies on `&` (non-short-circuit) which is correct but easy to misread as a bug."
+}

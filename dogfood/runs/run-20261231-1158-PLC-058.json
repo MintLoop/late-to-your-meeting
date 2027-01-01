@@ -1,0 +1,55 @@
+{
+ "run_id": "run-20261231-1158",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-058",
+  "source": "tickets/backlog/PLC-058-street-library-lane.md",
+  "board_ref": "t_05baadd0"
+ },
+ "started_at": "2026-12-31T19:58:51.205Z",
+ "ended_at": "2026-12-31T20:03:21.488Z",
+ "wall_clock": {
+  "total_seconds": 270,
+  "execution_seconds": 269,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-058.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-058.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 269,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-054.json",
+  "?? places/candidates/PLC-055.json",
+  "?? places/candidates/PLC-056.json",
+  "?? places/candidates/PLC-057.json",
+  "?? skins/candidates/SKN-020.json"
+ ],
+ "worker_note": "w signs; six props: a giant book stack with a glowing top volume, an andon-style reading lamp, a shelf wall hugging the building side, a hanging sign over the sidewalk, a daruma doll, and kerb snow heaps. The landmark is a tower of oversized books crowned with a clock face — the clock closing the street. Line: \"Everything here is due back. So is the quarterly report.\" (the overdue-library-as-office nod). Theme is a cold indigo dusk with warm shine accents; ice `#0e1424` against pavement `#767c8c` passes the contrast check comfortably.\n\nUnsure about: the landmark clock face is a flat box facing the street (+z) — it reads as a glowing disc from far away, but I couldn't see it rendered. Also the shelf-wall books are thin slabs; in chunky low-res they may read as colored stripes rather than books, which I think is fine.\n\nProblems found in the game's code: none functional, but two small things worth noting. (1) `check_places.js` line 42's clearance test uses strict float comparisons, so a box edge computed as exactly 1.55 (e.g. `at 1.95, size 0.8`) fails by a hair of floating-point error — the ticket text says props must stay between -2.6 and 6.6 for Arcade, but the checker only enforces -2.6 and 12, so the two rules don't match. (2) `places/README.md` says snowbank covers 1.6 to 2.8 on the right, but the checker allows props anywhere in -2.6 to 12; the kerb-snow-heap props in this set sit at x 2.05, which is inside the snowbank band, so they may z-fight with the terrain snowbank."
+}

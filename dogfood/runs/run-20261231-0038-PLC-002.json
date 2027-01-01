@@ -1,0 +1,49 @@
+{
+ "run_id": "run-20261231-0038",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-002",
+  "source": "tickets/backlog/PLC-002-canal.md",
+  "board_ref": "t_571ed5bc"
+ },
+ "started_at": "2026-12-31T08:38:49.048Z",
+ "ended_at": "2026-12-31T08:46:12.244Z",
+ "wall_clock": {
+  "total_seconds": 443,
+  "execution_seconds": 442,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-002.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-002.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 75,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 442,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [],
+ "worker_note": " redoing it:\n\n- Scene matches the ticket: deep-winter blue-hour sky (#1a2440 to #8aa0c0), brick warehouse walls, gas lamps glowing on the road side, a moored barge beyond the road, mooring posts, wall lanterns, and a brick tower landmark at x -9, about 23 m high (inside the -6 to -14, 15-40 m guidance).\n- name \"Canal at Blue Hour\" is 18 characters; line \"The canal is frozen and so is my commute.\" is 42 characters, dry, no exclamation marks, no brands.\n- Ice #131a2c against pavement #737a86 is dark-on-grey with contrast well above the 2.2 minimum; snow is clearly lighter than pavement; fog sits close to skyLow.\n- One clear idea with two or three main colours (deep blue, brick red) and a single bright accent, warm amber #ffb347, on the shop sign boards and every glowing box.\n- Shops DOCK / KOI / QUAY and all props and colours are distinct from example.json and from PLC-001 (Shotengai Morning).\n- Props: 5 models, three with 4 or more boxes, one hanging over the sidewalk above 2.7 m, boxes on both the building and road sides, all within the x/y/z limits.\n\nUnsure about one thing: the \"mooring post\" prop stands at x 3.3, which is on the road rather than at the water's edge near the barge. The checker allows it, but thematically a mooring post would sit closer to the canal. I left it as is since the file passes and the ticket asks me not to make unneeded changes.\n\nGame code: nothing broken found. sim.js, check_places.js, theme_rules.js and the READMEs are consistent with each other."
+}

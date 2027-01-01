@@ -1,0 +1,49 @@
+{
+ "run_id": "run-20261231-0123",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "OBS-001",
+  "source": "tickets/backlog/OBS-001-things-in-the-way.md",
+  "board_ref": "t_b1a6b95a"
+ },
+ "started_at": "2026-12-31T09:23:25.867Z",
+ "ended_at": "2026-12-31T09:26:20.024Z",
+ "wall_clock": {
+  "total_seconds": 174,
+  "execution_seconds": 173,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "prop designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "obstacles/candidates/OBS-001.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_obstacles.js obstacles/candidates/OBS-001.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 73,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 173,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [],
+ "worker_note": "PASS on the first check run.\n\nWhat I made — `obstacles/candidates/OBS-001.json`, \"Nine Things in the Way\", nine box-built obstacles, three per kind:\n\n- still: Sentimental Snowman (top-hatted, silent), Cone on Duty (a cone with a snow cap on its head), Breathing Vent (a steaming manhole, glow steam)\n- crossing: Soup Cart Uncle (a vendor pushing a steaming cart), Dog on a Short Leash (owner and a small dog crossing together), Umbrella in a Gale (a person with an inverted red umbrella)\n- sliding: Empty Toboggan (a sled with a dropped scarf), Cart on Thin Ice (a shopping cart with one cabbage in it), Runaway Bicycle (a bike with a front basket, nobody on it)\n\nAll are everyday office/winter-street comedy, dignified and unhurt, no brands, no exclamation marks, distinct colors per obstacle with at least one bright standout color, and names/lines don't collide with the OBS-002 sibling set.\n\nUnsure about: exact bounding-box widths for the two crossing props with people plus carried objects (the checker passed them at 0.35–1.1 m, but they're on the wider end, so passing room in-game depends on `half` being computed sensibly).\n\nProblem found in the game's code: `sim.js`'s `meet()` expects each obstacle to carry a `dir` (for crossing) and a `half` (for collision width), but neither field appears in the obstacle JSON schema the checker validates or in the ticket's example. Whoever wires these JSON files into the sim will need to derive `dir` and `half` from the boxes or extend the schema."
+}

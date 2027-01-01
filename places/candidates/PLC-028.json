@@ -1,0 +1,334 @@
+{
+ "name": "Kintsugi Quarter",
+ "line": "Cracks are gold. The deadline is not.",
+ "theme": {
+  "skyTop": "#26364e",
+  "skyMid": "#5c7086",
+  "skyLow": "#a3b4c4",
+  "fog": "#a9b8c6",
+  "fogNear": 12,
+  "fogFar": 90,
+  "light": "#e8eef6",
+  "ground": "#68727f",
+  "lightPower": 0.92,
+  "sun": "#dce6f0",
+  "sunPower": 0.12,
+  "road": "#565e6c",
+  "pavement": "#8a93a2",
+  "snow": "#eef3f8",
+  "ice": "#101d33",
+  "shine": [
+   "#cfe2f4",
+   "#9fc0d8",
+   "#f0f4f8"
+  ],
+  "walls": [
+   "#5d708a",
+   "#46586e",
+   "#7286a0",
+   "#3c4c60"
+  ],
+  "windows": "#cfe2f4",
+  "lit": 0.6,
+  "snowfall": 1,
+  "office": "#5e6a7e"
+ },
+ "keep": {
+  "trees": false,
+  "poles": true,
+  "fence": false
+ },
+ "near": {
+  "height": [8, 16],
+  "width": [5, 10]
+ },
+ "across": {
+  "height": [10, 26],
+  "width": [8, 20]
+ },
+ "shops": [
+  {
+   "sign": "HANKO",
+   "board": "#22406a",
+   "text": "#f2ead0",
+   "wall": "#57616f",
+   "awning": "#1a2c48",
+   "window": "#dce8f6",
+   "goods": [
+    "#bf3b2b",
+    "#f0ead8",
+    "#2c4a70"
+   ],
+   "floors": 2
+  },
+  {
+   "sign": "POST",
+   "board": "#1e5238",
+   "text": "#eef2e2",
+   "wall": "#5d6874",
+   "awning": "#173f2b",
+   "window": "#f4ecd0",
+   "goods": [
+    "#bf3b2b",
+    "#e8dcc0",
+    "#c9a24a"
+   ],
+   "floors": 1
+  },
+  {
+   "sign": "GIFT",
+   "board": "#3c3550",
+   "text": "#f0e8d8",
+   "wall": "#606a78",
+   "awning": "#3c3550",
+   "window": "#e8f0fa",
+   "goods": [
+    "#8a6ab0",
+    "#e8dcc0",
+    "#bf3b2b"
+   ],
+   "floors": 3
+  }
+ ],
+ "props": [
+  {
+   "name": "revolving door",
+   "every": 9,
+   "first": 2,
+   "boxes": [
+    {
+     "size": [0.5, 0.1, 0.5],
+     "at": [-1.95, 0.05, 0],
+     "color": "#565e6c",
+     "glow": false
+    },
+    {
+     "size": [0.44, 2.3, 0.44],
+     "at": [-1.95, 1.25, 0],
+     "color": "#3a4a60",
+     "glow": false
+    },
+    {
+     "size": [0.36, 1.9, 0.36],
+     "at": [-1.95, 1.15, 0],
+     "color": "#9fc0d8",
+     "glow": false
+    },
+    {
+     "size": [0.12, 2.0, 0.12],
+     "at": [-1.95, 1.2, 0],
+     "color": "#3a4a60",
+     "glow": false
+    },
+    {
+     "size": [0.46, 0.14, 0.46],
+     "at": [-1.95, 2.47, 0],
+     "color": "#e8eef6",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "tower flag",
+   "every": 8,
+   "first": 3,
+   "boxes": [
+    {
+     "size": [0.3, 0.2, 0.3],
+     "at": [-1.75, 0.1, 0],
+     "color": "#565e6c",
+     "glow": false
+    },
+    {
+     "size": [0.09, 5.4, 0.09],
+     "at": [-1.75, 2.9, 0],
+     "color": "#8a93a2",
+     "glow": false
+    },
+    {
+     "size": [0.06, 1.1, 1.5],
+     "at": [-1.75, 4.6, 0.78],
+     "color": "#22406a",
+     "glow": false
+    },
+    {
+     "size": [0.14, 0.14, 0.14],
+     "at": [-1.75, 5.67, 0],
+     "color": "#cfe2f4",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "name": "drift snow heap",
+   "every": 6,
+   "first": 1,
+   "boxes": [
+    {
+     "size": [1.15, 0.5, 2.6],
+     "at": [2.2, 0.25, 0],
+     "color": "#eef3f8",
+     "glow": false
+    },
+    {
+     "size": [0.9, 0.35, 1.7],
+     "at": [2.25, 0.62, 0.2],
+     "color": "#f6f9fc",
+     "glow": false
+    },
+    {
+     "size": [0.5, 0.22, 0.8],
+     "at": [2.3, 0.85, 0.5],
+     "color": "#eef3f8",
+     "glow": false
+    },
+    {
+     "size": [0.35, 0.14, 0.6],
+     "at": [1.85, 0.55, -0.6],
+     "color": "#101d33",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "ice shard totem",
+   "every": 14,
+   "first": 5,
+   "boxes": [
+    {
+     "size": [0.5, 0.3, 0.5],
+     "at": [3.4, 0.15, 0],
+     "color": "#565e6c",
+     "glow": false
+    },
+    {
+     "size": [0.4, 2.6, 0.4],
+     "at": [3.4, 1.6, 0],
+     "color": "#3a4a60",
+     "glow": false
+    },
+    {
+     "size": [0.28, 1.1, 0.34],
+     "at": [3.4, 2.3, 0],
+     "color": "#cfe2f4",
+     "glow": true
+    },
+    {
+     "size": [0.5, 0.12, 0.5],
+     "at": [3.4, 3.26, 0],
+     "color": "#8a93a2",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "banner over the walk",
+   "every": 12,
+   "first": 4,
+   "boxes": [
+    {
+     "size": [2.9, 0.07, 0.07],
+     "at": [0, 3.15, 0],
+     "color": "#3a4a60",
+     "glow": false
+    },
+    {
+     "size": [0.6, 0.3, 0.05],
+     "at": [-0.7, 2.9, 0],
+     "color": "#22406a",
+     "glow": false
+    },
+    {
+     "size": [0.6, 0.3, 0.05],
+     "at": [0.7, 2.9, 0],
+     "color": "#bf3b2b",
+     "glow": false
+    },
+    {
+     "size": [0.16, 0.16, 0.16],
+     "at": [0, 3.0, 0],
+     "color": "#cfe2f4",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "name": "umbrella rack",
+   "every": 11,
+   "first": 6,
+   "boxes": [
+    {
+     "size": [0.55, 0.5, 0.55],
+     "at": [3.1, 0.25, 0],
+     "color": "#565e6c",
+     "glow": false
+    },
+    {
+     "size": [0.6, 0.08, 0.6],
+     "at": [3.1, 0.54, 0],
+     "color": "#3a4a60",
+     "glow": false
+    },
+    {
+     "size": [0.07, 1.0, 0.07],
+     "at": [3.0, 1.0, 0.12],
+     "color": "#22406a",
+     "glow": false
+    },
+    {
+     "size": [0.07, 0.9, 0.07],
+     "at": [3.2, 0.95, -0.12],
+     "color": "#bf3b2b",
+     "glow": false
+    }
+   ]
+  }
+ ],
+ "landmark": [
+  {
+   "size": [8, 1, 8],
+   "at": [-10, 0.5, 0],
+   "color": "#8a93a2"
+  },
+  {
+   "size": [6, 6, 6],
+   "at": [-10, 4.2, 0],
+   "color": "#9fc0d8"
+  },
+  {
+   "size": [6.2, 0.4, 6.2],
+   "at": [-10, 7.4, 0],
+   "color": "#c9a24a"
+  },
+  {
+   "size": [5, 5, 5],
+   "at": [-11.5, 10.1, 0],
+   "color": "#b8d0e4"
+  },
+  {
+   "size": [5.2, 0.4, 5.2],
+   "at": [-11.5, 12.8, 0],
+   "color": "#c9a24a"
+  },
+  {
+   "size": [4, 4, 4],
+   "at": [-8.8, 15.0, 0],
+   "color": "#cfe2f4"
+  },
+  {
+   "size": [4.2, 0.4, 4.2],
+   "at": [-8.8, 17.2, 0],
+   "color": "#c9a24a"
+  },
+  {
+   "size": [2.2, 1.4, 2.2],
+   "at": [-8.8, 18.1, 0],
+   "color": "#eef6ff"
+  },
+  {
+   "size": [0.7, 2.6, 0.7],
+   "at": [-8.8, 20.1, 0],
+   "color": "#c9a24a"
+  }
+ ]
+}

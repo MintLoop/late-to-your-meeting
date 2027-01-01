@@ -1,0 +1,294 @@
+{
+  "name": "Shisa Street",
+  "line": "The lion guards the shop. My calendar guards nothing.",
+  "theme": {
+    "skyTop": "#2a86d8",
+    "skyMid": "#7cc4ee",
+    "skyLow": "#c8ecf8",
+    "fog": "#c8ecf8",
+    "fogNear": 22,
+    "fogFar": 130,
+    "light": "#fff4dc",
+    "ground": "#d8c8a0",
+    "lightPower": 1.0,
+    "sun": "#fff6d8",
+    "sunPower": 0.5,
+    "road": "#5a5e66",
+    "pavement": "#a8a498",
+    "snow": "#f5f0e2",
+    "ice": "#16324a",
+    "shine": [
+      "#3ac8d8",
+      "#ffe08a",
+      "#e8f4ff"
+    ],
+    "walls": [
+      "#e6dcc4",
+      "#cbb9a2",
+      "#d8c8b0",
+      "#b8a890"
+    ],
+    "windows": "#ffeab8",
+    "lit": 0.2,
+    "snowfall": 0,
+    "office": "#8a8578"
+  },
+  "keep": {
+    "trees": false,
+    "poles": true,
+    "fence": false
+  },
+  "near": {
+    "height": [3, 6],
+    "width": [5, 9]
+  },
+  "across": {
+    "height": [3, 6],
+    "width": [8, 16]
+  },
+  "shops": [
+    {
+      "sign": "SHISA",
+      "board": "#b8321e",
+      "text": "#fff2d8",
+      "wall": "#e0d4b8",
+      "awning": "#2a8a9a",
+      "window": "#ffeab8",
+      "goods": [
+        "#c8502a",
+        "#e8c060",
+        "#3a8aa0"
+      ],
+      "floors": 2
+    },
+    {
+      "sign": "CHAMPO",
+      "board": "#0f7a8a",
+      "text": "#fff4d0",
+      "wall": "#d8c8a8",
+      "awning": "#b8321e",
+      "window": "#ffeab8",
+      "goods": [
+        "#e8a040",
+        "#7ab860",
+        "#f0e8d0"
+      ],
+      "floors": 1
+    },
+    {
+      "sign": "SPIRIT YU",
+      "board": "#14424e",
+      "text": "#ffd890",
+      "wall": "#cbb9a2",
+      "awning": "#2a8a9a",
+      "window": "#ffeab8",
+      "goods": [
+        "#e8e0d0",
+        "#7ac8d8",
+        "#f0b8a0"
+      ],
+      "floors": 2
+    }
+  ],
+  "props": [
+    {
+      "name": "shisa pair",
+      "every": 16,
+      "first": 4,
+      "boxes": [
+        {
+          "size": [0.7, 0.5, 0.7],
+          "at": [-2.2, 0.25, 0],
+          "color": "#b8a890",
+          "glow": false
+        },
+        {
+          "size": [0.5, 0.8, 0.45],
+          "at": [-2.2, 0.9, 0],
+          "color": "#c8502a",
+          "glow": false
+        },
+        {
+          "size": [0.55, 0.45, 0.5],
+          "at": [-2.2, 1.5, 0],
+          "color": "#d86a3a",
+          "glow": false
+        },
+        {
+          "size": [0.75, 0.22, 0.62],
+          "at": [-2.2, 1.82, 0],
+          "color": "#e8a040",
+          "glow": false
+        },
+        {
+          "size": [0.08, 0.08, 0.06],
+          "at": [-2.46, 1.55, -0.12],
+          "color": "#ffd27a",
+          "glow": true
+        },
+        {
+          "size": [0.08, 0.08, 0.06],
+          "at": [-2.46, 1.55, 0.12],
+          "color": "#ffd27a",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "red tile eave",
+      "every": 10,
+      "first": 2,
+      "boxes": [
+        {
+          "size": [3.4, 0.3, 0.6],
+          "at": [0, 3.1, 0],
+          "color": "#b8321e",
+          "glow": false
+        },
+        {
+          "size": [3.4, 0.18, 0.22],
+          "at": [0, 3.35, -0.2],
+          "color": "#d8543a",
+          "glow": false
+        },
+        {
+          "size": [3.4, 0.18, 0.22],
+          "at": [0, 3.35, 0.2],
+          "color": "#d8543a",
+          "glow": false
+        },
+        {
+          "size": [0.3, 0.24, 0.64],
+          "at": [-1.0, 3.55, 0],
+          "color": "#8a2a1a",
+          "glow": false
+        },
+        {
+          "size": [0.3, 0.24, 0.64],
+          "at": [1.0, 3.55, 0],
+          "color": "#8a2a1a",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "coral wall",
+      "every": 14,
+      "first": 5,
+      "boxes": [
+        {
+          "size": [0.5, 1.8, 3.0],
+          "at": [-2.3, 0.9, 0],
+          "color": "#cbb9a2",
+          "glow": false
+        },
+        {
+          "size": [0.6, 0.2, 3.1],
+          "at": [-2.3, 1.9, 0],
+          "color": "#8a7a64",
+          "glow": false
+        },
+        {
+          "size": [0.5, 2.2, 0.5],
+          "at": [-2.3, 1.1, -1.6],
+          "color": "#b8a890",
+          "glow": false
+        },
+        {
+          "size": [0.6, 0.24, 0.6],
+          "at": [-2.3, 2.3, -1.6],
+          "color": "#8a7a64",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "sand heap",
+      "every": 9,
+      "first": 3,
+      "boxes": [
+        {
+          "size": [1.1, 0.5, 1.8],
+          "at": [2.3, 0.25, 0],
+          "color": "#f5f0e2",
+          "glow": false
+        },
+        {
+          "size": [0.7, 0.35, 1.1],
+          "at": [2.3, 0.6, 0.1],
+          "color": "#faf6ea",
+          "glow": false
+        },
+        {
+          "size": [0.4, 0.25, 0.6],
+          "at": [2.25, 0.85, 0],
+          "color": "#fffdf4",
+          "glow": false
+        },
+        {
+          "size": [0.25, 0.15, 0.3],
+          "at": [2.9, 0.15, 0.6],
+          "color": "#e8dcc4",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "eave lantern",
+      "every": 12,
+      "first": 6,
+      "boxes": [
+        {
+          "size": [0.06, 0.3, 0.06],
+          "at": [1.0, 3.5, 0],
+          "color": "#3a3d42",
+          "glow": false
+        },
+        {
+          "size": [0.3, 0.4, 0.3],
+          "at": [1.0, 3.15, 0],
+          "color": "#ff8a4a",
+          "glow": true
+        },
+        {
+          "size": [0.34, 0.08, 0.34],
+          "at": [1.0, 2.92, 0],
+          "color": "#b8321e",
+          "glow": false
+        }
+      ]
+    }
+  ],
+  "landmark": [
+    {
+      "size": [3.2, 16, 3.2],
+      "at": [-9, 8, 0],
+      "color": "#f0ece0"
+    },
+    {
+      "size": [3.3, 1.5, 3.3],
+      "at": [-9, 13, 0],
+      "color": "#b8321e"
+    },
+    {
+      "size": [3.8, 0.6, 3.8],
+      "at": [-9, 16.3, 0],
+      "color": "#3a3d42"
+    },
+    {
+      "size": [2.2, 2.2, 2.2],
+      "at": [-9, 17.7, 0],
+      "color": "#ffe8a0"
+    },
+    {
+      "size": [2.8, 1.6, 2.8],
+      "at": [-9, 19.6, 0],
+      "color": "#b8321e"
+    },
+    {
+      "size": [0.4, 1.2, 0.4],
+      "at": [-9, 21, 0],
+      "color": "#3a3d42"
+    }
+  ]
+}

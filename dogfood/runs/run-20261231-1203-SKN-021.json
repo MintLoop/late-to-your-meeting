@@ -1,0 +1,56 @@
+{
+ "run_id": "run-20261231-1203",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-021",
+  "source": "tickets/backlog/SKN-021-colours-candy-counter.md",
+  "board_ref": "t_47140fef"
+ },
+ "started_at": "2026-12-31T20:03:23.376Z",
+ "ended_at": "2026-12-31T20:06:16.736Z",
+ "wall_clock": {
+  "total_seconds": 173,
+  "execution_seconds": 173,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-021.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-021.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 173,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-054.json",
+  "?? places/candidates/PLC-055.json",
+  "?? places/candidates/PLC-056.json",
+  "?? places/candidates/PLC-057.json",
+  "?? places/candidates/PLC-058.json",
+  "?? skins/candidates/SKN-020.json"
+ ],
+ "worker_note": "  \"pattern\": \"plain\",\r\n│ +      \"sound\": { \"step\": { \"pitch\": 900, \"ring\": 0.9, \"volume\": 0.4, \"length\": 0.07 },\r\n│ … omitted 84 diff line(s) across 1 additional file(s)/section(s)\r\nRESULT: PASS on the first run.\n\nWhat I made: skins/candidates/SKN-021.json, a \"Candy Counter\" colour set with 12 oxford skins on the sweet/ice-cream/fruit theme — 9 low tiers (Strawberry Milk, Melon Soda, Matcha Cream, Lemon Sherbet, Blueberry Ice, Grape Fizz, Caramel Swirl, Vanilla Frost, Peach Soft) and 3 medium tiers with patterns (Cherry Check, Mint Chip with dots, Ramune Pop with waves). All shapes are oxford, all sounds copied verbatim from the standard, all charms null, names and lines checked against the sibling sets' used names/lines.\n\nOne process note: my first write_file call accidentally created a nested skins/candidates/skins/candidates/ path because the terminal cwd had persisted into the candidates folder; I moved the file to the correct location and removed the stray directories before running the check.\n\nUnsure about: nothing in particular — the checker validated format, within-skin colour separation, pairwise distinctness, tier rules, and name/line collisions all at once.\n\nProblem found in the game's code: the colour-set sound check in tools/check_skins.js:49 compares `JSON.stringify(s.sound)` against the default, which is sensitive to key order — a skin with identical sound values but keys listed in a different order would fail. Worth knowing if anyone hand-edits a sound object."
+}

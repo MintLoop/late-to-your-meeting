@@ -1,0 +1,97 @@
+{
+ "run_id": "run-20261231-0701",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "BAG-013",
+  "source": "tickets/backlog/BAG-013-bags-tour-merchandise.md",
+  "board_ref": "t_9d13c2b5"
+ },
+ "started_at": "2026-12-31T15:01:46.233Z",
+ "ended_at": "2026-12-31T15:07:00.323Z",
+ "wall_clock": {
+  "total_seconds": 314,
+  "execution_seconds": 313,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/BAG-013.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_bags.js skins/candidates/BAG-013.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 46,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 313,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-049.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-061.json",
+  "?? places/candidates/PLC-062.json",
+  "?? places/candidates/PLC-063.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? places/candidates/PLC-072.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-012.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-010.json",
+  "?? skins/candidates/SKN-011.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": ".\", \"shape\": \"bundle\",\r\n│ +  { \"name\": \"Onigiri\", \"line\": \"Snack for the queue. The queue is the opening act.\", \"shape\": \"bundle\",\r\n│      \"colors\": { \"bag\": \"#f2efe6\", \"trim\": \"#22301f\", \"buckle\": \"#c0392b\" }, \"tier\": \"low\", \"charm\": null },\r\n│    { \"name\": \"Live House\", \"line\": \"Small room, loud bag, thin ears.\", \"shape\": \"paper\",\r\n│      \"colors\": { \"bag\": \"#23252e\", \"trim\": \"#e0a53c\", \"buckle\": \"#7fb3d5\" }, \"tier\": \"low\", \"charm\": null },\r\nRESULT: PASS.\n\nWhat I made: `skins/candidates/BAG-013.json`, \"The Bag Tour\" — 12 bags for the band/idol/karaoke-regulars idea, 8 of 12 grounded in Japan (Onigiri, Live House, Karaoke, Penlight, Handshake, Oshi Color, City Pop, plus the tour-briefcase Setlist), and 4 pop-culture winks that stand alone without the reference (Video Rental, Last Ferry, Rival Kart, Encore). All 7 shapes used, max 3 of any; tiers 3/3/3/3 with charms only on high/extra (bolt, daruma, star, moon, lantern, fox). Check command output: `RESULT: PASS`.\n\nUnsure about: \"Last Ferry\" replaced a \"Time Machine\" name I'd drafted — the checker caught that BAG-020 already owns that name, and the ferry line (\"Left Monday morning. Still boarding.\") still reads as a time-machine joke to anyone who gets the wink, so I kept it.\n\nProblem in the game's code: none found. The checker's sibling-name guard worked as documented; the only friction was that it only reports the first duplicate per run, so a set with several collisions takes several fix-and-rerun cycles to fully enumerate."
+}

@@ -1,0 +1,294 @@
+{
+  "name": "The Commute Wardrobe",
+  "kind": "colours",
+  "skins": [
+    {
+      "name": "Midnight Shift",
+      "line": "Formal enough to be mistaken for sleep.",
+      "shape": "oxford",
+      "shine": 85,
+      "colors": {
+        "shoe": "#0b0b10",
+        "sole": "#33261a",
+        "accent": "#9aa4c0",
+        "trousers": "#232840",
+        "stripe": "#3d4468",
+        "glove": "#1a1a22",
+        "cuff": "#e8e9f2",
+        "bag": "#1d1a17",
+        "trim": "#2c2723",
+        "buckle": "#b9c2d6"
+      },
+      "pattern": "pinstripe",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      }
+    },
+    {
+      "name": "First Frost",
+      "line": "Pressed at dawn, grey by the third crossing.",
+      "shape": "oxford",
+      "shine": 60,
+      "colors": {
+        "shoe": "#b9c2cc",
+        "sole": "#7d8894",
+        "accent": "#c8d0da",
+        "trousers": "#dde3ec",
+        "stripe": "#dde3ec",
+        "glove": "#6f7885",
+        "cuff": "#f4f7fb",
+        "bag": "#9aa3ad",
+        "trim": "#7f8892",
+        "buckle": "#5f6d7e"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Snow Festival",
+      "line": "Carved from the same ice as the sidewalk.",
+      "shape": "oxford",
+      "shine": 70,
+      "colors": {
+        "shoe": "#f2efe6",
+        "sole": "#b0aa9e",
+        "accent": "#d8d4ca",
+        "trousers": "#c0cddd",
+        "stripe": "#c0cddd",
+        "glove": "#b9b3a6",
+        "cuff": "#fdfdf9",
+        "bag": "#e5e1d6",
+        "trim": "#b5b0a4",
+        "buckle": "#c8352f"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Espresso",
+      "line": "Dark roast. Bitter enough to stay awake.",
+      "shape": "oxford",
+      "shine": 95,
+      "colors": {
+        "shoe": "#2e1c12",
+        "sole": "#b98c5e",
+        "accent": "#2e1c12",
+        "trousers": "#52392a",
+        "stripe": "#52392a",
+        "glove": "#241812",
+        "cuff": "#e7d9c4",
+        "bag": "#33221a",
+        "trim": "#1c110d",
+        "buckle": "#c98a3e"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Taxicab",
+      "line": "Empty at the meter. Full of regret.",
+      "shape": "oxford",
+      "shine": 75,
+      "colors": {
+        "shoe": "#0e0e11",
+        "sole": "#3a332b",
+        "accent": "#f2c200",
+        "trousers": "#2c2e33",
+        "stripe": "#4a4d55",
+        "glove": "#1c1c20",
+        "cuff": "#f4f4ef",
+        "bag": "#33261a",
+        "trim": "#17100a",
+        "buckle": "#ffd400"
+      },
+      "pattern": "pinstripe",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Yuzu",
+      "line": "Sour outside, expensive inside.",
+      "shape": "oxford",
+      "shine": 40,
+      "colors": {
+        "shoe": "#241a26",
+        "sole": "#8a6f3c",
+        "accent": "#e8c33a",
+        "trousers": "#4b3350",
+        "stripe": "#6b4a72",
+        "glove": "#32253a",
+        "cuff": "#efe6cf",
+        "bag": "#2c1f30",
+        "trim": "#1d1420",
+        "buckle": "#f2d24b"
+      },
+      "pattern": "pinstripe",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Matcha",
+      "line": "Calm green for a calm panic.",
+      "shape": "oxford",
+      "shine": 55,
+      "colors": {
+        "shoe": "#3a2f24",
+        "sole": "#a98c5f",
+        "accent": "#3a2f24",
+        "trousers": "#5c6b4f",
+        "stripe": "#43503a",
+        "glove": "#4a4038",
+        "cuff": "#e9e4d3",
+        "bag": "#4c3d2c",
+        "trim": "#362a1e",
+        "buckle": "#c8b06a"
+      },
+      "pattern": "check",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Blue Hour",
+      "line": "The office light you never quite see.",
+      "shape": "oxford",
+      "shine": 80,
+      "colors": {
+        "shoe": "#1c2030",
+        "sole": "#6b5a44",
+        "accent": "#cfd2ea",
+        "trousers": "#333f63",
+        "stripe": "#55628c",
+        "glove": "#23273a",
+        "cuff": "#dfe4f2",
+        "bag": "#2a2438",
+        "trim": "#1b1727",
+        "buckle": "#b9c4de"
+      },
+      "pattern": "pinstripe",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Monsoon",
+      "line": "Grey on grey. The umbrella gave up first.",
+      "shape": "oxford",
+      "shine": 30,
+      "colors": {
+        "shoe": "#35383c",
+        "sole": "#7c6a52",
+        "accent": "#35383c",
+        "trousers": "#525a64",
+        "stripe": "#6a727c",
+        "glove": "#3a3d41",
+        "cuff": "#d9dbd6",
+        "bag": "#44484c",
+        "trim": "#303338",
+        "buckle": "#8f98a3"
+      },
+      "pattern": "check",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Circle Line",
+      "line": "Green suit, circular schedule, no exits.",
+      "shape": "oxford",
+      "shine": 70,
+      "colors": {
+        "shoe": "#16211a",
+        "sole": "#4c3a26",
+        "accent": "#16211a",
+        "trousers": "#1f4a2c",
+        "stripe": "#38734a",
+        "glove": "#1c241e",
+        "cuff": "#eef0e9",
+        "bag": "#2b2620",
+        "trim": "#1c1814",
+        "buckle": "#d0a94e"
+      },
+      "pattern": "pinstripe",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Cherry Blossom",
+      "line": "Blooms for one week. So does the season.",
+      "shape": "oxford",
+      "shine": 65,
+      "colors": {
+        "shoe": "#5a4a52",
+        "sole": "#9c8894",
+        "accent": "#5a4a52",
+        "trousers": "#e3c3cf",
+        "stripe": "#e3c3cf",
+        "glove": "#6f5f68",
+        "cuff": "#fdf3f6",
+        "bag": "#7a5f6c",
+        "trim": "#5c4550",
+        "buckle": "#d98aa4"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Last Train",
+      "line": "Tail light red. Everyone else went home.",
+      "shape": "oxford",
+      "shine": 88,
+      "colors": {
+        "shoe": "#101218",
+        "sole": "#3c332a",
+        "accent": "#c2452f",
+        "trousers": "#223158",
+        "stripe": "#3a4a72",
+        "glove": "#191b22",
+        "cuff": "#e6e8f0",
+        "bag": "#232028",
+        "trim": "#141118",
+        "buckle": "#c2452f"
+      },
+      "pattern": "pinstripe",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      }
+    }
+  ]
+}

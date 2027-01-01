@@ -1,0 +1,113 @@
+{
+ "run_id": "run-20261231-0823",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-027",
+  "source": "tickets/backlog/PLC-027-street-love-hotel-row-at-noon.md",
+  "board_ref": "t_017d83b0"
+ },
+ "started_at": "2026-12-31T16:23:42.353Z",
+ "ended_at": "2026-12-31T16:27:41.198Z",
+ "wall_clock": {
+  "total_seconds": 239,
+  "execution_seconds": 238,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-027.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-027.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 46,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 238,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-020.json",
+  "?? places/candidates/PLC-021.json",
+  "?? places/candidates/PLC-022.json",
+  "?? places/candidates/PLC-023.json",
+  "?? places/candidates/PLC-024.json",
+  "?? places/candidates/PLC-025.json",
+  "?? places/candidates/PLC-026.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-049.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-061.json",
+  "?? places/candidates/PLC-062.json",
+  "?? places/candidates/PLC-063.json",
+  "?? places/candidates/PLC-064.json",
+  "?? places/candidates/PLC-065.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? places/candidates/PLC-072.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-012.json",
+  "?? skins/candidates/BAG-013.json",
+  "?? skins/candidates/BAG-014.json",
+  "?? skins/candidates/BAG-015.json",
+  "?? skins/candidates/BAG-016.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-010.json",
+  "?? skins/candidates/SKN-011.json",
+  "?? skins/candidates/SKN-012.json",
+  "?? skins/candidates/SKN-013.json",
+  "?? skins/candidates/SKN-014.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "walls (pink/mint/lavender), with dark blue-black ice (#22304a on #a9aeb6 pavement) that stands out hard against the pale street. Three shopfronts — MOON INN, HEART INN, CROWN INN — in faded pastel with one hot-pink accent. Props: a castle turret on the building side, a glowing pink hanging sign over the sidewalk, a key-return post with a glowing pink room light, a heart-shaped mailbox with a snow cap, and a snowman with a scarf on the road side (all within x -2.6 to 3.3, so the Arcade district keeps everything). Landmark: a tiered pastel castle with corner turrets, a rooftop windmill with pale cross blades, and a row of lit windows at the street's end — the \"silly castle in daylight\" idea from the ticket.\n\nThe one dry line: \"The windmill spins. The agenda does not.\" (41 chars). No real names, no brands, no exclamation marks, and it doesn't collide with any sibling PLC name or line.\n\nUnsure about: the \"hanging sign\" prop's arm reaches from the building wall at x -1.95 over the sidewalk to the glowing panel — it hangs at y 2.9–3.95, which clears the 2.7 m rule, but I haven't seen it rendered, so the arm may look thin in chunky 3D.\n\nProblem found in the game's code: the ticket says the Arcade district requires props between x -2.6 and 6.6, but `tools/check_places.js:42` only enforces the wider -2.6 to 12 range for this file — the narrower constraint isn't checked anywhere, so an over-wide set could pass here and be silently truncated in Arcade. My set stays under 3.3 regardless."
+}

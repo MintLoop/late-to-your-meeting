@@ -1,0 +1,266 @@
+{
+  "name": "Giant Monster Season",
+  "kind": "variety",
+  "skins": [
+    {
+      "name": "Evacuation Order",
+      "line": "Evacuated at eight. The nine o'clock waits.",
+      "shape": "oxford",
+      "shine": 35,
+      "colors": {
+        "shoe": "#9aa0a8",
+        "sole": "#4a4e56",
+        "accent": "#9aa0a8",
+        "trousers": "#3a3f4a",
+        "stripe": "#3a3f4a",
+        "glove": "#6a6f78",
+        "cuff": "#f2f4f8",
+        "bag": "#565b64",
+        "trim": "#2e3238",
+        "buckle": "#8a8e96"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 850, "ring": 1.0, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3300, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Night Shoot",
+      "line": "Played the monster all night. Now a meeting.",
+      "shape": "loafer",
+      "shine": 30,
+      "colors": {
+        "shoe": "#23262e",
+        "sole": "#6a6152",
+        "accent": "#7a7264",
+        "trousers": "#4a4438",
+        "stripe": "#4a4438",
+        "glove": "#3a352c",
+        "cuff": "#e8e4d8",
+        "bag": "#2e2a24",
+        "trim": "#1a1712",
+        "buckle": "#6a6458"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 600, "ring": 0.8, "volume": 0.38, "length": 0.09 },
+        "ice": { "pitch": 2500, "ring": 3, "volume": 0.45, "length": 0.07 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Nobody Listened",
+      "line": "Warned the city. The city held a meeting.",
+      "shape": "oxford",
+      "shine": 70,
+      "colors": {
+        "shoe": "#e4e6e0",
+        "sole": "#3a3d38",
+        "accent": "#e4e6e0",
+        "trousers": "#2c3038",
+        "stripe": "#c8ccd4",
+        "glove": "#d8dad4",
+        "cuff": "#ffffff",
+        "bag": "#33373f",
+        "trim": "#1d2026",
+        "buckle": "#a8acb4"
+      },
+      "pattern": "check",
+      "sound": {
+        "step": { "pitch": 1000, "ring": 1.2, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3800, "ring": 6, "volume": 0.5, "length": 0.05 },
+        "extra": { "from": 1900, "to": 2300, "volume": 0.03, "length": 0.04, "every": 3, "wave": "triangle" }
+      },
+      "tier": "high",
+      "charm": null
+    },
+    {
+      "name": "Suit on Lunch",
+      "line": "The rubber suit is at lunch. He is not.",
+      "shape": "slipper",
+      "shine": 10,
+      "colors": {
+        "shoe": "#7c8a6e",
+        "sole": "#2e352c",
+        "accent": "#3f4a3c",
+        "trousers": "#3f4a3c",
+        "stripe": "#9aa88a",
+        "glove": "#4a5446",
+        "cuff": "#e8ecd8",
+        "bag": "#38423a",
+        "trim": "#20261f",
+        "buckle": "#8a9478"
+      },
+      "pattern": "camo",
+      "sound": {
+        "step": { "pitch": 380, "ring": 0.6, "volume": 0.32, "length": 0.16 },
+        "ice": { "pitch": 2400, "ring": 2, "volume": 0.4, "length": 0.11 },
+        "extra": { "from": 650, "to": 1250, "volume": 0.05, "length": 0.08, "every": 2, "wave": "sine" }
+      },
+      "tier": "high",
+      "charm": null
+    },
+    {
+      "name": "Namazu Shift",
+      "line": "The old catfish moved. So did the deadline.",
+      "shape": "boot",
+      "shine": 25,
+      "colors": {
+        "shoe": "#1e3044",
+        "sole": "#101820",
+        "accent": "#4a7a9a",
+        "trousers": "#4a3a28",
+        "stripe": "#6a8a9a",
+        "glove": "#2a3a4a",
+        "cuff": "#dce8ee",
+        "bag": "#24303c",
+        "trim": "#12181e",
+        "buckle": "#7a9ab0"
+      },
+      "pattern": "waves",
+      "sound": {
+        "step": { "pitch": 190, "ring": 0.55, "volume": 0.55, "length": 0.16 },
+        "ice": { "pitch": 2250, "ring": 2, "volume": 0.45, "length": 0.12 },
+        "extra": { "from": 150, "to": 95, "volume": 0.06, "length": 0.18, "every": 4, "wave": "sawtooth" }
+      },
+      "tier": "extra",
+      "charm": "fish"
+    },
+    {
+      "name": "Footprint",
+      "line": "Walked in a footprint. It was still warm.",
+      "shape": "boot",
+      "shine": 15,
+      "colors": {
+        "shoe": "#dfe3ea",
+        "sole": "#6a7078",
+        "accent": "#3a4048",
+        "trousers": "#2e3440",
+        "stripe": "#8a92a0",
+        "glove": "#4a5058",
+        "cuff": "#f4f6fa",
+        "bag": "#565e6a",
+        "trim": "#2c323a",
+        "buckle": "#9aa2ae"
+      },
+      "pattern": "camo",
+      "sound": {
+        "step": { "pitch": 450, "ring": 0.5, "volume": 0.42, "length": 0.13 },
+        "ice": { "pitch": 2300, "ring": 2, "volume": 0.4, "length": 0.1 },
+        "extra": { "from": 260, "to": 180, "volume": 0.05, "length": 0.12, "every": 3, "wave": "triangle" }
+      },
+      "tier": "extra",
+      "charm": "bear"
+    },
+    {
+      "name": "Siren",
+      "line": "Heard the siren. Walked toward the office.",
+      "shape": "sneaker",
+      "shine": 45,
+      "colors": {
+        "shoe": "#7a2830",
+        "sole": "#2a1a1c",
+        "accent": "#c8a03a",
+        "trousers": "#3a3a42",
+        "stripe": "#3a3a42",
+        "glove": "#4a3a3c",
+        "cuff": "#f0e8e0",
+        "bag": "#332a2c",
+        "trim": "#1e181a",
+        "buckle": "#b08a30"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 700, "ring": 1.1, "volume": 0.4, "length": 0.075 },
+        "ice": { "pitch": 3100, "ring": 4, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "Model Town",
+      "line": "Built the town last night. The meeting is today.",
+      "shape": "loafer",
+      "shine": 55,
+      "colors": {
+        "shoe": "#a8825a",
+        "sole": "#5a4630",
+        "accent": "#3e2e1e",
+        "trousers": "#4c5560",
+        "stripe": "#4c5560",
+        "glove": "#6a5a48",
+        "cuff": "#efe8d8",
+        "bag": "#5c4a38",
+        "trim": "#33281e",
+        "buckle": "#c0a070"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 1200, "ring": 2.5, "volume": 0.38, "length": 0.05 },
+        "ice": { "pitch": 4600, "ring": 7, "volume": 0.48, "length": 0.04 },
+        "extra": null
+      },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "Hanabi Crew",
+      "line": "Set off the finale. The meeting was the cue.",
+      "shape": "geta",
+      "shine": 20,
+      "colors": {
+        "shoe": "#c89a5c",
+        "sole": "#6e4e2e",
+        "accent": "#c23a3a",
+        "trousers": "#2e3a52",
+        "stripe": "#e8d8a0",
+        "glove": "#3a3230",
+        "cuff": "#f4f0e4",
+        "bag": "#a83a34",
+        "trim": "#5e1e1e",
+        "buckle": "#d8b06a"
+      },
+      "pattern": "stars",
+      "sound": {
+        "step": { "pitch": 1300, "ring": 4.0, "volume": 0.42, "length": 0.045 },
+        "ice": { "pitch": 5200, "ring": 9, "volume": 0.5, "length": 0.04 },
+        "extra": { "from": 1400, "to": 2000, "volume": 0.04, "length": 0.06, "every": 3, "wave": "square" }
+      },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "Beacon",
+      "line": "Lights the bay. The meeting is inland.",
+      "shape": "boot",
+      "shine": 60,
+      "colors": {
+        "shoe": "#28323e",
+        "sole": "#46505c",
+        "accent": "#d8c878",
+        "trousers": "#54504a",
+        "stripe": "#c8b878",
+        "glove": "#3a424e",
+        "cuff": "#f2ecd8",
+        "bag": "#33302c",
+        "trim": "#1c1a18",
+        "buckle": "#c8b468"
+      },
+      "pattern": "dots",
+      "sound": {
+        "step": { "pitch": 900, "ring": 1.5, "volume": 0.4, "length": 0.09 },
+        "ice": { "pitch": 3600, "ring": 5, "volume": 0.5, "length": 0.07 },
+        "extra": { "from": 2000, "to": 1600, "volume": 0.03, "length": 0.05, "every": 4, "wave": "sine" }
+      },
+      "tier": "high",
+      "charm": null
+    }
+  ]
+}

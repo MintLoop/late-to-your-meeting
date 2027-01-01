@@ -1,0 +1,72 @@
+{
+ "run_id": "run-20261231-0356",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "OBS-011",
+  "source": "tickets/backlog/OBS-011-obstacles-moving-house.md",
+  "board_ref": "t_58c80016"
+ },
+ "started_at": "2026-12-31T11:56:07.067Z",
+ "ended_at": "2026-12-31T12:03:04.466Z",
+ "wall_clock": {
+  "total_seconds": 417,
+  "execution_seconds": 417,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "prop designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "obstacles/candidates/OBS-011.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_obstacles.js obstacles/candidates/OBS-011.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 417,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-070.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "Ice\", nine obstacles, seven Japan-first and two pop-culture winks:\n\n- still: Vending Machine (glowing drink panel, coin slot, retrieval flap), Maneki-neko (raised paw, gold bell, red collar), Stone Lantern (snow cap on the roof, lit window)\n- crossing: Shrine Cat (white chest patch, red collar, offended flat brows), Kokeshi Waddle (painted-band doll with stub arms and legs), Small Detective (deerstalker brim, glowing magnifying glass — the \"detective children\" wink, office-ified as \"the suspect is the last train\")\n- sliding: Runaway Kotatsu (glowing heater under the quilt, tea cup and mikan on top), Block Stack (falling-block-puzzle nod, \"the row is not cleared\"), Teru Bōzu (the snow-wishing doll, now sliding on the ice it prayed against)\n\nNothing hurt; the cat only judges your pace. All lines are dry, under 58 chars, no exclamation marks, and none of the names or lines collide with the sibling sets (OBS-001, -002, -010).\n\nUnsure about: the Block Stack's lone pink cube floating at y 0.9 — it reads as a piece mid-fall, but from the front it may look like a detached brick; easy to seat it lower if that reads wrong in game. The Small Detective's hat is two boxes (crown + brim), which is the clearest way to get a brim silhouette at this pixel scale.\n\nGame-code problems found: none. The checker itself is fine; the only quirk is cosmetic — `text()` rejects en/em dashes but the failure message for a bad box prints the whole box object, which gets noisy if several boxes fail at once."
+}

@@ -1,0 +1,70 @@
+{
+ "run_id": "run-20261231-1055",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-019",
+  "source": "tickets/backlog/SKN-019-mascots-off-duty.md",
+  "board_ref": "t_43531070"
+ },
+ "started_at": "2026-12-31T18:55:38.738Z",
+ "ended_at": "2026-12-31T19:13:35.230Z",
+ "wall_clock": {
+  "total_seconds": 1076,
+  "execution_seconds": 1076,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-019.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-019.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 1076,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-027.json",
+  "?? places/candidates/PLC-028.json",
+  "?? places/candidates/PLC-029.json",
+  "?? places/candidates/PLC-030.json",
+  "?? places/candidates/PLC-031.json",
+  "?? places/candidates/PLC-032.json",
+  "?? places/candidates/PLC-033.json",
+  "?? places/candidates/PLC-034.json",
+  "?? places/candidates/PLC-035.json",
+  "?? places/candidates/PLC-036.json",
+  "?? places/candidates/PLC-037.json",
+  "?? places/candidates/PLC-038.json",
+  "?? places/candidates/PLC-039.json",
+  "?? places/candidates/PLC-051.json",
+  "?? places/candidates/PLC-052.json",
+  "?? skins/candidates/BAG-017.json",
+  "?? skins/candidates/SKN-015.json",
+  "?? skins/candidates/SKN-016.json",
+  "?? skins/candidates/SKN-017.json",
+  "?? skins/candidates/SKN-018.json"
+ ],
+ "worker_note": "t** (snowman, dots pattern + descending \"melting\" triangle note), **Wet Ink** (hanko stamp, check + stamp-clack thud), **Inflated Hours** (pufferfish, dots + rising sine puff).\n- Extra: **Boarding Call** (ferry, waves pattern + tiny sine bell every 3rd step, charm `bell`) and **Almost Bear** (the slightly-wrong bear, camo + low tired sine groan, charm `bear`).\n\nAll ten are Japan-grounded (daikon, onigiri, crab, melon, shisa, snowman, hanko, pufferfish, ferry, bear), with the office joke in each line; names/lines were checked against every sibling SKN set first and no real character/brand names are used. Shapes use 5 distinct kinds, every skin differs in look and sound per the checker's rules.\n\n**Unsure about:** the pufferfish (`Inflated Hours`) is my pick for the \"remix\" slot rather than a seventh mascot — the ticket listed seven costumes but asked for ten, and the checker enforces ≥5 shapes, so I spread across mascots plus two office-remix ideas. If Ben wanted the remaining three to be strictly mascots, \"Gift Melon\" and \"Inflated Hours\" are the two easiest to swap.\n\n**Game-code observations:** nothing broken. Two minor notes: (1) `Skins.mix()` in skins.js sets `sock: shoes.colors.cuff` but never reads a `sock` field from candidate JSON — harmless since `paint()` falls back to `c.sock || c.cuff`; (2) the checker's `text()` ban list includes \"die/dead/kill/blood\" as whole words, so future skin lines must avoid even dry uses like \"dead end\" — worth knowing for other candidates."
+}

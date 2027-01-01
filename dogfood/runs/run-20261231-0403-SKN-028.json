@@ -1,0 +1,73 @@
+{
+ "run_id": "run-20261231-0403",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-028",
+  "source": "tickets/backlog/SKN-028-yokai-at-work.md",
+  "board_ref": "t_c0372468"
+ },
+ "started_at": "2026-12-31T12:03:06.221Z",
+ "ended_at": "2026-12-31T12:22:36.146Z",
+ "wall_clock": {
+  "total_seconds": 1170,
+  "execution_seconds": 1169,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-028.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-028.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 1169,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-070.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "ko in oxfords\n- Kappa Bow (medium, waves, geta) — bows to the client, spills the head water\n- One Eye Left (medium, geta) — the umbrella ghost hopping in the rain\n- Peak Hours (medium, loafer) — tengu commuting from the mountain\n- House Spirit (low, slipper) — zashiki-warashi; luck for the floor, not the clock\n- Moon Overtime (low, slipper) — moon rabbit pounding mochi and keyboards\n\nTier counts are exactly 2/3/3/2, six shapes used (max two each), five skins carry extra sounds, and step pitches are spread 300–1650 so nothing sounds alike. Names and lines avoid every sibling set in the folder.\n\nUnsure about: \"One Eye Left\" leans on a pun for the umbrella ghost rather than naming it; if the reviewer wants the folklore explicit I can rename it. Also all ten are folklore — the pop-culture remix seasoning from IDEAS.md is optional per the recipe, so I kept the set coherent instead.\n\nGame code notes: nothing broken found. One quirk worth knowing: in check_skins.js, `heard()` returns a flat 0.6 whenever exactly one of two skins has an extra sound, which always clears the 0.35 threshold — so an extra sound alone guarantees sound-distinctness against extras-less skins, by design but easy to miss. Also `text()` in the checker bans en/em dashes (U+2013/2014) but allows plain hyphens, and DEFAULT in skins.js carries no tier/charm while the checker requires them for any set numbered 10+ — the ticket's shape already includes both, so it's consistent, just a trap for anyone copying DEFAULT."
+}

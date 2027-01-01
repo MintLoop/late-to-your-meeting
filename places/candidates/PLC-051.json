@@ -1,0 +1,290 @@
+{
+  "name": "Kaiju Backlot, Take 2",
+  "line": "The monster is cardboard. The deadline is not.",
+  "theme": {
+    "skyTop": "#10142a",
+    "skyMid": "#1c2440",
+    "skyLow": "#3a4a6a",
+    "fog": "#3c4a68",
+    "fogNear": 10,
+    "fogFar": 70,
+    "light": "#ffcf8a",
+    "ground": "#4a4650",
+    "lightPower": 0.62,
+    "sun": "#d8e0f0",
+    "sunPower": 0.12,
+    "road": "#34363f",
+    "pavement": "#7a7d88",
+    "snow": "#e8ecf4",
+    "ice": "#16203c",
+    "shine": ["#ffd88a", "#6ad8e8", "#f4ead0"],
+    "walls": ["#b08a5a", "#8a6a4a", "#6a5a52", "#7a6a5c"],
+    "windows": "#ffcf8a",
+    "lit": 0.55,
+    "snowfall": 1,
+    "office": "#5a5e70"
+  },
+  "keep": {
+    "trees": false,
+    "poles": true,
+    "fence": false
+  },
+  "near": {
+    "height": [4, 7],
+    "width": [5, 9]
+  },
+  "across": {
+    "height": [5, 9],
+    "width": [10, 18]
+  },
+  "shops": [
+    {
+      "sign": "TATAMI",
+      "board": "#2e4a34",
+      "text": "#f4ecd0",
+      "wall": "#6a5a48",
+      "awning": "#b8452e",
+      "window": "#f8e0a8",
+      "goods": ["#c8b878", "#7a8a4a", "#e8dcc0", "#4a3a2a"],
+      "floors": 2
+    },
+    {
+      "sign": "KIRICO",
+      "board": "#2a4a6a",
+      "text": "#ffe9c0",
+      "wall": "#5c5a58",
+      "awning": "#3a7a8a",
+      "window": "#d8ecf4",
+      "goods": ["#9ad8e8", "#f0f4f8", "#6a8aa8", "#e8b84a"],
+      "floors": 1
+    },
+    {
+      "sign": "WASHI",
+      "board": "#6a3a3a",
+      "text": "#f8f0dc",
+      "wall": "#7a6a58",
+      "awning": "#8a4a3a",
+      "window": "#fff0c8",
+      "goods": ["#f0e8d4", "#c8402e", "#4a3a2a", "#d8c8a0"],
+      "floors": 3
+    }
+  ],
+  "props": [
+    {
+      "name": "cardboard machiya",
+      "every": 21,
+      "first": 5,
+      "boxes": [
+        {
+          "size": [0.24, 2.3, 3.0],
+          "at": [3.0, 1.15, 0],
+          "color": "#b08a5a",
+          "glow": false
+        },
+        {
+          "size": [0.4, 0.26, 3.3],
+          "at": [3.0, 2.42, 0],
+          "color": "#4a4a52",
+          "glow": false
+        },
+        {
+          "size": [0.07, 1.4, 0.08],
+          "at": [2.85, 1.3, -1.1],
+          "color": "#6a4a32",
+          "glow": false
+        },
+        {
+          "size": [0.07, 1.4, 0.08],
+          "at": [2.85, 1.3, 1.1],
+          "color": "#6a4a32",
+          "glow": false
+        },
+        {
+          "size": [0.1, 0.44, 0.54],
+          "at": [2.86, 1.5, -0.5],
+          "color": "#ffd88a",
+          "glow": true
+        },
+        {
+          "size": [0.1, 0.44, 0.54],
+          "at": [2.86, 1.5, 0.5],
+          "color": "#ffd88a",
+          "glow": true
+        },
+        {
+          "size": [0.1, 0.86, 0.62],
+          "at": [2.86, 0.43, 0],
+          "color": "#6a4a32",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "giant footprint",
+      "every": 27,
+      "first": 11,
+      "boxes": [
+        {
+          "size": [1.5, 0.16, 2.3],
+          "at": [3.2, 0.0, 0],
+          "color": "#3a3f52",
+          "glow": false
+        },
+        {
+          "size": [0.9, 0.07, 0.7],
+          "at": [3.2, 0.11, -0.62],
+          "color": "#565b70",
+          "glow": false
+        },
+        {
+          "size": [0.4, 0.14, 0.44],
+          "at": [2.78, 0.02, 1.34],
+          "color": "#3a3f52",
+          "glow": false
+        },
+        {
+          "size": [0.4, 0.14, 0.44],
+          "at": [3.2, 0.02, 1.44],
+          "color": "#3a3f52",
+          "glow": false
+        },
+        {
+          "size": [0.4, 0.14, 0.44],
+          "at": [3.62, 0.02, 1.34],
+          "color": "#3a3f52",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "studio lamp",
+      "every": 15,
+      "first": 3,
+      "boxes": [
+        {
+          "size": [0.7, 0.16, 0.7],
+          "at": [2.2, 0.08, 0],
+          "color": "#3a3d4c",
+          "glow": false
+        },
+        {
+          "size": [0.16, 3.3, 0.16],
+          "at": [2.2, 1.7, 0],
+          "color": "#4a4d5c",
+          "glow": false
+        },
+        {
+          "size": [0.86, 0.8, 0.6],
+          "at": [2.2, 3.6, 0],
+          "color": "#33363f",
+          "glow": false
+        },
+        {
+          "size": [0.62, 0.56, 0.1],
+          "at": [2.2, 3.6, -0.34],
+          "color": "#ffd88a",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "studio batten",
+      "every": 17,
+      "first": 6,
+      "boxes": [
+        {
+          "size": [4.4, 0.07, 0.07],
+          "at": [0.3, 3.42, 0],
+          "color": "#2c2f3a",
+          "glow": false
+        },
+        {
+          "size": [0.44, 0.36, 0.36],
+          "at": [-0.9, 3.2, 0],
+          "color": "#ffd88a",
+          "glow": true
+        },
+        {
+          "size": [0.44, 0.36, 0.36],
+          "at": [1.5, 3.2, 0],
+          "color": "#ffd88a",
+          "glow": true
+        },
+        {
+          "size": [0.5, 0.06, 0.06],
+          "at": [0.3, 3.47, 0],
+          "color": "#2c2f3a",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "washi screen",
+      "every": 19,
+      "first": 7,
+      "boxes": [
+        {
+          "size": [0.1, 2.1, 2.7],
+          "at": [-1.8, 1.05, 0],
+          "color": "#e8e0cc",
+          "glow": false
+        },
+        {
+          "size": [0.14, 2.2, 0.16],
+          "at": [-1.79, 1.1, -1.28],
+          "color": "#4a3a2a",
+          "glow": false
+        },
+        {
+          "size": [0.14, 2.2, 0.16],
+          "at": [-1.79, 1.1, 1.28],
+          "color": "#4a3a2a",
+          "glow": false
+        },
+        {
+          "size": [0.06, 0.8, 0.8],
+          "at": [-1.73, 1.45, 0.2],
+          "color": "#c8402e",
+          "glow": false
+        }
+      ]
+    }
+  ],
+  "landmark": [
+    {
+      "size": [24, 17, 1.0],
+      "at": [-10, 8.5, 0],
+      "color": "#46587a"
+    },
+    {
+      "size": [16, 5, 1.1],
+      "at": [-10, 2.5, 0.2],
+      "color": "#4e6288"
+    },
+    {
+      "size": [10, 4.4, 1.15],
+      "at": [-10, 6.8, 0.2],
+      "color": "#56698e"
+    },
+    {
+      "size": [5, 2.2, 1.2],
+      "at": [-10, 9.6, 0.2],
+      "color": "#eef2f8"
+    },
+    {
+      "size": [3, 3, 1.05],
+      "at": [-1.5, 13.5, 0.2],
+      "color": "#c8402e"
+    },
+    {
+      "size": [1.0, 18, 1.0],
+      "at": [-22.5, 9, 0],
+      "color": "#33394a"
+    },
+    {
+      "size": [1.0, 18, 1.0],
+      "at": [2.5, 9, 0],
+      "color": "#33394a"
+    }
+  ]
+}

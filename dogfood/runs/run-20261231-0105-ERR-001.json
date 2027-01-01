@@ -1,0 +1,39 @@
+{
+ "run_id": "run-20261231-0105",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "ERR-001",
+  "source": "tickets/backlog/ERR-001-twelve-errands.md",
+  "board_ref": null
+ },
+ "started_at": "2026-12-31T09:05:02.000Z",
+ "ended_at": "2026-12-31T09:22:17.196Z",
+ "wall_clock": {
+  "total_seconds": 1035,
+  "execution_seconds": null,
+  "verification_seconds": null
+ },
+ "assignment": {
+  "capability": "level designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "errands/candidates/ERR-001.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_errands.js errands/candidates/ERR-001.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "result": "PASS",
+ "human_correction": "none",
+ "notes": "Written by hand by the supervisor. The check passed, then the runner crashed while saving because errands/candidates did not exist. Fixed. The file is unedited."
+}

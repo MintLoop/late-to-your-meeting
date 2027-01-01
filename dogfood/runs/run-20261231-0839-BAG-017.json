@@ -1,0 +1,54 @@
+{
+ "run_id": "run-20261231-0839",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "BAG-017",
+  "source": "tickets/backlog/BAG-017-bags-plain-and-quiet.md",
+  "board_ref": "t_27304f43"
+ },
+ "started_at": "2026-12-31T16:39:28.320Z",
+ "ended_at": "2026-12-31T16:42:30.211Z",
+ "wall_clock": {
+  "total_seconds": 182,
+  "execution_seconds": 181,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/BAG-017.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_bags.js skins/candidates/BAG-017.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 49,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 181,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-027.json",
+  "?? places/candidates/PLC-028.json",
+  "?? places/candidates/PLC-029.json",
+  "?? skins/candidates/SKN-015.json"
+ ],
+ "worker_note": "\"daruma\" },\r\nRESULT: PASS on the first run.\n\nWhat I made: `skins/candidates/BAG-017.json`, set \"Quiet Hours\" — 12 calm, elegant bags, 10 of them straight from Japan (Hokkaido powder snow, Kyoto lattice alleys, Otaru canal at dusk, Shirakawa thatched roofs, furin wind chimes, omikuji fortune slips, tatami, kokeshi dolls, ajisai hydrangea of rainy season, Nagasaki's slopes), plus two pop-culture winks that stay one-hint-deep: \"Falling Rows\" (a falling-block puzzle that trades lines for minutes) and \"Rounds\" (medical-drama on-call energy, applied to a projector). Lines are deadpan office-tired throughout, e.g. \"Fortune: great luck. Small print: the commute.\"\n\nShape/tier/charm balance: all 7 shapes used (paper at the 3-max), exactly 3 per tier, six distinct charms on the high/extra bags (bell, daruma, moon, leaf, star, bolt), nulls elsewhere. Every line is unique and no name or line collides with any sibling BAG set.\n\nUnsure about: \"Nagasaki Slopes\" and \"Shirakawa Roofs\" are 15 characters, near the 20 cap but fine; and whether two pop winks is enough seasoning — the ticket only mandates two-thirds Japan, which 10/12 clears comfortably.\n\nGame-code problems found: none blocking. Two small notes: (1) the checker caps the set name at 24 characters, which the ticket never states — worth documenting; (2) the \"real names\" rejection is a fixed regex of ~60 terms, so a sufficiently clever invented name could smuggle a real character past it — the honor system is doing the real work there."
+}

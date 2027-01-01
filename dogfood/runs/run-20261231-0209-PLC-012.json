@@ -1,0 +1,57 @@
+{
+ "run_id": "run-20261231-0209",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-012",
+  "source": "tickets/backlog/PLC-012-hot-spring-town.md",
+  "board_ref": "t_270a4902"
+ },
+ "started_at": "2026-12-31T10:09:58.263Z",
+ "ended_at": "2026-12-31T10:13:02.893Z",
+ "wall_clock": {
+  "total_seconds": 185,
+  "execution_seconds": 184,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-012.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-012.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 184,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? skins/candidates/SKN-005.json"
+ ],
+ "worker_note": "tte (deep indigo sky over a burnt-orange horizon, warm wood walls, orange window glow) with snowfall 2 and a dark blue-black ice (#101a30) against a mid-grey pavement for the checker's contrast rule. Three shopfronts (ONSEN / YUBA / SAKE) on warm wood with a red-and-amber accent. Five props, all within x -2.6 to 6.6: a steaming wooden water channel with pale glowing steam boxes, a kerb foot bath with glowing warm water and rising steam, a red paper umbrella on a pole over the sidewalk (the required hanging piece), a small red bridge with snow-capped rails over the channel, and an inn lantern post. The landmark is a big snow-roofed inn with lit paper windows closing the street at x -9.\n\nUnsure about: the red bridge repeats every 24 m over a channel that repeats every 16 m, so they don't always line up — visually a bridge with no water under it sometimes. It reads fine at speed, but if you want them coupled I'd need the checker's `every` to allow 48 m (it caps at 40).\n\nProblem found in the game's code: the sidewalk-clearance check is edge-inclusive in a confusing way. A box whose x-edge lands exactly on 1.55 (foot bath at x 1.95, size 0.8) failed only because of float representation — 1.95 - 0.4 evaluates just below 1.55. The rule says \"between x -1.55 and 1.55\", so an edge exactly at the boundary should arguably pass; the check would be more honest with a small epsilon or a comment that the boundary is exclusive-by-float. Nothing broken, just a gotcha for future set designers."
+}

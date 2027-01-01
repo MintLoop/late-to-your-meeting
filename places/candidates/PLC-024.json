@@ -1,0 +1,321 @@
+{
+  "name": "Under the Arches",
+  "line": "The train goes over. The reply-all does not.",
+  "theme": {
+    "skyTop": "#232a44",
+    "skyMid": "#5a6a8e",
+    "skyLow": "#c0a48e",
+    "fog": "#b49a86",
+    "fogNear": 12,
+    "fogFar": 75,
+    "light": "#f0d8b0",
+    "ground": "#57504e",
+    "lightPower": 0.7,
+    "sun": "#ffd9a0",
+    "sunPower": 0.12,
+    "road": "#4a4650",
+    "pavement": "#7e7a80",
+    "snow": "#eceae2",
+    "ice": "#16203c",
+    "shine": [
+      "#ffbe6e",
+      "#e0784a",
+      "#b8d8e8"
+    ],
+    "walls": [
+      "#7e5348",
+      "#6a4640",
+      "#8e6052",
+      "#5c4038"
+    ],
+    "windows": "#ffd9a0",
+    "lit": 0.65,
+    "snowfall": 1,
+    "office": "#5e5a66"
+  },
+  "keep": {
+    "trees": false,
+    "poles": true,
+    "fence": false
+  },
+  "near": {
+    "height": [4, 7],
+    "width": [5, 9]
+  },
+  "across": {
+    "height": [5, 9],
+    "width": [10, 18]
+  },
+  "shops": [
+    {
+      "sign": "ODEN",
+      "board": "#8a3324",
+      "text": "#f6ecd2",
+      "wall": "#6e5a50",
+      "awning": "#2f4a66",
+      "window": "#ffd890",
+      "goods": [
+        "#d8b060",
+        "#a86838",
+        "#e8e0cc",
+        "#c85030"
+      ],
+      "floors": 2
+    },
+    {
+      "sign": "SAKE",
+      "board": "#223a52",
+      "text": "#f0e8d0",
+      "wall": "#5a5450",
+      "awning": "#b03a2e",
+      "window": "#ffe2a0",
+      "goods": [
+        "#e8e2d4",
+        "#3a5a48",
+        "#c8a050",
+        "#f0d0a0"
+      ],
+      "floors": 1
+    },
+    {
+      "sign": "IZAKAYA",
+      "board": "#3a2a44",
+      "text": "#f4e8cc",
+      "wall": "#4e4650",
+      "awning": "#7a3a30",
+      "window": "#ffcf8a",
+      "goods": [
+        "#e0a048",
+        "#8a4a3a",
+        "#d8d0b8"
+      ],
+      "floors": 1
+    }
+  ],
+  "props": [
+    {
+      "name": "brick arch",
+      "every": 14,
+      "first": 7,
+      "boxes": [
+        {
+          "size": [0.5, 3.5, 0.7],
+          "at": [-1.85, 1.75, 0],
+          "color": "#7e5348",
+          "glow": false
+        },
+        {
+          "size": [0.5, 3.5, 0.7],
+          "at": [2.35, 1.75, 0],
+          "color": "#7e5348",
+          "glow": false
+        },
+        {
+          "size": [4.7, 0.55, 0.7],
+          "at": [0.25, 3.78, 0],
+          "color": "#7e5348",
+          "glow": false
+        },
+        {
+          "size": [4.75, 0.1, 0.74],
+          "at": [0.25, 4.1, 0],
+          "color": "#eceae2",
+          "glow": false
+        },
+        {
+          "size": [0.18, 0.24, 0.18],
+          "at": [0.25, 3.35, 0],
+          "color": "#ffbe6e",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "bulb string",
+      "every": 5,
+      "first": 1,
+      "boxes": [
+        {
+          "size": [4.7, 0.05, 0.05],
+          "at": [0.05, 3.05, 0],
+          "color": "#2c2f38",
+          "glow": false
+        },
+        {
+          "size": [0.2, 0.26, 0.2],
+          "at": [-1.6, 2.87, 0],
+          "color": "#ffc46e",
+          "glow": true
+        },
+        {
+          "size": [0.2, 0.26, 0.2],
+          "at": [-0.55, 2.87, 0],
+          "color": "#ff9a5a",
+          "glow": true
+        },
+        {
+          "size": [0.2, 0.26, 0.2],
+          "at": [0.5, 2.87, 0],
+          "color": "#ffc46e",
+          "glow": true
+        },
+        {
+          "size": [0.2, 0.26, 0.2],
+          "at": [1.55, 2.87, 0],
+          "color": "#ffe0a0",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "vending machine",
+      "every": 11,
+      "first": 4,
+      "boxes": [
+        {
+          "size": [0.52, 0.5, 0.97],
+          "at": [-1.81, 0.25, 0],
+          "color": "#8a2e26",
+          "glow": false
+        },
+        {
+          "size": [0.48, 0.85, 0.9],
+          "at": [-1.81, 1.42, 0],
+          "color": "#ffd9a0",
+          "glow": true
+        },
+        {
+          "size": [0.5, 0.1, 1.0],
+          "at": [-1.85, 1.92, 0],
+          "color": "#3a3f48",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "noren curtain",
+      "every": 9,
+      "first": 3,
+      "boxes": [
+        {
+          "size": [0.06, 0.06, 1.0],
+          "at": [-1.9, 2.35, 0],
+          "color": "#3a3f48",
+          "glow": false
+        },
+        {
+          "size": [0.08, 0.9, 0.9],
+          "at": [-1.88, 1.85, 0],
+          "color": "#27405c",
+          "glow": false
+        },
+        {
+          "size": [0.1, 0.08, 0.94],
+          "at": [-1.88, 2.42, 0],
+          "color": "#eceae2",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "rail bridge",
+      "every": 24,
+      "first": 12,
+      "boxes": [
+        {
+          "size": [6.0, 0.5, 1.4],
+          "at": [0.5, 5.3, 0],
+          "color": "#4a4e58",
+          "glow": false
+        },
+        {
+          "size": [6.0, 0.4, 0.08],
+          "at": [0.5, 5.75, 0.66],
+          "color": "#5a5e68",
+          "glow": false
+        },
+        {
+          "size": [6.0, 0.4, 0.08],
+          "at": [0.5, 5.75, -0.66],
+          "color": "#5a5e68",
+          "glow": false
+        },
+        {
+          "size": [0.5, 5.05, 1.0],
+          "at": [-1.85, 2.525, 0],
+          "color": "#565a64",
+          "glow": false
+        },
+        {
+          "size": [1.6, 0.5, 0.9],
+          "at": [1.5, 5.85, 0],
+          "color": "#ffd9a0",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "sake barrels",
+      "every": 17,
+      "first": 6,
+      "boxes": [
+        {
+          "size": [0.62, 0.7, 0.62],
+          "at": [3.2, 0.35, -0.4],
+          "color": "#d8cdb4",
+          "glow": false
+        },
+        {
+          "size": [0.66, 0.1, 0.66],
+          "at": [3.2, 0.45, -0.4],
+          "color": "#27405c",
+          "glow": false
+        },
+        {
+          "size": [0.62, 0.7, 0.62],
+          "at": [3.2, 0.35, 0.45],
+          "color": "#cfc4a8",
+          "glow": false
+        },
+        {
+          "size": [0.06, 0.3, 0.24],
+          "at": [2.86, 0.55, 0.45],
+          "color": "#f0ead8",
+          "glow": false
+        }
+      ]
+    }
+  ],
+  "landmark": [
+    {
+      "size": [2.4, 16, 2.4],
+      "at": [-12, 8, 0],
+      "color": "#7e5348"
+    },
+    {
+      "size": [2.4, 16, 2.4],
+      "at": [-6.5, 8, 0],
+      "color": "#7e5348"
+    },
+    {
+      "size": [9, 1.6, 2.6],
+      "at": [-9.25, 16.8, 0],
+      "color": "#6a4640"
+    },
+    {
+      "size": [9.2, 0.3, 2.8],
+      "at": [-9.25, 17.75, 0],
+      "color": "#eceae2"
+    },
+    {
+      "size": [7, 1.8, 1.8],
+      "at": [-9.25, 18.8, 0],
+      "color": "#d8d4cc"
+    },
+    {
+      "size": [6.4, 0.6, 1.9],
+      "at": [-9.25, 19.0, 0],
+      "color": "#ffd9a0"
+    }
+  ]
+}

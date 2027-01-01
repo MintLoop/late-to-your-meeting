@@ -1,0 +1,51 @@
+{
+ "run_id": "run-20261231-1123",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-055",
+  "source": "tickets/backlog/PLC-055-street-undersea-dome.md",
+  "board_ref": "t_316db9b1"
+ },
+ "started_at": "2026-12-31T19:23:04.046Z",
+ "ended_at": "2026-12-31T19:32:51.651Z",
+ "wall_clock": {
+  "total_seconds": 588,
+  "execution_seconds": 587,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-055.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-055.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 587,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-054.json"
+ ],
+ "worker_note": "rong contrast, pale snow, coral-orange accents in the shine list.\n- Shops (Japan-first): TAIYAKI, CORAL, ODEN — each with its own board/text pair and window goods.\n- Props: stepped glass-rib arches overhead with glowing coral and teal lamps (the hanging-over-sidewalk piece), a glowing tai (sea bream) lantern with tail and eye, drift-ice chunks in the kerb gap between the snowbank and the taxi lane, snow heaps along the kerb, a rising bubble column, a kelp banner, and a glowing coral cluster. All boxes sit within x -2.6 to 6.6 for the narrower Arcade district.\n- Line: \"Bubbles rise. So does the meeting.\" — dry, 34 chars, no exclamation.\n- Landmark: a seven-box tiered dome at x -9.5, ~18.6 m high, left of the clock tower, topped with a glowing finial.\n\nUnsure about: the pop-culture wink is mostly mood (the deep-blue dome/aquarium feel) rather than a name twist; the ticket allows winks \"sometimes\", and the checker's name rules are strict, so I kept it subtle.\n\nProblem found in the game code: none blocking, but two observations. (1) `tools/check_places.js` enforces prop x up to 12, while the ticket restricts props to 6.6 for the Arcade district — the example.json fishing boat at x 9.5 would be dropped in Arcade, so the checker is looser than the stated rule. (2) The taxi-lane rule keys on `b.at[0] > 1.5`, so a box centred at or below x 1.5 may straddle the lane; that's presumably intentional for overhead pieces, but it means the 4–6.4 m lane is only protected for road-side props."
+}

@@ -1,0 +1,65 @@
+{
+ "run_id": "run-20261231-1006",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-038",
+  "source": "tickets/backlog/PLC-038-street-night-before-the-election.md",
+  "board_ref": "t_507ed3b8"
+ },
+ "started_at": "2026-12-31T18:06:45.276Z",
+ "ended_at": "2026-12-31T18:11:16.777Z",
+ "wall_clock": {
+  "total_seconds": 272,
+  "execution_seconds": 270,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-038.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-038.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 270,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-027.json",
+  "?? places/candidates/PLC-028.json",
+  "?? places/candidates/PLC-029.json",
+  "?? places/candidates/PLC-030.json",
+  "?? places/candidates/PLC-031.json",
+  "?? places/candidates/PLC-032.json",
+  "?? places/candidates/PLC-033.json",
+  "?? places/candidates/PLC-034.json",
+  "?? places/candidates/PLC-035.json",
+  "?? places/candidates/PLC-036.json",
+  "?? places/candidates/PLC-037.json",
+  "?? skins/candidates/BAG-017.json",
+  "?? skins/candidates/SKN-015.json",
+  "?? skins/candidates/SKN-016.json",
+  "?? skins/candidates/SKN-017.json"
+ ],
+ "worker_note": "tion(s)\r\nRESULT: PASS on the first run — `places/candidates/PLC-038.json` is done.\n\nWhat I made: \"Election Eve\" — a Sapporo winter street on election night. Shops are an oden stall, a taiyaki counter and a print shop (poster printing, so the goods are poster reds and blues). Props: a wall of pasted election posters, a loudspeaker pole with a glowing red beacon, folded chairs stacked kerbside with snow on top, a daruma statue on a crate, election banners strung over the sidewalk (bottoms at 2.95 m, clear of the runner), and kerb snow heaps. The landmark is a giant daruma with a gold band and painted face — the wink being the daruma that never falls over, which is exactly what an incumbent candidate would want. Theme is a cold indigo night with warm shop light; ice is near-black #141c30 against mid-grey pavement, which the checker confirms passes contrast.\n\nThings I'm unsure about:\n- The landmark's face boxes stick out at z ±3.6/3.85 toward the street; I assumed landmark boxes are drawn facing the player, but I haven't seen the renderer, so the face might end up on the wrong side.\n- \"PRINT\" as a shop sign is a bit generic; an actual print shop might read better as something like \"PRESS\" or a Japanese word, but I kept it legible at phone size.\n\nNo problems found in the game's code — the checker behaved as documented, and the ticket's tighter x −2.6…6.6 prop window is stricter than what the checker enforces (it allows up to 12), so that gap is only worth knowing about, not a bug."
+}

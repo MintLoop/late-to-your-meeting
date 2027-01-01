@@ -1,0 +1,102 @@
+{
+ "run_id": "run-20261231-0722",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "BAG-014",
+  "source": "tickets/backlog/BAG-014-bags-snack-run.md",
+  "board_ref": "t_1af0125b"
+ },
+ "started_at": "2026-12-31T15:22:20.919Z",
+ "ended_at": "2026-12-31T15:25:50.688Z",
+ "wall_clock": {
+  "total_seconds": 210,
+  "execution_seconds": 209,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/BAG-014.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_bags.js skins/candidates/BAG-014.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 52,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 209,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-020.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-049.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-061.json",
+  "?? places/candidates/PLC-062.json",
+  "?? places/candidates/PLC-063.json",
+  "?? places/candidates/PLC-064.json",
+  "?? places/candidates/PLC-065.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? places/candidates/PLC-072.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-012.json",
+  "?? skins/candidates/BAG-013.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-010.json",
+  "?? skins/candidates/SKN-011.json",
+  "?? skins/candidates/SKN-012.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "b8\", \"trim\": \"#f2f2ee\", \"buckle\": \"#e05a3a\" }, \"tier\": \"extra\", \"charm\": \"bolt\" }\r\n│ +  ]\r\n│ +}\r\nRESULT: PASS on the first check.\n\n**What I made:** `skins/candidates/BAG-014.json` — \"The Snack Run\", 12 bags all drawn from Japanese food and shops: konbini paper bag, onigiri wrap, melon pan tote, taiyaki carrier, dried-squid briefcase, takoyaki box, ekiben case, kakigori case, mitarashi dango bundle, strawberry daifuku case, matcha duffel, ramune soda briefcase. Every one of the 7 shapes appears (none more than 3 times), tiers are exactly 3/3/3/3, and the high/extra bags carry charms (bolt, moon, leaf, star, leaf, bolt). Colours suit the food: cardboard tan for the takoyaki box, rice white for the onigiri, matcha green for the duffel, icy blue for kakigori.\n\n**Unsure about:** none of the existing sibling sets use food-shop names as bag names, but several near-misses exist (BAG-018 has \"Taiyaki\", BAG-021 has \"Konbini\") — my \"Taiyaki Paper\" and \"Konbini Paper\" pass the duplicate check, so they're distinct. The two `leaf` charms and two `bolt` charms are legal but slightly repetitive; I kept them because they fit the items.\n\n**Game code problems found:** none that break anything. One observation: `sim.js` contains no mention of bags, swinging, or charms (I searched for `bag|swing|charm` and got zero hits), so the ticket's \"player sees the bag swinging in one hand all the time\" is presumably handled elsewhere or not yet implemented — worth confirming with whoever owns the renderer."
+}

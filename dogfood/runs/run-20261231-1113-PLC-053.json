@@ -1,0 +1,71 @@
+{
+ "run_id": "run-20261231-1113",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-053",
+  "source": "tickets/backlog/PLC-053-street-robot-hangar-street.md",
+  "board_ref": "t_a35bfde9"
+ },
+ "started_at": "2026-12-31T19:13:37.095Z",
+ "ended_at": "2026-12-31T19:17:43.413Z",
+ "wall_clock": {
+  "total_seconds": 246,
+  "execution_seconds": 245,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-053.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-053.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 245,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-027.json",
+  "?? places/candidates/PLC-028.json",
+  "?? places/candidates/PLC-029.json",
+  "?? places/candidates/PLC-030.json",
+  "?? places/candidates/PLC-031.json",
+  "?? places/candidates/PLC-032.json",
+  "?? places/candidates/PLC-033.json",
+  "?? places/candidates/PLC-034.json",
+  "?? places/candidates/PLC-035.json",
+  "?? places/candidates/PLC-036.json",
+  "?? places/candidates/PLC-037.json",
+  "?? places/candidates/PLC-038.json",
+  "?? places/candidates/PLC-039.json",
+  "?? places/candidates/PLC-051.json",
+  "?? places/candidates/PLC-052.json",
+  "?? skins/candidates/BAG-017.json",
+  "?? skins/candidates/SKN-015.json",
+  "?? skins/candidates/SKN-016.json",
+  "?? skins/candidates/SKN-017.json",
+  "?? skins/candidates/SKN-018.json",
+  "?? skins/candidates/SKN-019.json"
+ ],
+ "worker_note": ".34, 4.6, 0.34], \"at\": [2.2, 2.3, 0], \"color\": \"#4e565f\", \"glow\": false },\r\n│ … omitted 88 diff line(s) across 1 additional file(s)/section(s)\r\nRESULT: PASS on the first run.\n\nWhat I made: `places/candidates/PLC-053.json` — \"Hangar Street, Sapporo\". A steel-and-hazard-yellow winter street: steel-grey sky over slate pavement, dark navy ice that stands out clearly, pale snow. Shops are TSURU (crane, in Japanese), DARUMA, and TAIYAKI. Props: a crane gantry hanging over the sidewalk with a yellow hook, a giant metal foot by the kerb with a glowing knee lamp, striped warning barriers, a hangar wall panel with a hazard stripe and glowing vent, a spare robot foot resting on trestles, and kerb beacons. The landmark is a 32 m robot at the end of the street — legs, torso, yellow chest band, shoulders, glowing eyes, antenna — closing the street as the ticket asks. Line: \"The hangar robot fixes everything. Except my morning.\" All props stay within x 2.25–3.75 at the widest, comfortably inside the arcade's -2.6 to 6.6 band.\n\nUnsure about: the TSURU sign is four latin letters for 鶴 (crane) — it reads fine but isn't obviously \"crane shop\" to a foreign player; the props carry the idea anyway.\n\nOne problem found in the game's code: the ticket says the Arcade district drops props wider than x 6.6, but `tools/check_places.js:42` only enforces x within -2.6 and 12, so a candidate could pass the checker and still be silently truncated in Arcade. Worth tightening the checker or the ticket wording."
+}

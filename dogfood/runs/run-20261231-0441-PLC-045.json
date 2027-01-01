@@ -1,0 +1,78 @@
+{
+ "run_id": "run-20261231-0441",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-045",
+  "source": "tickets/backlog/PLC-045-street-deer-town.md",
+  "board_ref": "t_7dc7b9bc"
+ },
+ "started_at": "2026-12-31T12:41:08.324Z",
+ "ended_at": "2026-12-31T12:44:48.086Z",
+ "wall_clock": {
+  "total_seconds": 220,
+  "execution_seconds": 219,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-045.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-045.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 219,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-070.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": ".5 for drifting powder.\n- Shops: SENBEI (deer crackers), MATCHA, ODEN — senbei and oden are the Japan-grounded food nods; the bright accent is the warm lantern-gold #ffd9a0 in the glowing boxes.\n- Props (all within x -2.6 to 6.6 for the Arcade): a bowing deer in boxes standing by the kerb with a snow cap on its back, a cracker stand with a red awning and glowing lantern, a giant wooden gate beam spanning the sidewalk (the hanging-overhead requirement), and a small offering plaque on the building side.\n- Landmark: a huge wooden torii-like gate at x -13 to -5, ~22 m high, with a snow-topped lintel and a gold plaque — the \"giant wooden gate\" of the ticket.\n- Line: \"The deer bow for crackers. I bow to no one.\" — the office-worker joke is that even the polite deer have a transaction and he gets none.\n\nUnsure points:\n- The deer is built from ~8 boxes; at low-res it may read as a four-legged blob rather than a deer. The antler box is the only cue. I kept it chunky per the ticket, but if it doesn't read in-game it may need a taller head/neck.\n- I set `keep.trees: true` (bare trees suit a temple road in winter) and `poles: false` so the gate and deer aren't cluttered — easy to flip if the reviewer disagrees.\n\nProblems found in the game's code: none blocking. One observation: `check_places.js` line 42 allows prop x up to 12, but the ticket's Arcade constraint is 6.6, so the checker can't catch props that would be dropped in the narrower district — worth aligning the two limits someday."
+}

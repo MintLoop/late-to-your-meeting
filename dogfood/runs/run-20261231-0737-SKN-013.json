@@ -1,0 +1,106 @@
+{
+ "run_id": "run-20261231-0737",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-013",
+  "source": "tickets/backlog/SKN-013-rainy-detective.md",
+  "board_ref": "t_79164e0c"
+ },
+ "started_at": "2026-12-31T15:37:06.121Z",
+ "ended_at": "2026-12-31T15:41:32.795Z",
+ "wall_clock": {
+  "total_seconds": 267,
+  "execution_seconds": 266,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-013.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-013.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 61,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 266,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-020.json",
+  "?? places/candidates/PLC-021.json",
+  "?? places/candidates/PLC-022.json",
+  "?? places/candidates/PLC-023.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-049.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-061.json",
+  "?? places/candidates/PLC-062.json",
+  "?? places/candidates/PLC-063.json",
+  "?? places/candidates/PLC-064.json",
+  "?? places/candidates/PLC-065.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? places/candidates/PLC-072.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-012.json",
+  "?? skins/candidates/BAG-013.json",
+  "?? skins/candidates/BAG-014.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-010.json",
+  "?? skins/candidates/SKN-011.json",
+  "?? skins/candidates/SKN-012.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "oven through:\n\n- low: Rainy Season (tsuyu drizzle, wet-grey oxfords), Koban Light (police-box watchman loafers)\n- medium: Rain Check (geta, dot pattern like rain on wood), Osaka Neon (sneaker, one pink neon accent), Karaoke Interlude (slipper, check pattern, booth-plum)\n- high: Butler Shift (pinstripe, faint service-bell chime every 4th step, bell charm), Alley Contact (camo trousers, informant under izakaya signs, low murmur slide), Cold Case (aged-wood geta, hollow moon-lit echo, moon charm)\n- extra: Paper Round (newspaper boy, paper-rustle squeak, star charm), Stakeout (heavy boot thud, camo, cat charm — the case that blinked first)\n\nTier counts, shape spread (6 shapes), extra-sound counts and sound similarity all satisfy the checker on the first run; the only iteration was renaming two skins to strengthen the Japan-first requirement (7 of 10 now carry a Japanese hook).\n\nUnsure about: whether \"Butler Shift\" and \"Stakeout\" read as Japanese enough — they lean on the film-noir side of the ticket rather than the Japan side, but the set as a whole is over the two-thirds line.\n\nGame-code problems found: none that break anything. Two minor observations: the checker's `text()` uses `s.length` (UTF-16 units) for the max but `s.trim().length >= 3` for the min, so a name that is only whitespace-plus-few-chars could pass oddly; and `step()` in skins.js plays the extra note when `count % x.every === 0`, so an `every` of 1 means every step — consistent, just worth knowing the semantics."
+}

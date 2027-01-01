@@ -1,0 +1,62 @@
+{
+ "run_id": "run-20261231-0233",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-042",
+  "source": "tickets/backlog/PLC-042-street-apartment-blocks.md",
+  "board_ref": "t_cf9d4952"
+ },
+ "started_at": "2026-12-31T10:33:24.852Z",
+ "ended_at": "2026-12-31T10:38:32.087Z",
+ "wall_clock": {
+  "total_seconds": 307,
+  "execution_seconds": 306,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-042.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-042.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 306,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json"
+ ],
+ "worker_note": "k.\n\nWhat I made — `places/candidates/PLC-042.json`, \"Danchi Block Four\":\n\n- **Idea:** a pale-concrete danchi (public housing) row in Sapporo snow. Line: \"Every balcony has a number. Mine has a meeting.\" (48 chars, dry, no exclamation).\n- **Theme:** cold overcast grey-blue with warm amber windows; ice `#14202e` against pavement `#7c7e86` for a strong contrast; snowfall 1.5.\n- **Shops:** COIN (coin laundry), TOFU, MILK — all small danchi-frontage businesses, distinct board/text colours with the required contrast.\n- **Props (all within x -2.6..6.6):** balcony bedding (pale duvets and a red blanket on the railings), glowing apartment-number plates on the wall, a clothesline strung over the sidewalk with laundry, a water tower on the kerb with a red beacon, a stack of chunky coloured blocks (a quiet nod to the falling-block-puzzle wink from IDEAS.md — a game about a commute that never ends, stacked in four colours), and a small octopus-park slide with a stepped run.\n- **Landmark:** a tall danchi tower at x -10 with a lit window band and a water tank on the roof, 30 m, left of the clock tower.\n\nUnsure about: the \"block stack\" prop is the one wink; it reads as toy blocks first and the puzzle nod second, which is deliberate but subtle.\n\nGame-code problems found: none — the checker ran clean. One small note: `check_places.js` allows props to x 12 but the ticket's Arcade district wants 6.6; the checker does not enforce that narrower limit, so it is only a convention I followed by hand."
+}

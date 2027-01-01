@@ -1,0 +1,359 @@
+{
+ "name": "Hump Day Dunes",
+ "line": "Camels pose for photos. I pose for the quarterly plan.",
+ "theme": {
+  "skyTop": "#2c3a5e",
+  "skyMid": "#7c7a90",
+  "skyLow": "#d8b488",
+  "fog": "#d2ac82",
+  "fogNear": 14,
+  "fogFar": 85,
+  "light": "#f2e4c8",
+  "ground": "#6a6258",
+  "lightPower": 0.85,
+  "sun": "#ffd890",
+  "sunPower": 0.2,
+  "road": "#56525e",
+  "pavement": "#9a9080",
+  "snow": "#f2eee2",
+  "ice": "#14203c",
+  "shine": [
+   "#ffd88a",
+   "#e89a4a",
+   "#7ad8e8"
+  ],
+  "walls": [
+   "#8a7a68",
+   "#74685e",
+   "#9c8c7a",
+   "#665e60"
+  ],
+  "windows": "#ffd890",
+  "lit": 0.55,
+  "snowfall": 1,
+  "office": "#6e6a78"
+ },
+ "keep": {
+  "trees": false,
+  "poles": true,
+  "fence": false
+ },
+ "near": {
+  "height": [4, 7],
+  "width": [5, 9]
+ },
+ "across": {
+  "height": [5, 9],
+  "width": [10, 18]
+ },
+ "shops": [
+  {
+   "sign": "NASHI",
+   "board": "#6e4a22",
+   "text": "#f8f0d8",
+   "wall": "#7a6a58",
+   "awning": "#2f5f8a",
+   "window": "#ffe6b0",
+   "goods": [
+    "#d8c05a",
+    "#e4cc66",
+    "#f0ead8"
+   ],
+   "floors": 2
+  },
+  {
+   "sign": "CAMEL",
+   "board": "#23485e",
+   "text": "#ffd88a",
+   "wall": "#6a5e50",
+   "awning": "#b8452e",
+   "window": "#ffe2a0",
+   "goods": [
+    "#c99a5e",
+    "#b8895a",
+    "#e8e0d0"
+   ],
+   "floors": 1
+  },
+  {
+   "sign": "SAND",
+   "board": "#1f4a44",
+   "text": "#fff0d8",
+   "wall": "#665e54",
+   "awning": "#c8a03a",
+   "window": "#ffedb8",
+   "goods": [
+    "#cfa45c",
+    "#e6be74",
+    "#eef2f6"
+   ],
+   "floors": 2
+  }
+ ],
+ "props": [
+  {
+   "name": "photo camel",
+   "every": 16,
+   "first": 5,
+   "boxes": [
+    {
+     "size": [0.85, 0.65, 1.5],
+     "at": [2.4, 1.05, 0],
+     "color": "#c99a5e",
+     "glow": false
+    },
+    {
+     "size": [0.55, 0.4, 0.55],
+     "at": [2.4, 1.55, 0],
+     "color": "#d4a86a",
+     "glow": false
+    },
+    {
+     "size": [0.9, 0.14, 0.7],
+     "at": [2.4, 1.42, 0.1],
+     "color": "#b8452e",
+     "glow": false
+    },
+    {
+     "size": [0.26, 0.75, 0.28],
+     "at": [2.4, 1.7, -0.72],
+     "color": "#c99a5e",
+     "glow": false
+    },
+    {
+     "size": [0.26, 0.26, 0.5],
+     "at": [2.4, 2.05, -0.85],
+     "color": "#d4a86a",
+     "glow": false
+    },
+    {
+     "size": [0.16, 0.75, 0.16],
+     "at": [2.1, 0.37, -0.55],
+     "color": "#a87e4e",
+     "glow": false
+    },
+    {
+     "size": [0.16, 0.75, 0.16],
+     "at": [2.7, 0.37, -0.55],
+     "color": "#a87e4e",
+     "glow": false
+    },
+    {
+     "size": [0.16, 0.75, 0.16],
+     "at": [2.1, 0.37, 0.55],
+     "color": "#a87e4e",
+     "glow": false
+    },
+    {
+     "size": [0.16, 0.75, 0.16],
+     "at": [2.7, 0.37, 0.55],
+     "color": "#a87e4e",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "pear stall",
+   "every": 13,
+   "first": 3,
+   "boxes": [
+    {
+     "size": [0.8, 0.85, 1.25],
+     "at": [-2.15, 0.42, 0],
+     "color": "#8f6238",
+     "glow": false
+    },
+    {
+     "size": [0.6, 0.3, 0.95],
+     "at": [-2.15, 1.0, 0],
+     "color": "#d8c05a",
+     "glow": false
+    },
+    {
+     "size": [0.4, 0.22, 0.6],
+     "at": [-2.15, 1.26, 0.05],
+     "color": "#e4cc66",
+     "glow": false
+    },
+    {
+     "size": [0.95, 0.08, 1.35],
+     "at": [-2.1, 2.0, 0],
+     "color": "#2f5f8a",
+     "glow": false
+    },
+    {
+     "size": [0.12, 0.12, 0.12],
+     "at": [-1.85, 1.7, 0.35],
+     "color": "#ffe08a",
+     "glow": true
+    },
+    {
+     "size": [0.08, 0.9, 0.08],
+     "at": [-2.45, 1.35, 0.55],
+     "color": "#6a563c",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "sand dune",
+   "every": 21,
+   "first": 6,
+   "boxes": [
+    {
+     "size": [1.3, 0.8, 2.6],
+     "at": [3.3, 0.4, 0],
+     "color": "#cfa45c",
+     "glow": false
+    },
+    {
+     "size": [1.0, 0.6, 2.0],
+     "at": [3.3, 1.1, 0],
+     "color": "#dcb268",
+     "glow": false
+    },
+    {
+     "size": [0.7, 0.5, 1.4],
+     "at": [3.3, 1.65, 0],
+     "color": "#e6be74",
+     "glow": false
+    },
+    {
+     "size": [0.74, 0.1, 1.44],
+     "at": [3.3, 1.95, 0],
+     "color": "#eef2f6",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "kerb snow heap",
+   "every": 9,
+   "first": 2,
+   "boxes": [
+    {
+     "size": [0.95, 0.42, 1.7],
+     "at": [2.05, 0.21, 0],
+     "color": "#e4eaf0",
+     "glow": false
+    },
+    {
+     "size": [0.62, 0.3, 1.2],
+     "at": [2.05, 0.57, 0.1],
+     "color": "#f2f6fa",
+     "glow": false
+    },
+    {
+     "size": [0.08, 0.9, 0.08],
+     "at": [2.3, 0.45, 0.6],
+     "color": "#8a6a48",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "sea wind sign",
+   "every": 18,
+   "first": 4,
+   "boxes": [
+    {
+     "size": [0.12, 2.5, 0.12],
+     "at": [-2.05, 1.25, 0],
+     "color": "#5d566c",
+     "glow": false
+    },
+    {
+     "size": [0.5, 0.08, 0.08],
+     "at": [-1.9, 2.35, 0],
+     "color": "#5d566c",
+     "glow": false
+    },
+    {
+     "size": [0.85, 0.55, 0.06],
+     "at": [-2.05, 1.95, 0.3],
+     "color": "#2f6488",
+     "glow": false
+    },
+    {
+     "size": [0.7, 0.1, 0.08],
+     "at": [-2.05, 2.05, 0.34],
+     "color": "#7ad8e8",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "name": "festival lantern string",
+   "every": 12,
+   "first": 3,
+   "boxes": [
+    {
+     "size": [4.4, 0.04, 0.04],
+     "at": [0.2, 3.55, 0],
+     "color": "#3a3d52",
+     "glow": false
+    },
+    {
+     "size": [0.24, 0.32, 0.24],
+     "at": [-1.0, 3.32, 0],
+     "color": "#ff8a4a",
+     "glow": true
+    },
+    {
+     "size": [0.24, 0.32, 0.24],
+     "at": [0.3, 3.32, 0],
+     "color": "#ffd88a",
+     "glow": true
+    },
+    {
+     "size": [0.24, 0.32, 0.24],
+     "at": [1.6, 3.32, 0],
+     "color": "#ff8a4a",
+     "glow": true
+    }
+   ]
+  }
+ ],
+ "landmark": [
+  {
+   "size": [14, 3, 3],
+   "at": [-9, 1.5, 0],
+   "color": "#c9a25a"
+  },
+  {
+   "size": [10, 3, 2.6],
+   "at": [-9, 4.5, 0],
+   "color": "#d6ae64"
+  },
+  {
+   "size": [6, 3, 2.2],
+   "at": [-9, 7.5, 0],
+   "color": "#e2ba70"
+  },
+  {
+   "size": [6.3, 0.35, 2.5],
+   "at": [-9, 9.2, 0],
+   "color": "#f0ece0"
+  },
+  {
+   "size": [22, 1.4, 1.6],
+   "at": [-9, 0.7, 2.8],
+   "color": "#2f6488"
+  },
+  {
+   "size": [22.2, 0.3, 1.7],
+   "at": [-9, 1.55, 2.8],
+   "color": "#eef4f6"
+  },
+  {
+   "size": [1.2, 5, 1.2],
+   "at": [-18.5, 2.5, 0],
+   "color": "#efe8dc"
+  },
+  {
+   "size": [1.4, 0.6, 1.4],
+   "at": [-18.5, 5.3, 0],
+   "color": "#ffd88a"
+  }
+ ]
+}

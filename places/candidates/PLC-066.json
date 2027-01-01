@@ -1,0 +1,304 @@
+{
+ "name": "Corner of Convenience",
+ "line": "The stores never close. The office does.",
+ "theme": {
+  "skyTop": "#0b1026",
+  "skyMid": "#1d2748",
+  "skyLow": "#3c4a78",
+  "fog": "#3a4874",
+  "fogNear": 10,
+  "fogFar": 70,
+  "light": "#cfd8ee",
+  "ground": "#2c3450",
+  "lightPower": 0.6,
+  "sun": "#e8ecf8",
+  "sunPower": 0.12,
+  "road": "#232a42",
+  "pavement": "#525d7c",
+  "snow": "#dfe6f2",
+  "ice": "#0e1526",
+  "shine": [
+   "#ffd27a",
+   "#6ae08a",
+   "#e8f0ff"
+  ],
+  "walls": [
+   "#3e4666",
+   "#4a4258",
+   "#37415e",
+   "#52506a"
+  ],
+  "windows": "#ffd89a",
+  "lit": 0.85,
+  "snowfall": 1,
+  "office": "#424a66"
+ },
+ "keep": {
+  "trees": false,
+  "poles": true,
+  "fence": false
+ },
+ "near": {
+  "height": [4, 7],
+  "width": [5, 9]
+ },
+ "across": {
+  "height": [5, 9],
+  "width": [10, 18]
+ },
+ "shops": [
+  {
+   "sign": "YUKI MART",
+   "board": "#1e6a4a",
+   "text": "#f4f8ea",
+   "wall": "#46506e",
+   "awning": "#d8b24a",
+   "window": "#ffe8b0",
+   "goods": [
+    "#f0ead8",
+    "#3f8a5a",
+    "#e8a04a"
+   ],
+   "floors": 1
+  },
+  {
+   "sign": "AKARI",
+   "board": "#274a8a",
+   "text": "#f8f0d8",
+   "wall": "#3e4666",
+   "awning": "#c85a3a",
+   "window": "#ffdfa0",
+   "goods": [
+    "#e85a3a",
+    "#f0c860",
+    "#e8e0d0"
+   ],
+   "floors": 2
+  },
+  {
+   "sign": "HAKOYA",
+   "board": "#7a3a5e",
+   "text": "#f4e8f0",
+   "wall": "#4a4258",
+   "awning": "#3a8a7a",
+   "window": "#ffe6c0",
+   "goods": [
+    "#d86a8a",
+    "#8ad0b0",
+    "#f0e0c0"
+   ],
+   "floors": 1
+  },
+  {
+   "sign": "TSUKI 24",
+   "board": "#b8862a",
+   "text": "#241c0c",
+   "wall": "#52506a",
+   "awning": "#2e5a8a",
+   "window": "#ffdc98",
+   "goods": [
+    "#f0d070",
+    "#c85a3a",
+    "#e8f0e0"
+   ],
+   "floors": 2
+  }
+ ],
+ "props": [
+  {
+   "name": "signal post",
+   "every": 13,
+   "first": 5,
+   "boxes": [
+    {
+     "size": [0.12, 3.1, 0.12],
+     "at": [-1.75, 1.55, 0],
+     "color": "#333a52",
+     "glow": false
+    },
+    {
+     "size": [0.34, 0.95, 0.34],
+     "at": [-1.75, 3.45, 0],
+     "color": "#23283a",
+     "glow": false
+    },
+    {
+     "size": [0.18, 0.18, 0.18],
+     "at": [-1.56, 3.68, 0],
+     "color": "#d84a3a",
+     "glow": true
+    },
+    {
+     "size": [0.18, 0.18, 0.18],
+     "at": [-1.56, 3.22, 0],
+     "color": "#6ae08a",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "name": "shop blade sign",
+   "every": 10,
+   "first": 4,
+   "boxes": [
+    {
+     "size": [0.5, 0.07, 0.07],
+     "at": [-1.7, 3.3, 0],
+     "color": "#2c3148",
+     "glow": false
+    },
+    {
+     "size": [0.12, 1.3, 0.6],
+     "at": [-1.62, 2.55, 0],
+     "color": "#ffd27a",
+     "glow": true
+    },
+    {
+     "size": [0.18, 0.09, 0.66],
+     "at": [-1.62, 3.24, 0],
+     "color": "#2c3148",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "drink cooler",
+   "every": 12,
+   "first": 6,
+   "boxes": [
+    {
+     "size": [0.8, 1.7, 0.62],
+     "at": [2.6, 0.85, 0],
+     "color": "#2e5a8a",
+     "glow": false
+    },
+    {
+     "size": [0.06, 1.15, 0.5],
+     "at": [2.17, 1.0, 0],
+     "color": "#cfe8f0",
+     "glow": true
+    },
+    {
+     "size": [0.86, 0.16, 0.68],
+     "at": [2.6, 1.78, 0],
+     "color": "#ffd27a",
+     "glow": true
+    },
+    {
+     "size": [0.88, 0.07, 0.7],
+     "at": [2.6, 1.9, 0],
+     "color": "#e8eef6",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "kerb snow heap",
+   "every": 7,
+   "first": 3,
+   "boxes": [
+    {
+     "size": [0.95, 0.5, 2.8],
+     "at": [2.25, 0.25, 0],
+     "color": "#dfe6f2",
+     "glow": false
+    },
+    {
+     "size": [0.55, 0.3, 1.5],
+     "at": [2.5, 0.62, 0.5],
+     "color": "#eef2f8",
+     "glow": false
+    },
+    {
+     "size": [0.45, 0.22, 1.1],
+     "at": [2.85, 0.11, -0.9],
+     "color": "#c9d2de",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "corner banner",
+   "every": 16,
+   "first": 8,
+   "boxes": [
+    {
+     "size": [3.6, 0.05, 0.05],
+     "at": [0.5, 3.62, 0],
+     "color": "#2c3148",
+     "glow": false
+    },
+    {
+     "size": [0.85, 0.9, 0.08],
+     "at": [0.2, 3.25, 0],
+     "color": "#e8b23a",
+     "glow": false
+    },
+    {
+     "size": [0.55, 0.65, 0.08],
+     "at": [-0.85, 3.28, 0],
+     "color": "#6ae08a",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "delivery stack",
+   "every": 18,
+   "first": 10,
+   "boxes": [
+    {
+     "size": [0.66, 0.42, 0.86],
+     "at": [2.7, 0.21, 0],
+     "color": "#3a6a8a",
+     "glow": false
+    },
+    {
+     "size": [0.6, 0.36, 0.76],
+     "at": [2.7, 0.6, 0.04],
+     "color": "#2e5470",
+     "glow": false
+    },
+    {
+     "size": [0.5, 0.14, 0.62],
+     "at": [2.7, 0.85, 0.04],
+     "color": "#7ae0a0",
+     "glow": false
+    },
+    {
+     "size": [0.54, 0.06, 0.66],
+     "at": [2.7, 0.95, 0.04],
+     "color": "#e8eef6",
+     "glow": false
+    }
+   ]
+  }
+ ],
+ "landmark": [
+  {
+   "size": [7, 21, 6],
+   "at": [-10, 10.5, 0],
+   "color": "#2e3650"
+  },
+  {
+   "size": [7.4, 2.4, 6.4],
+   "at": [-10, 15, 0],
+   "color": "#ffd27a"
+  },
+  {
+   "size": [5.6, 4, 5],
+   "at": [-10, 19.5, 0],
+   "color": "#39415e"
+  },
+  {
+   "size": [6, 1.2, 5.4],
+   "at": [-10, 22.2, 0],
+   "color": "#232a40"
+  },
+  {
+   "size": [0.9, 1.3, 0.9],
+   "at": [-10, 23.6, 0],
+   "color": "#e8f0ff"
+  }
+ ]
+}

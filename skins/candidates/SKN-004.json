@@ -1,0 +1,246 @@
+{
+  "name": "Year End Commute",
+  "kind": "variety",
+  "skins": [
+    {
+      "name": "Year End Party",
+      "line": "Dressed for the party. Half of it is already over.",
+      "shape": "oxford",
+      "shine": 85,
+      "colors": {
+        "shoe": "#5c2233",
+        "sole": "#9c6f3f",
+        "accent": "#b98f45",
+        "trousers": "#262a38",
+        "stripe": "#b98f45",
+        "glove": "#2e2a33",
+        "cuff": "#e8e4da",
+        "bag": "#3d2f2a",
+        "trim": "#241b17",
+        "buckle": "#c9a24a"
+      },
+      "pattern": "pinstripe",
+      "sound": {
+        "step": { "pitch": 760, "ring": 1.4, "volume": 0.34, "length": 0.075 },
+        "ice": { "pitch": 3300, "ring": 4, "volume": 0.48, "length": 0.05 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Last Working Day",
+      "line": "The desk is clean. The commute is not.",
+      "shape": "loafer",
+      "shine": 55,
+      "colors": {
+        "shoe": "#8a6a44",
+        "sole": "#3a2c20",
+        "accent": "#4a3524",
+        "trousers": "#333a4d",
+        "stripe": "#333a4d",
+        "glove": "#35323a",
+        "cuff": "#e3e0d6",
+        "bag": "#4c4238",
+        "trim": "#2a241e",
+        "buckle": "#9aa0ad"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 1150, "ring": 2.0, "volume": 0.33, "length": 0.05 },
+        "ice": { "pitch": 3900, "ring": 5, "volume": 0.5, "length": 0.045 },
+        "extra": { "from": 850, "to": 1150, "volume": 0.03, "length": 0.05, "every": 3, "wave": "sine" }
+      }
+    },
+    {
+      "name": "New Year's Eve",
+      "line": "Snow on the shoulders. Emails on the phone.",
+      "shape": "boot",
+      "shine": 35,
+      "colors": {
+        "shoe": "#23282e",
+        "sole": "#6b5a44",
+        "accent": "#8a4b32",
+        "trousers": "#3d4a5a",
+        "stripe": "#3d4a5a",
+        "glove": "#26282f",
+        "cuff": "#ddd8cc",
+        "bag": "#33302e",
+        "trim": "#171512",
+        "buckle": "#b08d4a"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 230, "ring": 0.7, "volume": 0.55, "length": 0.16 },
+        "ice": { "pitch": 2500, "ring": 2.5, "volume": 0.42, "length": 0.09 },
+        "extra": null
+      }
+    },
+    {
+      "name": "First Shrine Visit",
+      "line": "Clacking toward the shrine. The office trails behind.",
+      "shape": "geta",
+      "shine": 25,
+      "colors": {
+        "shoe": "#b58a5e",
+        "sole": "#6e4a2c",
+        "accent": "#8f3038",
+        "trousers": "#2e3a4e",
+        "stripe": "#2e3a4e",
+        "glove": "#30323a",
+        "cuff": "#e9e4d8",
+        "bag": "#3d3630",
+        "trim": "#211c17",
+        "buckle": "#a89468"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 1400, "ring": 6, "volume": 0.45, "length": 0.055 },
+        "ice": { "pitch": 4600, "ring": 8, "volume": 0.5, "length": 0.05 },
+        "extra": { "from": 2100, "to": 2000, "volume": 0.03, "length": 0.04, "every": 3, "wave": "sine" }
+      }
+    },
+    {
+      "name": "First Working Day",
+      "line": "The office is warm. The shoes are not.",
+      "shape": "sneaker",
+      "shine": 10,
+      "colors": {
+        "shoe": "#cfd6da",
+        "sole": "#7c828e",
+        "accent": "#b23a3a",
+        "trousers": "#4a5548",
+        "stripe": "#4a5548",
+        "glove": "#3c3f46",
+        "cuff": "#eceef2",
+        "bag": "#565049",
+        "trim": "#322d28",
+        "buckle": "#c8b06a"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 1750, "ring": 1.0, "volume": 0.3, "length": 0.045 },
+        "ice": { "pitch": 4900, "ring": 6, "volume": 0.46, "length": 0.05 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Lucky Bag",
+      "line": "Bought the bag sealed. Contents a mystery.",
+      "shape": "loafer",
+      "shine": 60,
+      "colors": {
+        "shoe": "#7a2f3a",
+        "sole": "#3a2c22",
+        "accent": "#d6a748",
+        "trousers": "#262a33",
+        "stripe": "#c9a24a",
+        "glove": "#2f2a33",
+        "cuff": "#efe9dc",
+        "bag": "#6e2530",
+        "trim": "#241318",
+        "buckle": "#b98f45"
+      },
+      "pattern": "pinstripe",
+      "sound": {
+        "step": { "pitch": 980, "ring": 2.6, "volume": 0.36, "length": 0.065 },
+        "ice": { "pitch": 3700, "ring": 5, "volume": 0.5, "length": 0.05 },
+        "extra": { "from": 1500, "to": 1700, "volume": 0.04, "length": 0.045, "every": 2, "wave": "triangle" }
+      }
+    },
+    {
+      "name": "Half Price Cake",
+      "line": "December 26th. The cake is half what it was.",
+      "shape": "oxford",
+      "shine": 70,
+      "colors": {
+        "shoe": "#33241c",
+        "sole": "#b98a4e",
+        "accent": "#c9a24a",
+        "trousers": "#5a6b7a",
+        "stripe": "#5a6b7a",
+        "glove": "#2c2a31",
+        "cuff": "#e5e1d6",
+        "bag": "#52443a",
+        "trim": "#2b221c",
+        "buckle": "#c8b06a"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 620, "ring": 1.1, "volume": 0.31, "length": 0.09 },
+        "ice": { "pitch": 3100, "ring": 3.5, "volume": 0.44, "length": 0.06 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Office Slippers",
+      "line": "Changed at the door. Walked out like this.",
+      "shape": "slipper",
+      "shine": 5,
+      "colors": {
+        "shoe": "#66705f",
+        "sole": "#3a3f47",
+        "accent": "#d9d4c8",
+        "trousers": "#4a4038",
+        "stripe": "#4a4038",
+        "glove": "#33302d",
+        "cuff": "#e5e1d6",
+        "bag": "#2f3a44",
+        "trim": "#14181c",
+        "buckle": "#8d949c"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 340, "ring": 0.6, "volume": 0.25, "length": 0.13 },
+        "ice": { "pitch": 2300, "ring": 1.8, "volume": 0.34, "length": 0.1 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Year End Cleanup",
+      "line": "Sweeping the office. The sidewalk sweeps back.",
+      "shape": "boot",
+      "shine": 20,
+      "colors": {
+        "shoe": "#5a4632",
+        "sole": "#201d1b",
+        "accent": "#8a8f98",
+        "trousers": "#2b3040",
+        "stripe": "#2b3040",
+        "glove": "#2e2a26",
+        "cuff": "#dfe3ea",
+        "bag": "#38302a",
+        "trim": "#221d19",
+        "buckle": "#a89a7c"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 420, "ring": 0.9, "volume": 0.5, "length": 0.12 },
+        "ice": { "pitch": 2600, "ring": 3, "volume": 0.4, "length": 0.08 },
+        "extra": { "from": 600, "to": 480, "volume": 0.03, "length": 0.06, "every": 4, "wave": "triangle" }
+      }
+    },
+    {
+      "name": "Red and White",
+      "line": "Festive socks. Serious commute.",
+      "shape": "sneaker",
+      "shine": 15,
+      "colors": {
+        "shoe": "#e8e2d4",
+        "sole": "#37343a",
+        "accent": "#d64545",
+        "trousers": "#a03a3a",
+        "stripe": "#a03a3a",
+        "glove": "#3a3d45",
+        "cuff": "#f4f2ea",
+        "bag": "#a8433c",
+        "trim": "#2c1f1e",
+        "buckle": "#d6a748"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 1300, "ring": 1.6, "volume": 0.33, "length": 0.06 },
+        "ice": { "pitch": 4300, "ring": 6.5, "volume": 0.48, "length": 0.045 },
+        "extra": null
+      }
+    }
+  ]
+}

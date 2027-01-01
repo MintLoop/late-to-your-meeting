@@ -1,0 +1,334 @@
+{
+  "name": "Fish Market at Dawn",
+  "line": "The auction started at four. The meeting started later.",
+  "theme": {
+    "skyTop": "#26335e",
+    "skyMid": "#56739f",
+    "skyLow": "#c2d4e4",
+    "fog": "#bcd0e2",
+    "fogNear": 14,
+    "fogFar": 85,
+    "light": "#dbe6f2",
+    "ground": "#59617a",
+    "lightPower": 0.85,
+    "sun": "#ffcfa0",
+    "sunPower": 0.3,
+    "road": "#4c5468",
+    "pavement": "#7e8798",
+    "snow": "#f0f6fc",
+    "ice": "#131c38",
+    "shine": [
+      "#ffc860",
+      "#cfe2f0",
+      "#e05a3a"
+    ],
+    "walls": [
+      "#6a7488",
+      "#565f72",
+      "#7d8798",
+      "#4a5266"
+    ],
+    "windows": "#ffd890",
+    "lit": 0.6,
+    "snowfall": 1.2,
+    "office": "#5c6880"
+  },
+  "keep": {
+    "trees": false,
+    "poles": true,
+    "fence": false
+  },
+  "near": {
+    "height": [4, 7],
+    "width": [5, 9]
+  },
+  "across": {
+    "height": [5, 9],
+    "width": [10, 18]
+  },
+  "shops": [
+    {
+      "sign": "FISH",
+      "board": "#1f3a6e",
+      "text": "#ffe8b0",
+      "wall": "#6a7488",
+      "awning": "#a83226",
+      "window": "#ffd890",
+      "goods": [
+        "#9ab8d0",
+        "#e05a3a",
+        "#f0ead8",
+        "#cfe2f0"
+      ],
+      "floors": 2
+    },
+    {
+      "sign": "IKURA",
+      "board": "#a83226",
+      "text": "#fff0d0",
+      "wall": "#565f72",
+      "awning": "#2e5f4a",
+      "window": "#ffe6b0",
+      "goods": [
+        "#e8843a",
+        "#f0a040",
+        "#d8502a"
+      ],
+      "floors": 1
+    },
+    {
+      "sign": "KANI",
+      "board": "#2e5f4a",
+      "text": "#ffe4a0",
+      "wall": "#7d8798",
+      "awning": "#1f3a6e",
+      "window": "#ffd890",
+      "goods": [
+        "#d8502a",
+        "#e8e0d0",
+        "#9ab8d0"
+      ],
+      "floors": 2
+    }
+  ],
+  "props": [
+    {
+      "name": "ice stall",
+      "every": 11,
+      "first": 2,
+      "boxes": [
+        {
+          "size": [1.4, 0.9, 1.8],
+          "at": [2.9, 0.45, 0],
+          "color": "#5c6678",
+          "glow": false
+        },
+        {
+          "size": [1.2, 0.5, 1.6],
+          "at": [2.9, 1.15, 0],
+          "color": "#bfe4f4",
+          "glow": false
+        },
+        {
+          "size": [0.08, 2.2, 0.08],
+          "at": [2.3, 1.1, 0],
+          "color": "#3f4658",
+          "glow": false
+        },
+        {
+          "size": [0.24, 0.3, 0.24],
+          "at": [2.3, 2.0, 0],
+          "color": "#ffc860",
+          "glow": true
+        },
+        {
+          "size": [1.6, 0.12, 2.0],
+          "at": [2.9, 2.3, 0],
+          "color": "#2e4a7a",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "drift ice heap",
+      "every": 13,
+      "first": 5,
+      "boxes": [
+        {
+          "size": [1.6, 0.7, 2.4],
+          "at": [2.45, 0.35, 0],
+          "color": "#dceaf4",
+          "glow": false
+        },
+        {
+          "size": [1.0, 0.6, 1.4],
+          "at": [2.55, 0.95, 0.3],
+          "color": "#cfe2f0",
+          "glow": false
+        },
+        {
+          "size": [0.6, 0.4, 0.8],
+          "at": [2.45, 1.4, -0.2],
+          "color": "#e8f4fb",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "fish crates",
+      "every": 9,
+      "first": 3,
+      "boxes": [
+        {
+          "size": [0.8, 0.5, 1.0],
+          "at": [3.2, 0.25, 0],
+          "color": "#8a6a48",
+          "glow": false
+        },
+        {
+          "size": [0.7, 0.45, 0.8],
+          "at": [3.2, 0.72, 0.1],
+          "color": "#a07a50",
+          "glow": false
+        },
+        {
+          "size": [0.25, 0.18, 0.9],
+          "at": [3.2, 1.05, 0.1],
+          "color": "#9ab8d0",
+          "glow": false
+        },
+        {
+          "size": [0.72, 0.06, 0.82],
+          "at": [3.2, 0.97, 0.1],
+          "color": "#eef4fa",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "hanging banner",
+      "every": 10,
+      "first": 4,
+      "boxes": [
+        {
+          "size": [4.4, 0.05, 0.05],
+          "at": [0.2, 3.4, 0],
+          "color": "#2c3346",
+          "glow": false
+        },
+        {
+          "size": [0.7, 0.6, 0.06],
+          "at": [0.2, 3.0, 0],
+          "color": "#a83226",
+          "glow": false
+        },
+        {
+          "size": [0.72, 0.12, 0.08],
+          "at": [0.2, 2.8, 0],
+          "color": "#ffc860",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "market lamp",
+      "every": 14,
+      "first": 6,
+      "boxes": [
+        {
+          "size": [0.4, 0.3, 0.4],
+          "at": [3.5, 0.15, 0],
+          "color": "#565f72",
+          "glow": false
+        },
+        {
+          "size": [0.12, 3.0, 0.12],
+          "at": [3.5, 1.5, 0],
+          "color": "#3a4256",
+          "glow": false
+        },
+        {
+          "size": [0.7, 0.08, 0.08],
+          "at": [3.2, 3.0, 0],
+          "color": "#3a4256",
+          "glow": false
+        },
+        {
+          "size": [0.4, 0.25, 0.4],
+          "at": [2.9, 2.85, 0],
+          "color": "#ffd890",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "lucky cat on a crate",
+      "every": 16,
+      "first": 8,
+      "boxes": [
+        {
+          "size": [0.6, 0.5, 0.6],
+          "at": [-1.85, 0.25, 0],
+          "color": "#6a5a48",
+          "glow": false
+        },
+        {
+          "size": [0.35, 0.4, 0.3],
+          "at": [-1.75, 0.7, 0],
+          "color": "#f0ece0",
+          "glow": false
+        },
+        {
+          "size": [0.3, 0.25, 0.25],
+          "at": [-1.75, 1.02, 0],
+          "color": "#f4f0e6",
+          "glow": false
+        },
+        {
+          "size": [0.06, 0.2, 0.18],
+          "at": [-1.6, 0.72, 0],
+          "color": "#e8b84a",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "rubber boots",
+      "every": 12,
+      "first": 3,
+      "boxes": [
+        {
+          "size": [0.24, 0.1, 0.4],
+          "at": [3.0, 0.05, 0.15],
+          "color": "#e8b830",
+          "glow": false
+        },
+        {
+          "size": [0.22, 0.35, 0.22],
+          "at": [3.0, 0.27, 0.0],
+          "color": "#f0c840",
+          "glow": false
+        },
+        {
+          "size": [0.24, 0.1, 0.4],
+          "at": [3.0, 0.05, 0.75],
+          "color": "#e8b830",
+          "glow": false
+        },
+        {
+          "size": [0.22, 0.35, 0.22],
+          "at": [3.0, 0.27, 0.6],
+          "color": "#f0c840",
+          "glow": false
+        }
+      ]
+    }
+  ],
+  "landmark": [
+    {
+      "size": [20, 9, 14],
+      "at": [-9, 4.5, 0],
+      "color": "#44507a"
+    },
+    {
+      "size": [14, 8, 10],
+      "at": [-9, 13, 0],
+      "color": "#4c5a88"
+    },
+    {
+      "size": [8, 6, 6],
+      "at": [-9, 20, 0],
+      "color": "#566494"
+    },
+    {
+      "size": [4.5, 3, 4.5],
+      "at": [-9, 24.5, 0],
+      "color": "#dfe8f2"
+    },
+    {
+      "size": [3, 1.6, 3],
+      "at": [-9, 26.8, 0],
+      "color": "#f2f6fb"
+    }
+  ]
+}

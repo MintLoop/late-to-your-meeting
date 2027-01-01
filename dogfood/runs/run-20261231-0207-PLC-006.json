@@ -1,0 +1,56 @@
+{
+ "run_id": "run-20261231-0207",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-006",
+  "source": "tickets/backlog/PLC-006-shrine-street.md",
+  "board_ref": "t_5557eae1"
+ },
+ "started_at": "2026-12-31T10:07:59.741Z",
+ "ended_at": "2026-12-31T10:09:56.594Z",
+ "wall_clock": {
+  "total_seconds": 117,
+  "execution_seconds": 116,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-006.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-006.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 116,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? skins/candidates/SKN-005.json"
+ ],
+ "worker_note": "        }\r\n│        ]\r\n│      },\r\nDone — `RESULT: PASS` on the first check run.\n\nWhat I made: `places/candidates/PLC-006.json`, \"Shrine Road\". A clear winter-afternoon theme (deep blue sky fading to pale gold at the horizon, warm sun, no snowfall) with three small shops (OMAMORI, MOCHI, OMIYAGE) in red/green/indigo boards, and five props: a torii gate straddling the sidewalk (crossbeam just above 2.7 m), a glowing stone lantern on the snowbank, a paper-charm post on the building side, a charm rack with hanging shide, and a stone water basin. All props stay within x -2.6 to 6.6 for the Arcade district. The landmark is a very large red torii at x -6 to -12, about 27 m tall, with a snow-capped black kasagi and a gold plaque — the street ends in a gate, as the ticket asked. Main colours: vermilion red, warm wood brown, stone grey, with a bright amber glow as the accent. Ice is a near-black blue (#16243c) against mid-grey pavement, which stands out strongly.\n\nOne thing I'm unsure about: I set `keep.poles` to false for a clean shrine-road look, but the ticket didn't specify — easy to flip if power poles are wanted.\n\nProblems noticed in the game code: minor only — `theme_rules.js` has a duplicated `goku` entry in the OWNED regex, and `check_places.js` line 42's failure message says \"x must stay within -2.6 and 12\" while the check itself allows up to 12 (the ticket's narrower -2.6 to 6.6 is an arcade-side rule the checker doesn't enforce, so I honoured it manually). Nothing blocking."
+}

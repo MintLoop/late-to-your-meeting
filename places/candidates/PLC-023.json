@@ -1,0 +1,339 @@
+{
+  "name": "White Ferry, Red Tape",
+  "line": "The ferry is blocking the street. So is the agenda.",
+  "theme": {
+    "skyTop": "#2c4a5e",
+    "skyMid": "#5f8496",
+    "skyLow": "#cfe0dc",
+    "fog": "#c8dcd8",
+    "fogNear": 12,
+    "fogFar": 70,
+    "light": "#e8f0ee",
+    "ground": "#5f6b70",
+    "lightPower": 0.8,
+    "sun": "#fff0d0",
+    "sunPower": 0.18,
+    "road": "#4c565e",
+    "pavement": "#7d8a8c",
+    "snow": "#eef4f4",
+    "ice": "#101b30",
+    "shine": [
+      "#d8ece8",
+      "#8ab4c4",
+      "#ffc878"
+    ],
+    "walls": [
+      "#6b7a82",
+      "#59666e",
+      "#7e8a90",
+      "#4e5a62"
+    ],
+    "windows": "#ffd890",
+    "lit": 0.45,
+    "snowfall": 1,
+    "office": "#5e6a74"
+  },
+  "keep": {
+    "trees": false,
+    "poles": true,
+    "fence": false
+  },
+  "near": {
+    "height": [4, 7],
+    "width": [5, 9]
+  },
+  "across": {
+    "height": [6, 11],
+    "width": [10, 18]
+  },
+  "shops": [
+    {
+      "sign": "SQUID",
+      "board": "#274a3c",
+      "text": "#f2e8cc",
+      "wall": "#6e7a80",
+      "awning": "#a63a2a",
+      "window": "#ffe2a0",
+      "goods": [
+        "#d8502a",
+        "#e8d8b8",
+        "#3a6a5e",
+        "#f0a040"
+      ],
+      "floors": 2
+    },
+    {
+      "sign": "NORI",
+      "board": "#7a2f24",
+      "text": "#f4ecd4",
+      "wall": "#5f6a70",
+      "awning": "#274a3c",
+      "window": "#ffd890",
+      "goods": [
+        "#22403a",
+        "#8aa89a",
+        "#e8e0d0"
+      ],
+      "floors": 1
+    },
+    {
+      "sign": "TIDE",
+      "board": "#31465e",
+      "text": "#f6efda",
+      "wall": "#707a7e",
+      "awning": "#c8452e",
+      "window": "#ffe8b0",
+      "goods": [
+        "#4a7a8a",
+        "#d8e0e4",
+        "#e8a030"
+      ],
+      "floors": 1
+    }
+  ],
+  "props": [
+    {
+      "name": "rope and bollards",
+      "every": 7,
+      "first": 1,
+      "boxes": [
+        {
+          "size": [0.32, 1.15, 0.32],
+          "at": [2.45, 0.575, -2.8],
+          "color": "#3a4148",
+          "glow": false
+        },
+        {
+          "size": [0.42, 0.14, 0.42],
+          "at": [2.45, 1.22, -2.8],
+          "color": "#b8452e",
+          "glow": false
+        },
+        {
+          "size": [0.32, 1.15, 0.32],
+          "at": [2.45, 0.575, 2.8],
+          "color": "#3a4148",
+          "glow": false
+        },
+        {
+          "size": [0.42, 0.14, 0.42],
+          "at": [2.45, 1.22, 2.8],
+          "color": "#b8452e",
+          "glow": false
+        },
+        {
+          "size": [0.07, 0.07, 5.6],
+          "at": [2.45, 0.98, 0],
+          "color": "#ddd6c2",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "gull post",
+      "every": 9,
+      "first": 3,
+      "boxes": [
+        {
+          "size": [0.18, 2.55, 0.18],
+          "at": [2.55, 1.275, 0],
+          "color": "#55606a",
+          "glow": false
+        },
+        {
+          "size": [0.28, 0.24, 0.5],
+          "at": [2.55, 2.67, 0],
+          "color": "#f2f2ec",
+          "glow": false
+        },
+        {
+          "size": [0.2, 0.2, 0.2],
+          "at": [2.55, 2.86, 0.22],
+          "color": "#f2f2ec",
+          "glow": false
+        },
+        {
+          "size": [0.08, 0.08, 0.16],
+          "at": [2.55, 2.86, 0.36],
+          "color": "#e8a030",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "drift ice",
+      "every": 11,
+      "first": 4,
+      "boxes": [
+        {
+          "size": [1.1, 0.55, 0.9],
+          "at": [2.15, 0.27, 0],
+          "color": "#cfe0e6",
+          "glow": false
+        },
+        {
+          "size": [0.7, 0.4, 0.6],
+          "at": [2.15, 0.72, 0.1],
+          "color": "#e4eef2",
+          "glow": false
+        },
+        {
+          "size": [0.4, 0.3, 0.4],
+          "at": [1.95, 0.65, -0.35],
+          "color": "#bcd2dc",
+          "glow": false
+        },
+        {
+          "size": [1.12, 0.08, 0.92],
+          "at": [2.15, 0.56, 0],
+          "color": "#f0f4f4",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "mooring winch",
+      "every": 13,
+      "first": 5,
+      "boxes": [
+        {
+          "size": [0.95, 0.65, 0.95],
+          "at": [3.0, 0.325, 0],
+          "color": "#454e58",
+          "glow": false
+        },
+        {
+          "size": [0.97, 0.09, 0.97],
+          "at": [3.0, 0.69, 0],
+          "color": "#eef2f2",
+          "glow": false
+        },
+        {
+          "size": [0.62, 0.5, 0.62],
+          "at": [3.0, 0.9, 0],
+          "color": "#8a929a",
+          "glow": false
+        },
+        {
+          "size": [0.5, 0.08, 0.08],
+          "at": [3.25, 1.2, 0],
+          "color": "#b8452e",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "harbour light wire",
+      "every": 15,
+      "first": 2,
+      "boxes": [
+        {
+          "size": [3.6, 0.06, 0.06],
+          "at": [0.3, 3.25, 0],
+          "color": "#3a3f4a",
+          "glow": false
+        },
+        {
+          "size": [0.2, 0.26, 0.2],
+          "at": [-1.0, 3.06, 0],
+          "color": "#ffd27a",
+          "glow": true
+        },
+        {
+          "size": [0.2, 0.26, 0.2],
+          "at": [0.3, 3.06, 0],
+          "color": "#ff9a5a",
+          "glow": true
+        },
+        {
+          "size": [0.2, 0.26, 0.2],
+          "at": [1.6, 3.06, 0],
+          "color": "#ffd27a",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "tide board",
+      "every": 10,
+      "first": 4,
+      "boxes": [
+        {
+          "size": [0.08, 1.5, 0.9],
+          "at": [-1.8, 1.9, 0],
+          "color": "#274a3c",
+          "glow": false
+        },
+        {
+          "size": [0.1, 0.12, 0.9],
+          "at": [-1.8, 2.35, 0],
+          "color": "#e8e2cc",
+          "glow": false
+        },
+        {
+          "size": [0.12, 0.08, 0.92],
+          "at": [-1.8, 2.69, 0],
+          "color": "#eef2f2",
+          "glow": false
+        }
+      ]
+    }
+  ],
+  "landmark": [
+    {
+      "size": [10.8, 1.4, 4.4],
+      "at": [-8, 0.7, 0],
+      "color": "#a63a2a"
+    },
+    {
+      "size": [10.4, 4.6, 4],
+      "at": [-8, 3.7, 0],
+      "color": "#eef0ea"
+    },
+    {
+      "size": [10.5, 0.5, 4.1],
+      "at": [-8, 6.2, 0],
+      "color": "#31465e"
+    },
+    {
+      "size": [8.5, 0.7, 3.4],
+      "at": [-8, 6.8, 0],
+      "color": "#dfe4de"
+    },
+    {
+      "size": [7.5, 3, 3],
+      "at": [-8, 8.6, 0],
+      "color": "#f4f4ee"
+    },
+    {
+      "size": [7.6, 0.9, 3.1],
+      "at": [-8, 9, 0],
+      "color": "#ffd890"
+    },
+    {
+      "size": [3, 2, 2.4],
+      "at": [-8, 11.1, -0.2],
+      "color": "#e8ece6"
+    },
+    {
+      "size": [1.7, 3.2, 1.7],
+      "at": [-5.2, 11.2, 0],
+      "color": "#b8452e"
+    },
+    {
+      "size": [1.9, 0.6, 1.9],
+      "at": [-5.2, 12.9, 0],
+      "color": "#2e3238"
+    },
+    {
+      "size": [0.3, 4.5, 0.3],
+      "at": [-10.5, 12.5, 0],
+      "color": "#5a6470"
+    },
+    {
+      "size": [0.34, 0.34, 0.34],
+      "at": [-10.5, 14.9, 0],
+      "color": "#ff7a5a"
+    }
+  ]
+}

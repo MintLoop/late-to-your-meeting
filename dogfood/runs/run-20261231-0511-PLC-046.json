@@ -1,0 +1,82 @@
+{
+ "run_id": "run-20261231-0511",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-046",
+  "source": "tickets/backlog/PLC-046-street-island-road-in-okinawa.md",
+  "board_ref": "t_5b3b9524"
+ },
+ "started_at": "2026-12-31T13:11:19.464Z",
+ "ended_at": "2026-12-31T13:13:38.182Z",
+ "wall_clock": {
+  "total_seconds": 139,
+  "execution_seconds": 138,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-046.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-046.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 138,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-070.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "ates/PLC-046.json`, \"Shisa Street\" (12 chars), line \"The lion guards the shop. My calendar guards nothing.\" (53 chars):\n\n- Theme: bright Okinawan sun over turquoise — light blue sky, white sand snow (#f5f0e2), dark slate ice (#16324a, high contrast against the warm pavement), pale coral-sand walls, no snowfall.\n- Shops: SHISA (red/turquoise), CHAMPO (Okinawan noodle shop), SPIRIT YU (the pop-culture nod: a hot-spring bathhouse with a spirit bathhouse mood, one glowing hint only).\n- Props (5): a shisa guardian pair with glowing eyes, red tiled eaves over the sidewalk (satisfies the \"hanging over the sidewalk\" rule), coral-stone wall segments with a gate post, white sand heaps along the kerb, and paper lanterns under the eaves. All boxes sit between x -2.6 and 2.9, inside the Arcade district's -2.6..6.6 limit and clear of the taxi lane.\n- Landmark: a white lighthouse with a red band and a glowing lamp room at x -9, left of the clock tower.\n\nUnsure about: whether the sand heaps should double as the kerb snowbank (the snowbank renders from the theme at x 1.6–2.8 and my sand props overlap it slightly — I made the snow colour a pale sand tone so they blend, but if the bank looks wrong there the props can be nudged to x 3+).\n\nNo problems found in the game code; the checker behaved as documented. One small note: the checker's own x-limit message says \"-2.6 and 12\" while the ticket says -2.6..6.6 for the Arcade — I followed the stricter ticket value, and the checker passes either way."
+}

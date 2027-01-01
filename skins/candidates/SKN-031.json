@@ -1,0 +1,116 @@
+{
+  "name": "Hero League",
+  "kind": "variety",
+  "skins": [
+    {
+      "name": "Scarlet Captain",
+      "line": "Leads the five. Still last through the door.",
+      "shape": "oxford",
+      "shine": 90,
+      "colors": { "shoe": "#8c1f2f", "sole": "#2b1a1e", "accent": "#17151c", "trousers": "#3a1220", "stripe": "#c9a24a", "glove": "#2b1a20", "cuff": "#f2e8dc", "bag": "#4a2a2e", "trim": "#241418", "buckle": "#d6a748" },
+      "pattern": "stars",
+      "sound": { "step": { "pitch": 1350, "ring": 1.2, "volume": 0.4, "length": 0.06 }, "ice": { "pitch": 4600, "ring": 6, "volume": 0.5, "length": 0.05 }, "extra": { "from": 1800, "to": 2400, "volume": 0.04, "length": 0.05, "every": 3, "wave": "sine" } },
+      "tier": "extra",
+      "charm": "star"
+    },
+    {
+      "name": "Cobalt Second",
+      "line": "Blue of the five. Late for all of them.",
+      "shape": "oxford",
+      "shine": 85,
+      "colors": { "shoe": "#24407a", "sole": "#8a6a3a", "accent": "#14203a", "trousers": "#1c2438", "stripe": "#1c2438", "glove": "#2a3450", "cuff": "#e8ecf4", "bag": "#33405e", "trim": "#1e2636", "buckle": "#c8b060" },
+      "pattern": "plain",
+      "sound": { "step": { "pitch": 820, "ring": 1.0, "volume": 0.38, "length": 0.07 }, "ice": { "pitch": 3600, "ring": 5, "volume": 0.48, "length": 0.06 }, "extra": null },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Sakura Fifth",
+      "line": "Fifth of five. The others took the faster train.",
+      "shape": "geta",
+      "shine": 30,
+      "colors": { "shoe": "#b8895a", "sole": "#3a2a20", "accent": "#d4526e", "trousers": "#4a3a52", "stripe": "#4a3a52", "glove": "#5a4a52", "cuff": "#f0e4e8", "bag": "#6a5a4a", "trim": "#3a3228", "buckle": "#c8a860" },
+      "pattern": "plain",
+      "sound": { "step": { "pitch": 1600, "ring": 6, "volume": 0.42, "length": 0.05 }, "ice": { "pitch": 5200, "ring": 9, "volume": 0.5, "length": 0.05 }, "extra": null },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "Moss Section",
+      "line": "Green of the five. His badge is newer than his excuse.",
+      "shape": "sneaker",
+      "shine": 25,
+      "colors": { "shoe": "#2e4028", "sole": "#c8c4b4", "accent": "#d8d2b8", "trousers": "#8a8468", "stripe": "#8a8468", "glove": "#3c4a34", "cuff": "#ece8d8", "bag": "#5c5244", "trim": "#322c22", "buckle": "#b8a058" },
+      "pattern": "plain",
+      "sound": { "step": { "pitch": 1100, "ring": 1.8, "volume": 0.34, "length": 0.06 }, "ice": { "pitch": 4300, "ring": 5, "volume": 0.46, "length": 0.05 }, "extra": null },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "Gold Reserve",
+      "line": "Gold of the five. Polished brighter than his alibi.",
+      "shape": "oxford",
+      "shine": 95,
+      "colors": { "shoe": "#7a5c20", "sole": "#2e2418", "accent": "#c8a038", "trousers": "#4a3c22", "stripe": "#c8a848", "glove": "#3c3018", "cuff": "#f0e8d0", "bag": "#5c4a24", "trim": "#30260f", "buckle": "#e0c060" },
+      "pattern": "pinstripe",
+      "sound": { "step": { "pitch": 640, "ring": 1.4, "volume": 0.4, "length": 0.08 }, "ice": { "pitch": 3300, "ring": 5, "volume": 0.5, "length": 0.06 }, "extra": { "from": 950, "to": 1300, "volume": 0.035, "length": 0.05, "every": 3, "wave": "triangle" } },
+      "tier": "high",
+      "charm": null
+    },
+    {
+      "name": "Rubber Rival",
+      "line": "Rival in rubber. Squeaks his way to the meeting.",
+      "shape": "boot",
+      "shine": 75,
+      "colors": { "shoe": "#1c1c22", "sole": "#3a3a44", "accent": "#d8d8e0", "trousers": "#3e3e4a", "stripe": "#9a9aa6", "glove": "#20202a", "cuff": "#c8ccd8", "bag": "#2e2e38", "trim": "#14141a", "buckle": "#b8b8c4" },
+      "pattern": "pinstripe",
+      "sound": { "step": { "pitch": 480, "ring": 0.8, "volume": 0.42, "length": 0.1 }, "ice": { "pitch": 2600, "ring": 3, "volume": 0.5, "length": 0.08 }, "extra": { "from": 300, "to": 900, "volume": 0.045, "length": 0.07, "every": 2, "wave": "sine" } },
+      "tier": "high",
+      "charm": null
+    },
+    {
+      "name": "Late Transformation",
+      "line": "Pulls the belt. Transforms. The meeting ended first.",
+      "shape": "boot",
+      "shine": 60,
+      "colors": { "shoe": "#52466e", "sole": "#2a2436", "accent": "#e8e4f0", "trousers": "#332c44", "stripe": "#7a6a9a", "glove": "#3c3450", "cuff": "#dcd8e8", "bag": "#443a58", "trim": "#221c30", "buckle": "#d8d0e8" },
+      "pattern": "check",
+      "sound": { "step": { "pitch": 300, "ring": 0.7, "volume": 0.45, "length": 0.12 }, "ice": { "pitch": 2400, "ring": 2.5, "volume": 0.5, "length": 0.09 }, "extra": { "from": 1200, "to": 400, "volume": 0.05, "length": 0.06, "every": 2, "wave": "square" } },
+      "tier": "extra",
+      "charm": "bolt"
+    },
+    {
+      "name": "Town Guardian",
+      "line": "Hero of the shopping street. Late to everything.",
+      "shape": "loafer",
+      "shine": 45,
+      "colors": { "shoe": "#8a6a48", "sole": "#3c2e20", "accent": "#5a4632", "trousers": "#4a5244", "stripe": "#8a9478", "glove": "#6a5a42", "cuff": "#e8e0d0", "bag": "#7a6a52", "trim": "#46392a", "buckle": "#c8a858" },
+      "pattern": "dots",
+      "sound": { "step": { "pitch": 720, "ring": 1.5, "volume": 0.36, "length": 0.07 }, "ice": { "pitch": 3800, "ring": 5, "volume": 0.46, "length": 0.06 }, "extra": null },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "Retired Hero",
+      "line": "Used to save towns. Now saves the spreadsheet.",
+      "shape": "slipper",
+      "shine": 10,
+      "colors": { "shoe": "#4a4a52", "sole": "#2e2e34", "accent": "#b8b4a8", "trousers": "#24242c", "stripe": "#24242c", "glove": "#44444c", "cuff": "#d8d4c8", "bag": "#5a5a52", "trim": "#34342e", "buckle": "#a8a498" },
+      "pattern": "plain",
+      "sound": { "step": { "pitch": 220, "ring": 0.6, "volume": 0.3, "length": 0.09 }, "ice": { "pitch": 2500, "ring": 2, "volume": 0.4, "length": 0.07 }, "extra": null },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Ninja Intern",
+      "line": "Ten years an intern. Still the fastest one.",
+      "shape": "geta",
+      "shine": 20,
+      "colors": { "shoe": "#262c44", "sole": "#14161e", "accent": "#c83a3a", "trousers": "#544c38", "stripe": "#7a8468", "glove": "#2e3448", "cuff": "#d8dce8", "bag": "#3e4438", "trim": "#20241c", "buckle": "#b89858" },
+      "pattern": "camo",
+      "sound": { "step": { "pitch": 1250, "ring": 5.5, "volume": 0.4, "length": 0.05 }, "ice": { "pitch": 4800, "ring": 8, "volume": 0.5, "length": 0.05 }, "extra": { "from": 900, "to": 300, "volume": 0.04, "length": 0.05, "every": 3, "wave": "triangle" } },
+      "tier": "high",
+      "charm": "fox"
+    }
+  ]
+}

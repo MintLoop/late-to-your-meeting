@@ -1,0 +1,318 @@
+{
+  "name": "After Dark Neon",
+  "kind": "colours",
+  "skins": [
+    {
+      "name": "Night Shift",
+      "line": "Charcoal suit, one cyan wire. The shift you never left.",
+      "shape": "oxford",
+      "shine": 85,
+      "colors": {
+        "shoe": "#101014",
+        "sole": "#2e2e36",
+        "accent": "#00e5d0",
+        "trousers": "#00d5c4",
+        "stripe": "#00d5c4",
+        "glove": "#23222a",
+        "cuff": "#e7f6f3",
+        "bag": "#2b2933",
+        "trim": "#1c1a22",
+        "buckle": "#c9ccd6"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Vending Glow",
+      "line": "Warm soles for a cold walk. The vending machine agrees.",
+      "shape": "oxford",
+      "shine": 70,
+      "colors": {
+        "shoe": "#121016",
+        "sole": "#ff6a1a",
+        "accent": "#ff6a1a",
+        "trousers": "#2e2c33",
+        "stripe": "#2e2c33",
+        "glove": "#26242c",
+        "cuff": "#f2ede6",
+        "bag": "#33261e",
+        "trim": "#241a14",
+        "buckle": "#b08d3f"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Blue Line",
+      "line": "One blue line on black. The platform emptied anyway.",
+      "shape": "oxford",
+      "shine": 80,
+      "colors": {
+        "shoe": "#0e0d12",
+        "sole": "#2a2a32",
+        "accent": "#2b5cff",
+        "trousers": "#2b5cff",
+        "stripe": "#2b5cff",
+        "glove": "#201f28",
+        "cuff": "#e9ecf7",
+        "bag": "#26242e",
+        "trim": "#191820",
+        "buckle": "#c9ccd6"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Pink Slip",
+      "line": "Pinstripes in shop pink. The suit still says manager.",
+      "shape": "oxford",
+      "shine": 75,
+      "colors": {
+        "shoe": "#0f0d13",
+        "sole": "#34303a",
+        "accent": "#ff2ad4",
+        "trousers": "#38343f",
+        "stripe": "#ff2ad4",
+        "glove": "#2a2730",
+        "cuff": "#f4eef5",
+        "bag": "#2e2430",
+        "trim": "#1f1820",
+        "buckle": "#c9ccd6"
+      },
+      "pattern": "pinstripe",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "Static Hum",
+      "line": "Green dots, quiet shirt. The office hums along.",
+      "shape": "oxford",
+      "shine": 65,
+      "colors": {
+        "shoe": "#111216",
+        "sole": "#2c2f34",
+        "accent": "#b4ff00",
+        "trousers": "#b4ff00",
+        "stripe": "#20280e",
+        "glove": "#24262b",
+        "cuff": "#eef4ea",
+        "bag": "#2a2d28",
+        "trim": "#1c1e1a",
+        "buckle": "#6a6a72"
+      },
+      "pattern": "dots",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "Redline",
+      "line": "Red all the way down. Pushed past the safe limit.",
+      "shape": "oxford",
+      "shine": 88,
+      "colors": {
+        "shoe": "#150f12",
+        "sole": "#302a2c",
+        "accent": "#ff2b2b",
+        "trousers": "#ff2b2b",
+        "stripe": "#ff2b2b",
+        "glove": "#2b2528",
+        "cuff": "#f5ecec",
+        "bag": "#382a2c",
+        "trim": "#271d1f",
+        "buckle": "#d6a748"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Taxi Light",
+      "line": "Amber from the waist down. Meter running.",
+      "shape": "oxford",
+      "shine": 78,
+      "colors": {
+        "shoe": "#131208",
+        "sole": "#2f2d24",
+        "accent": "#ffc400",
+        "trousers": "#ffc400",
+        "stripe": "#ffc400",
+        "glove": "#282619",
+        "cuff": "#f7f3e2",
+        "bag": "#35311f",
+        "trim": "#242113",
+        "buckle": "#d6a748"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Green Room",
+      "line": "A green check, worn like a waiting room.",
+      "shape": "oxford",
+      "shine": 72,
+      "colors": {
+        "shoe": "#0f1211",
+        "sole": "#2a302e",
+        "accent": "#2bff6f",
+        "trousers": "#2a312d",
+        "stripe": "#2bff6f",
+        "glove": "#232a27",
+        "cuff": "#e9f5ee",
+        "bag": "#262d29",
+        "trim": "#181d1a",
+        "buckle": "#6a6a72"
+      },
+      "pattern": "check",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "Cold Open",
+      "line": "Violet at the top. The day has not started yet.",
+      "shape": "oxford",
+      "shine": 84,
+      "colors": {
+        "shoe": "#100d16",
+        "sole": "#2c2933",
+        "accent": "#8b2ff5",
+        "trousers": "#8b2ff5",
+        "stripe": "#8b2ff5",
+        "glove": "#221f2a",
+        "cuff": "#efeaf8",
+        "bag": "#282231",
+        "trim": "#1a1521",
+        "buckle": "#c9ccd6"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Signal Lost",
+      "line": "Stars on the shoulder, signal lost downtown.",
+      "shape": "oxford",
+      "shine": 76,
+      "colors": {
+        "shoe": "#100f1a",
+        "sole": "#2b2a36",
+        "accent": "#6a5cff",
+        "trousers": "#2b2a38",
+        "stripe": "#6a5cff",
+        "glove": "#232231",
+        "cuff": "#eceaf6",
+        "bag": "#262436",
+        "trim": "#191826",
+        "buckle": "#6a6a72"
+      },
+      "pattern": "stars",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "Night Bus",
+      "line": "Lime laces, last bus home. The city is still awake.",
+      "shape": "oxford",
+      "shine": 68,
+      "colors": {
+        "shoe": "#131409",
+        "sole": "#b4ff00",
+        "accent": "#b4ff00",
+        "trousers": "#2e3024",
+        "stripe": "#2e3024",
+        "glove": "#25271b",
+        "cuff": "#f0f2e4",
+        "bag": "#23261f",
+        "trim": "#171a13",
+        "buckle": "#6a6a72"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Pink Noise",
+      "line": "Pink trousers, grey morning. Someone had to choose.",
+      "shape": "oxford",
+      "shine": 82,
+      "colors": {
+        "shoe": "#141019",
+        "sole": "#2e2a33",
+        "accent": "#ff5c8a",
+        "trousers": "#ff5c8a",
+        "stripe": "#ff5c8a",
+        "glove": "#2a2530",
+        "cuff": "#f7eef3",
+        "bag": "#33222c",
+        "trim": "#241820",
+        "buckle": "#c9ccd6"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 900, "ring": 0.9, "volume": 0.4, "length": 0.07 },
+        "ice": { "pitch": 3400, "ring": 5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      },
+      "tier": "low",
+      "charm": null
+    }
+  ]
+}

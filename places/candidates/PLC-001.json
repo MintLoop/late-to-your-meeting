@@ -1,0 +1,292 @@
+{
+ "name": "Shotengai Morning",
+ "line": "The arcade roof keeps the snow off. The ice does not.",
+ "theme": {
+  "skyTop": "#8f7a7e",
+  "skyMid": "#c4a08c",
+  "skyLow": "#dcc4a8",
+  "fog": "#d8c0a4",
+  "fogNear": 16,
+  "fogFar": 85,
+  "light": "#f2dfc4",
+  "ground": "#7a6e66",
+  "lightPower": 0.85,
+  "sun": "#ffdca8",
+  "sunPower": 0.3,
+  "road": "#5e565a",
+  "pavement": "#857b76",
+  "snow": "#efe6d8",
+  "ice": "#222a42",
+  "shine": [
+   "#ffce85",
+   "#dd8f4a",
+   "#b8c8dc"
+  ],
+  "walls": [
+   "#8a6a56",
+   "#6e5c54",
+   "#9c8272",
+   "#5c5250"
+  ],
+  "windows": "#ffdc96",
+  "lit": 0.45,
+  "snowfall": 1,
+  "office": "#7a6f72"
+ },
+ "keep": {
+  "trees": false,
+  "poles": true,
+  "fence": false
+ },
+ "near": {
+  "height": [
+   4,
+   7
+  ],
+  "width": [
+   4,
+   8
+  ]
+ },
+ "across": {
+  "height": [
+   5,
+   9
+  ],
+  "width": [
+   8,
+   16
+  ]
+ },
+ "shops": [
+  {
+   "sign": "SENBEI",
+   "board": "#d84a2e",
+   "text": "#fff4dc",
+   "wall": "#7a5c4a",
+   "awning": "#8a4a3a",
+   "window": "#ffe2a8",
+   "goods": [
+    "#c8843c",
+    "#a86428",
+    "#e8d8b0",
+    "#8a4a2c"
+   ],
+   "floors": 2
+  },
+  {
+   "sign": "PAN",
+   "board": "#2e4a5e",
+   "text": "#f4ead0",
+   "wall": "#6e5a50",
+   "awning": "#4a6a8a",
+   "window": "#fff0c8",
+   "goods": [
+    "#e0b070",
+    "#c89050",
+    "#f0e0c0",
+    "#b07038"
+   ],
+   "floors": 1
+  },
+  {
+   "sign": "UME",
+   "board": "#4a6a52",
+   "text": "#f2ead2",
+   "wall": "#5e5250",
+   "awning": "#7a3a52",
+   "window": "#ffe8b8",
+   "goods": [
+    "#b04a6a",
+    "#e8d0d8",
+    "#8a3a52",
+    "#d8a0a8"
+   ],
+   "floors": 2
+  }
+ ],
+ "props": [
+  {
+   "name": "arcade arch",
+   "every": 7,
+   "first": 2,
+   "boxes": [
+    {
+     "size": [6.3, 0.25, 0.35],
+     "at": [0.75, 3.6, 0],
+     "color": "#6e5c50",
+     "glow": false
+    },
+    {
+     "size": [0.22, 3.6, 0.22],
+     "at": [-1.85, 1.8, 0],
+     "color": "#6e5c50",
+     "glow": false
+    },
+    {
+     "size": [0.22, 3.6, 0.22],
+     "at": [3.85, 1.8, 0],
+     "color": "#6e5c50",
+     "glow": false
+    },
+    {
+     "size": [0.3, 0.5, 0.3],
+     "at": [0.5, 3.2, 0],
+     "color": "#d84a2e",
+     "glow": true
+    },
+    {
+     "size": [0.55, 0.7, 0.06],
+     "at": [-0.85, 3.12, 0],
+     "color": "#4a5a78",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "shop banner",
+   "every": 7,
+   "first": 2,
+   "boxes": [
+    {
+     "size": [0.6, 0.72, 0.05],
+     "at": [1.5, 3.12, 0],
+     "color": "#4a5a78",
+     "glow": false
+    },
+    {
+     "size": [0.16, 0.25, 0.16],
+     "at": [2.3, 3.35, 0],
+     "color": "#d84a2e",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "name": "bicycle",
+   "every": 9,
+   "first": 4,
+   "boxes": [
+    {
+     "size": [0.07, 0.5, 0.5],
+     "at": [3.05, 0.28, -0.62],
+     "color": "#2e2e34",
+     "glow": false
+    },
+    {
+     "size": [0.07, 0.5, 0.5],
+     "at": [3.05, 0.28, 0.62],
+     "color": "#2e2e34",
+     "glow": false
+    },
+    {
+     "size": [0.1, 0.15, 1.1],
+     "at": [3.05, 0.55, 0],
+     "color": "#5a6a7a",
+     "glow": false
+    },
+    {
+     "size": [0.4, 0.07, 0.07],
+     "at": [3.05, 0.95, 0.55],
+     "color": "#2e2e34",
+     "glow": false
+    },
+    {
+     "size": [0.3, 0.25, 0.3],
+     "at": [3.05, 0.82, 0.85],
+     "color": "#b08a5a",
+     "glow": false
+    },
+    {
+     "size": [0.14, 0.06, 1.05],
+     "at": [3.05, 0.66, 0],
+     "color": "#eef2f6",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "planter",
+   "every": 12,
+   "first": 7,
+   "boxes": [
+    {
+     "size": [0.55, 0.5, 0.55],
+     "at": [3.42, 0.25, 0],
+     "color": "#6a5a4e",
+     "glow": false
+    },
+    {
+     "size": [0.45, 0.55, 0.45],
+     "at": [3.42, 0.78, 0],
+     "color": "#3e5a42",
+     "glow": false
+    },
+    {
+     "size": [0.5, 0.1, 0.5],
+     "at": [3.42, 1.1, 0],
+     "color": "#eef2f6",
+     "glow": false
+    },
+    {
+     "size": [0.14, 0.14, 0.14],
+     "at": [3.42, 1.22, 0],
+     "color": "#d84a2e",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "shop sign",
+   "every": 16,
+   "first": 4,
+   "boxes": [
+    {
+     "size": [0.25, 0.08, 0.08],
+     "at": [-1.82, 3.3, 0],
+     "color": "#4a4440",
+     "glow": false
+    },
+    {
+     "size": [0.1, 1.1, 0.5],
+     "at": [-1.65, 2.7, 0],
+     "color": "#d84a2e",
+     "glow": false
+    },
+    {
+     "size": [0.14, 0.06, 0.54],
+     "at": [-1.65, 3.28, 0],
+     "color": "#eef2f6",
+     "glow": false
+    }
+   ]
+  }
+ ],
+ "landmark": [
+  {
+   "size": [7, 15, 4],
+   "at": [-9.5, 7.5, 0],
+   "color": "#8a7264"
+  },
+  {
+   "size": [7.3, 0.8, 4.3],
+   "at": [-9.5, 15.4, 0],
+   "color": "#6e5a4e"
+  },
+  {
+   "size": [5.4, 5, 4],
+   "at": [-9.5, 18.3, 0],
+   "color": "#9c8272"
+  },
+  {
+   "size": [4.6, 2.2, 0.5],
+   "at": [-9.5, 18.8, 2.1],
+   "color": "#d84a2e"
+  },
+  {
+   "size": [5.8, 0.6, 4.4],
+   "at": [-9.5, 21.1, 0],
+   "color": "#5c4c44"
+  }
+ ]
+}

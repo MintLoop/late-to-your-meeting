@@ -1,0 +1,351 @@
+{
+ "name": "Kyoto Lattice Lane",
+ "line": "The pagoda closes the street. The meeting does not.",
+ "theme": {
+  "skyTop": "#171226",
+  "skyMid": "#3a2438",
+  "skyLow": "#6a3a3c",
+  "fog": "#5e3438",
+  "fogNear": 12,
+  "fogFar": 70,
+  "light": "#ff9a5a",
+  "ground": "#3e3634",
+  "lightPower": 0.62,
+  "sun": "#ffd0a0",
+  "sunPower": 0.08,
+  "road": "#322e2e",
+  "pavement": "#877f74",
+  "snow": "#f2eee6",
+  "ice": "#10162a",
+  "shine": [
+   "#ff5a3c",
+   "#ffcf7a",
+   "#cfe0ee"
+  ],
+  "walls": [
+   "#4a3a30",
+   "#3a2c26",
+   "#57443a",
+   "#2e241e"
+  ],
+  "windows": "#ffc46a",
+  "lit": 0.72,
+  "snowfall": 1,
+  "office": "#4a3a42"
+ },
+ "keep": {
+  "trees": false,
+  "poles": true,
+  "fence": false
+ },
+ "near": {
+  "height": [3, 6],
+  "width": [4, 8]
+ },
+ "across": {
+  "height": [4, 9],
+  "width": [10, 18]
+ },
+ "shops": [
+  {
+   "sign": "SENCHA",
+   "board": "#24503a",
+   "text": "#f0e6c8",
+   "wall": "#4a382c",
+   "awning": "#a83228",
+   "window": "#ffe0a0",
+   "goods": [
+    "#7ab060",
+    "#d8a040",
+    "#f0e8d8"
+   ],
+   "floors": 2
+  },
+  {
+   "sign": "SEALS",
+   "board": "#3a2c52",
+   "text": "#ffd98a",
+   "wall": "#3c3230",
+   "awning": "#7a3040",
+   "window": "#ffdfa8",
+   "goods": [
+    "#c8402a",
+    "#f0e8d8",
+    "#8a6a48"
+   ],
+   "floors": 1
+  },
+  {
+   "sign": "FANS",
+   "board": "#6a2438",
+   "text": "#f4e8d0",
+   "wall": "#44342c",
+   "awning": "#35566e",
+   "window": "#ffe6b4",
+   "goods": [
+    "#d8503a",
+    "#e8c060",
+    "#403038"
+   ],
+   "floors": 2
+  }
+ ],
+ "props": [
+  {
+   "name": "red lantern string",
+   "every": 10,
+   "first": 2,
+   "boxes": [
+    {
+     "size": [4.6, 0.05, 0.05],
+     "at": [0.35, 3.45, 0],
+     "color": "#2c2430",
+     "glow": false
+    },
+    {
+     "size": [0.26, 0.36, 0.26],
+     "at": [-1.2, 3.15, 0],
+     "color": "#e8402e",
+     "glow": true
+    },
+    {
+     "size": [0.26, 0.36, 0.26],
+     "at": [-0.3, 3.15, 0],
+     "color": "#e8402e",
+     "glow": true
+    },
+    {
+     "size": [0.26, 0.36, 0.26],
+     "at": [0.6, 3.15, 0],
+     "color": "#e8402e",
+     "glow": true
+    },
+    {
+     "size": [0.26, 0.36, 0.26],
+     "at": [1.5, 3.15, 0],
+     "color": "#e8402e",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "name": "lattice screen",
+   "every": 9,
+   "first": 3,
+   "boxes": [
+    {
+     "size": [0.04, 2.0, 2.8],
+     "at": [-1.88, 1.5, 0],
+     "color": "#ffb050",
+     "glow": true
+    },
+    {
+     "size": [0.1, 2.6, 3.2],
+     "at": [-1.8, 1.5, 0],
+     "color": "#33261e",
+     "glow": false
+    },
+    {
+     "size": [0.06, 2.2, 0.12],
+     "at": [-1.72, 1.5, -1.0],
+     "color": "#4a382c",
+     "glow": false
+    },
+    {
+     "size": [0.06, 2.2, 0.12],
+     "at": [-1.72, 1.5, 0],
+     "color": "#4a382c",
+     "glow": false
+    },
+    {
+     "size": [0.06, 2.2, 0.12],
+     "at": [-1.72, 1.5, 1.0],
+     "color": "#4a382c",
+     "glow": false
+    },
+    {
+     "size": [0.14, 0.16, 3.3],
+     "at": [-1.8, 2.9, 0],
+     "color": "#241a14",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "red vending machine",
+   "every": 16,
+   "first": 6,
+   "boxes": [
+    {
+     "size": [0.9, 1.9, 0.8],
+     "at": [2.3, 1.85, 0],
+     "color": "#b02a20",
+     "glow": false
+    },
+    {
+     "size": [0.06, 1.0, 0.6],
+     "at": [1.88, 2.0, 0],
+     "color": "#ffd9a0",
+     "glow": true
+    },
+    {
+     "size": [0.06, 0.5, 0.5],
+     "at": [1.88, 1.15, 0],
+     "color": "#30262a",
+     "glow": false
+    },
+    {
+     "size": [0.94, 0.1, 0.84],
+     "at": [2.3, 2.85, 0],
+     "color": "#f2eee6",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "stone lantern",
+   "every": 13,
+   "first": 4,
+   "boxes": [
+    {
+     "size": [0.5, 0.3, 0.5],
+     "at": [2.5, 1.05, 0],
+     "color": "#7a7468",
+     "glow": false
+    },
+    {
+     "size": [0.22, 0.7, 0.22],
+     "at": [2.5, 1.55, 0],
+     "color": "#6a6458",
+     "glow": false
+    },
+    {
+     "size": [0.44, 0.4, 0.44],
+     "at": [2.5, 2.1, 0],
+     "color": "#ffcf7a",
+     "glow": true
+    },
+    {
+     "size": [0.6, 0.16, 0.6],
+     "at": [2.5, 2.38, 0],
+     "color": "#4a443c",
+     "glow": false
+    },
+    {
+     "size": [0.2, 0.18, 0.2],
+     "at": [2.5, 2.55, 0],
+     "color": "#5a544a",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "machiya facade",
+   "every": 14,
+   "first": 5,
+   "boxes": [
+    {
+     "size": [0.12, 2.2, 4.0],
+     "at": [-1.88, 1.1, 0],
+     "color": "#3a2c24",
+     "glow": false
+    },
+    {
+     "size": [0.12, 1.6, 4.0],
+     "at": [-1.88, 3.0, 0],
+     "color": "#d8d0c0",
+     "glow": false
+    },
+    {
+     "size": [0.06, 0.8, 1.6],
+     "at": [-1.8, 3.0, 0],
+     "color": "#ffc46a",
+     "glow": true
+    },
+    {
+     "size": [0.5, 0.14, 4.2],
+     "at": [-1.7, 3.9, 0],
+     "color": "#241c16",
+     "glow": false
+    }
+   ]
+  }
+ ],
+ "landmark": [
+  {
+   "size": [5, 2, 5],
+   "at": [-9, 1, 0],
+   "color": "#6a6258"
+  },
+  {
+   "size": [3.6, 3, 3.6],
+   "at": [-9, 3.5, 0],
+   "color": "#5a3a2c"
+  },
+  {
+   "size": [5, 0.4, 5],
+   "at": [-9, 5.2, 0],
+   "color": "#2e2622"
+  },
+  {
+   "size": [3.2, 2.8, 3.2],
+   "at": [-9, 6.8, 0],
+   "color": "#5a3a2c"
+  },
+  {
+   "size": [4.5, 0.4, 4.5],
+   "at": [-9, 8.4, 0],
+   "color": "#2e2622"
+  },
+  {
+   "size": [2.8, 2.6, 2.8],
+   "at": [-9, 9.9, 0],
+   "color": "#5a3a2c"
+  },
+  {
+   "size": [4.0, 0.4, 4.0],
+   "at": [-9, 11.4, 0],
+   "color": "#2e2622"
+  },
+  {
+   "size": [2.4, 2.4, 2.4],
+   "at": [-9, 12.8, 0],
+   "color": "#5a3a2c"
+  },
+  {
+   "size": [3.5, 0.4, 3.5],
+   "at": [-9, 14.2, 0],
+   "color": "#2e2622"
+  },
+  {
+   "size": [2.0, 2.2, 2.0],
+   "at": [-9, 15.5, 0],
+   "color": "#5a3a2c"
+  },
+  {
+   "size": [3.0, 0.4, 3.0],
+   "at": [-9, 16.8, 0],
+   "color": "#2e2622"
+  },
+  {
+   "size": [0.24, 3.4, 0.24],
+   "at": [-9, 18.7, 0],
+   "color": "#d8a040"
+  },
+  {
+   "size": [0.56, 0.1, 0.56],
+   "at": [-9, 18.3, 0],
+   "color": "#d8a040"
+  },
+  {
+   "size": [0.5, 0.1, 0.5],
+   "at": [-9, 18.9, 0],
+   "color": "#d8a040"
+  },
+  {
+   "size": [0.34, 0.34, 0.34],
+   "at": [-9, 20.6, 0],
+   "color": "#e8b850"
+  }
+ ]
+}

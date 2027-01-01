@@ -1,0 +1,46 @@
+{
+ "run_id": "run-20261230-2333",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-002",
+  "source": "tickets/backlog/PLC-002-canal.md",
+  "board_ref": "t_571ed5bc"
+ },
+ "started_at": "2026-12-31T07:33:37.400Z",
+ "ended_at": "2026-12-31T07:54:39.199Z",
+ "wall_clock": {
+  "total_seconds": 1262,
+  "execution_seconds": 1262,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-002.json",
+   "outcome": "SKIP",
+   "evidence": ""
+  }
+ ],
+ "free_memory_after_tries_percent": 76,
+ "result": "BLOCKED",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 1262,
+   "exit": 120,
+   "blocked": " '(needs < 90)'); │ + │ +// shop sign readability │ +const shops = [ │ + { sign: 'DOCK', board: '#23405c', text: '#ffe9b8' }, │ + { sign: 'KOI', board: '#7a2f2a', text: '#ffedd0' }, │ + { sign: 'BAKE', board: '#2f4a3a', text: '#ffe9b8' }, │ +]; │ +for (const s of shops) console.log(`sign ${s.sign}: board/text far = ${far(s.board, s.text).toFixed(0)} (needs >= 150)`); │ +console.log('ALL OK:', ok);"
+  }
+ ],
+ "stray_edits": [],
+ "worker_note": ""
+}

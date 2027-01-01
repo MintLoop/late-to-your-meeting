@@ -1,0 +1,30 @@
+{
+  "name": "Santa and Other Givers",
+  "kind": "bags",
+  "bags": [
+    { "name": "Fukubukuro", "line": "Sealed tight. The contents are probably stationery.", "shape": "paper",
+      "colors": { "bag": "#b23a30", "trim": "#f0e6d2", "buckle": "#e8c04a" }, "tier": "medium", "charm": null },
+    { "name": "Night Delivery", "line": "One delivery a year. Traffic was the problem.", "shape": "duffel",
+      "colors": { "bag": "#a02c28", "trim": "#241a18", "buckle": "#e8e2d4" }, "tier": "high", "charm": "bell" },
+    { "name": "Powder Case", "line": "Hokkaido white. The airline disagrees about weight.", "shape": "suitcase",
+      "colors": { "bag": "#dfe9ef", "trim": "#3a5a78", "buckle": "#b03a2e" }, "tier": "medium", "charm": null },
+    { "name": "Kyoto Wrap", "line": "Indigo cloth over a laptop. Folded with respect.", "shape": "bundle",
+      "colors": { "bag": "#2e4a7a", "trim": "#e8e4d8", "buckle": "#b03a3a" }, "tier": "low", "charm": null },
+    { "name": "Osaka Sign", "line": "Glows brighter than the meeting it is carrying.", "shape": "tote",
+      "colors": { "bag": "#20242e", "trim": "#ff4f8b", "buckle": "#35e0c8" }, "tier": "medium", "charm": null },
+    { "name": "Taiyaki", "line": "Fish shaped. Filled with red bean and regret.", "shape": "paper",
+      "colors": { "bag": "#c98a3e", "trim": "#4a2e1a", "buckle": "#f2e8d5" }, "tier": "high", "charm": "fish" },
+    { "name": "Forgot Again", "line": "Bought in December. Discovered in late April.", "shape": "box",
+      "colors": { "bag": "#a8794e", "trim": "#d9d2c0", "buckle": "#4a7a3a" }, "tier": "low", "charm": null },
+    { "name": "Sack That Moves", "line": "Nobody packed it. It relocated anyway.", "shape": "duffel",
+      "colors": { "bag": "#8a7a52", "trim": "#3a332a", "buckle": "#d8b04a" }, "tier": "extra", "charm": "bear" },
+    { "name": "Daruma Goal", "line": "One eye painted. The second is on hold.", "shape": "suitcase",
+      "colors": { "bag": "#c03a30", "trim": "#26201e", "buckle": "#e8c04a" }, "tier": "high", "charm": "daruma" },
+    { "name": "Beckoning Cat", "line": "Waves you toward the shop. Then goes home.", "shape": "tote",
+      "colors": { "bag": "#f0ece0", "trim": "#b03a3a", "buckle": "#e8c04a" }, "tier": "extra", "charm": "cat" },
+    { "name": "Hanko Case", "line": "Round, red, required on every single page.", "shape": "briefcase",
+      "colors": { "bag": "#3a2426", "trim": "#d8b04a", "buckle": "#d04030" }, "tier": "low", "charm": null },
+    { "name": "Fuji Commute", "line": "Climbed it once. The queue is still there.", "shape": "tote",
+      "colors": { "bag": "#6a4a3a", "trim": "#e8e2d4", "buckle": "#d8b04a" }, "tier": "extra", "charm": "fuji" }
+  ]
+}

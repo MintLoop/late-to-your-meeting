@@ -1,0 +1,39 @@
+{
+ "run_id": "run-20261231-0031",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "TXT-002",
+  "source": "tickets/backlog/TXT-002-arcade-lines.md",
+  "board_ref": null
+ },
+ "started_at": "2026-12-31T08:31:00.000Z",
+ "ended_at": "2026-12-31T08:32:26.000Z",
+ "wall_clock": {
+  "total_seconds": 86,
+  "execution_seconds": 86,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "copywriting",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "lines.js"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_lines.js arcade",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "result": "PASS",
+ "human_correction": "none",
+ "notes": "Written by hand by the supervisor. The runner erased the work before checking it (see PCE-001) and was stopped, so it left no record. Try 1 was recovered from the Hermes session, passes the check, and is used unedited. Times are from the runner's output, to the minute."
+}

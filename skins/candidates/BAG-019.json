@@ -1,0 +1,30 @@
+{
+  "name": "Shopping Street",
+  "kind": "bags",
+  "bags": [
+    { "name": "Depachika", "line": "The basement floor sells dinner. I bought it anyway.", "shape": "paper",
+      "colors": { "bag": "#7a2e3a", "trim": "#f0e0c8", "buckle": "#d8a838" }, "tier": "low", "charm": null },
+    { "name": "Hundred Yen", "line": "One hundred yen each. The regret was extra.", "shape": "tote",
+      "colors": { "bag": "#2e6bb0", "trim": "#f2f2ee", "buckle": "#e05a3a" }, "tier": "low", "charm": null },
+    { "name": "Stationery", "line": "Bought a pen that writes. Mostly apologies.", "shape": "box",
+      "colors": { "bag": "#a87c52", "trim": "#d9d2c0", "buckle": "#4a7a3a" }, "tier": "low", "charm": null },
+    { "name": "Reading Later", "line": "Bought books for the train. The train is late.", "shape": "suitcase",
+      "colors": { "bag": "#3a5a44", "trim": "#e8e0cf", "buckle": "#c98a3e" }, "tier": "medium", "charm": null },
+    { "name": "Vitamins", "line": "The list was long. The advice was free.", "shape": "tote",
+      "colors": { "bag": "#f2f2ee", "trim": "#d04038", "buckle": "#2a3a5a" }, "tier": "medium", "charm": null },
+    { "name": "Arcade Roof", "line": "The roof stops the rain. It never stopped ice.", "shape": "tote",
+      "colors": { "bag": "#262b33", "trim": "#ff5f8f", "buckle": "#3fe0c8" }, "tier": "medium", "charm": null },
+    { "name": "Wagashi", "line": "Shaped like autumn. Eating it now is rude.", "shape": "paper",
+      "colors": { "bag": "#cfe0c8", "trim": "#8a3a4a", "buckle": "#e8c04a" }, "tier": "high", "charm": "leaf" },
+    { "name": "Morning Catch", "line": "Packed on ice. The meeting is not.", "shape": "duffel",
+      "colors": { "bag": "#3a6b8a", "trim": "#f0f4f6", "buckle": "#e07a3a" }, "tier": "high", "charm": "fish" },
+    { "name": "Obi", "line": "Cloth for a festival. The festival is in April.", "shape": "bundle",
+      "colors": { "bag": "#2e3a6e", "trim": "#d8b04a", "buckle": "#c8452c" }, "tier": "high", "charm": "fox" },
+    { "name": "Deep Cuts", "line": "Dug through crates. The meeting is on side B.", "shape": "briefcase",
+      "colors": { "bag": "#232326", "trim": "#b03a3a", "buckle": "#e8c04a" }, "tier": "extra", "charm": "star" },
+    { "name": "Umbrella Repair", "line": "They fix the ribs. Nobody fixes the schedule.", "shape": "bundle",
+      "colors": { "bag": "#b98d4f", "trim": "#3a2a1a", "buckle": "#d04038" }, "tier": "extra", "charm": "moon" },
+    { "name": "Flowers Later", "line": "Bought flowers for the flat. The cat disagreed.", "shape": "paper",
+      "colors": { "bag": "#d9b98a", "trim": "#b03a5a", "buckle": "#3a6b4a" }, "tier": "extra", "charm": "cat" }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+ "run_id": "run-20261231-1031",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-051",
+  "source": "tickets/backlog/PLC-051-street-monster-movie-backlot.md",
+  "board_ref": "t_0a19cd68"
+ },
+ "started_at": "2026-12-31T18:31:09.510Z",
+ "ended_at": "2026-12-31T18:50:09.820Z",
+ "wall_clock": {
+  "total_seconds": 1140,
+  "execution_seconds": 1139,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-051.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-051.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 1139,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-027.json",
+  "?? places/candidates/PLC-028.json",
+  "?? places/candidates/PLC-029.json",
+  "?? places/candidates/PLC-030.json",
+  "?? places/candidates/PLC-031.json",
+  "?? places/candidates/PLC-032.json",
+  "?? places/candidates/PLC-033.json",
+  "?? places/candidates/PLC-034.json",
+  "?? places/candidates/PLC-035.json",
+  "?? places/candidates/PLC-036.json",
+  "?? places/candidates/PLC-037.json",
+  "?? places/candidates/PLC-038.json",
+  "?? places/candidates/PLC-039.json",
+  "?? skins/candidates/BAG-017.json",
+  "?? skins/candidates/SKN-015.json",
+  "?? skins/candidates/SKN-016.json",
+  "?? skins/candidates/SKN-017.json",
+  "?? skins/candidates/SKN-018.json"
+ ],
+ "worker_note": "places/candidates/PLC-051.json` checks RESULT: PASS.\n\nWhat I made: \"Kaiju Backlot, Take 2\" — a night studio backlot where a cardboard machiya facade with glowing windows stands on the kerb, a giant footprint (with toe marks) is pressed into the road, and a studio lamp with a glowing head lights the set. A washi screen with a red sun disc leans on the building side. The landmark is a big painted backdrop: layered hills in indigo with a white snow cap and a red disc, framed by two dark posts — the classic painted-mountains backdrop. Shops are TATAMI, KIRICO (cut glass) and WASHI, keeping the craft side Japan-heavy; the studio-lamp-and-footprint gimmick carries the monster-movie nod. Line: \"The monster is cardboard. The deadline is not.\" Theme is a cold studio-night blue with warm amber light and one cyan accent in the shine list; ice (#16203c) contrasts strongly against the pale pavement.\n\nUnsure about: the giant footprint is very flat (0.16 m) — it may read as a dark patch rather than a foot in chunky low-res; if it doesn't read, raising it slightly or darkening the road would help.\n\nGame-code problems found: none — check_places.js ran clean and the taxi-lane, hanging-over-sidewalk and prop-x rules all held. One thing worth noting: the checker's prop x-limit is -2.6..12, but the ticket narrows it to -2.6..6.6 for Arcade; my props respect the narrower bound, yet nothing in tools/ enforces it, so an out-of-bounds prop would pass the check and only get silently dropped in Arcade."
+}

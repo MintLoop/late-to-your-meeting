@@ -1,0 +1,48 @@
+{
+ "run_id": "run-20261230-1836",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "TST-001",
+  "source": "tickets/backlog/TST-001-mode-scoring.md",
+  "board_ref": "t_e93eac54"
+ },
+ "started_at": "2026-12-31T02:36:41.492Z",
+ "ended_at": "2026-12-31T02:43:00.513Z",
+ "wall_clock": {
+  "total_seconds": 379,
+  "execution_seconds": 378,
+  "verification_seconds": 1
+ },
+ "assignment": {
+  "capability": "assure.code",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "RELIABILITY",
+ "outputs": [
+  "tools/test_modes.js"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_mode_tests.js",
+   "outcome": "PASS",
+   "evidence": "PASS  tests pass on the real modes.js\nPASS  caught: double pays one times the stake\nPASS  caught: double keeps the stake on a loss\nPASS  caught: warrior loses the locked score\nPASS  caught: warrior forgets the bonus\nPASS  caught: failed bonus still pays\nPASS  caught: failed bonus ends the run\nPASS  caught: Friday can be chosen twice\nPASS  caught: second week does not stake the total\nPASS  caught: best can go down\nPASS  caught: classic never ends\nPASS  caught: a fall keeps the combo\nPASS  caught: score is the last combo\nPASS  caught: sleep unlocks without a Friday\nRESULT: PASS"
+  }
+ ],
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 378,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [],
+ "worker_note": "bests only go up, Classic 1-per-meeting ending on LATE/REMOTE, Sleep fall-resets-combo and score-is-highest-combo, seed determinism, unlock after one Friday + three perfects, Save surviving a throwing store and garbage JSON). Faked sims `{state, carry}` drive Weekend/Classic; Sleep is driven by event arrays; Save by memory stores. No other files touched, no git, no network.\n\nUnsure about:\n- I deliberately never call `Classic.route` or `Weekend.route`. The rules only say difficulty rises \"through route and timer data\" without pinning the shape, and testing the getter would test the code, not the rules.\n- Karaoke's larger bonus is asserted only as an inequality (`karaoke.win > restaurant.win`), since the doc gives exact numbers only for the restaurant example.\n\nProblems found in the game's code (not changed, per the ticket):\n1. `modes.js:86` — `Classic.route` computes the clock from `r.par`, but the week routes in `sim.js` use `clock`, and no `routes.js` exists in the repo. Wiring Classic to the existing WEEK routes would produce `NaN` clocks. (`tools/check_routes.js` also expects a `par` field, so the route file it checks was never committed.)\n2. Minor: `Weekend.finish` mutates the passed-in sim's `carry.hp` in place (`modes.js:50`) when applying the post-bonus HP floor. Harmless with faked sims, but it means the caller's carry object is not left untouched.\n\nNo rule/code disagreement that required keeping a failing test — every rule I could test independently matched the code."
+}

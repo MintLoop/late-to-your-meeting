@@ -1,0 +1,51 @@
+{
+ "run_id": "run-20261230-2322",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-001",
+  "source": "tickets/backlog/PLC-001-shopping-arcade.md",
+  "board_ref": "t_82f9bb92"
+ },
+ "started_at": "2026-12-31T07:22:24.734Z",
+ "ended_at": "2026-12-31T07:33:35.685Z",
+ "wall_clock": {
+  "total_seconds": 671,
+  "execution_seconds": 670,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-001.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-001.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 73,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 670,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/"
+ ],
+ "worker_note": "bright accent), a shop-banner + glowing box pair, a snow-capped bicycle every 9 m, a planter with a shrub and snow cap every 12 m, and a wall-mounted shop sign every 16 m. All road-side props stay clear of the taxi lane (x 4–6.4) and nothing sits on the sidewalk below 2.7 m.\n- Landmark: a stepped old department-store block at x −9.5, ~21 m tall, with a glowing accent sign panel, left of the clock tower as the README asks.\n- Line: \"The arcade roof keeps the snow off. The ice does not.\" (55 chars, dry, no exclamation).\n\nUnsure about: whether the warm faded tones will read as distinct enough at chunky low-res against Golden Wednesday — the sky-distance check passes, but I can't judge the rendered look from here. Also the bicycle is deliberately boxy (two wheel slabs, frame, basket, snow cap); it reads as \"bicycle\" in silhouette but not as a real bike.\n\nProblems found in the game code: none blocking. Two small observations: `check_places.js:44` tests the taxi lane with `b.at[0] > 1.5` in addition to the x-overlap, so a wide box centred at x ≤ 1.5 that still reaches into 4–6.4 would slip through — harmless today since props can't reach that far from a legal centre, but the condition is redundant-ish. And `sim.js:129` gives ice at the door the door side only when `s1 > d.door - 1`; a patch ending exactly at `door - 1` alternates instead, which matches the README's \"ice at the door always covers the door side\" only if no patch ends there — none do in WEEK, so it's latent, not a bug."
+}

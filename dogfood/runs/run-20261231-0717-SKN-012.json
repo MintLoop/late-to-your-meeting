@@ -1,0 +1,101 @@
+{
+ "run_id": "run-20261231-0717",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-012",
+  "source": "tickets/backlog/SKN-012-wandering-swordsmen.md",
+  "board_ref": "t_56f26401"
+ },
+ "started_at": "2026-12-31T15:17:43.796Z",
+ "ended_at": "2026-12-31T15:22:19.192Z",
+ "wall_clock": {
+  "total_seconds": 275,
+  "execution_seconds": 275,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-012.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-012.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 50,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 275,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-020.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-049.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-061.json",
+  "?? places/candidates/PLC-062.json",
+  "?? places/candidates/PLC-063.json",
+  "?? places/candidates/PLC-064.json",
+  "?? places/candidates/PLC-065.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? places/candidates/PLC-072.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-012.json",
+  "?? skins/candidates/BAG-013.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-010.json",
+  "?? skins/candidates/SKN-011.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "ates/SKN-012.json`, a variety set \"Wandering Swordsmen\", 10 skins, tiered 2 low / 3 medium / 3 high / 2 extra:\n\n- Low: Masterless (ronin with a briefcase, indigo oxfords), Black Tea (tea-stain brown, dull ring)\n- Medium: Tea Run (geta, tea seller), Sheriff Day Off (loafer, check pattern — casual day, ice is the outlaw), Indoor Shoes (slipper, genkan joke)\n- High: Edge Case (pinstripe boot, programming pun), Furoshiki (waves-pattern oxford, cloth-wrapped bundles), Wandering One (hemp-leaf geta with a square-wave clack)\n- Extra: Masked Courier (camo sneaker, a tiny bell extra, bell charm), Sheathed (stars-pattern boot, a downward \"unsheathing\" slide, star charm)\n\nJapan-first count is 7–8 of 10; the sheriff and Edge Case are the western/office remixes. Sounds are per-shoe: geta clack (high pitch, hollow ring, short), slipper shuffle (low, dull, long), boot thud (very low pitch), plus subtle extras.\n\nUnsure about: \"Indoor Shoes\" and \"Edge Case\" are the weakest winks — they work as deadpan office humour without the reference, which is what the ticket asks for, but they lean less on the swordsman theme than the rest.\n\nProblem found in the game's code: none that breaks anything. One observation — `skins.js` `RANGES.extra` caps `from`/`to` at 2400, which is fine, but the DEFAULT skin's ice pitch (3400) is only ~1.9× its step pitch (900), barely over the checker's 1.8× rule; any future recolour set that nudges the step pitch up would silently invalidate itself. Not worth touching now."
+}

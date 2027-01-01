@@ -1,0 +1,392 @@
+{
+ "name": "Noon on Pastel Row",
+ "line": "The windmill spins. The agenda does not.",
+ "theme": {
+  "skyTop": "#8fb4dc",
+  "skyMid": "#bcd8ea",
+  "skyLow": "#e9f1f6",
+  "fog": "#e4edf3",
+  "fogNear": 12,
+  "fogFar": 95,
+  "light": "#f2f5f8",
+  "ground": "#98a0a8",
+  "lightPower": 0.95,
+  "sun": "#fffdf4",
+  "sunPower": 0.35,
+  "road": "#7c828c",
+  "pavement": "#a9aeb6",
+  "snow": "#f7fafc",
+  "ice": "#22304a",
+  "shine": [
+   "#ff8fb0",
+   "#7fd0c0",
+   "#ffdf9a"
+  ],
+  "walls": [
+   "#f0d6e2",
+   "#d6e6dc",
+   "#e0d8ee",
+   "#f2e8d8"
+  ],
+  "windows": "#cfe0ee",
+  "lit": 0.15,
+  "snowfall": 0,
+  "office": "#8e98a4"
+ },
+ "keep": {
+  "trees": false,
+  "poles": true,
+  "fence": false
+ },
+ "near": {
+  "height": [
+   4,
+   7
+  ],
+  "width": [
+   5,
+   9
+  ]
+ },
+ "across": {
+  "height": [
+   4,
+   9
+  ],
+  "width": [
+   9,
+   16
+  ]
+ },
+ "shops": [
+  {
+   "sign": "MOON INN",
+   "board": "#7a6aa8",
+   "text": "#fff6dc",
+   "wall": "#f2dce8",
+   "awning": "#e890b0",
+   "window": "#f6ead2",
+   "goods": [
+    "#e8a0bc",
+    "#a8d8cc",
+    "#f0d490",
+    "#c8bce8"
+   ],
+   "floors": 2
+  },
+  {
+   "sign": "HEART INN",
+   "board": "#c25a80",
+   "text": "#fff2f4",
+   "wall": "#f4e0e8",
+   "awning": "#e07098",
+   "window": "#f8ecd8",
+   "goods": [
+    "#e87098",
+    "#f2a8c0",
+    "#fff0dc",
+    "#b0d0e0"
+   ],
+   "floors": 3
+  },
+  {
+   "sign": "CROWN INN",
+   "board": "#3f7a66",
+   "text": "#f4eed6",
+   "wall": "#e4ece2",
+   "awning": "#7ab49a",
+   "window": "#f0e8d0",
+   "goods": [
+    "#8cc8ac",
+    "#e8d894",
+    "#f0dce4",
+    "#a8c8dc"
+   ],
+   "floors": 1
+  }
+ ],
+ "props": [
+  {
+   "name": "turret",
+   "every": 9,
+   "first": 3,
+   "boxes": [
+    {
+     "size": [0.85, 4.4, 0.85],
+     "at": [-2.15, 2.2, 0],
+     "color": "#f2d4e0",
+     "glow": false
+    },
+    {
+     "size": [0.9, 0.5, 0.9],
+     "at": [-2.15, 4.65, 0],
+     "color": "#e8b8d0",
+     "glow": false
+    },
+    {
+     "size": [0.6, 0.6, 0.6],
+     "at": [-2.15, 5.2, 0],
+     "color": "#d8a0c8",
+     "glow": false
+    },
+    {
+     "size": [0.1, 0.9, 0.1],
+     "at": [-2.15, 5.95, 0],
+     "color": "#d8b060",
+     "glow": false
+    },
+    {
+     "size": [0.3, 0.5, 0.06],
+     "at": [-2.15, 3.4, 0.44],
+     "color": "#ffe8a0",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "name": "hanging sign",
+   "every": 8,
+   "first": 2,
+   "boxes": [
+    {
+     "size": [2.5, 0.12, 0.12],
+     "at": [-0.75, 3.95, 0],
+     "color": "#5a5f6e",
+     "glow": false
+    },
+    {
+     "size": [0.14, 0.7, 0.14],
+     "at": [-1.9, 3.6, 0],
+     "color": "#5a5f6e",
+     "glow": false
+    },
+    {
+     "size": [1.05, 0.85, 0.16],
+     "at": [0.3, 3.35, 0],
+     "color": "#ff8fb0",
+     "glow": true
+    },
+    {
+     "size": [0.95, 0.12, 0.18],
+     "at": [0.3, 2.9, 0],
+     "color": "#fff2f6",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "key post",
+   "every": 16,
+   "first": 8,
+   "boxes": [
+    {
+     "size": [0.34, 0.24, 0.34],
+     "at": [-2.25, 0.12, 0],
+     "color": "#8a8f9c",
+     "glow": false
+    },
+    {
+     "size": [0.16, 2.3, 0.16],
+     "at": [-2.25, 1.3, 0],
+     "color": "#8a8f9c",
+     "glow": false
+    },
+    {
+     "size": [0.55, 0.75, 0.14],
+     "at": [-2.25, 2.7, 0],
+     "color": "#f6eef4",
+     "glow": false
+    },
+    {
+     "size": [0.18, 0.18, 0.16],
+     "at": [-2.25, 2.7, 0.02],
+     "color": "#ff9ab8",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "name": "heart mailbox",
+   "every": 14,
+   "first": 5,
+   "boxes": [
+    {
+     "size": [0.16, 1.05, 0.16],
+     "at": [2.2, 0.5, 0],
+     "color": "#9aa0ac",
+     "glow": false
+    },
+    {
+     "size": [0.72, 0.6, 0.5],
+     "at": [2.2, 1.35, 0],
+     "color": "#ef7fa5",
+     "glow": false
+    },
+    {
+     "size": [0.26, 0.26, 0.46],
+     "at": [1.98, 1.72, 0],
+     "color": "#ef7fa5",
+     "glow": false
+    },
+    {
+     "size": [0.26, 0.26, 0.46],
+     "at": [2.42, 1.72, 0],
+     "color": "#ef7fa5",
+     "glow": false
+    },
+    {
+     "size": [0.78, 0.1, 0.54],
+     "at": [2.2, 1.88, 0],
+     "color": "#f7fafc",
+     "glow": false
+    },
+    {
+     "size": [0.4, 0.06, 0.08],
+     "at": [2.2, 1.5, 0.26],
+     "color": "#3a3f4e",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "snowman",
+   "every": 22,
+   "first": 12,
+   "boxes": [
+    {
+     "size": [0.95, 0.9, 0.95],
+     "at": [3.3, 0.45, 0],
+     "color": "#f4f7fa",
+     "glow": false
+    },
+    {
+     "size": [0.68, 0.65, 0.68],
+     "at": [3.3, 1.15, 0],
+     "color": "#f4f7fa",
+     "glow": false
+    },
+    {
+     "size": [0.48, 0.45, 0.48],
+     "at": [3.3, 1.68, 0],
+     "color": "#f4f7fa",
+     "glow": false
+    },
+    {
+     "size": [0.1, 0.1, 0.34],
+     "at": [3.3, 1.66, 0.32],
+     "color": "#e88a3a",
+     "glow": false
+    },
+    {
+     "size": [0.5, 0.14, 0.5],
+     "at": [3.3, 1.44, 0],
+     "color": "#d86a8a",
+     "glow": false
+    },
+    {
+     "size": [0.56, 0.22, 0.56],
+     "at": [3.3, 1.98, 0],
+     "color": "#4a4e5c",
+     "glow": false
+    }
+   ]
+  }
+ ],
+ "landmark": [
+  {
+   "size": [8, 9, 5],
+   "at": [-10, 4.5, 0],
+   "color": "#f4dce6"
+  },
+  {
+   "size": [6, 5, 4.4],
+   "at": [-10, 11.5, 0],
+   "color": "#efe0f0"
+  },
+  {
+   "size": [4.4, 3.4, 3.6],
+   "at": [-10, 15.7, 0],
+   "color": "#e6d8ee"
+  },
+  {
+   "size": [1.5, 13, 1.5],
+   "at": [-13, 6.5, 0],
+   "color": "#f8e8f0"
+  },
+  {
+   "size": [1.5, 13, 1.5],
+   "at": [-7, 6.5, 0],
+   "color": "#f8e8f0"
+  },
+  {
+   "size": [1.9, 1.2, 1.9],
+   "at": [-13, 13.6, 0],
+   "color": "#d8a8d0"
+  },
+  {
+   "size": [1.9, 1.2, 1.9],
+   "at": [-7, 13.6, 0],
+   "color": "#d8a8d0"
+  },
+  {
+   "size": [0.35, 2.4, 0.35],
+   "at": [-13, 15.4, 0],
+   "color": "#c090c0"
+  },
+  {
+   "size": [0.35, 2.4, 0.35],
+   "at": [-7, 15.4, 0],
+   "color": "#c090c0"
+  },
+  {
+   "size": [5.8, 1.8, 4.2],
+   "at": [-10, 18.3, 0],
+   "color": "#d8b0d8"
+  },
+  {
+   "size": [0.35, 2.8, 0.35],
+   "at": [-10, 20.6, 0],
+   "color": "#c090c0"
+  },
+  {
+   "size": [0.4, 4.5, 0.4],
+   "at": [-9, 21.4, 1.6],
+   "color": "#8a8f9c"
+  },
+  {
+   "size": [0.7, 0.7, 0.7],
+   "at": [-9, 23.9, 1.6],
+   "color": "#f0e8d8"
+  },
+  {
+   "size": [0.6, 8.5, 0.22],
+   "at": [-9, 23.9, 1.95],
+   "color": "#f8f4ea"
+  },
+  {
+   "size": [8.5, 0.6, 0.22],
+   "at": [-9, 23.9, 1.95],
+   "color": "#f8f4ea"
+  },
+  {
+   "size": [0.55, 0.8, 0.12],
+   "at": [-11.8, 5.2, 2.53],
+   "color": "#ffe8b0"
+  },
+  {
+   "size": [0.55, 0.8, 0.12],
+   "at": [-10, 5.2, 2.53],
+   "color": "#ffe8b0"
+  },
+  {
+   "size": [0.55, 0.8, 0.12],
+   "at": [-8.2, 5.2, 2.53],
+   "color": "#ffe8b0"
+  },
+  {
+   "size": [1.8, 2.6, 0.14],
+   "at": [-10, 1.3, 2.54],
+   "color": "#7a5a72"
+  }
+ ]
+}

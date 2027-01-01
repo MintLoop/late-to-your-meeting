@@ -1,0 +1,116 @@
+{
+  "name": "Forty-Seven Prefectures",
+  "kind": "variety",
+  "skins": [
+    {
+      "name": "Snow Line",
+      "line": "Built for deep powder. Today the town is slush.",
+      "shape": "boot",
+      "shine": 15,
+      "colors": { "shoe": "#dfe4ea", "sole": "#3a4048", "accent": "#8a94a0", "trousers": "#4a525e", "stripe": "#7a8490", "glove": "#3a424c", "cuff": "#eef2f6", "bag": "#55606e", "trim": "#2e353e", "buckle": "#c8d0d8" },
+      "pattern": "camo",
+      "sound": { "step": { "pitch": 250, "ring": 0.6, "volume": 0.46, "length": 0.15 }, "ice": { "pitch": 2250, "ring": 2.6, "volume": 0.42, "length": 0.09 }, "extra": { "from": 2050, "to": 2350, "volume": 0.025, "length": 0.04, "every": 3, "wave": "sine" } },
+      "tier": "extra",
+      "charm": "bear"
+    },
+    {
+      "name": "Coral Shift",
+      "line": "Island time. The mainland meeting keeps its own.",
+      "shape": "loafer",
+      "shine": 45,
+      "colors": { "shoe": "#e07a5a", "sole": "#b09878", "accent": "#2e7a72", "trousers": "#4a6a7a", "stripe": "#7aa8b8", "glove": "#3a5a56", "cuff": "#f0ece0", "bag": "#d8cbb0", "trim": "#9a8a6e", "buckle": "#d6a748" },
+      "pattern": "waves",
+      "sound": { "step": { "pitch": 460, "ring": 1.1, "volume": 0.34, "length": 0.095 }, "ice": { "pitch": 2800, "ring": 3.5, "volume": 0.4, "length": 0.07 }, "extra": { "from": 620, "to": 980, "volume": 0.03, "length": 0.07, "every": 2, "wave": "sine" } },
+      "tier": "extra",
+      "charm": "fish"
+    },
+    {
+      "name": "Scramble Suit",
+      "line": "Crossed four ways at once. Still one way late.",
+      "shape": "oxford",
+      "shine": 85,
+      "colors": { "shoe": "#1c1e26", "sole": "#6b5844", "accent": "#3a3d4a", "trousers": "#4a5470", "stripe": "#8a8fa8", "glove": "#22242c", "cuff": "#f2f2ee", "bag": "#2a2d3a", "trim": "#14151c", "buckle": "#d6a748" },
+      "pattern": "pinstripe",
+      "sound": { "step": { "pitch": 920, "ring": 1.0, "volume": 0.4, "length": 0.06 }, "ice": { "pitch": 3900, "ring": 5.5, "volume": 0.48, "length": 0.05 }, "extra": { "from": 1046, "to": 1397, "volume": 0.035, "length": 0.05, "every": 2, "wave": "sine" } },
+      "tier": "high",
+      "charm": null
+    },
+    {
+      "name": "Gold Leaf",
+      "line": "Gold leaf on the cuffs. Not on the calendar.",
+      "shape": "loafer",
+      "shine": 60,
+      "colors": { "shoe": "#14161c", "sole": "#4a3a28", "accent": "#8a6a2e", "trousers": "#3d3a30", "stripe": "#d6a748", "glove": "#1c1a16", "cuff": "#efe9d8", "bag": "#3a2f22", "trim": "#1e1812", "buckle": "#d6a748" },
+      "pattern": "stars",
+      "sound": { "step": { "pitch": 780, "ring": 1.6, "volume": 0.38, "length": 0.065 }, "ice": { "pitch": 3500, "ring": 6, "volume": 0.46, "length": 0.05 }, "extra": { "from": 2150, "to": 2390, "volume": 0.025, "length": 0.04, "every": 3, "wave": "triangle" } },
+      "tier": "high",
+      "charm": null
+    },
+    {
+      "name": "Yatai Glow",
+      "line": "The stall lanterns are lit. His calendar is not.",
+      "shape": "geta",
+      "shine": 25,
+      "colors": { "shoe": "#4a3a2c", "sole": "#2a241e", "accent": "#d0483a", "trousers": "#46506a", "stripe": "#e8a04a", "glove": "#2a2e3a", "cuff": "#f0e8d8", "bag": "#7a3a2e", "trim": "#4a221a", "buckle": "#d6a748" },
+      "pattern": "dots",
+      "sound": { "step": { "pitch": 1320, "ring": 7, "volume": 0.44, "length": 0.05 }, "ice": { "pitch": 4900, "ring": 10, "volume": 0.52, "length": 0.045 }, "extra": { "from": 1568, "to": 2093, "volume": 0.03, "length": 0.045, "every": 3, "wave": "sine" } },
+      "tier": "high",
+      "charm": "lantern"
+    },
+    {
+      "name": "Zelkova Row",
+      "line": "Tall zelkova avenue. He is the only one running.",
+      "shape": "oxford",
+      "shine": 70,
+      "colors": { "shoe": "#4a5d43", "sole": "#2e2a26", "accent": "#4a5d43", "trousers": "#6a7078", "stripe": "#6a7078", "glove": "#3d4a3a", "cuff": "#e8e6da", "bag": "#6b5a44", "trim": "#3e332a", "buckle": "#b89858" },
+      "pattern": "plain",
+      "sound": { "step": { "pitch": 700, "ring": 1.2, "volume": 0.36, "length": 0.075 }, "ice": { "pitch": 3300, "ring": 4.5, "volume": 0.44, "length": 0.055 }, "extra": null },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Peach Commute",
+      "line": "Three animal hires joined him. All three are late.",
+      "shape": "oxford",
+      "shine": 80,
+      "colors": { "shoe": "#e8a08c", "sole": "#7a5a48", "accent": "#e8a08c", "trousers": "#4a5568", "stripe": "#4a5568", "glove": "#3a3f4a", "cuff": "#f0ece2", "bag": "#6b4a3a", "trim": "#3e2a20", "buckle": "#d6a748" },
+      "pattern": "plain",
+      "sound": { "step": { "pitch": 950, "ring": 1.0, "volume": 0.38, "length": 0.065 }, "ice": { "pitch": 3600, "ring": 5, "volume": 0.45, "length": 0.05 }, "extra": null },
+      "tier": "low",
+      "charm": null
+    },
+    {
+      "name": "Old Capital",
+      "line": "Geta on old stones. Ice on the shortcut home.",
+      "shape": "geta",
+      "shine": 20,
+      "colors": { "shoe": "#9a7448", "sole": "#3a332c", "accent": "#b8352f", "trousers": "#4a5248", "stripe": "#c8c2b0", "glove": "#3a3a40", "cuff": "#f0ece0", "bag": "#6b5a48", "trim": "#3e3328", "buckle": "#b8a058" },
+      "pattern": "check",
+      "sound": { "step": { "pitch": 1480, "ring": 6.8, "volume": 0.42, "length": 0.045 }, "ice": { "pitch": 5200, "ring": 9, "volume": 0.5, "length": 0.05 }, "extra": null },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "Sign Chaser",
+      "line": "Chased the glowing sign. It glowed on without him.",
+      "shape": "sneaker",
+      "shine": 35,
+      "colors": { "shoe": "#262b3d", "sole": "#6b7080", "accent": "#e05a8c", "trousers": "#5e5648", "stripe": "#5e5648", "glove": "#2e3242", "cuff": "#e8e4d8", "bag": "#4a3a52", "trim": "#2a2230", "buckle": "#d6a748" },
+      "pattern": "plain",
+      "sound": { "step": { "pitch": 640, "ring": 1.4, "volume": 0.36, "length": 0.085 }, "ice": { "pitch": 3100, "ring": 4, "volume": 0.42, "length": 0.06 }, "extra": null },
+      "tier": "medium",
+      "charm": null
+    },
+    {
+      "name": "Maple Season",
+      "line": "Boots in maple red. The deadline stayed green.",
+      "shape": "boot",
+      "shine": 30,
+      "colors": { "shoe": "#6b3a2a", "sole": "#2e2622", "accent": "#d05a2a", "trousers": "#565b4e", "stripe": "#c04a2a", "glove": "#3a342c", "cuff": "#ece6d8", "bag": "#5a4632", "trim": "#33261a", "buckle": "#c8a04a" },
+      "pattern": "flames",
+      "sound": { "step": { "pitch": 330, "ring": 0.65, "volume": 0.44, "length": 0.13 }, "ice": { "pitch": 2350, "ring": 2.8, "volume": 0.4, "length": 0.085 }, "extra": null },
+      "tier": "medium",
+      "charm": null
+    }
+  ]
+}

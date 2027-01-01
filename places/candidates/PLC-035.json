@@ -1,0 +1,369 @@
+{
+ "name": "Extra Innings",
+ "line": "Ninth inning, two outs. The meeting wants another.",
+ "theme": {
+  "skyTop": "#0b1020",
+  "skyMid": "#1c2a3e",
+  "skyLow": "#7e9a8e",
+  "fog": "#74907f",
+  "fogNear": 10,
+  "fogFar": 70,
+  "light": "#d8e8d0",
+  "ground": "#2e3a36",
+  "lightPower": 0.75,
+  "sun": "#e8f0d8",
+  "sunPower": 0.08,
+  "road": "#343c46",
+  "pavement": "#5c6672",
+  "snow": "#eef4f0",
+  "ice": "#101a2e",
+  "shine": [
+   "#f4e8a0",
+   "#e05a3a",
+   "#cfe0d8"
+  ],
+  "walls": [
+   "#4a5462",
+   "#3a4250",
+   "#586270",
+   "#323a48"
+  ],
+  "windows": "#ffcf7e",
+  "lit": 0.7,
+  "snowfall": 1,
+  "office": "#3a4450"
+ },
+ "keep": {
+  "trees": false,
+  "poles": true,
+  "fence": false
+ },
+ "near": {
+  "height": [
+   4,
+   8
+  ],
+  "width": [
+   5,
+   9
+  ]
+ },
+ "across": {
+  "height": [
+   5,
+   10
+  ],
+  "width": [
+   8,
+   16
+  ]
+ },
+ "shops": [
+  {
+   "sign": "CORN",
+   "board": "#8a2a1e",
+   "text": "#fff2d0",
+   "wall": "#3c4452",
+   "awning": "#c89a40",
+   "window": "#ffdf98",
+   "goods": [
+    "#f0c040",
+    "#ece4d4",
+    "#c04a28"
+   ],
+   "floors": 1
+  },
+  {
+   "sign": "ODEN",
+   "board": "#2a4a6a",
+   "text": "#f2ead0",
+   "wall": "#46505e",
+   "awning": "#b04a3a",
+   "window": "#ffe8b0",
+   "goods": [
+    "#c8a060",
+    "#ece0c8",
+    "#8a5a3a"
+   ],
+   "floors": 2
+  },
+  {
+   "sign": "YAKIMO",
+   "board": "#4a2c2c",
+   "text": "#ffe0b0",
+   "wall": "#3a4250",
+   "awning": "#d07030",
+   "window": "#ffcf80",
+   "goods": [
+    "#d87a30",
+    "#a85a28",
+    "#f0e0c0"
+   ],
+   "floors": 1
+  }
+ ],
+ "props": [
+  {
+   "name": "floodlight tower",
+   "every": 16,
+   "first": 2,
+   "boxes": [
+    {
+     "size": [1.5, 0.7, 1.5],
+     "at": [3.0, 0.35, 0],
+     "color": "#4a5460",
+     "glow": false
+    },
+    {
+     "size": [0.3, 8.4, 0.3],
+     "at": [3.0, 4.9, 0],
+     "color": "#3a424e",
+     "glow": false
+    },
+    {
+     "size": [2.2, 0.2, 0.2],
+     "at": [3.0, 9.3, 0],
+     "color": "#3a424e",
+     "glow": false
+    },
+    {
+     "size": [2.4, 1.2, 0.6],
+     "at": [3.0, 10.2, 0],
+     "color": "#f4e8a0",
+     "glow": true
+    },
+    {
+     "size": [2.4, 0.3, 0.5],
+     "at": [3.0, 9.5, 0],
+     "color": "#e0d080",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "name": "team banners",
+   "every": 10,
+   "first": 3,
+   "boxes": [
+    {
+     "size": [3.6, 0.05, 0.05],
+     "at": [0.1, 3.65, 0],
+     "color": "#2a3240",
+     "glow": false
+    },
+    {
+     "size": [0.85, 0.85, 0.06],
+     "at": [-0.9, 3.2, 0],
+     "color": "#b8402e",
+     "glow": false
+    },
+    {
+     "size": [0.85, 0.85, 0.06],
+     "at": [1.1, 3.2, 0],
+     "color": "#b8402e",
+     "glow": false
+    },
+    {
+     "size": [0.2, 0.2, 0.2],
+     "at": [-1.3, 3.52, 0],
+     "color": "#ffcf70",
+     "glow": true
+    },
+    {
+     "size": [0.2, 0.2, 0.2],
+     "at": [1.5, 3.52, 0],
+     "color": "#ffcf70",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "name": "snack stall",
+   "every": 17,
+   "first": 5,
+   "boxes": [
+    {
+     "size": [1.4, 0.9, 2.4],
+     "at": [3.2, 0.45, 0],
+     "color": "#5a4a3c",
+     "glow": false
+    },
+    {
+     "size": [1.5, 0.12, 2.5],
+     "at": [3.2, 0.96, 0],
+     "color": "#7a6248",
+     "glow": false
+    },
+    {
+     "size": [1.2, 0.9, 2.0],
+     "at": [3.2, 1.55, 0],
+     "color": "#ffdf98",
+     "glow": true
+    },
+    {
+     "size": [1.6, 0.12, 2.6],
+     "at": [3.2, 2.45, 0],
+     "color": "#b8402e",
+     "glow": false
+    },
+    {
+     "size": [0.5, 0.45, 0.5],
+     "at": [3.2, 1.25, 0.9],
+     "color": "#d8a040",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "wall scoreboard",
+   "every": 12,
+   "first": 4,
+   "boxes": [
+    {
+     "size": [0.16, 2.4, 3.2],
+     "at": [-1.86, 3.4, 0],
+     "color": "#232e3a",
+     "glow": false
+    },
+    {
+     "size": [0.06, 0.7, 0.5],
+     "at": [-1.76, 3.7, -0.7],
+     "color": "#ffd24a",
+     "glow": true
+    },
+    {
+     "size": [0.06, 0.7, 0.5],
+     "at": [-1.76, 3.7, 0.7],
+     "color": "#ffd24a",
+     "glow": true
+    },
+    {
+     "size": [0.06, 0.2, 2.6],
+     "at": [-1.76, 2.6, 0],
+     "color": "#e05a3a",
+     "glow": true
+    },
+    {
+     "size": [0.2, 0.16, 3.4],
+     "at": [-1.84, 4.7, 0],
+     "color": "#3a4654",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "kerb snow drift",
+   "every": 8,
+   "first": 1,
+   "boxes": [
+    {
+     "size": [0.9, 0.5, 3.0],
+     "at": [2.2, 0.25, 0],
+     "color": "#e8f0f4",
+     "glow": false
+    },
+    {
+     "size": [0.6, 0.4, 2.0],
+     "at": [2.2, 0.6, 0.4],
+     "color": "#f4f8fa",
+     "glow": false
+    },
+    {
+     "size": [0.3, 0.3, 0.9],
+     "at": [2.2, 0.85, -0.7],
+     "color": "#eef4f8",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "dugout shelter",
+   "every": 22,
+   "first": 9,
+   "boxes": [
+    {
+     "size": [1.5, 0.3, 2.6],
+     "at": [3.2, 0.15, 0],
+     "color": "#4a5460",
+     "glow": false
+    },
+    {
+     "size": [0.5, 0.32, 2.3],
+     "at": [3.2, 0.46, 0],
+     "color": "#7a5a3c",
+     "glow": false
+    },
+    {
+     "size": [0.14, 1.5, 2.6],
+     "at": [3.85, 1.05, 0],
+     "color": "#3a4654",
+     "glow": false
+    },
+    {
+     "size": [1.5, 0.14, 2.9],
+     "at": [3.2, 2.3, 0],
+     "color": "#2e5a4a",
+     "glow": false
+    },
+    {
+     "size": [1.3, 0.1, 2.2],
+     "at": [3.2, 2.15, 0],
+     "color": "#ffdf98",
+     "glow": true
+    }
+   ]
+  }
+ ],
+ "landmark": [
+  {
+   "size": [18, 9, 14],
+   "at": [-10, 4.5, 0],
+   "color": "#3a4654"
+  },
+  {
+   "size": [20, 3.5, 16],
+   "at": [-10, 10.75, 0],
+   "color": "#48545f"
+  },
+  {
+   "size": [21, 1.4, 17],
+   "at": [-10, 13.2, 0],
+   "color": "#2b3540"
+  },
+  {
+   "size": [11, 4.5, 0.8],
+   "at": [-10, 16.2, 0.6],
+   "color": "#1d2733"
+  },
+  {
+   "size": [1.4, 1.8, 0.4],
+   "at": [-12.4, 16.2, 1.1],
+   "color": "#ffd24a"
+  },
+  {
+   "size": [1.4, 1.8, 0.4],
+   "at": [-7.6, 16.2, 1.1],
+   "color": "#ffd24a"
+  },
+  {
+   "size": [1.4, 17, 1.4],
+   "at": [-21, 8.5, 0],
+   "color": "#333d48"
+  },
+  {
+   "size": [3, 2, 1.4],
+   "at": [-21, 18, 0],
+   "color": "#e8dc9a"
+  },
+  {
+   "size": [1.4, 17, 1.4],
+   "at": [0, 8.5, 0],
+   "color": "#333d48"
+  },
+  {
+   "size": [3, 2, 1.4],
+   "at": [0, 18, 0],
+   "color": "#e8dc9a"
+  }
+ ]
+}

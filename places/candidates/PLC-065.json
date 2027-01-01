@@ -1,0 +1,320 @@
+{
+ "name": "Depachika Golden Hour",
+ "line": "The samples are free. The meeting is not.",
+ "theme": {
+  "skyTop": "#66543e",
+  "skyMid": "#b8894a",
+  "skyLow": "#ecc886",
+  "fog": "#e0c084",
+  "fogNear": 16,
+  "fogFar": 90,
+  "light": "#f5dca8",
+  "ground": "#6a5f52",
+  "lightPower": 0.85,
+  "sun": "#ffd9a0",
+  "sunPower": 0.2,
+  "road": "#57504a",
+  "pavement": "#8a8074",
+  "snow": "#f2ead8",
+  "ice": "#1a2233",
+  "shine": [
+   "#ffce6e",
+   "#c8742e",
+   "#b8d8e8"
+  ],
+  "walls": [
+   "#7a6a52",
+   "#8f7a5e",
+   "#665a48",
+   "#9c8a6a"
+  ],
+  "windows": "#ffcf8a",
+  "lit": 0.55,
+  "snowfall": 1,
+  "office": "#6a6258"
+ },
+ "keep": {
+  "trees": false,
+  "poles": true,
+  "fence": false
+ },
+ "near": {
+  "height": [
+   4,
+   8
+  ],
+  "width": [
+   4,
+   9
+  ]
+ },
+ "across": {
+  "height": [
+   6,
+   12
+  ],
+  "width": [
+   12,
+   20
+  ]
+ },
+ "shops": [
+  {
+   "sign": "TAIYAKI",
+   "board": "#8a3a2a",
+   "text": "#fff2d8",
+   "wall": "#7a6250",
+   "awning": "#3a5a4a",
+   "window": "#ffe6b0",
+   "goods": [
+    "#e8a04a",
+    "#c85a3a",
+    "#f0e0b8"
+   ],
+   "floors": 1
+  },
+  {
+   "sign": "SENBEI",
+   "board": "#2e4a3a",
+   "text": "#f2e8c8",
+   "wall": "#6a5c4a",
+   "awning": "#8a3a2a",
+   "window": "#ffdc98",
+   "goods": [
+    "#d8b060",
+    "#a87838",
+    "#f0e8d0"
+   ],
+   "floors": 2
+  },
+  {
+   "sign": "SWEETS",
+   "board": "#b04a68",
+   "text": "#fff4e0",
+   "wall": "#7a6a5a",
+   "awning": "#4a3a5e",
+   "window": "#ffeac4",
+   "goods": [
+    "#f2b8c4",
+    "#e8c060",
+    "#9ac890"
+   ],
+   "floors": 1
+  },
+  {
+   "sign": "DELI",
+   "board": "#3a4a6a",
+   "text": "#f8f0d8",
+   "wall": "#66584a",
+   "awning": "#b04a3a",
+   "window": "#ffdf9e",
+   "goods": [
+    "#c85a3a",
+    "#7aa860",
+    "#e8d8a0"
+   ],
+   "floors": 2
+  }
+ ],
+ "props": [
+  {
+   "name": "glass counter",
+   "every": 9,
+   "first": 3,
+   "boxes": [
+    {
+     "size": [1.7, 0.9, 1.1],
+     "at": [2.5, 0.45, 0],
+     "color": "#5a4636",
+     "glow": false
+    },
+    {
+     "size": [1.6, 0.55, 1.0],
+     "at": [2.5, 1.175, 0],
+     "color": "#cfe2ea",
+     "glow": false
+    },
+    {
+     "size": [0.5, 0.22, 0.42],
+     "at": [2.1, 1.05, -0.2],
+     "color": "#f2a8b8",
+     "glow": true
+    },
+    {
+     "size": [0.5, 0.22, 0.42],
+     "at": [2.9, 1.05, 0.2],
+     "color": "#f0d070",
+     "glow": true
+    },
+    {
+     "size": [1.66, 0.09, 1.06],
+     "at": [2.5, 1.495, 0],
+     "color": "#eef2f6",
+     "glow": false
+    }
+   ]
+  },
+  {
+   "name": "hanging sign",
+   "every": 12,
+   "first": 5,
+   "boxes": [
+    {
+     "size": [0.9, 0.07, 0.07],
+     "at": [-1.35, 3.6, 0],
+     "color": "#3c3a44",
+     "glow": false
+    },
+    {
+     "size": [0.07, 0.5, 0.07],
+     "at": [-0.9, 3.35, 0],
+     "color": "#3c3a44",
+     "glow": false
+    },
+    {
+     "size": [0.55, 0.75, 0.1],
+     "at": [-0.55, 3.15, 0],
+     "color": "#a83a48",
+     "glow": false
+    },
+    {
+     "size": [0.4, 0.14, 0.08],
+     "at": [-0.55, 2.85, 0],
+     "color": "#ffd070",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "name": "coat stand",
+   "every": 11,
+   "first": 6,
+   "boxes": [
+    {
+     "size": [0.4, 0.09, 0.4],
+     "at": [-1.76, 0.045, 0],
+     "color": "#46444e",
+     "glow": false
+    },
+    {
+     "size": [0.09, 1.6, 0.09],
+     "at": [-1.76, 0.89, 0],
+     "color": "#46444e",
+     "glow": false
+    },
+    {
+     "size": [0.36, 0.95, 0.26],
+     "at": [-1.76, 1.25, 0],
+     "color": "#2c3242",
+     "glow": false
+    },
+    {
+     "size": [0.06, 0.1, 0.1],
+     "at": [-1.6, 1.5, 0],
+     "color": "#e8b84a",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "name": "gift stack",
+   "every": 10,
+   "first": 4,
+   "boxes": [
+    {
+     "size": [0.7, 0.46, 0.7],
+     "at": [2.6, 0.73, 0],
+     "color": "#a83a48",
+     "glow": false
+    },
+    {
+     "size": [0.76, 0.08, 0.76],
+     "at": [2.6, 1.0, 0],
+     "color": "#e8b84a",
+     "glow": false
+    },
+    {
+     "size": [0.52, 0.4, 0.52],
+     "at": [2.6, 1.24, 0],
+     "color": "#3a6a58",
+     "glow": false
+    },
+    {
+     "size": [0.58, 0.07, 0.58],
+     "at": [2.6, 1.475, 0],
+     "color": "#e8b84a",
+     "glow": false
+    },
+    {
+     "size": [0.16, 0.16, 0.16],
+     "at": [2.6, 1.59, 0],
+     "color": "#ffd88a",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "name": "golden lantern",
+   "every": 16,
+   "first": 9,
+   "boxes": [
+    {
+     "size": [0.09, 2.9, 0.09],
+     "at": [2.7, 1.45, 0],
+     "color": "#46444e",
+     "glow": false
+    },
+    {
+     "size": [0.44, 0.55, 0.44],
+     "at": [2.7, 3.1, 0],
+     "color": "#ffcf7a",
+     "glow": true
+    },
+    {
+     "size": [0.56, 0.09, 0.56],
+     "at": [2.7, 3.42, 0],
+     "color": "#46444e",
+     "glow": false
+    },
+    {
+     "size": [0.58, 0.07, 0.58],
+     "at": [2.7, 3.5, 0],
+     "color": "#eef2f6",
+     "glow": false
+    }
+   ]
+  }
+ ],
+ "landmark": [
+  {
+   "size": [7, 9, 6],
+   "at": [-9, 4.5, 0],
+   "color": "#8a7a62"
+  },
+  {
+   "size": [5.6, 7, 5],
+   "at": [-9, 12.5, 0],
+   "color": "#9a8a70"
+  },
+  {
+   "size": [6, 1.1, 5.4],
+   "at": [-9, 16.6, 0],
+   "color": "#e8b84a"
+  },
+  {
+   "size": [3.6, 3.4, 3.6],
+   "at": [-9, 19.4, 0],
+   "color": "#7a6a52"
+  },
+  {
+   "size": [2.2, 1.5, 2.2],
+   "at": [-9, 21.9, 0],
+   "color": "#ffd88a"
+  },
+  {
+   "size": [0.35, 2.2, 0.35],
+   "at": [-9, 23.8, 0],
+   "color": "#a83a48"
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "run_id": "run-20261231-0743",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-024",
+  "source": "tickets/backlog/PLC-024-street-under-the-railway-arches.md",
+  "board_ref": "t_96e6b0f2"
+ },
+ "started_at": "2026-12-31T15:43:57.755Z",
+ "ended_at": "2026-12-31T15:48:40.474Z",
+ "wall_clock": {
+  "total_seconds": 283,
+  "execution_seconds": 282,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-024.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-024.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 64,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 282,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-020.json",
+  "?? places/candidates/PLC-021.json",
+  "?? places/candidates/PLC-022.json",
+  "?? places/candidates/PLC-023.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-049.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-061.json",
+  "?? places/candidates/PLC-062.json",
+  "?? places/candidates/PLC-063.json",
+  "?? places/candidates/PLC-064.json",
+  "?? places/candidates/PLC-065.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? places/candidates/PLC-072.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-012.json",
+  "?? skins/candidates/BAG-013.json",
+  "?? skins/candidates/BAG-014.json",
+  "?? skins/candidates/BAG-015.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-010.json",
+  "?? skins/candidates/SKN-011.json",
+  "?? skins/candidates/SKN-012.json",
+  "?? skins/candidates/SKN-013.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "a lit train carriage overhead, and the landmark is a brick viaduct pier with a train crossing it at height. Theme is a warm brick-and-dusk palette (ice #16203c against pavement #7e7a80 for strong contrast), snowfall 1, one bright amber accent across signs, bulbs and the train window. All six props sit within x −2.6..6.6 for the narrower Arcade district, and three of them have 4+ boxes so they read as real things.\n\nUnsure about:\n- The arch piers at x −1.85 and the bridge pier are deliberately close to the building face (−1.95) — they may visually merge with the facades in-engine rather than stand free. I pulled them forward from −2.25 after noticing they'd have been hidden behind the buildings, but I can't render to confirm.\n- The vending machine's right edge lands exactly on −1.55, the sidewalk-clearance boundary. It passes (the check is strict), but it's a knife-edge; shifting it 5 cm left would make it robust.\n\nProblems found in the game's code:\n- `tools/check_places.js:42` allows props up to x 12, but the ticket says anything past x 6.6 is dropped in the Arcade district. A set could pass the checker and then be silently clipped in Arcade — the checker's limit doesn't match the district rule.\n- The same line's sidewalk check (`x[0] < 1.55 && x[1] > -1.55`) uses strict inequalities, so a box whose edge is exactly −1.55 passes even though it visually touches the walking lane. Borderline by one pixel in the wrong direction and it would fail; worth making the bounds consistent."
+}

@@ -1,0 +1,80 @@
+{
+ "run_id": "run-20261231-0500",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-026",
+  "source": "tickets/backlog/SKN-026-bat-hours.md",
+  "board_ref": "t_bf1f4541"
+ },
+ "started_at": "2026-12-31T13:00:11.059Z",
+ "ended_at": "2026-12-31T13:08:24.541Z",
+ "wall_clock": {
+  "total_seconds": 493,
+  "execution_seconds": 493,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-026.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-026.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 493,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-070.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "g, loafer)\n- medium (3, pattern or odd shoe, no charm): Second Shift (butler with a second job stocking a convenience-store shelf, check boots), Unbooked Clown (dots sneakers), Rain Lantern (waves geta, paper-lantern craft)\n- high (3, pattern + extra sound): Level Crossing (pinstripe, crossing-bell tone every 2nd step), Umbrella Repair (hemp, a rain drip that slides down), Oden Stand (flames, a warm steam sigh)\n- extra (2, stars of the set): Shrine Cat (camo, cat charm, tiny collar bell), Moon Rabbit (stars, moon charm, soft mochi-pound tone)\n\nSeven of ten anchors are Japanese (lantern craft, rail crossing, umbrella repair shop, oden stand, maneki-neko, moon-rabbit folklore, konbini night shift); the other three are office/pop-culture remixes of the ticket's characters. Six shapes used, five skins carry extra sounds, all sounds suit their shoe (geta clack-ish ring, boot thud, slipper shuffle), and every line is dry and about being late.\n\nUnsure about: the set name \"Bat Hours\" matches the ticket title, but IDEAS.md lists \"Bat Hours\" as one of its taken examples — the checker accepts it (it only guards skin names and the OWNED regex), so I kept it; easy to rename if Ben disagrees.\n\nGame code problem found: none that breaks anything. One quirk worth noting — `tools/check_skins.js:45` uses bitwise `&` on booleans (`snd = numbers(...) & numbers(...)`), which silently coerces to 0/1; it works, but it's fragile if anyone later makes `numbers()` return something other than a boolean."
+}

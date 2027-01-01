@@ -1,0 +1,90 @@
+{
+ "run_id": "run-20261231-0558",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-061",
+  "source": "tickets/backlog/PLC-061-street-rice-terraces.md",
+  "board_ref": "t_f6ae1bf1"
+ },
+ "started_at": "2026-12-31T13:58:46.287Z",
+ "ended_at": "2026-12-31T14:03:41.249Z",
+ "wall_clock": {
+  "total_seconds": 295,
+  "execution_seconds": 294,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-061.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-061.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 294,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-049.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": ", \"Mirror Terraces\":\n- Evening-dusk theme (deep indigo to rose horizon) with dark ice #121828 on grey pavement for strong contrast, snowfall 1.\n- Shops: KOME (rice), KOJI (ferment), EKI (station) — all real Japanese street-trade words, warm board/text pairs.\n- Props (all within x -2.6..6.6): \"shift scarecrow\" (straw body, hat, crossbar — a scarecrow that works the night shift, my office joke), \"terrace step\" (stepped paddy banks with snow caps), \"mirror pool\" (glowing pink water panel — the evening mirror light), \"tiny station\" (hut with snow roof and a glowing sign), \"lantern beam\" (hangs over the sidewalk at 3.4 m with three glowing lanterns), \"kerb snow heap\".\n- Landmark: a five-tier stepped terrace hill at x -10, ~23 m high, with snow-capped edges and a tiny glowing station hut on top — the \"tiny station\" read from far away.\n- Line: \"The terraces hold the sky. My calendar holds nothing.\" (54 chars, dry, no exclamation).\n\nUnsure about: the \"mirror pool\" glow panel is a thin bright slab at ankle height — it reads as water at low-res but might look like a lit puddle; easy to swap its color if it plays badly.\n\nGame-code problems found: none. One near-miss worth knowing: the checker only refuses taxi-lane intrusion (x 4..6.4 below 2.2 m) for boxes whose centre x is above 1.5, so a wide box centred just inside x 3.9 could still clip the lane edge undetected — my station roof originally tripped the check and I narrowed it. No other issues; sim.js and the rules all held together."
+}

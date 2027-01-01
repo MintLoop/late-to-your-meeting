@@ -1,0 +1,66 @@
+{
+ "run_id": "run-20261231-0309",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-027",
+  "source": "tickets/backlog/SKN-027-tournament-season.md",
+  "board_ref": "t_9b83e971"
+ },
+ "started_at": "2026-12-31T11:09:46.779Z",
+ "ended_at": "2026-12-31T11:24:18.586Z",
+ "wall_clock": {
+  "total_seconds": 872,
+  "execution_seconds": 871,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-027.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-027.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 871,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-031.json"
+ ],
+ "worker_note": "hoe demands.\n\n**Verification:** `node tools/check_skins.js skins/candidates/SKN-027.json` prints RESULT: PASS. I also ran it together with all seven sibling candidate sets, since the checker compares across sets when given several files — that initially flagged 16 cross-set collisions (my Harbor Loafers and Powder Season sounded too much like other sets' steps; Alley Geta and Ring Announcer looked too much like existing geta/pinstripe oxfords). I recoloured those four skins, moved Harbor Loafers to an isolated pitch band (540 Hz), gave Powder Season a soft snow-crunch extra, and made the Announcer a loafer instead of an oxford. The combined run now shows zero failures involving SKN-027.\n\n**Problems found in the game's code:**\n- The combined-run failures between *other* designers' sets remain (e.g. SKN-031 \"Town Guardian\" sounds too much like SKN-005 and SKN-025 skins). Those are pre-existing and outside this ticket, but whoever curates the shop should know the eight candidate sets do not all pass when checked together — only each passes alone.\n- Minor observation: `skins.js` `mix()` sets `sock: shoes.colors.cuff`, and the checker enforces `apart('glove','cuff',60)` — consistent, but a skin where cuff doubles as the visible sock colour means the sock inherits whatever the shirt cuff is; worth a comment if that isn't intended.\n\nUnsure about: whether the ticket intends the combined-set check to gate acceptance (it only specifies the single-file command); I made both pass anyway."
+}

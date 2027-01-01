@@ -1,0 +1,93 @@
+{
+ "run_id": "run-20261231-0632",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-062",
+  "source": "tickets/backlog/PLC-062-street-volcano-town.md",
+  "board_ref": "t_5a227635"
+ },
+ "started_at": "2026-12-31T14:32:07.006Z",
+ "ended_at": "2026-12-31T14:35:43.261Z",
+ "wall_clock": {
+  "total_seconds": 216,
+  "execution_seconds": 215,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-062.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-062.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 50,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 215,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-049.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-061.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-012.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-010.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "is a stepped dark mountain at x -10 with a snow band, a glowing crater and an ash plume rising to ~38 m, so the street visibly ends in the volcano.\n- Shops: YUDO (public bath), ISHI (stone), MOCHI — all Japan-first, with board/text contrast well clear of the limit.\n- Props (5): ash heaps with pale snow caps along the kerb, yellow construction helmets on wall hooks, glowing steam vents, a noren curtain hanging over the sidewalk at 3.18 m, and a cart of glowing \"spirit bath stones\" — the one wink, a nod to the spirit-bathhouse idea from IDEAS.md without any real name or costume.\n- Theme: ash-grey sky/fog, dark blue-black ice (#14202e) against mid-grey pavement (#787478) — contrast passes the measured 2.2 minimum with room to spare; snow is clearly lighter than pavement.\n- All prop boxes stay within x -2.6..6.6 for the narrower Arcade district, and nothing blocks the taxi lane or the sidewalk below 2.7 m.\n\nUnsure about: the landmark's 16 m wide base extends a little past the README's suggested x -6..-14 band (centered at -10, which is inside it) — I read that range as the position, not the footprint, since a volcano needs a wide base; the checker accepts it either way.\n\nProblems found in the game code: none that affect this ticket. One small observation: `check_places.js` line 55 re-reads and re-parses the file in a second block after `run()` already parsed it, so a malformed JSON file gets reported twice (once by `run()`, once by the catch) — harmless but slightly noisy output."
+}

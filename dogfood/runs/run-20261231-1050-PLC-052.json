@@ -1,0 +1,69 @@
+{
+ "run_id": "run-20261231-1050",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-052",
+  "source": "tickets/backlog/PLC-052-street-pixel-city.md",
+  "board_ref": "t_d171ee59"
+ },
+ "started_at": "2026-12-31T18:50:11.789Z",
+ "ended_at": "2026-12-31T18:55:37.018Z",
+ "wall_clock": {
+  "total_seconds": 325,
+  "execution_seconds": 324,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-052.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-052.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 70,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 324,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-027.json",
+  "?? places/candidates/PLC-028.json",
+  "?? places/candidates/PLC-029.json",
+  "?? places/candidates/PLC-030.json",
+  "?? places/candidates/PLC-031.json",
+  "?? places/candidates/PLC-032.json",
+  "?? places/candidates/PLC-033.json",
+  "?? places/candidates/PLC-034.json",
+  "?? places/candidates/PLC-035.json",
+  "?? places/candidates/PLC-036.json",
+  "?? places/candidates/PLC-037.json",
+  "?? places/candidates/PLC-038.json",
+  "?? places/candidates/PLC-039.json",
+  "?? places/candidates/PLC-051.json",
+  "?? skins/candidates/BAG-017.json",
+  "?? skins/candidates/SKN-015.json",
+  "?? skins/candidates/SKN-016.json",
+  "?? skins/candidates/SKN-017.json",
+  "?? skins/candidates/SKN-018.json"
+ ],
+ "worker_note": "eadline does not.\" (dry, office-dry, no exclamation).\n- Theme: aurora teal night sky with pale mint fog, deep navy ice (#0d1626) on grey pavement (#8a94a4) — the checker measured the contrast and it passes, plus snow is clearly lighter than pavement.\n- Shops (Japan-first): MANEKI, DARUMA, KITSUNE — all with bright board/text contrast and 3–6 goods colours, none reused from example.json.\n- Props: glowing floating blocks overhead (the pop-culture wink — a falling-block puzzle that hangs over the sidewalk), kerb snow heaps along the snowbank, a vending-machine drink machine, a daruma shelf against the building wall, an Osaka-style glowing sign tower, and carp windsocks on a pole. All boxes stay within x -2.6 to 3.6, well inside the Arcade's narrower 6.6 limit; nothing blocks the sidewalk below 2.7 m; the taxi lane is clear.\n- Landmark: a tall dark pole with a red flag bearing a pale disc (Hokkaido-snow / hinomaru-flavoured flag at the end of the street), plus a small gold finial — 5 boxes, left of the clock tower at x -9.\n- Japan share is comfortably above two thirds; the only pure pop-culture element is the floating-blocks prop, and it works as a plain \"glowing cubes in the sky\" for anyone who misses the wink.\n\nOne thing I noticed in the game code: places/README.md says the sidewalk is x -1.5 to 1.5 and nothing may stand on it below 2.7 m, but check_places.js enforces -1.55 to 1.55 — slightly stricter than the docs. Worth a doc fix sometime, though it didn't affect this ticket."
+}

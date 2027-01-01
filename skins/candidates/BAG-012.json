@@ -1,0 +1,30 @@
+{
+  "name": "City of Giants",
+  "kind": "bags",
+  "bags": [
+    { "name": "Slush Run", "line": "The snow melted before I did.", "shape": "duffel",
+      "colors": { "bag": "#6e6a63", "trim": "#35322e", "buckle": "#c85a3a" }, "tier": "low", "charm": null },
+    { "name": "Powder Day", "line": "For powder snow. The mountain rescheduled.", "shape": "suitcase",
+      "colors": { "bag": "#eef2f4", "trim": "#2c4a6e", "buckle": "#e0762a" }, "tier": "low", "charm": null },
+    { "name": "Corner Store", "line": "One coffee, one receipt, one apology.", "shape": "paper",
+      "colors": { "bag": "#e8e4d8", "trim": "#b03a2e", "buckle": "#226a8f" }, "tier": "low", "charm": null },
+    { "name": "Indigo Wash", "line": "Dyed deep blue. Fades by the third rain.", "shape": "tote",
+      "colors": { "bag": "#3a5f8a", "trim": "#e9e2cd", "buckle": "#c85a3a" }, "tier": "medium", "charm": null },
+    { "name": "Taiyaki Run", "line": "Sweet fish bun. The filling is paperwork.", "shape": "bundle",
+      "colors": { "bag": "#c87f3d", "trim": "#3a2f31", "buckle": "#b03a3a" }, "tier": "medium", "charm": null },
+    { "name": "Desk Transfer", "line": "The plant came too. It is the only one who asked.", "shape": "box",
+      "colors": { "bag": "#b08a5e", "trim": "#e3d9c4", "buckle": "#4a7a3a" }, "tier": "medium", "charm": null },
+    { "name": "Fuji Morning", "line": "The mountain is calm. The deadline is not.", "shape": "briefcase",
+      "colors": { "bag": "#46587a", "trim": "#d9774a", "buckle": "#efe6d4" }, "tier": "high", "charm": "fuji" },
+    { "name": "Shrine Bell", "line": "Rang for luck. The luck arrived separately.", "shape": "duffel",
+      "colors": { "bag": "#9c3b2e", "trim": "#f0e6d2", "buckle": "#d6a748" }, "tier": "high", "charm": "bell" },
+    { "name": "Snow Woman", "line": "She walks this street too, at the same hour.", "shape": "suitcase",
+      "colors": { "bag": "#a8c8dc", "trim": "#33506e", "buckle": "#d6a748" }, "tier": "high", "charm": "moon" },
+    { "name": "Kaiju Sized", "line": "Built for a city used to this much luggage.", "shape": "briefcase",
+      "colors": { "bag": "#2e3a34", "trim": "#d6a748", "buckle": "#b03a2e" }, "tier": "extra", "charm": "bear" },
+    { "name": "Lantern Row", "line": "Lit for the festival. Filing for Monday.", "shape": "tote",
+      "colors": { "bag": "#3a2438", "trim": "#e0762a", "buckle": "#f2ead8" }, "tier": "extra", "charm": "lantern" },
+    { "name": "Tanuki Load", "line": "The belly is full. The budget is not.", "shape": "duffel",
+      "colors": { "bag": "#4a3524", "trim": "#8a9a4a", "buckle": "#e8e2d4" }, "tier": "extra", "charm": "leaf" }
+  ]
+}

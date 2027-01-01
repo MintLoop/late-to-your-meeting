@@ -1,0 +1,51 @@
+{
+ "run_id": "run-20261231-0033",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "OBS-002",
+  "source": "tickets/backlog/OBS-002-tourists-and-road-works.md",
+  "board_ref": "t_4b042712"
+ },
+ "started_at": "2026-12-31T08:33:25.378Z",
+ "ended_at": "2026-12-31T08:38:47.307Z",
+ "wall_clock": {
+  "total_seconds": 322,
+  "execution_seconds": 321,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "prop designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "obstacles/candidates/OBS-002.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_obstacles.js obstacles/candidates/OBS-002.json deep",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 73,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 321,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/"
+ ],
+ "worker_note": ", red blade, white engine cover, glowing amber beacon.\n- Open Excavation — dark dug hole with a dirt pile, one orange-vest worker in a white hard hat, and three onlookers (green, pink, blue) watching, as the ticket suggested.\n- Unloading Truck — red truck with dark open rear, white stripe, grey ramp, crates being unloaded, glowing beacon.\n- Street Scaffold — grey posts and braces, green safety net, orange-and-white sign panel, glowing beacon.\n\nNo yellow coats, no plain striped barrier; everyone is happy, unhurt, and unstereotyped.\n\nUnsure about: the three watchers are 1.1 m single-block figures — at game scale they read as a crowd but not as detailed people. Also the map/bun/phone props sit in front (negative z) where the player can't see them; that's per the ticket's \"front is at negative z\", but it means the reason they stop is only visible in the line text.\n\nProblems found in the game's code: none blocking. One observation: `check_obstacles.js` deep mode allows `works` width down to 1.5 m while `CONFIG.half_width` is 1.5 m (3 m sidewalk) with player half-width 0.2 and `bump_reach` 0.45 — a 1.9 m works leaves only ~0.55 m of clearance per side, which is fine, but the checker's centre-on-x tolerance is looser for z (±0.4) than for x (±0.2); my models all respect the tight one. Also `sim.js` line 476: for `stopping` things the `else if` means `t.on`/`t.photo` logic never moves stopping obstacles sideways — correct per spec, just noting the branch structure is easy to misread."
+}

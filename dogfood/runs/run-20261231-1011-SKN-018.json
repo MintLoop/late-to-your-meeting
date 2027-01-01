@@ -1,0 +1,75 @@
+{
+ "run_id": "run-20261231-1011",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-018",
+  "source": "tickets/backlog/SKN-018-heroes-on-a-budget.md",
+  "board_ref": "t_210aab6e"
+ },
+ "started_at": "2026-12-31T18:11:18.617Z",
+ "ended_at": "2026-12-31T18:27:34.837Z",
+ "wall_clock": {
+  "total_seconds": 976,
+  "execution_seconds": 975,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-018.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-018.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 69,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 578,
+   "exit": 1,
+   "ok": false,
+   "fails": [
+    "skins/candidates/SKN-018.json does not exist"
+   ]
+  },
+  {
+   "try": 2,
+   "seconds": 397,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? places/candidates/PLC-027.json",
+  "?? places/candidates/PLC-028.json",
+  "?? places/candidates/PLC-029.json",
+  "?? places/candidates/PLC-030.json",
+  "?? places/candidates/PLC-031.json",
+  "?? places/candidates/PLC-032.json",
+  "?? places/candidates/PLC-033.json",
+  "?? places/candidates/PLC-034.json",
+  "?? places/candidates/PLC-035.json",
+  "?? places/candidates/PLC-036.json",
+  "?? places/candidates/PLC-037.json",
+  "?? places/candidates/PLC-038.json",
+  "?? skins/candidates/BAG-017.json",
+  "?? skins/candidates/SKN-015.json",
+  "?? skins/candidates/SKN-016.json",
+  "?? skins/candidates/SKN-017.json"
+ ],
+ "worker_note": " \"length\": 0.05, \"every\": 2, \"wave\": \"sine\" } }, \"tier\": \"high\", \"charm\": \"bell\" }\r\n│ +]}\r\nRESULT: PASS on the first run. Done.\n\nWhat I made — `skins/candidates/SKN-018.json`, \"Heroes on a Budget\", 10 skins:\n\n- low: Curtain Commute (cape from a shop curtain, oxford colour swap), Toner Trainee (hero of the photocopier, loafer)\n- medium: Powder Patrol (Hokkaido snow boots), Retired Oni (geta, retired villain), Sidekick Probation (stars pattern, hundred-yen-shop badge)\n- high: Lantern Watch (slipper, tiny bell extra), Kaminari Shift (thunder sneakers, low sawtooth rumble), Wind Chime (hemp pattern, descending chime)\n- extra: First Sunrise (waves pattern, rising note, fuji charm), Daruma Roll (check pattern, wobble extra that falls and stands back up, daruma charm)\n\nNine of ten are Japan-sourced (oni, daruma, furin, lanterns, thunder, powder snow, first sunrise, hundred yen shop, shop curtains); the copier one is the pure office joke. All tiers, shapes, sounds and colours verified by the checker, including the look-alike and sound-alike comparisons against the standard skin and all sibling SKN sets.\n\nUnsure about: \"Kaminari Shift\" — the name is a plain Japanese word for thunder, not a character, but if the checker's spirit objects I can rename it. Also the Wind Chime's high `from: 2300` extra is near the top of the range; it's quiet (volume 0.03) so it should stay subtle.\n\nNo problems found in the game code — `skins.js`, the checker and `theme_rules.js` all behaved as documented."
+}

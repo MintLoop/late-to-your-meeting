@@ -1,0 +1,196 @@
+{
+  "name": "Twelve More Errands",
+  "errands": [
+    {
+      "id": "milk-run",
+      "name": "The Milk Run",
+      "from": "Home",
+      "to": "mart",
+      "look": 0,
+      "line": "One carton. A cold walk home.",
+      "routes": {
+        "A": { "style": "dash", "legs": [
+          { "door": 30, "side": -1, "ice": [[9, 10.5, "right"]] }
+        ] }
+      }
+    },
+    {
+      "id": "six-fifteen",
+      "name": "The 6:15 Bus",
+      "from": "Home",
+      "to": "bus",
+      "look": 2,
+      "line": "The driver waited. Mostly.",
+      "routes": {
+        "A": { "style": "dash", "legs": [
+          { "door": 36, "side": 1, "ice": [[10, 11.5, "left"], [20, 21.5, "right"]] }
+        ] }
+      }
+    },
+    {
+      "id": "table-for-one",
+      "name": "Table for One",
+      "from": "Office",
+      "to": "cafe",
+      "look": 4,
+      "line": "The table was booked. You were not.",
+      "routes": {
+        "A": { "style": "dash", "legs": [
+          { "door": 40, "side": -1, "ice": [[11, 13, "right"]], "obstacles": [["still", 22, 0]] }
+        ] },
+        "B": { "style": "winding", "legs": [
+          { "door": 20, "side": 1, "ice": [] },
+          { "door": 22, "side": -1, "ice": [[9, 10.5, "left"]] }
+        ] }
+      }
+    },
+    {
+      "id": "the-commute",
+      "name": "The Commute",
+      "from": "Home",
+      "to": "office",
+      "look": 1,
+      "line": "Snow twice as deep. Coffee twice as strong.",
+      "routes": {
+        "A": { "style": "dash", "legs": [
+          { "door": 44, "side": 1, "ice": [[9, 10.5, "left"], [18, 20, "right"], [28, 29.5, "left"]], "obstacles": [["crossing", 35, -1]] }
+        ] },
+        "B": { "style": "winding", "legs": [
+          { "door": 18, "side": -1, "ice": [] },
+          { "door": 20, "side": 1, "ice": [[9, 10.5, "right"]] },
+          { "door": 22, "side": -1, "ice": [[8, 9.5, "left"]] }
+        ] }
+      }
+    },
+    {
+      "id": "ramen-before-close",
+      "name": "Ramen Before Close",
+      "from": "Office",
+      "to": "restaurant",
+      "look": 5,
+      "line": "The last order was yours.",
+      "routes": {
+        "A": { "style": "dash", "legs": [
+          { "door": 42, "side": -1, "ice": [[10, 12, "left"], [24, 25.5, "right"]], "vending": 16, "obstacles": [["sliding", 32, 0]] }
+        ] }
+      }
+    },
+    {
+      "id": "long-way-home",
+      "name": "The Long Way Home",
+      "from": "Bar",
+      "to": "home",
+      "look": 7,
+      "line": "Home is a right turn you keep missing.",
+      "routes": {
+        "A": { "style": "dash", "legs": [
+          { "door": 40, "side": 1, "ice": [[9, 11, "right"], [20, 22, "left"]], "obstacles": [["works", 30, -1]] }
+        ] },
+        "B": { "style": "winding", "legs": [
+          { "door": 22, "side": -1, "ice": [[9, 10.5, "left"]] },
+          { "door": 20, "side": 1, "ice": [] },
+          { "door": 24, "side": -1, "ice": [[10, 12, "right"], [18, 19, "left"]] }
+        ] }
+      }
+    },
+    {
+      "id": "powder-day",
+      "name": "Powder Day",
+      "from": "Teine",
+      "to": "tour",
+      "look": 1,
+      "line": "The mountain was calling. So was the bus.",
+      "routes": {
+        "A": { "style": "dash", "legs": [
+          { "door": 46, "side": -1, "ice": [[10, 12, "right"], [22, 24, "left"], [34, 36, "right"]], "obstacles": [["works", 29, 1]] }
+        ] },
+        "B": { "style": "winding", "legs": [
+          { "door": 24, "side": 1, "ice": [[9, 10, "left"]] },
+          { "door": 22, "side": -1, "ice": [] },
+          { "door": 20, "side": 1, "ice": [[8, 9.5, "right"]] }
+        ] }
+      }
+    },
+    {
+      "id": "encore",
+      "name": "Encore",
+      "from": "Office",
+      "to": "karaoke",
+      "look": 6,
+      "line": "One more song. It is always one more.",
+      "routes": {
+        "A": { "style": "dash", "legs": [
+          { "door": 40, "side": 1, "ice": [[10, 12, "right"], [22, 24, "left"]], "obstacles": [["crossing", 30, -1]] }
+        ] },
+        "B": { "style": "winding", "legs": [
+          { "door": 20, "side": -1, "ice": [[8, 9, "left"]] },
+          { "door": 22, "side": 1, "ice": [] },
+          { "door": 24, "side": -1, "ice": [[10, 11.5, "right"], [18, 19, "left"]] }
+        ] }
+      }
+    },
+    {
+      "id": "night-shift",
+      "name": "The Night Shift",
+      "from": "Office",
+      "to": "home",
+      "look": 7,
+      "line": "The office lights stayed on. You did not.",
+      "routes": {
+        "A": { "style": "dash", "legs": [
+          { "door": 44, "side": -1, "ice": [[9, 11, "left"], [19, 21, "right"], [30, 32, "left"]], "obstacles": [["sliding", 25, 0], ["crossing", 37, 1]] }
+        ] }
+      }
+    },
+    {
+      "id": "the-connection",
+      "name": "The Connection",
+      "from": "Airport",
+      "to": "station",
+      "look": 3,
+      "line": "Four minutes to platform nine.",
+      "routes": {
+        "A": { "style": "dash", "legs": [
+          { "door": 48, "side": 1, "ice": [[11, 13, "left"], [26, 28, "right"]], "obstacles": [["stopping", 19, 0], ["still", 36, -1]] }
+        ] },
+        "B": { "style": "winding", "legs": [
+          { "door": 26, "side": -1, "ice": [[10, 11.5, "right"]] },
+          { "door": 24, "side": 1, "ice": [[9, 10, "left"]], "obstacles": [["crossing", 16, 1]] },
+          { "door": 22, "side": -1, "ice": [] }
+        ] }
+      }
+    },
+    {
+      "id": "short-cut",
+      "name": "The Short Cut",
+      "from": "Hotel",
+      "to": "station",
+      "look": 3,
+      "line": "Shorter on the map. Longer in the snow.",
+      "routes": {
+        "A": { "style": "dash", "legs": [
+          { "door": 50, "side": -1, "ice": [[9, 11, "right"], [18, 20, "left"], [28, 30, "right"], [38, 40, "left"]], "obstacles": [["works", 24, 1], ["sliding", 34, 0]] }
+        ] }
+      }
+    },
+    {
+      "id": "the-wedding",
+      "name": "The Wedding",
+      "from": "Ceremony",
+      "to": "restaurant",
+      "look": 5,
+      "line": "You missed the vows. The buffet remains.",
+      "routes": {
+        "A": { "style": "dash", "legs": [
+          { "door": 46, "side": 1, "ice": [[10, 12, "left"], [22, 24, "right"], [34, 36, "left"]], "obstacles": [["stopping", 17, 0], ["sliding", 29, -1], ["still", 40, 0]] }
+        ] },
+        "B": { "style": "winding", "legs": [
+          { "door": 18, "side": -1, "ice": [] },
+          { "door": 20, "side": 1, "ice": [[9, 10, "left"]] },
+          { "door": 18, "side": -1, "ice": [] },
+          { "door": 20, "side": 1, "ice": [[8, 9.5, "right"]] }
+        ] }
+      }
+    }
+  ]
+}

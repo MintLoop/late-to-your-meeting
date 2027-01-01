@@ -1,0 +1,71 @@
+{
+ "run_id": "run-20261231-0351",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "PLC-070",
+  "source": "tickets/backlog/PLC-070-street-gothic-night-city.md",
+  "board_ref": "t_9660d2e6"
+ },
+ "started_at": "2026-12-31T11:51:57.784Z",
+ "ended_at": "2026-12-31T11:56:05.425Z",
+ "wall_clock": {
+  "total_seconds": 248,
+  "execution_seconds": 247,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "set designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "places/candidates/PLC-070.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_places.js places/candidates/PLC-070.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 247,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-050.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json"
+ ],
+ "worker_note": "ainy gothic night — near-black indigo sky fading to a moss-green horizon, cold blue-grey light, wet dark pavement, pale snow, and icy pale-blue patches (`#a8d8e8` against `#3a424a` pavement, so ice reads as bright slush sheen). Accents are cyan, hot pink and amber for neon.\n- **Shops** (3): NEKO, TAIYAKI, UMBRELLA — all real Japan things (lucky cat, fish, rainy-city essential), with a dark-board/pale-text pairing for sign legibility.\n- **Props** (5, all within x -2.6..6.6): a gargoyle perch with a glowing cyan eye on a wall bracket; a tall neon sign; an iron arch with hanging lanterns over the sidewalk (satisfies the hanging-over-2.7m rule); a maneki-neko stone cat on the snowbank side; and a searchlight tower with a glowing beam column.\n- **Landmark**: a tall narrow gothic tower at x -9 with a single lit amber clock face — the \"one lit clock\" from the ticket.\n- **Name/line**: \"The stone cat waves. The schedule does not.\" — dry office-worker tone, no exclamation, no brands, no owned names, and neither the name nor line collides with the other PLC candidates.\n\nUnsure about: the searchlight prop is fairly abstract in box form (a glowing column with a cap); if it reads poorly in the gallery it may want a wider lamp head. The ice colour choice (pale blue rather than the usual near-black) is deliberate — it stands out hard against the dark pavement — but it differs from how other candidates render ice.\n\nNo problems found in the game's code; the checker and READMEs were consistent."
+}

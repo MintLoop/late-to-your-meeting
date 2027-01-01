@@ -1,0 +1,345 @@
+{
+  "name": "Dashi Float Street",
+  "line": "The float is finished. So why is it still parked here.",
+  "theme": {
+    "skyTop": "#232a4e",
+    "skyMid": "#4c4a7e",
+    "skyLow": "#a08ac0",
+    "fog": "#9a86bc",
+    "fogNear": 14,
+    "fogFar": 85,
+    "light": "#ecd8b8",
+    "ground": "#4a4656",
+    "lightPower": 0.62,
+    "sun": "#ffe0b0",
+    "sunPower": 0.15,
+    "road": "#3e3c50",
+    "pavement": "#7e7a8c",
+    "snow": "#eef0f6",
+    "ice": "#141c34",
+    "shine": [
+      "#ffd88a",
+      "#e86a4a",
+      "#bfe0f0"
+    ],
+    "walls": [
+      "#6a5a72",
+      "#54506a",
+      "#7e7488",
+      "#46425a"
+    ],
+    "windows": "#ffce7a",
+    "lit": 0.65,
+    "snowfall": 1,
+    "office": "#565064"
+  },
+  "keep": {
+    "trees": false,
+    "poles": true,
+    "fence": false
+  },
+  "near": {
+    "height": [4, 8],
+    "width": [5, 10]
+  },
+  "across": {
+    "height": [5, 10],
+    "width": [9, 16]
+  },
+  "shops": [
+    {
+      "sign": "MISO",
+      "board": "#7a2f2a",
+      "text": "#f4ecd0",
+      "wall": "#5c5248",
+      "awning": "#3f6a5a",
+      "window": "#ffe6b0",
+      "goods": [
+        "#d8a05a",
+        "#8a5a3a",
+        "#f0e8d0",
+        "#c8503a"
+      ],
+      "floors": 2
+    },
+    {
+      "sign": "MOCHI",
+      "board": "#4a3a6e",
+      "text": "#f6eed8",
+      "wall": "#5e5a66",
+      "awning": "#b8506a",
+      "window": "#fff0c8",
+      "goods": [
+        "#f2ead8",
+        "#e8b8c8",
+        "#b8d0a0",
+        "#f4f0e4"
+      ],
+      "floors": 1
+    },
+    {
+      "sign": "SOBA",
+      "board": "#2f4a3e",
+      "text": "#ffe9b8",
+      "wall": "#585044",
+      "awning": "#a03a30",
+      "window": "#ffdfa0",
+      "goods": [
+        "#e8d8b0",
+        "#c89a5a",
+        "#f4efe0",
+        "#7a9a5a"
+      ],
+      "floors": 3
+    }
+  ],
+  "props": [
+    {
+      "name": "dashi float",
+      "every": 26,
+      "first": 6,
+      "boxes": [
+        {
+          "size": [1.9, 0.5, 3.0],
+          "at": [2.9, 0.25, 0],
+          "color": "#3a3340",
+          "glow": false
+        },
+        {
+          "size": [1.7, 2.1, 2.6],
+          "at": [2.9, 1.55, 0],
+          "color": "#6a4a36",
+          "glow": false
+        },
+        {
+          "size": [2.0, 0.24, 2.9],
+          "at": [2.9, 2.75, 0],
+          "color": "#a03028",
+          "glow": false
+        },
+        {
+          "size": [0.5, 0.6, 0.5],
+          "at": [2.9, 3.3, 0.9],
+          "color": "#ffd88a",
+          "glow": true
+        },
+        {
+          "size": [0.12, 3.2, 0.12],
+          "at": [2.9, 4.4, -1.0],
+          "color": "#5a4636",
+          "glow": false
+        },
+        {
+          "size": [0.4, 0.4, 0.4],
+          "at": [2.9, 6.2, -1.0],
+          "color": "#e8c060",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "taiko drum",
+      "every": 34,
+      "first": 13,
+      "boxes": [
+        {
+          "size": [1.5, 0.9, 1.5],
+          "at": [3.1, 0.45, 0],
+          "color": "#4a3a30",
+          "glow": false
+        },
+        {
+          "size": [1.35, 1.05, 1.35],
+          "at": [3.1, 1.45, 0],
+          "color": "#8a3a30",
+          "glow": false
+        },
+        {
+          "size": [1.4, 0.18, 1.4],
+          "at": [3.1, 2.06, 0],
+          "color": "#e8dcc0",
+          "glow": false
+        },
+        {
+          "size": [0.7, 0.06, 0.06],
+          "at": [3.1, 2.24, 0.2],
+          "color": "#d8c8a8",
+          "glow": false
+        },
+        {
+          "size": [0.06, 0.06, 0.7],
+          "at": [3.1, 2.32, -0.2],
+          "color": "#d8c8a8",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "nobori banner",
+      "every": 13,
+      "first": 3,
+      "boxes": [
+        {
+          "size": [0.12, 5.2, 0.12],
+          "at": [-1.8, 2.6, 0],
+          "color": "#2f3444",
+          "glow": false
+        },
+        {
+          "size": [0.06, 2.8, 0.7],
+          "at": [-1.72, 3.2, 0],
+          "color": "#3a4a7a",
+          "glow": false
+        },
+        {
+          "size": [0.5, 0.08, 0.08],
+          "at": [-1.6, 4.9, 0],
+          "color": "#2f3444",
+          "glow": false
+        },
+        {
+          "size": [0.16, 0.2, 0.16],
+          "at": [-1.8, 5.35, 0],
+          "color": "#e8c060",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "lantern rope",
+      "every": 12,
+      "first": 2,
+      "boxes": [
+        {
+          "size": [0.1, 3.3, 0.1],
+          "at": [-1.85, 1.65, 0],
+          "color": "#5a4636",
+          "glow": false
+        },
+        {
+          "size": [0.1, 3.3, 0.1],
+          "at": [1.85, 1.65, 0],
+          "color": "#5a4636",
+          "glow": false
+        },
+        {
+          "size": [3.9, 0.05, 0.05],
+          "at": [0, 3.3, 0],
+          "color": "#2a2632",
+          "glow": false
+        },
+        {
+          "size": [0.3, 0.4, 0.3],
+          "at": [-1.2, 3.0, 0],
+          "color": "#e86a4a",
+          "glow": true
+        },
+        {
+          "size": [0.3, 0.4, 0.3],
+          "at": [0, 3.0, 0],
+          "color": "#ffd88a",
+          "glow": true
+        },
+        {
+          "size": [0.3, 0.4, 0.3],
+          "at": [1.2, 3.0, 0],
+          "color": "#e86a4a",
+          "glow": true
+        }
+      ]
+    },
+    {
+      "name": "rope posts",
+      "every": 17,
+      "first": 8,
+      "boxes": [
+        {
+          "size": [0.14, 1.5, 0.14],
+          "at": [3.2, 0.75, -1.1],
+          "color": "#5a4636",
+          "glow": false
+        },
+        {
+          "size": [0.14, 1.5, 0.14],
+          "at": [3.2, 0.75, 1.1],
+          "color": "#5a4636",
+          "glow": false
+        },
+        {
+          "size": [0.08, 0.08, 2.3],
+          "at": [3.2, 1.4, 0],
+          "color": "#c8a860",
+          "glow": false
+        },
+        {
+          "size": [0.06, 0.4, 0.14],
+          "at": [3.2, 1.15, -0.5],
+          "color": "#f2f0e8",
+          "glow": false
+        },
+        {
+          "size": [0.06, 0.4, 0.14],
+          "at": [3.2, 1.15, 0.5],
+          "color": "#f2f0e8",
+          "glow": false
+        }
+      ]
+    },
+    {
+      "name": "snow bank",
+      "every": 10,
+      "first": 3,
+      "boxes": [
+        {
+          "size": [0.9, 0.55, 1.7],
+          "at": [2.2, 0.27, 0],
+          "color": "#dfe6ee",
+          "glow": false
+        },
+        {
+          "size": [0.6, 0.3, 1.1],
+          "at": [2.2, 0.68, 0.1],
+          "color": "#f2f6fa",
+          "glow": false
+        }
+      ]
+    }
+  ],
+  "landmark": [
+    {
+      "size": [6.4, 2.4, 6.4],
+      "at": [-9, 1.2, 0],
+      "color": "#4a3f38"
+    },
+    {
+      "size": [5.2, 5.4, 5.2],
+      "at": [-9, 5.1, 0],
+      "color": "#6a4a36"
+    },
+    {
+      "size": [5.5, 1.6, 5.5],
+      "at": [-9, 6.3, 0],
+      "color": "#a03028"
+    },
+    {
+      "size": [6.6, 0.7, 6.6],
+      "at": [-9, 8.5, 0],
+      "color": "#c8963c"
+    },
+    {
+      "size": [1.0, 7.0, 1.0],
+      "at": [-9, 12.3, 0],
+      "color": "#5a4636"
+    },
+    {
+      "size": [2.2, 2.6, 2.2],
+      "at": [-9, 17.1, 0],
+      "color": "#ffd88a"
+    },
+    {
+      "size": [0.5, 2.6, 0.5],
+      "at": [-9, 19.7, 0],
+      "color": "#e8c060"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+ "run_id": "run-20261231-0100",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-004",
+  "source": "tickets/backlog/SKN-004-year-end.md",
+  "board_ref": "t_497c4265"
+ },
+ "started_at": "2026-12-31T09:00:16.157Z",
+ "ended_at": "2026-12-31T09:05:00.563Z",
+ "wall_clock": {
+  "total_seconds": 284,
+  "execution_seconds": 283,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-004.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-004.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 74,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 283,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [],
+ "worker_note": "ctful clack with a tiny bell-like sine note), First Working Day (sneaker), Lucky Bag (loafer, gold pinstripe), Half Price Cake (oxford, Dec 26), Office Slippers (slipper, low shuffle), Year End Cleanup (boot, squeaky triangle extra), Red and White (sneaker, kohaku red/white). Six shapes, four with extras, six without; sounds spread across the pitch range so geta clack, slipper shuffle and boot thud all read differently.\n\nUnsure about: cross-set similarity. The ticket only requires the single-file check, which passes. But I also ran the checker with all four candidate sets together, and SKN-004 collides on sound/look with SKN-001 and SKN-003 in about a dozen pairs (e.g. \"Year End Party\" vs \"Freshly Polished\" at 0.16 heard-distance, \"New Year's Eve\" vs \"The Alignment\" at 42 look). Note that SKN-003 itself fails against SKN-001 regardless of my set, so the combined check cannot pass while editing only this file is allowed. If the sets will ever be checked together, someone needs to tune SKN-001/003 or give me more latitude to re-tune mine.\n\nProblems found in the game's code: none blocking. Two small observations: in tools/check_skins.js, `numbers()` and the `snd` accumulation use bitwise `&` on booleans (works, but `&&` would be clearer and avoids surprises if values were ever non-boolean); and `step()` in skins.js fires `extra` whenever `count % every === 0`, which includes count 0, so the very first step of a run always plays the extra note — intentional or not, worth knowing."
+}

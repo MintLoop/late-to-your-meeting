@@ -1,0 +1,246 @@
+{
+  "name": "Holiday Calendar",
+  "kind": "variety",
+  "skins": [
+    {
+      "name": "Lucky Beans",
+      "line": "Beans for luck, an umbrella for grip. Neither worked.",
+      "shape": "boot",
+      "shine": 25,
+      "colors": {
+        "shoe": "#2b2f3a",
+        "sole": "#1c1a18",
+        "accent": "#d8d3c8",
+        "trousers": "#4a4e5c",
+        "stripe": "#4a4e5c",
+        "glove": "#33363f",
+        "cuff": "#e9ecf4",
+        "bag": "#4a4038",
+        "trim": "#2a2320",
+        "buckle": "#9aa2ad"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 230, "ring": 0.7, "volume": 0.5, "length": 0.15 },
+        "ice": { "pitch": 2500, "ring": 3, "volume": 0.45, "length": 0.07 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Petal Commute",
+      "line": "Picnic weather. The sidewalk had other plans.",
+      "shape": "sneaker",
+      "shine": 10,
+      "colors": {
+        "shoe": "#e8cdd4",
+        "sole": "#b98f9a",
+        "accent": "#d98ba0",
+        "trousers": "#7d8577",
+        "stripe": "#7d8577",
+        "glove": "#8a6a72",
+        "cuff": "#f4f0ee",
+        "bag": "#a8b4a0",
+        "trim": "#5c6656",
+        "buckle": "#c9a24a"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 1500, "ring": 0.7, "volume": 0.34, "length": 0.055 },
+        "ice": { "pitch": 4600, "ring": 5, "volume": 0.45, "length": 0.05 },
+        "extra": { "from": 1900, "to": 1700, "volume": 0.03, "length": 0.05, "every": 3, "wave": "sine" }
+      }
+    },
+    {
+      "name": "Golden Week",
+      "line": "Five days off. The office took four of them.",
+      "shape": "oxford",
+      "shine": 85,
+      "colors": {
+        "shoe": "#4a3628",
+        "sole": "#22201e",
+        "accent": "#2c211a",
+        "trousers": "#1f2733",
+        "stripe": "#8c93a8",
+        "glove": "#26262c",
+        "cuff": "#eceff5",
+        "bag": "#33271e",
+        "trim": "#1c1510",
+        "buckle": "#d6a748"
+      },
+      "pattern": "pinstripe",
+      "sound": {
+        "step": { "pitch": 850, "ring": 1.1, "volume": 0.38, "length": 0.07 },
+        "ice": { "pitch": 3300, "ring": 4.5, "volume": 0.5, "length": 0.06 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Carp Streamer",
+      "line": "The carp swims upstream. So does the commute.",
+      "shape": "loafer",
+      "shine": 35,
+      "colors": {
+        "shoe": "#c87828",
+        "sole": "#3a2c20",
+        "accent": "#1f2c3d",
+        "trousers": "#2e4a66",
+        "stripe": "#2e4a66",
+        "glove": "#22303e",
+        "cuff": "#f2efe8",
+        "bag": "#37506b",
+        "trim": "#1e2c3a",
+        "buckle": "#d6a748"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 1100, "ring": 0.9, "volume": 0.36, "length": 0.06 },
+        "ice": { "pitch": 4400, "ring": 5, "volume": 0.48, "length": 0.05 },
+        "extra": { "from": 500, "to": 700, "volume": 0.03, "length": 0.08, "every": 4, "wave": "sine" }
+      }
+    },
+    {
+      "name": "Star Festival",
+      "line": "A wish on a strip of paper. It asked for grip.",
+      "shape": "geta",
+      "shine": 15,
+      "colors": {
+        "shoe": "#b98d5a",
+        "sole": "#6e4a2c",
+        "accent": "#2c3e6e",
+        "trousers": "#3a3f4a",
+        "stripe": "#3a3f4a",
+        "glove": "#2e3038",
+        "cuff": "#dfe4ee",
+        "bag": "#4a3a2e",
+        "trim": "#2a2018",
+        "buckle": "#b8a06a"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 1600, "ring": 6.5, "volume": 0.44, "length": 0.045 },
+        "ice": { "pitch": 4200, "ring": 9, "volume": 0.5, "length": 0.05 },
+        "extra": { "from": 2000, "to": 1800, "volume": 0.03, "length": 0.06, "every": 3, "wave": "triangle" }
+      }
+    },
+    {
+      "name": "Obon Return",
+      "line": "Went home for Obon. Brought the spreadsheets back.",
+      "shape": "boot",
+      "shine": 20,
+      "colors": {
+        "shoe": "#3a332c",
+        "sole": "#191614",
+        "accent": "#7a6a54",
+        "trousers": "#4a5560",
+        "stripe": "#4a5560",
+        "glove": "#2a2c30",
+        "cuff": "#dcd8ce",
+        "bag": "#3a332c",
+        "trim": "#211d18",
+        "buckle": "#8f8a7c"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 300, "ring": 0.6, "volume": 0.48, "length": 0.13 },
+        "ice": { "pitch": 2400, "ring": 2.5, "volume": 0.4, "length": 0.06 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Moon Viewing",
+      "line": "Soft steps for a quiet moon. Loud deadline.",
+      "shape": "slipper",
+      "shine": 5,
+      "colors": {
+        "shoe": "#b9b3c6",
+        "sole": "#6e6a78",
+        "accent": "#8a84a0",
+        "trousers": "#4e5a52",
+        "stripe": "#4e5a52",
+        "glove": "#3a3844",
+        "cuff": "#f0ede4",
+        "bag": "#5c5468",
+        "trim": "#322d3c",
+        "buckle": "#c9c2b0"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 350, "ring": 0.55, "volume": 0.28, "length": 0.16 },
+        "ice": { "pitch": 2300, "ring": 1.5, "volume": 0.32, "length": 0.05 },
+        "extra": { "from": 2100, "to": 1900, "volume": 0.025, "length": 0.07, "every": 3, "wave": "sine" }
+      }
+    },
+    {
+      "name": "Autumn Colors",
+      "line": "Chased red leaves once. Now chasing a deadline.",
+      "shape": "boot",
+      "shine": 20,
+      "colors": {
+        "shoe": "#7a3a22",
+        "sole": "#241c16",
+        "accent": "#3c2a1e",
+        "trousers": "#333c2e",
+        "stripe": "#333c2e",
+        "glove": "#26282e",
+        "cuff": "#e4dfd2",
+        "bag": "#4c3a28",
+        "trim": "#2a2016",
+        "buckle": "#b8862e"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 420, "ring": 0.9, "volume": 0.5, "length": 0.14 },
+        "ice": { "pitch": 2600, "ring": 3, "volume": 0.42, "length": 0.06 },
+        "extra": null
+      }
+    },
+    {
+      "name": "Costume Casual",
+      "line": "Dressed for a haunted street. Got a meeting instead.",
+      "shape": "sneaker",
+      "shine": 10,
+      "colors": {
+        "shoe": "#d96a28",
+        "sole": "#2c2430",
+        "accent": "#5c3a80",
+        "trousers": "#241e2c",
+        "stripe": "#241e2c",
+        "glove": "#1e1a24",
+        "cuff": "#efe9dc",
+        "bag": "#3a2c4a",
+        "trim": "#221a2c",
+        "buckle": "#d6a748"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 1350, "ring": 0.8, "volume": 0.35, "length": 0.05 },
+        "ice": { "pitch": 4900, "ring": 6, "volume": 0.45, "length": 0.05 },
+        "extra": { "from": 1050, "to": 850, "volume": 0.05, "length": 0.06, "every": 2, "wave": "sine" }
+      }
+    },
+    {
+      "name": "Thanksgiving Travel",
+      "line": "Dressed for the feast. Invited to the meeting.",
+      "shape": "oxford",
+      "shine": 75,
+      "colors": {
+        "shoe": "#5a4632",
+        "sole": "#26201a",
+        "accent": "#46362a",
+        "trousers": "#2a3242",
+        "stripe": "#2a3242",
+        "glove": "#2c2a26",
+        "cuff": "#ece7da",
+        "bag": "#4a3c30",
+        "trim": "#28201a",
+        "buckle": "#c9a24a"
+      },
+      "pattern": "plain",
+      "sound": {
+        "step": { "pitch": 700, "ring": 1.0, "volume": 0.4, "length": 0.085 },
+        "ice": { "pitch": 3600, "ring": 4, "volume": 0.5, "length": 0.05 },
+        "extra": null
+      }
+    }
+  ]
+}

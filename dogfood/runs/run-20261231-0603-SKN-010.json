@@ -1,0 +1,101 @@
+{
+ "run_id": "run-20261231-0603",
+ "project": "late-to-your-meeting",
+ "ticket": {
+  "id": "SKN-010",
+  "source": "tickets/backlog/SKN-010-space-commute.md",
+  "board_ref": "t_28375abe"
+ },
+ "started_at": "2026-12-31T14:03:42.991Z",
+ "ended_at": "2026-12-31T14:29:32.178Z",
+ "wall_clock": {
+  "total_seconds": 1549,
+  "execution_seconds": 1549,
+  "verification_seconds": 0
+ },
+ "assignment": {
+  "capability": "skin designer",
+  "supervisor": "claude-code",
+  "worker_model": "qwen4:35b-a3b",
+  "tools_used": [
+   "file",
+   "terminal"
+  ]
+ },
+ "task_type": "PRODUCT",
+ "outputs": [
+  "skins/candidates/SKN-010.json"
+ ],
+ "verification": [
+  {
+   "check": "node tools/check_skins.js skins/candidates/SKN-010.json",
+   "outcome": "PASS",
+   "evidence": "RESULT: PASS"
+  }
+ ],
+ "free_memory_after_tries_percent": 72,
+ "result": "PASS",
+ "attempts": [
+  {
+   "try": 1,
+   "seconds": 1262,
+   "exit": 120,
+   "ok": false,
+   "fails": [
+    "skins/candidates/SKN-010.json does not exist"
+   ]
+  },
+  {
+   "try": 2,
+   "seconds": 287,
+   "exit": 0,
+   "ok": true,
+   "fails": []
+  }
+ ],
+ "stray_edits": [
+  "?? obstacles/candidates/OBS-001.json",
+  "?? obstacles/candidates/OBS-010.json",
+  "?? obstacles/candidates/OBS-011.json",
+  "?? obstacles/candidates/OBS-012.json",
+  "?? obstacles/candidates/OBS-013.json",
+  "?? places/candidates/PLC-004.json",
+  "?? places/candidates/PLC-005.json",
+  "?? places/candidates/PLC-006.json",
+  "?? places/candidates/PLC-010.json",
+  "?? places/candidates/PLC-011.json",
+  "?? places/candidates/PLC-012.json",
+  "?? places/candidates/PLC-040.json",
+  "?? places/candidates/PLC-041.json",
+  "?? places/candidates/PLC-042.json",
+  "?? places/candidates/PLC-043.json",
+  "?? places/candidates/PLC-044.json",
+  "?? places/candidates/PLC-045.json",
+  "?? places/candidates/PLC-046.json",
+  "?? places/candidates/PLC-047.json",
+  "?? places/candidates/PLC-048.json",
+  "?? places/candidates/PLC-049.json",
+  "?? places/candidates/PLC-050.json",
+  "?? places/candidates/PLC-060.json",
+  "?? places/candidates/PLC-061.json",
+  "?? places/candidates/PLC-070.json",
+  "?? places/candidates/PLC-071.json",
+  "?? skins/candidates/BAG-010.json",
+  "?? skins/candidates/BAG-011.json",
+  "?? skins/candidates/BAG-018.json",
+  "?? skins/candidates/BAG-019.json",
+  "?? skins/candidates/BAG-020.json",
+  "?? skins/candidates/BAG-021.json",
+  "?? skins/candidates/SKN-005.json",
+  "?? skins/candidates/SKN-025.json",
+  "?? skins/candidates/SKN-026.json",
+  "?? skins/candidates/SKN-027.json",
+  "?? skins/candidates/SKN-028.json",
+  "?? skins/candidates/SKN-029.json",
+  "?? skins/candidates/SKN-030.json",
+  "?? skins/candidates/SKN-031.json",
+  "?? skins/candidates/SKN-032.json",
+  "?? skins/candidates/skins/"
+ ],
+ "worker_note": " and a hollow downward slide; Wish Slip: tanabata-wish-slip geta with a star charm and a wind-chime triangle clack).\n- Japan share is 7 of 10 by way of places and things rather than copy: the fireworks-comparison pad watcher, wooden causeway geta, station espresso bar, hanko-on-every-page clerk, moon-rabbit-flavoured custodian, and the Tanabata wish-slip geta. Pop-culture nods stay at one hint each: portable ray gun, zero-g float, gravity-boots sales pitch.\n- Sounds are spread well outside the \"too alike\" thresholds (step pitches 260–1400, ice pitches all above 1.8x step, extras varied in wave, range and cadence), and colours keep every required distance apart.\n\nUnsure about: \"Moon Custodian\" reads slightly more space than Japan, though the moon charm and slipper lean on the moon-rabbit folklore; I judged that enough. Also, the \"check\" pattern on Countdown Clerk is drawn as a plaid weave rather than a stamp grid — acceptable, just noting the pattern is decorative.\n\nProblems in the game code: none blocking. Two small observations — `Skins.DEFAULT` in skins.js:11 carries no `tier`/`charm` fields, so the checker only demands them for set ids >= 10 (check_skins.js:27); that's intentional but means an old-format set silently keeps passing if renamed to a high id without the fields unless someone notices the key check fires. And in `mix()` (skins.js:27) the sock colour comes from the *shoes'* cuff, not the suit's — worth knowing if someone expects the suit cuff to show as the sock."
+}
