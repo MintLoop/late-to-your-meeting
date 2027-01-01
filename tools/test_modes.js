@@ -355,3 +355,51 @@ test('the shop keeps sets together, and the set button visits each one once', ()
     assert.equal(seen.length, sets.size); assert.equal(new Set(seen).size, sets.size);
   }
 });
+
+test('Wardrobe goals survive reload, track pay and retire on purchase or skill unlock', () => {
+  const W = require('../wardrobe.js'), store = memoryStore(), s = new Save(store);
+  assert.equal(W.goal(s.data), null);
+  for (const list of [W.BAGS, W.OUTFITS]) {
+    const item = list.find(e => e.price && !e.signature);
+    s.data.wish = item.id;
+    s.data.yen = item.price - 100;
+    s.write();
+    assert.deepEqual(W.goal(new Save(store).data), { entry: item, remaining: 100 });
+    s.earn(110);
+    assert.equal(W.goal(s.data).remaining, 0);
+    assert.ok(s.buy(item.id, item.price));
+    assert.equal(W.goal(s.data), null);
+  }
+  const special = W.OUTFITS.find(e => e.signature);
+  s.data.wish = special.id;
+  assert.ok(W.goal(s.data));
+  s.record({ [special.feat]: special.need });
+  assert.equal(W.goal(s.data), null);
+  s.data.wish = 'retired';
+  assert.equal(W.goal(s.data), null);
+});
+
+test('Daily best saves only faster ghosts, pays once and leaves medals alone', () => {
+  const store = memoryStore(), s = new Save(store), day = '2026-12-31';
+  assert.equal(s.postDaily(day, null, 'miss'), 0);
+  assert.equal(s.postDaily(day, 20, 'first'), 1000);
+  assert.equal(s.postDaily(day, 19, 'best'), 0);
+  assert.equal(s.postDaily(day, 22, 'slow'), 0);
+  assert.equal(new Save(store).data.daily.tape, 'best');
+  assert.equal(s.medalCount, 0);
+  assert.equal(s.postDaily('2027-01-01', 21, 'next'), 1000);
+});
+
+test('Gold trim requires a complete set and leaves original colors intact', () => {
+  const W = require('../wardrobe.js');
+  for (const list of [W.OUTFITS, W.BAGS]) {
+    const e = list[1], key = e.item.set, d = { owned: [], gold: { [key]: true } };
+    assert.equal(W.finish(e,d), e.item);
+    d.owned = list.filter(q => q.item?.set === key).map(q => q.id);
+    assert.ok(W.collection(e,d).complete);
+    assert.equal(W.finish(e,d).colors.trim, '#ffd23f');
+    assert.equal(W.finish(list[0],d), list[0].item);
+    d.gold[key] = false;
+    assert.equal(W.finish(e,d), e.item);
+  }
+});

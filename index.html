@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>You are late to your meeting</title>
-<meta name="claude:search" content="A playable first-person 3D arcade game about hurrying down one snowy city block in dress shoes to reach an office door before 9:00. Tap for small steps, hold to walk, swipe up to sprint, drag to turn, and tap in time to recover from a skid on black ice. Chunky low-resolution pixel look with snowbanks, a glowing convenience store and a countdown clock. A phone prototype of an ice-slipping commute game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&display=swap">
@@ -12,6 +11,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#14173a;color:var(--in
 body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #stage{position:fixed;inset:0;margin:auto;max-width:calc(100vh*.62);overflow:hidden;background:#93a8ee;touch-action:none}
 canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
+a{color:var(--warm)}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 [hidden]{display:none!important}
@@ -84,6 +84,12 @@ h1{font:clamp(22px,7vw,32px)/1.34 var(--px);margin:0 0 14px;text-shadow:3px 3px 
 .row{display:flex;flex-wrap:wrap;gap:4px}
 #menu{background:linear-gradient(#1d214700 22%,#1d2147a8 58%,#1d2147e8)}
 #menu h1{margin-bottom:auto}
+#menu,#wear{overflow-y:auto;touch-action:pan-y;justify-content:safe flex-end}
+#menu #daily,#wear #gold{color:var(--warm);border-color:var(--warm)}
+#boardList button{font-size:13px}
+#boardList button:first-of-type{background:var(--warm)}
+#boardList p{margin:12px 0}
+@media(max-height:740px){#menu button small{font-size:14px}#menu .plain,#wear .plain{font-size:15px;padding:6px 9px;margin-right:2px}}
 #how{background:#1d2147f2;overflow-y:auto}#how h1{margin-top:auto}
 dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px}dt{color:var(--warm)}dd{margin:0}
 #line{font-size:24px;line-height:1.35;margin-bottom:10px}
@@ -100,7 +106,7 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
 #intro canvas{position:static;width:152px;height:212px;margin-bottom:26px}#intro b{font:clamp(20px,7.4vw,30px)/1.2 var(--px);color:#4ade80}#intro i{font:15px/1 var(--px);color:#d7ffe5;letter-spacing:.42em;margin:12px 0 0 .42em}#intro.out{opacity:0}
 #rank{font-size:16px;color:var(--warm);margin-top:6px}#rank:empty{display:none}
 #build{font-size:14px;opacity:.6;margin-top:6px}#build:empty{display:none}
-#flyRoom,#boards{background:#1d2147f2;justify-content:flex-start}#flyBars{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:2px solid #ffffff50;margin-bottom:12px}#flyBars i{flex:1;background:#5a6296;min-height:4px}#flyBars i.best{background:#74d13a}#flyBars i.now{background:var(--warm)}#flyBars i.out{background:#c62f2f}.fine{font-size:14px;line-height:1.4;opacity:.75}#flyRoom .hot{margin-top:auto}
+#flyRoom{overflow-y:auto;touch-action:pan-y}#flyRoom,#boards{background:#1d2147f2;justify-content:flex-start}#flyBars{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:2px solid #ffffff50;margin-bottom:12px}#flyBars i{flex:1;background:#5a6296;min-height:4px}#flyBars i.best{background:#74d13a}#flyBars i.now{background:var(--warm)}#flyBars i.out{background:#c62f2f}.fine{font-size:14px;line-height:1.4;opacity:.75}#flyRoom .hot{margin-top:auto}
 #boardList{flex:1;overflow-y:auto;touch-action:pan-y;margin-bottom:12px}#boardList table{width:100%;border-spacing:0 4px}#boardList td{padding:4px 2px}#boardList td:last-child{text-align:right}#boardList tr.me{color:var(--warm)}#boardTabs .on{border-color:var(--warm);color:var(--warm)}
 #post{display:flex;gap:8px;align-items:center;margin:0 0 14px;font-size:16px}#post input{width:76px;font:18px/1 var(--px);text-transform:uppercase;text-align:center;padding:8px 4px;background:#0d1030;color:#fff;border:2px solid #ffffff70;-webkit-user-select:text;user-select:text}.card #post button{width:auto;margin:0;padding:8px 12px}
 #trips{background:#1d2147f2;justify-content:flex-start}#tripList{flex:1;overflow-y:auto;touch-action:pan-y;margin:0 -6px 12px;padding:0 6px 6px}.card #tripList button{display:grid;grid-template-columns:34px 1fr;gap:2px 12px;align-items:center;padding:10px 12px;margin-bottom:12px}#tripList button u{grid-row:1/3;width:30px;height:30px;border-radius:50%;border:3px solid #8f9ad0;background:#c3cbf0}
@@ -120,15 +126,15 @@ dl{margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px
   <button id="arcade" disabled>ARCADE<em></em><small>Street after street. Flick round the corner before time runs out.</small></button>
   <button id="errand" disabled>ERRANDS<em></em><small>Short trips, medals, no meetings. Still late.</small></button>
   <button class="night" id="sleep" disabled>SLEEP DEPRIVATION<em></em><small></small></button>
-  <div class="row"><button class="plain" id="showWear">Wardrobe <span id="purse"></span></button><button class="plain" id="showHow">How to walk</button><button class="plain" id="showBoards">Scoreboard</button><button class="plain" id="muteMenu">Sound: on</button></div><div id="rank"></div><div id="build"></div>
+  <div class="row"><button class="plain" id="daily">Daily commute</button><button class="plain" id="showWear">Wardrobe <span id="purse"></span></button><button class="plain" id="showHow">How to walk</button><button class="plain" id="showBoards">Scoreboard</button><button class="plain" id="muteMenu">Sound: on</button></div><div id="rank"></div><div id="build"></div>
 </section>
 <section class="card" id="wear" hidden>
   <div class="row" id="shelves"><button class="plain" data-shelf="OUTFITS">Outfits</button><button class="plain" data-shelf="SHOES">Shoes</button><button class="plain" data-shelf="SUITS">Suits</button><button class="plain" data-shelf="GLOVES">Gloves</button><button class="plain" data-shelf="BAGS">Bags</button></div>
-  <b id="wallet"></b><div><button class="plain" id="wearSet" aria-label="Next set"></button></div><div id="wearCount"></div><div><b id="tag" hidden></b></div><h2 id="wearName"></h2><p id="wearLine"></p><p id="wearTask"></p>
+  <b id="wallet"></b><div><button class="plain" id="wearSet" aria-label="Next set"></button></div><div id="wearCount"></div><button class="plain" id="gold" hidden></button><div><b id="tag" hidden></b></div><h2 id="wearName"></h2><p id="wearLine"></p><p id="wearTask"></p>
   <div class="row pick"><button class="plain" id="wearPrev" aria-label="Previous">◀</button><button class="hot" id="wearIt">WEAR IT</button><button class="plain" id="wearNext" aria-label="Next">▶</button></div>
-  <div class="row"><button class="plain" id="wearDone">Done</button><button class="plain" id="buyToo" hidden></button><button class="plain" id="buyPack" hidden></button></div>
+  <div class="row"><button class="plain" id="wearDone">Done</button><button class="plain" id="wish"></button><button class="plain" id="buyToo" hidden></button><button class="plain" id="buyPack" hidden></button></div>
 </section>
-<section class="card" id="flyRoom" hidden><h1>Are you smarter than a fly?</h1><div id="flyBars" role="img"></div><p id="flyText"></p><button class="hot" id="flyRace">RACE IT</button><p class="fine">Steered by a simulation of a fruit fly's wiring map, plus a small trained layer. A scrambled map did just as well. We thought you should know. Wiring map: FlyWire. Model: Shiu et al.</p><div class="row"><button class="plain" id="flyBack">Back</button></div></section>
+<section class="card" id="flyRoom" hidden><h1>Are you smarter than a fly?</h1><div id="flyBars" role="img"></div><p id="flyText"></p><button class="hot" id="flyRace">RACE IT</button><p class="fine">These replays use a controller trained on signals routed through fruit fly connections. Scrambled wiring did just as well. Adapted from HHMI Janelia FlyEM Hemibrain v1.2, CC BY 4.0. <a href="NOTICES.txt" target="_blank" rel="noopener">Credits &amp; licenses</a></p><div class="row"><button class="plain" id="flyBack">Back</button></div></section>
 <section class="card" id="boards" hidden><h1>Scoreboard</h1><div class="row" id="boardTabs"></div><div id="boardList"></div><div class="row"><button class="plain" id="boardsBack">Back</button></div></section>
 <section class="card" id="trips" hidden><h1>Errands</h1><div id="tripList"></div><div class="row"><button class="plain" id="tripsBack">Back</button></div></section>
 <section class="card" id="how" hidden>
@@ -237,18 +243,18 @@ const thumb=new Late.Gestures(),keys={};let buying=false;
 const resume=()=>{if(mode!=='pause')return false;mode='play';$('pause').hidden=true;return true};
 const again=()=>{if(mode!=='end')return false;if(performance.now()-endAt>400)begin(run.kind);return true};
 const skip=()=>{if(mode!=='banner')return false;if(performance.now()-endAt>250)bannerDone();return true};
-stage.addEventListener('pointerdown',e=>{if(e.target.closest('button,input'))return;e.preventDefault();if(resume()||again()||skip()||mode!=='play')return;   // that tap is never a step
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,a'))return;e.preventDefault();if(resume()||again()||skip()||mode!=='play')return;   // that tap is never a step
  if(thumb.down(e.pointerId,e.clientX,e.clientY,e.timeStamp))try{stage.setPointerCapture(e.pointerId)}catch(_){}});
 stage.addEventListener('pointermove',e=>thumb.move(e.pointerId,e.clientX,e.clientY,e.timeStamp));
 for(const n of['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(n,e=>thumb.up(e.pointerId));
 for(const n of['pointerup','touchend'])addEventListener(n,()=>audio());                     // Safari only allows sound after a finished tap
-for(const n of['touchstart','touchmove'])stage.addEventListener(n,e=>{if(!e.target.closest('button,input,#levels,#tripList,#boardList'))e.preventDefault()},{passive:false});
+for(const n of['touchstart','touchmove'])stage.addEventListener(n,e=>{if(!e.target.closest('button,input,a,#levels,#tripList,#boardList,#menu,#wear,#flyRoom'))e.preventDefault()},{passive:false});
 stage.addEventListener('contextmenu',e=>e.preventDefault());
 // Coffee is bought the moment the finger lands, and that touch is never a step
 $('coffee').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();buying=true});
 // Desktop: space = touch, up = swipe, left/right = drag, E = coffee
 const keySteer=()=>{if(thumb.id==='key')thumb.steer=!keys[' ']?0:keys.ArrowLeft?-1:keys.ArrowRight?1:0};
-addEventListener('keydown',e=>{if(mode!=='play'&&e.target.closest&&e.target.closest('button,input'))return;if(![' ','ArrowLeft','ArrowRight','ArrowUp','e','E','Escape'].includes(e.key))return;e.preventDefault();if(e.repeat)return;audio();
+addEventListener('keydown',e=>{if(mode!=='play'&&e.target.closest&&e.target.closest('button,input,a'))return;if(![' ','ArrowLeft','ArrowRight','ArrowUp','e','E','Escape'].includes(e.key))return;e.preventDefault();if(e.repeat)return;audio();
  if(e.key==='Escape'){if(!resume())pause();return}
  if(resume()||again()||skip()||mode!=='play')return;if(e.key==='e'||e.key==='E'){buying=!$('coffee').hidden;return}keys[e.key]=true;
  if(e.key!==' '&&e.key!=='ArrowUp'&&!keys[' ']){thumb.up('key');thumb.down('key',0,500,0);thumb.flick=e.key==='ArrowLeft'?-1:1;thumb.up('key');return}
@@ -266,12 +272,12 @@ const save=new Modes.Save(store),screens=['menu','how','wear','trips','flyRoom',
 let look=0;
 function menu(){mode='menu';run=null;letGo();show('menu');pose={};walk=0;
  day=Late.DAYS[look%5];sim=new Late.Sim(day);was={x:0,s:0,h:0};World.build(day,THEMES[look%THEMES.length],look+1);look+=1+(Math.random()*3|0);
- const b=save.data.best,need=Modes.MODE_CONFIG.perfects_to_unlock,best=(id,v)=>$(id).querySelector('em').textContent=v?'BEST '+v:'';for(const id of['weekend'])$(id).querySelector('em').textContent=b[id]?'BEST '+cash(Modes.toYen(id,b[id])):'';$('purse').textContent=cash(save.data.yen);{const k=Wardrobe.rank(save.data);$('rank').textContent=k.level?`${k.title}. Pay +${Math.round((k.bonus-1)*100)}%`:''}best('arcade',b.arcade);$('errand').querySelector('em').textContent=save.medalCount?save.medalCount+' MEDAL'+(save.medalCount>1?'S':''):'';best('sleep',b.sleep);
+ const b=save.data.best,need=Modes.MODE_CONFIG.perfects_to_unlock,best=(id,v)=>$(id).querySelector('em').textContent=v?'BEST '+v:'';for(const id of['weekend'])$(id).querySelector('em').textContent=b[id]?'BEST '+cash(Modes.toYen(id,b[id])):'';$('purse').textContent=goalLabel()||cash(save.data.yen);{const k=Wardrobe.rank(save.data);$('rank').textContent=k.level?`${k.title}. Pay +${Math.round((k.bonus-1)*100)}%`:''}best('arcade',b.arcade);$('errand').querySelector('em').textContent=save.medalCount?save.medalCount+' MEDAL'+(save.medalCount>1?'S':''):'';best('sleep',b.sleep);
  $('sleep').setAttribute('aria-disabled',!save.sleepUnlocked);
  $('sleep').querySelector('small').textContent=save.sleepUnlocked?'3 a.m. One endless street. Chain your saves.':`Locked. Clear a Friday (${Math.min(save.data.fridays,1)}/1) and make perfect saves (${Math.min(save.data.perfects,need)}/${need}).`}
 for(const k of['weekend','arcade'])$(k).onclick=()=>begin(k);
 $('sleep').onclick=()=>{if(save.sleepUnlocked)begin('sleep')};
-$('showHow').onclick=()=>show('how');$('hideHow').onclick=()=>show('menu');$('toMenu').onclick=$('quit').onclick=()=>run&&run.kind==='errand'?trips():menu();$('errand').onclick=()=>trips();$('tripsBack').onclick=()=>menu();$('desk').hidden=!matchMedia('(pointer:fine)').matches;
+$('showHow').onclick=()=>show('how');$('hideHow').onclick=()=>show('menu');$('toMenu').onclick=$('quit').onclick=()=>run?.rules.errand?.day?dailyRoom():run&&run.kind==='errand'?trips():menu();$('errand').onclick=()=>trips();$('tripsBack').onclick=()=>menu();$('desk').hidden=!matchMedia('(pointer:fine)').matches;
 
 // The fitting room, for /?gallery: walk down an empty street for ever, without a clock.
 const EMPTY=Late.makeDay({name:'Fitting room',clock:99,door:60,side:-1,ice:[]});
@@ -286,19 +292,40 @@ const feats=()=>({...save.data});
 let shelf='OUTFITS',peg=0;const money=y=>'\u00A5'+y.toLocaleString('en-US');
 // Shoes, suit and gloves can come from three outfits. `outfit` is the shoes; `suit` and `gloves` are empty while they match it.
 const piece=id=>Wardrobe.worn('outfit',id||save.data.outfit,save.data),wornShoes=()=>piece(),wornSuit=()=>piece(save.data.suit),wornGloves=()=>piece(save.data.gloves);
-function dress(){wear(Skins.mix(wornShoes().item,wornSuit().item,wornGloves().item));shapeBag(Wardrobe.worn('bag',save.data.bag,save.data).item)}
+const finished=e=>Wardrobe.finish(e,save.data);
+function dress(){wear(Skins.mix(finished(wornShoes()),finished(wornSuit()),finished(wornGloves())));shapeBag(finished(Wardrobe.worn('bag',save.data.bag,save.data)))}
+function goalLabel(){
+ const goal=Wardrobe.goal(save.data);
+ return goal ? goal.entry.item.name+' · '+(goal.remaining?money(goal.remaining)+' to go':'Ready to buy') : '';
+}
 function browse(to){const isBag=shelf==='BAGS',list=isBag?Wardrobe.BAGS:Wardrobe.OUTFITS;peg=(to+list.length)%list.length;
- const e=list[peg],d=save.data,has=Wardrobe.open(e,d),same=isBag?[Wardrobe.worn('bag',d.bag,d)]:shelf==='SHOES'?[wornShoes()]:shelf==='SUITS'?[wornSuit()]:shelf==='GLOVES'?[wornGloves()]:[wornShoes(),wornSuit(),wornGloves()],on=same.every(q=>q===e),item=e.item||{name:'Company Briefcase',line:'Comes with the job. So does the ice.',shape:'briefcase'};
+ const e=list[peg],d=save.data,has=Wardrobe.open(e,d),same=isBag?[Wardrobe.worn('bag',d.bag,d)]:shelf==='SHOES'?[wornShoes()]:shelf==='SUITS'?[wornSuit()]:shelf==='GLOVES'?[wornGloves()]:[wornShoes(),wornSuit(),wornGloves()],on=same.every(q=>q===e),item=finished(e)||{name:'Company Briefcase',line:'Comes with the job. So does the ice.',shape:'briefcase'};
  for(const b of $('shelves').children)b.className='plain'+(b.dataset.shelf===shelf?' on':'');
  const mine=Wardrobe.earned(e,d),both=mine&&d.owned.includes(e.id),short=!has&&d.yen<e.price;
  $('wearCount').textContent=`${peg+1} of ${list.length}. ${list.filter(q=>Wardrobe.open(q,d)).length} yours`;$('wallet').textContent=money(d.yen);
  $('tag').hidden=!e.signature&&!e.luxury&&!(item.tier==='extra'||item.tier==='high');$('tag').className=!e.signature?'paid':both?'both':mine?'won':has?'paid':'';$('tag').textContent=e.luxury?'ABSURD':!e.signature?(item.tier==='extra'?'LIMITED':'SPECIAL'):both?'EARNED + BOUGHT':mine?'EARNED':has?'BOUGHT':'SIGNATURE';
  $('wearSet').textContent=(e.luxury?'Absurd luxury':item.pack||'Standard issue')+' \u25B6';$('wearSet').onclick=()=>browse(Wardrobe.nextSet(list,peg));$('wearName').textContent=item.name;$('wearLine').textContent=item.line+(short&&!e.signature?` You are ${money(e.price-d.yen)} short.`:'');$('wearTask').textContent=e.signature&&!mine?(has?'Still to prove: ':'Free if you can: ')+Wardrobe.task(e,d):'';
+ const set=Wardrobe.collection(e,d),gold=$('gold');
+ gold.hidden=!set?.complete;
+ if(set){
+  $('wearCount').textContent=peg+1+' of '+list.length+' · Set '+set.count+'/'+set.total+(set.complete?' complete':' for gold trim');
+  gold.textContent=set.gold?'Remove gold trim':'Apply gold trim';
+  gold.onclick=()=>{(d.gold??={})[set.key]=!set.gold;save.write();browse(peg)};
+ }
+ const wish=$('wish');
+ wish.hidden=has;
+ wish.textContent=d.wish===e.id?'Unpin':Wardrobe.goal(d)?'Replace goal':'Pin goal';
+ wish.onclick=()=>{d.wish=d.wish===e.id?null:e.id;save.write();browse(peg)};
  $('wearIt').disabled=on||short;$('wearIt').textContent=on?(isBag?'CARRYING IT':'WEARING IT'):has?(isBag?'CARRY IT':'WEAR IT'):(short?'':'BUY ')+money(e.price);
  $('buyToo').hidden=!mine||both||d.yen<e.price;$('buyToo').textContent='Buy it too, '+money(e.price||0);
- if(isBag){view='bag';shapeBag(e.item)}else{view=shelf==='GLOVES'?'glove':'shoes';wear(shelf==='SHOES'?Skins.mix(item,wornSuit().item,wornGloves().item):shelf==='SUITS'?Skins.mix(wornShoes().item,item,wornGloves().item):shelf==='GLOVES'?Skins.mix(wornShoes().item,wornSuit().item,item):item)}
+ if(isBag){view='bag';shapeBag(finished(e))}else{view=shelf==='GLOVES'?'glove':'shoes';wear(shelf==='SHOES'?Skins.mix(item,finished(wornSuit()),finished(wornGloves())):shelf==='SUITS'?Skins.mix(finished(wornShoes()),item,finished(wornGloves())):shelf==='GLOVES'?Skins.mix(finished(wornShoes()),finished(wornSuit()),item):item)}
  const pack=e.item&&Wardrobe.packs(isBag?'bag':'outfit',d).find(p=>p.items.includes(e)),B=$('buyPack');B.hidden=!pack;if(pack){B.disabled=d.yen<pack.price;B.textContent=`${pack.name} pack: all ${pack.items.length}, ${money(pack.price)}`;B.onclick=()=>{if(save.buyAll(pack.items.map(q=>q.id),pack.price)){audio();[990,1180,1320,1760].forEach((f,i)=>tone(f,f,.12,.12,i*.08,'square'));browse(peg)}}}}
-$('showWear').onclick=()=>{fitting();show('wear');$('hud').hidden=true;shelf='OUTFITS';browse(Math.max(Wardrobe.OUTFITS.indexOf(Wardrobe.worn('outfit',save.data.outfit,save.data)),0))};
+$('showWear').onclick=()=>{
+ fitting();show('wear');$('hud').hidden=true;
+ const d=save.data,target=Wardrobe.goal(d)?.entry||Wardrobe.worn('outfit',d.outfit,d);
+ shelf=target.kind==='bag'?'BAGS':'OUTFITS';
+ browse((shelf==='BAGS'?Wardrobe.BAGS:Wardrobe.OUTFITS).indexOf(target));
+};
 for(const b of $('shelves').children)b.onclick=()=>{shelf=b.dataset.shelf;dress();browse(Math.max(shelf==='BAGS'?Wardrobe.BAGS.indexOf(Wardrobe.worn('bag',save.data.bag,save.data)):Wardrobe.OUTFITS.indexOf(shelf==='SUITS'?wornSuit():shelf==='GLOVES'?wornGloves():wornShoes()),0))};
 $('wearPrev').onclick=()=>browse(peg-1);$('wearNext').onclick=()=>browse(peg+1);$('wearDone').onclick=()=>{dress();menu()};
 $('buyToo').onclick=()=>{const e=(shelf==='BAGS'?Wardrobe.BAGS:Wardrobe.OUTFITS)[peg];if(save.buy(e.id,e.price)){audio();tone(990,990,.12,.07,0,'square');tone(1320,1320,.12,.22,.08,'square');browse(peg)}};
@@ -311,29 +338,60 @@ const MEDALS=['No medal','Bronze','Silver','Gold'],PLACE_NAMES={bus:'bus stop',t
 // ?ab=A or ?ab=B shows one version of everything, for testing
 const versionOf=e=>{if(!e.routes.B)return'A';const force=new URLSearchParams(location.search).get('ab');return force&&e.routes[force]?force:save.version(e,Math.random())};
 function trips(){letGo();mode='menu';run=null;show('trips');const L=$('tripList');L.textContent='';
- {const b=document.createElement('button'),t=document.createElement('span'),s=document.createElement('small'),u=document.createElement('u'),n=save.data.fly||0;u.className=n>=GHOSTS.length?'m3':'';t.textContent='Smarter than a fly?';s.textContent=`Race its training runs. Beaten ${Math.min(n,GHOSTS.length)} of ${GHOSTS.length}`;b.className='night';b.append(u,t,s);b.onclick=flyRoom;L.append(b)}
+ {const b=document.createElement('button'),t=document.createElement('span'),s=document.createElement('small'),u=document.createElement('u'),n=save.data.hemibrainWins||0;u.className=n>=GHOSTS.length?'m3':'';t.textContent='Smarter than a fly?';s.textContent=`Race its training runs. Beaten ${Math.min(n,GHOSTS.length)} of ${GHOSTS.length}`;b.className='night';b.append(u,t,s);b.onclick=flyRoom;L.append(b)}
  ERRANDS.forEach((e,i)=>{const open=Modes.errandOpen(i,save.medalCount),done=save.data.errands[e.id],b=document.createElement('button'),u=document.createElement('u'),t=document.createElement('span'),s=document.createElement('small');
   u.className='m'+(done?done.medal:0);t.textContent=open?e.name:'Locked';s.textContent=open?`${e.from} to ${PLACE_NAMES[e.to]}. ${done?`Best ${done.time.toFixed(2)} s`:'Not tried yet'}`:'Win one more medal';b.setAttribute('aria-disabled',!open);if(open)b.onclick=()=>begin('errand',e);b.append(u,t,s);L.append(b)})}
 
 // ---------- the fly ----------
-// Every training run the fly made is listed. You race the first one you have not beaten; the ones that set a new best are its ghosts.
-const GHOSTS=FLY.runs.filter(q=>q.tape),rival=()=>GHOSTS[Math.min(save.data.fly||0,GHOSTS.length-1)];
-function flyGhost(q){const m=new Late.Sim(Modes.course({...FLY.errand,routes:{A:{...FLY.errand.routes.A,medals:[60,60,60]}}})),tape=Replay.read(q.tape);return{q,m,step(){if(!m.done){const n=tape.next();if(!n.done)m.update(n.value)}},get at(){return m.state==='WIN'?null:{leg:m.leg,x:m.x,s:m.s,heading:m.heading,down:m.state==='FALL'||m.state==='SKID'}}}}
-function flyRoom(){show('flyRoom');const q=rival(),beaten=save.data.fly||0,max=Math.max(...FLY.runs.map(o=>o.time||0)),best=Math.min(...GHOSTS.map(o=>o.time)),bars=$('flyBars');bars.textContent='';
- for(const o of FLY.runs){const i=document.createElement('i');i.style.height=(o.time?20+80*o.time/max:100)+'%';i.className=o===q?'now':!o.time?'out':o.tape?'best':'';bars.append(i)}bars.setAttribute('aria-label',`Training times of ${FLY.runs.length} runs, best ${best} seconds`);
- $('flyText').textContent=beaten>=GHOSTS.length?`You beat its best, ${best.toFixed(2)} s. It took it ${GHOSTS[GHOSTS.length-1].run} runs. It has not taken it well.`:`You race run ${q.run}: ${q.time.toFixed(2)} s, after practising on ${q.streets} streets. Its best so far is ${best.toFixed(2)} s, on run ${GHOSTS[GHOSTS.length-1].run}. Beat a run and it sends a better one.`;}
+// Every training run the fly made is listed. You race the first one you have not beaten; the targets are ordered by difficulty.
+const GHOSTS=FLY.runs.filter(q=>q.tape).sort((a,b)=>b.time-a.time),rival=()=>GHOSTS[Math.min(save.data.hemibrainWins||0,GHOSTS.length-1)];
+function flyGhost(q){return makeGhost(q,Modes.course({...FLY.errand,routes:{A:{...FLY.errand.routes.A,medals:[60,60,60]}}}))}
+function makeGhost(q,route){const m=new Late.Sim(route),tape=Replay.read(q.tape);return{q,m,step(){if(!m.done){const n=tape.next();if(!n.done)m.update(n.value)}},get at(){return m.state==='WIN'?null:{leg:m.leg,x:m.x,s:m.s,heading:m.heading,down:m.state==='FALL'||m.state==='SKID'}}}}
+function flyRoom(){show('flyRoom');const q=rival(),beaten=save.data.hemibrainWins||0,max=Math.max(...FLY.runs.map(o=>o.time||0)),best=Math.min(...GHOSTS.map(o=>o.time)),bars=$('flyBars');bars.textContent='';
+ for(const o of FLY.runs){const i=document.createElement('i');i.style.height=(o.time?20+80*o.time/max:100)+'%';i.className=o===q?'now':!o.time?'out':o.time===best?'best':'';bars.append(i)}bars.setAttribute('aria-label',`Training times of ${FLY.runs.length} runs, best ${best} seconds`);
+ $('flyText').textContent=beaten>=GHOSTS.length?`You beat its best, ${best.toFixed(2)} s. It took it ${GHOSTS[GHOSTS.length-1].run} runs. It has not taken it well.`:`You race run ${q.run}: ${q.time.toFixed(2)} s, after practising on ${q.streets} streets. Its fastest time is ${best.toFixed(2)} s, on run ${GHOSTS[GHOSTS.length-1].run}. Beat a run and it sends a better one.`;}
 $('flyBack').onclick=()=>trips();$('flyRace').onclick=()=>begin('errand',FLY.errand);
 
 // ---------- scoreboard ----------
 // A score is only sent when the player asks for it, with three letters they choose. The run itself goes along, and is played again before it counts.
 const mine=()=>{try{return JSON.parse(store.getItem('late.v2.me'))||{}}catch(e){return{}}},setMine=v=>{try{store.setItem('late.v2.me',JSON.stringify(v))}catch(e){}};
-const record=()=>{const q=run.rules,parts=run.tapes.map(t=>t.text);return run.kind==='arcade'?{kind:'arcade',seed:q.seed,parts}:run.kind==='errand'?{kind:'errand',errand:q.errand.id,version:q.version,parts}:{kind:'weekend',parts,picks:run.picks}};
-function offerBoard(worth){const p=$('post');p.hidden=!worth||!run.tapes.length;if(p.hidden)return;const input=$('initials'),b=$('send'),rec=record();input.value=mine().name||'';b.disabled=false;b.textContent='Put it on the board';
+const record=()=>{const q=run.rules,parts=run.tapes.map(t=>t.text);return q.errand?.day?{kind:'daily',day:q.errand.day,parts}:run.kind==='arcade'?{kind:'arcade',seed:q.seed,parts}:run.kind==='errand'?{kind:'errand',errand:q.errand.id,version:q.version,parts}:{kind:'weekend',parts,picks:run.picks}};
+function offerBoard(worth){const p=$('post');p.hidden=!worth||!run.tapes.length;if(p.hidden)return;const input=$('initials'),b=$('send'),rec=record();input.value=mine().name||'';b.disabled=false;b.textContent=rec.kind==='daily'?'Post time & share ghost':'Put it on the board';
  b.onclick=async()=>{const name=input.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,3);if(name.length<3){input.focus();b.textContent='Three letters first';return}const me={who:mine().who||Array.from(crypto.getRandomValues(new Uint8Array(9)),v=>v.toString(36).padStart(2,'0')).join(''),name};setMine(me);b.disabled=true;b.textContent='Checking...';
   try{const q=await fetch('score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...me,record:rec})}),a=await q.json();b.textContent=a.place?`You are number ${a.place}`:a.error||'Not this time'}catch(e){b.textContent='No scoreboard here';b.disabled=false}}}
-const TABS=[['arcade','Arcade'],['payday','Best payday'],['earners','Top earners'],['errands','Errands']];
-async function boards(tab='arcade'){show('boards');const T=$('boardTabs'),L=$('boardList');T.textContent='';for(const[id,name]of TABS){const b=document.createElement('button');b.className='plain'+(id===tab?' on':'');b.textContent=name;b.onclick=()=>boards(id);T.append(b)}L.textContent='Looking...';
- let all;try{all=await(await fetch('scores')).json()}catch(e){L.textContent='The scoreboard cannot be reached from here.';return}
+function dailyRoom(){
+ menu();
+ boards('daily');
+}
+$('daily').onclick=dailyRoom;
+function dailyBoard(L){
+ $('boards').querySelector('h1').textContent='Daily commute';
+ const e=Replay.daily(),best=save.data.daily;
+ L.textContent='';
+ const info=document.createElement('p');
+ info.textContent=e.day+' · '+e.from+' to '+PLACE_NAMES[e.to]+'. Resets at 00:00 UTC.';
+ L.append(info);
+ function race(label,opponent){
+  const b=document.createElement('button');
+  b.textContent=label;
+  b.onclick=()=>{if(Replay.daily().day!==e.day)return dailyRoom();begin('errand',{...e,opponent})};
+  L.append(b);
+ }
+ race(best?.day===e.day?'Run solo':'Run solo · ¥1,000 first finish');
+ if(best?.day===e.day)race('Beat my best · '+best.time.toFixed(2)+' s',{...best,name:'Your best'});
+ const heading=document.createElement('p');
+ heading.textContent='Finding rivals…';L.append(heading);
+ fetch('daily').then(r=>r.json()).then(board=>{
+  if(!heading.isConnected)return;
+  if(board.day!==e.day)throw Error();
+  heading.textContent=board.rows.length?'Tap a rival to race their ghost':'No shared ghosts yet.';
+  board.rows.forEach((q,i)=>race((i+1)+'. '+q.name+' · '+q.time.toFixed(2)+' s',q));
+ }).catch(()=>heading.textContent='Rival board offline. Local races still work.');
+}
+const TABS=[['daily','Daily'],['arcade','Arcade'],['payday','Best payday'],['earners','Top earners'],['errands','Errands']];
+async function boards(tab='arcade'){show('boards');const T=$('boardTabs'),L=$('boardList');T.dataset.tab=tab;T.textContent='';for(const[id,name]of TABS){const b=document.createElement('button');b.className='plain'+(id===tab?' on':'');b.textContent=name;b.onclick=()=>boards(id);T.append(b)}if(tab==='daily')return dailyBoard(L);$('boards').querySelector('h1').textContent='Scoreboard';L.textContent='Looking...';
+ let all;try{all=await(await fetch('scores')).json()}catch(e){if(T.dataset.tab===tab)L.textContent='The scoreboard cannot be reached from here.';return}
+ if(T.dataset.tab!==tab)return;
  const me=mine().name,rows=tab==='errands'?Object.entries(all.errands||{}).flatMap(([k,l])=>{const[id,v]=k.split('/'),e=[...ERRANDS,FLY.errand].find(q=>q.id===id);return e&&l[0]?[[e.name+(e.routes.B?' '+v:''),l[0].name,l[0].time.toFixed(2)+' s',l[0].name===me]]:[]}):(all[tab]||[]).map((q,i)=>[i+1,q.name,tab==='arcade'?q.score.toLocaleString('en-US'):cash(q.yen),q.name===me]);
  L.textContent=rows.length?'':'Nobody yet. Be the first.';if(!rows.length)return;const t=document.createElement('table');for(const[a,b,c,own]of rows){const tr=t.insertRow();if(own)tr.className='me';for(const v of[a,b,c])tr.insertCell().textContent=v}L.append(t)}
 $('showBoards').onclick=()=>boards();$('boardsBack').onclick=()=>menu();
@@ -349,7 +407,13 @@ function ask(item,version,result){const key=item+'/'+version,v=$('vote');v.hidde
 
 const DAY_LETTERS=['M','T','W','T','F'],say=(k,n)=>{const l=LINES[k];return l[(n??Math.random()*l.length|0)%l.length]};
 let was={},steps=0,passed=0,chimed=false,cueUntil=0,bonkLine='',plays=0;try{plays=+store.getItem('late.v2.plays')||0}catch(e){}
-function begin(kind,level){audio();
+function begin(kind,level){
+ if(kind==='errand'&&!level&&run?.level?.day){
+  if(Replay.daily().day!==run.level.day)return dailyRoom();
+  level=run.level;
+  if(level.opponent?.name==='Your best')level={...level,opponent:{...save.data.daily,name:'Your best'}};
+ }
+ audio();
  const rules=kind==='weekend'?new Modes.Weekend():kind==='classic'?new Modes.Classic(ROUTES):kind==='errand'?new Modes.Errand(level||run.level,versionOf(level||run.level)):kind==='arcade'?new Modes.Arcade(Date.now()%1e6|0):kind==='sleep'?new Modes.Sleep(Date.now()%1e6|0):{carry:{},route:Late.makeDay(level||run.level),phase:'commute',score:0,finish(){this.phase='over'},get over(){return this.phase==='over'}};
  run={kind,rules,start:feats(),tapes:[],picks:[],feats:new Modes.Feats(),level:level||run&&run.level,wipeouts:[],falls:0,saves:0,swipes:0};plays++;try{store.setItem('late.v2.plays',plays)}catch(e){}
  commute()}
@@ -358,7 +422,10 @@ function themeFor(){const r=run.rules;if(run.kind==='sleep')return 7;if(day.plac
 function commute(){day=run.rules.route;prepare();mode='play';show(null)}
 function lookFor(){const r=run.rules;return window.__late.place||(run.kind==='arcade'?Scenery.arcade(r.seed):run.kind==='errand'?Scenery.street(r.errand.look):run.kind==='weekend'&&!day.place?Scenery.workday(r.week,r.day,run.look??=Math.random()*1e6|0):THEMES[themeFor()])}
 function prepare(){World.build(day,lookFor(),run.kind==='weekend'?run.rules.week*10+run.rules.day:run.kind==='classic'?run.rules.score+1:run.rules.seed%50+1||3);
- sim=new Late.Sim(day,run.rules.carry);run.tape=null;if(['arcade','errand','weekend'].includes(run.kind)&&!window.__late.place){run.tape=new Replay.Tape();run.tapes.push(run.tape)}run.fly=run.kind==='errand'&&run.rules.errand.id==='fly'?flyGhost(rival()):null;World.chase(null);was={x:0,s:0,h:0};walk=steps=passed=acc=cueUntil=0;bonkLine='';chimed=false;pose={};letGo();$('pop').className='';$('cue').textContent='';$('where').key=''}
+ sim=new Late.Sim(day,run.rules.carry);run.tape=null;if(['arcade','errand','weekend'].includes(run.kind)&&!window.__late.place){run.tape=new Replay.Tape();run.tapes.push(run.tape)}run.fly=run.kind==='errand'&&run.rules.errand.id==='fly'?flyGhost(rival()):null;run.ghost=run.fly;
+ const opponent=run.rules.errand?.opponent;
+ if(opponent)run.ghost=makeGhost(opponent,Modes.course(run.rules.errand));
+ World.chase(null);was={x:0,s:0,h:0};walk=steps=passed=acc=cueUntil=0;bonkLine='';chimed=false;pose={};letGo();$('pop').className='';$('cue').textContent='';$('where').key=''}
 
 // One line at the door, then straight on.
 let bannerDone=()=>{},bannerTimer=0;
@@ -403,17 +470,21 @@ function over(m){mode='end';endAt=performance.now();if(scrape)scrape.gain.value=
   else{const made=`Made it to ${Late.WEEK[r.day].name}`,wager=r.kind!=='first';title=wager?'Unpaid overtime':made;line=(wager?made+'. ':'')+blame+place;note=r.kind==='double'?`${say('doubleLost')} ${pay(r.base)} became ${pay(0)}. `:r.kind==='warrior'?`${say('warriorLost')} ${pay(r.base)} became ${pay(r.score)}. `:`${say(m.state==='REMOTE'?'remote':'late')} `}}
  else if(run.kind==='classic'){title=n(r.score,'meeting');line=blame+place;note=say(m.state==='REMOTE'?'remote':'late')+' '}
  else if(run.kind==='arcade'){title=points(r.score);line=blame+`${n(r.corners,'corner')}, ${n(Math.round(r.metres),'metre')}.`;note=say(m.state==='REMOTE'?'remote':LINES.arcade?'arcade':'late')+' '}
- else if(run.kind==='errand'){const e=r.errand,[g,sv,br]=r.medals,old=save.data.errands[e.id];title=r.time===null?'Missed it':`${r.medal?MEDALS[r.medal]+' ':''}${r.time.toFixed(2)} s`;line=r.time===null?blame+(m.state==='REMOTE'?say('remote'):`${e.from} to ${PLACE_NAMES[e.to]}. Not today.`):e.line;
-  if(run.fly){const q=run.fly.q,won=r.time!==null&&r.time<q.time;title=won?'Smarter than a fly':r.time===null?'Outrun by a fly':'The fly has been promoted';line=`${r.time===null?'You did not arrive.':'You: '+r.time.toFixed(2)+' s.'} The fly, run ${q.run}: ${q.time.toFixed(2)} s.`;if(won&&GHOSTS.indexOf(q)===(save.data.fly||0)){save.data.fly=(save.data.fly||0)+1;save.write();run.prize=save.earn(save.data.fly>=GHOSTS.length?10000:1000);note=save.data.fly>=GHOSTS.length?'That was its best. It is asking for a rematch. ':`It has been training since. Next is run ${rival().run}. `}}
+ else if(run.kind==='errand'){const e=r.errand,[g,sv,br]=r.medals,old=e.day?(save.data.daily?.day===e.day?save.data.daily:null):save.data.errands[e.id];title=r.time===null?'Missed it':`${r.medal?MEDALS[r.medal]+' ':''}${r.time.toFixed(2)} s`;line=r.time===null?blame+(m.state==='REMOTE'?say('remote'):`${e.from} to ${PLACE_NAMES[e.to]}. Not today.`):e.line;
+  if(e.opponent){
+   const q=e.opponent,delta=r.time===null?null:Math.round((r.time-q.time)*100);
+   line=q.name+' · '+q.time.toFixed(2)+' s'+(delta===null?'':delta===0?' · Tie':' · '+(Math.abs(delta)/100).toFixed(2)+' s '+(delta<0?'ahead':'behind'));
+  }
+  if(run.fly){const q=run.fly.q,won=r.time!==null&&r.time<q.time;title=won?'Smarter than a fly':r.time===null?'Outrun by a fly':'The fly has been promoted';line=`${r.time===null?'You did not arrive.':'You: '+r.time.toFixed(2)+' s.'} The fly, run ${q.run}: ${q.time.toFixed(2)} s.`;if(won&&GHOSTS.indexOf(q)===(save.data.hemibrainWins||0)){save.data.hemibrainWins=(save.data.hemibrainWins||0)+1;save.write();run.prize=save.earn(save.data.hemibrainWins>=GHOSTS.length?10000:1000);note=save.data.hemibrainWins>=GHOSTS.length?'That was its best. It is asking for a rematch. ':`Next up is run ${rival().run}. `}}
   const next=run.fly||r.medal===3?null:r.medal===2?['Gold',g]:r.medal===1?['Silver',sv]:['Bronze',br];note=(next?`${next[0]} is ${next[1].toFixed(1)} s. `:'')+(r.time!==null&&old&&r.time<old.time?'New best. ':old?`Best ${old.time.toFixed(2)} s. `:'')}
  else if(run.kind==='sleep'){title=`Combo ${r.score}`;line=blame+place;note=`${say('sleepOver')} ${n(r.checks,'time check')}. `}
  else{title=m.state==='WIN'?World.story(m.left):'Late';line=m.state==='WIN'?say('made'):blame+place}
- save.record(run.feats.best);const paid=run.paid?0:run.kind==='errand'?run.fly?run.prize||0:save.postErrand(r.errand.id,r.time,r.medal):save.earn(Math.round(Modes.toYen(run.kind,r.score)*(run.kind==='weekend'&&run.start?Wardrobe.rank(run.start).bonus:1))),lost=run.kind==='weekend'&&m&&r.kind!=='first'?dream(r.base):'',canBuy=paid&&Wardrobe.dream(save.data.yen,save.data);run.paid=true;
+ save.record(run.feats.best);const paid=run.paid?0:run.kind==='errand'?r.errand.day?save.postDaily(r.errand.day,r.time,run.tape?.text):run.fly?run.prize||0:save.postErrand(r.errand.id,r.time,r.medal):save.earn(Math.round(Modes.toYen(run.kind,r.score)*(run.kind==='weekend'&&run.start?Wardrobe.rank(run.start).bonus:1))),lost=run.kind==='weekend'&&m&&r.kind!=='first'?dream(r.base):'',canBuy=paid&&Wardrobe.dream(save.data.yen,save.data);run.paid=true;
  const was_=Wardrobe.rank(run.start||save.data),is_=Wardrobe.rank(save.data),raise=is_.level>was_.level?` You got a raise: ${is_.title}. Work Week now pays ${Math.round((is_.bonus-1)*100)}% more.`:'';
  if(lost)note+=`It could have been ${lost}. `;
  const fresh=run.start?Wardrobe.news(run.start,save.data):[];$('gift').textContent=fresh.length?`Skill check passed. ${fresh.map(e=>e.item.name).join(', ')} ${fresh.length>1?'are':'is'} yours.`:'';
- $('earned').textContent=`Paid ${cash(paid)}. You have ${cash(save.data.yen)}`+(canBuy?`, enough for ${canBuy.item.name}.`:'.')+raise;
- offerBoard(run.kind==='errand'?r.time!==null:r.score>0);$('vote').hidden=true;if(run.kind==='errand')ask(r.errand.id,r.version,r.time===null?'missed':MEDALS[r.medal].toLowerCase());else if(['weekend','arcade','sleep'].includes(run.kind))ask(run.kind,'A',run.kind==='errand'?'':String(r.score));
+ $('earned').textContent=`Paid ${cash(paid)}. You have ${cash(save.data.yen)}`+(goalLabel()?'. '+goalLabel()+'.':canBuy?`, enough for ${canBuy.item.name}.`:'.')+raise;
+ offerBoard(run.kind==='errand'?r.time!==null:r.score>0);$('vote').hidden=true;if(run.kind==='errand'&&!r.errand.day)ask(r.errand.id,r.version,r.time===null?'missed':MEDALS[r.medal].toLowerCase());else if(['weekend','arcade','sleep'].includes(run.kind))ask(run.kind,'A',run.kind==='errand'?'':String(r.score));
  $('at').textContent=title;$('line').textContent=line;
  $('stats').textContent=note+[n(run.swipes,'swipe'),n(run.falls,'fall'),n(run.saves,'save')].join(', ')+'. '+(isBest?'New best.':best?`Best ${run.kind==='weekend'?pay(best):points(best)}.`:'');
  $('cue').textContent='';$('ring').hidden=$('arrow').hidden=$('coffee').hidden=true;
@@ -429,7 +500,7 @@ const nextMachine=()=>day.vending.find(s=>!sim.bought.includes(s)&&s-sim.s<REACH
 function tick(){
  const m=sim;let input=thumb.sample();was={x:m.x,s:m.s,h:m.heading};
  if(buying){if(nextMachine()===undefined)buying=false;else if(m.canBuy){input.buy=true;buying=false}}   // an early tap waits until you get there
- input=Replay.tidy(input);if(run.tape)run.tape.add(input);if(run.fly)run.fly.step();
+ input=Replay.tidy(input);if(run.tape)run.tape.add(input);if(run.ghost)run.ghost.step();
  m.update(input);
  run.feats.track(m.events);
  for(const e of m.events){
@@ -493,7 +564,11 @@ function draw(dt,k){
  const fov=pull('fov',75+(calm?0:Math.max(m.speed-1.7,0)*3.6)*(fast||skid),7,dt);if(Math.abs(fov-cam.fov)>.05){cam.fov=fov;cam.updateProjectionMatrix()}
  cam.position.set(x,y+bob,-s);cam.rotation.set(pit,-h,roll);
  if(st==='WIN'){const to=-day.side*Math.PI/2;cam.position.x=pull('wx',x+day.side*.5,2,dt);cam.rotation.y=pull('wh',to+Math.round((-h-to)/(2*Math.PI))*2*Math.PI,4,dt)}else pose.wh=-h;
- if(run&&run.fly&&mode!=='menu')World.chase(run.fly.at);
+ if(run?.ghost&&mode!=='menu'){
+  const at=run.ghost.at;
+  const overlap=at&&!run.fly&&at.leg===m.leg&&Math.hypot(at.x-m.x,at.s-m.s)<.75;
+  World.chase(at,!run.fly,overlap);
+ }
  World.animate(dt,{things:mode==='menu'||mode==='gallery'?null:m.things,x,s,heading:h,left:m.left,hour:run&&run.kind==='sleep'?2:8,near:st==='WIN'||m.s>day.door_s0-3.5&&m.s<day.door_s1+2});
  if(scrape&&mode==='play'){const on=skid||st==='FALL'&&m.speed>.2;scrape.gain.setTargetAtTime(on?(skid?.5:.18):0,A.currentTime,.03);scrape.f.frequency.value=skid?1500+m.speed*350:600}
  renderer.clear();renderer.render(World.scene,cam);renderer.clearDepth();if(!idle&&mode!=='friday'&&!(mode==='gallery'&&view==='street'))renderer.render(body,vcam)}

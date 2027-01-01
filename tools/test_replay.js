@@ -13,3 +13,30 @@ test('arcade, errands and work weeks replay to the same result', () => {
   const p = R.play({ kind: 'weekend', parts, picks }); assert.equal(p.score, w.score); assert.equal(p.fridays, 3); assert.ok(p.yen > 0);
   assert.equal(R.play({ kind: 'weekend', parts, picks: [picks[0], picks[1]] }).yen, 0, 'an unfinished run is worth nothing yet');
 });
+test('Daily commute rotates at UTC midnight and accepts only the current canonical race', () => {
+  const now = new Date('2026-12-31T23:59:59Z'), next = new Date(+now + 1000);
+  const e = R.daily(now);
+  assert.deepEqual(e, R.daily(new Date('2026-12-31T00:00Z')));
+  assert.notDeepEqual(e.routes, R.daily(next).routes);
+  const x = new Errand(e), m = new Sim(x.route), tape = record(m, new Bot('skilled', random(1)));
+  x.finish(m);
+  const rec = { kind: 'daily', day: e.day, parts: [tape] };
+  assert.ok(x.time);
+  assert.equal(R.play(rec, now).time, x.time);
+  assert.throws(() => R.play(rec, next));
+  assert.throws(() => R.play({ ...rec, parts: [tape + '.2gw'] }, now));
+  assert.throws(() => R.play({ ...rec, parts: ['zzzz'] }, now));
+});
+
+test('Hemibrain ghosts replay to the advertised times on the playable course', () => {
+  const fly = require('../fly.js');
+  assert.equal(fly.model, 'hemibrain-v1.2');
+  assert.equal(fly.source, '07d8946eb0c4e3a5cb23d5769c9817847494f9fcadbc0ca239eed7bbd5555cf7');
+  const ghosts = fly.runs.filter(q => q.tape);
+  assert.equal(new Set(ghosts.map(q => q.time)).size, 3);
+  for (const q of ghosts) {
+    const result = R.play({ kind: 'errand', errand: 'fly', version: 'A', parts: [q.tape] });
+    assert.ok(result.won);
+    assert.equal(result.time, q.time);
+  }
+});

@@ -1,4 +1,4 @@
-"""Fits the small trained layer: one linear map from neuron activity to six moves (ridge regression). Standard numpy, a second or two.
+"""Fits the small trained layer: one linear map from neuron activity to five moves (ridge regression). Standard numpy, a second or two.
 usage: fit.py DATA_PREFIX... -- FEATURES OUT     each prefix has .x (float32 activity) and .y (uint8, the teacher's move)"""
 import sys, numpy as np
 cut = sys.argv.index('--'); files = sys.argv[1:cut]; k = int(sys.argv[cut + 1]); out = sys.argv[cut + 2]

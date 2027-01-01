@@ -1,20 +1,53 @@
-"""Turns the FlyWire wiring map into plain arrays for brain.c.  Run with the fly-brain project's Python:
-   ../fly-brain/external/venv-pilot/bin/python -B tools/fly/export.py ../fly-brain .fly
-Reads only. `.fly/` stays off GitHub: the map has its own terms."""
-import json, sys, numpy as np, pandas as pd
-src, out = sys.argv[1:3]; rng = np.random.default_rng(1)
-base = src + '/external/Drosophila_brain_model/2023_03_23_'
-con = pd.read_parquet(base + 'connectivity_630_final.parquet'); ids = pd.read_csv(base + 'completeness_630_final.csv').iloc[:, 0].astype('int64').to_numpy()
-where = {int(v): i for i, v in enumerate(ids)}; n = len(ids)
-pre, post = con['Presynaptic_Index'].to_numpy(), con['Postsynaptic_Index'].to_numpy(); w = con['Excitatory x Connectivity'].to_numpy('float32')
-order = np.argsort(pre, kind='stable'); pre, post, w = pre[order], post[order], w[order]
-start = np.zeros(n + 1, 'int64'); np.add.at(start, pre + 1, 1); start = np.cumsum(start)
-def save(name, post): start.tofile(f'{out}/{name}.start'); post.astype('int32').tofile(f'{out}/{name}.post'); w.tofile(f'{out}/{name}.w')
-save('real', post)
-save('scrambled', rng.permutation(post))          # same neurons, same strengths and signs, same number of links in and out. Only who talks to whom is shuffled
-cat = json.load(open(src + '/calibration/neuron_catalog.json')); g = {k: [where[int(i)] for i in v] for k, v in cat.items() if isinstance(v, list)}
-half = lambda k, parts: [g[k][i::parts] for i in range(parts)]
-# What the game tells the map, and which sensory neurons carry it. The pairing is ours: a fly has no sidewalk.
-ch = dict(zip(['turn_left', 'turn_right'], half('sugarR', 2))) | dict(zip(['ice_ahead', 'on_ice'], half('bitter', 2))) | {'clear_road': g['water'], 'speed': g['ir94e']}
-ch |= dict(zip(['block_left', 'block_middle', 'block_right'], half('jon_ce', 3))) | dict(zip(['lane_left', 'lane_right'], half('jon_f', 2))) | {'tap_now': g['jon_d_m']}
-json.dump({'neurons': n, 'links': len(w), 'channels': ch, 'mn9': where[int(cat['mn9'])], 'sugarR': g['sugarR']}, open(out + '/map.json', 'w')); print(n, 'neurons,', len(w), 'links,', {k: len(v) for k, v in ch.items()})
+"""Build fixed game features from Janelia FlyEM Hemibrain v1.2 (CC BY 4.0)."""
+import csv, hashlib, io, json, tarfile
+from pathlib import Path
+import numpy as np
+
+out = Path(__file__).resolve().parents[2] / '.fly' / 'hemibrain'
+source = out / 'source.tar.gz'
+digest = hashlib.sha256(source.read_bytes()).hexdigest()
+if digest != '07d8946eb0c4e3a5cb23d5769c9817847494f9fcadbc0ca239eed7bbd5555cf7':
+    raise ValueError('Expected the Janelia v1.2 traced adjacency archive')
+with tarfile.open(source) as archive:
+    def rows(name):
+        f = archive.extractfile('exported-traced-adjacencies-v1.2/traced-' + name + '.csv')
+        data = csv.reader(io.TextIOWrapper(f))
+        next(data)
+        return data
+    ids = {r[0]: i for i, r in enumerate(rows('neurons'))}
+    edges = rows('total-connections')
+    flat = np.fromiter((v for a,b,w in edges for v in (ids[a],ids[b],int(w))), dtype=np.int32)
+pre, post, weight = flat.reshape(-1,3).T
+n = len(ids)
+print(n, len(weight), int(weight.sum()))
+# Encode each game signal on 32 distinct, well-connected nodes. This is a game
+# mapping, not a claim about these cells' actual sensory roles or transmitters.
+rng = np.random.default_rng(128)
+degree = np.bincount(pre, weights=weight, minlength=n)
+ports = rng.choice(np.flatnonzero(degree >= 100), (12,32), replace=False)
+gain = weight / degree[pre]
+for mode, dest in [('real',post), ('scrambled',rng.permutation(post))]:
+    # A linear graph filter. Precompute each channel's impulse response once.
+    response = np.zeros((n,12))
+    for c, group in enumerate(ports):
+        x = np.zeros(n)
+        x[group] = 1
+        for scale in (1, .7, .49):
+            x = np.bincount(dest, weights=x[pre]*gain, minlength=n)
+            response[:,c] += scale*x
+    response[ports.ravel()] = 0
+    # Balance representation across channels without reading the input nodes.
+    selected = []
+    for c in range(12):
+        for i in np.argsort(-response[:,c],kind='stable'):
+            if i not in selected:
+                selected.append(int(i))
+                if len(selected)%12 == 0:
+                    break
+    features = response[selected]
+    features /= features.max(axis=1,keepdims=True)
+    if np.linalg.matrix_rank(features) != 12:
+        raise ValueError('Missing sensory channel')
+    model = dict(source=digest, mode=mode, neurons=n, edges=len(weight), ports=ports.tolist(),
+                 readout=selected, features=features.tolist())
+    (out / (mode+'.json')).write_text(json.dumps(model))

@@ -306,6 +306,14 @@ class Save {
   version(errand, coin) { if (!errand.routes.B) return 'A'; if (!this.data.versions[errand.id]) { this.data.versions = { ...this.data.versions, [errand.id]: coin < 0.5 ? 'A' : 'B' }; this.write(); } return this.data.versions[errand.id]; }
   get medalCount() { return Object.values(this.data.errands).filter(e => e.medal).length; }
   // Files an errand result. Returns what it pays: the difference to the best medal so far, or a little for doing it again.
+  postDaily(day, time, tape) {
+    if (time === null || !tape) return 0;
+    const old = this.data.daily;
+    if (old && (old.day > day || (old.day === day && old.time <= time))) return 0;
+    this.data.daily = { day, time, tape };
+    this.write();
+    return old?.day === day ? 0 : this.earn(1000);
+  }
   postErrand(id, time, medal) {
     if (time === null) return 0;
     const old = this.data.errands[id] || { medal: 0, time: Infinity }, { prize, again } = MODE_CONFIG.errands;

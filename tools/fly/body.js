@@ -5,7 +5,7 @@ const CHANNELS = ['turn_left', 'turn_right', 'ice_ahead', 'on_ice', 'clear_road'
 const RACE = { id: 'fly', name: 'Smarter Than a Fly', from: 'Fruit stand', to: 'mart', look: 2, line: 'There was sugar at the end. That was enough.', routes: { A: { style: 'winding', legs: [
   { door: 28, side: 1, ice: [[9, 11, 'left']] }, { door: 32, side: -1, ice: [[19, 21, 'right']], obstacles: [['still', 11, 0]] }, { door: 30, side: -1, ice: [[10, 12, 'left']], obstacles: [['still', 20, 0]] }] } } };
 const ramp = (v, from, to) => Math.max(0, Math.min(1, (v - from) / (to - from)));
-// Only what a player could see: how close things are, which lane, how fast, and the recovery ring. In spikes per second, 0 to 200.
+// Only what a player could see: how close things are, which lane, how fast, and the recovery ring. Game signal scale, 0 to 200.
 function senses(m) {
   const d = m.day, v = Math.max(m.speed, 1), next = d.ice.find(p => p.s1 > m.s), gap = next ? next.s0 - m.s : 99, on = gap <= 0, left = d.door - m.s, near = ramp(5.5 - left, 0, 2.5), r = new Float32Array(12);
   r[0] = d.side < 0 ? near : 0; r[1] = d.side > 0 ? near : 0; r[2] = on ? 0 : ramp(1.1 - gap / v, 0, 0.7); r[3] = on ? 1 : 0; r[4] = ramp(gap, 2, 6); r[5] = m.speed / 5;

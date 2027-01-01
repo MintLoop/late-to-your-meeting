@@ -442,11 +442,32 @@ function flyModel() {
   box(g, 0.08, 0.2, 0.03, 0, -0.12, -0.34, mat(0xd23b3b)); box(g, 0.24, 0.16, 0.08, 0, -0.38, 0.1, mat(0x8a5f38)); box(g, 0.03, 0.12, 0.03, 0, -0.24, 0.1, body); for (const x of [-0.12, 0.12]) box(g, 0.03, 0.2, 0.03, x, -0.2, 0, body);
   g.userData.wings = [-1, 1].map(k => { const w = new THREE.Group(); w.position.set(k * 0.1, 0.16, 0.05); g.add(w); box(w, 0.42, 0.02, 0.24, k * 0.22, 0, 0.06, wing); return w; }); return g;
 }
-function chase(f) {                                         // f: { leg, x, s, heading, down } or null
+function commuterGhost() {
+  const g = new THREE.Group();
+  const ice = new THREE.MeshBasicMaterial({ color: 0x76edff, transparent: true, opacity: 0.38, depthWrite: false });
+  const white = ice.clone(); white.color.setHex(0xfaffff);
+  box(g, .32,.32,.32, 0,.28,0, white);
+  box(g, .46,.58,.26, 0,-.2,0, ice);
+  box(g, .5,.08,.29, 0,.06,0, white);
+  g.userData.legs = [-1,1].map(side=>{
+    box(g,.11,.48,.16, side*.3,-.22,0,ice);
+    const leg = new THREE.Group(); g.add(leg); leg.position.set(side*.13,-.49,0);
+    box(leg,.16,.64,.18,0,-.32,0,ice);
+    box(leg,.18,.1,.3,0,-.69,-.05,white);
+    return leg;
+  });
+  return g;
+}
+function chase(f, human = false, overlap = false) {                                         // f: { leg, x, s, heading, down } or null
   if (ghost && (!f || ghost.userData.scene !== scene)) { if (ghost.parent) ghost.parent.remove(ghost); ghost.traverse(o => { if (o.geometry) { o.geometry.dispose(); o.material.dispose(); } }); ghost = null; }
-  if (!f) return; if (!ghost) { ghost = flyModel(); ghost.userData.scene = scene; }
+  if (!f) return; if (!ghost) { ghost = human ? commuterGhost() : flyModel(); ghost.userData.scene = scene; }
   const b = blocks.get(f.leg); if (!b) { ghost.visible = false; return; } ghost.visible = true; if (ghost.parent !== b.group) b.group.add(ghost);
-  ghost.position.set(f.x, f.down ? 0.4 : 1.25 + Math.sin(time * 5) * 0.06, -f.s); ghost.rotation.set(f.down ? 0.8 : 0.12, -f.heading, f.down ? 0.9 : Math.sin(time * 3) * 0.08); ghost.userData.wings.forEach((w, i) => w.rotation.z = (i ? 1 : -1) * (f.down ? 0.2 : Math.sin(time * 70) * 0.7));
+  ghost.position.set(f.x, f.down ? 0.4 : 1.25 + Math.sin(time * 5) * 0.06, -f.s); ghost.rotation.set(f.down ? 0.8 : 0.12, -f.heading, f.down ? 0.9 : Math.sin(time * 3) * 0.08); if (human) {
+    ghost.visible = !overlap;
+    ghost.userData.legs.forEach((leg,i)=>leg.rotation.x=(i?1:-1)*Math.sin(f.s*3)*.48);
+    return;
+  }
+  ghost.userData.wings.forEach((w, i) => w.rotation.z = (i ? 1 : -1) * (f.down ? 0.2 : Math.sin(time * 70) * 0.7));
 }
 function animate(dt, { x, s, heading, left, near, hour, things }) {
   time += dt;

@@ -66,6 +66,30 @@ const RANKS = [[0, 'Trainee'], [1, 'Regular'], [3, 'Senior'], [6, 'Team Lead'], 
 const rank = data => { let n = 0; RANKS.forEach(([need], i) => { if ((data.fridays || 0) >= need) n = i; }); return { level: n, title: RANKS[n][1], bonus: 1 + n * 0.1, next: RANKS[n + 1] ? RANKS[n + 1][0] - (data.fridays || 0) : 0 }; };
 // What is worn, falling back to standard issue if it is not yours or no longer exists.
 const worn = (kind, id, data) => { const list = kind === 'bag' ? BAGS : OUTFITS, e = list.find(q => q.id === id); return e && open(e, data) ? e : list[0]; };
-return { OUTFITS, BAGS, SIGNATURE, open, earned, news, task, dream, packs, nextSet, rank, worn };
+const collections = new Map();
+for (const e of ALL) {
+  if (!e.price || e.luxury) continue;
+  const key = e.item.set;
+  if (!collections.has(key)) collections.set(key, []);
+  collections.get(key).push(e);
+}
+function collection(e, data) {
+  const key = e.item?.set, members = collections.get(key);
+  if (!members) return null;
+  const count = members.filter(q => open(q, data)).length, complete = count === members.length;
+  return { key, count, total: members.length, complete, gold: complete && !!data.gold?.[key] };
+}
+function finish(e, data) {
+  if (!data.gold?.[e.item?.set] || !collection(e, data)?.gold) return e.item;
+  const gold = '#ffd23f';
+  return { ...e.item, colors: { ...e.item.colors, accent: gold, sole: gold, stripe: gold, cuff: gold, trim: gold, buckle: gold } };
+}
+function goal(data) {
+  if (!data.wish) return null;
+  const entry = ALL.find(e => e.id === data.wish);
+  if (!entry || open(entry, data)) return null;
+  return { entry, remaining: Math.max(0, entry.price - data.yen) };
+}
+return { collection, finish, goal, OUTFITS, BAGS, SIGNATURE, open, earned, news, task, dream, packs, nextSet, rank, worn };
 })();
 if (typeof module !== 'undefined') module.exports = Wardrobe;

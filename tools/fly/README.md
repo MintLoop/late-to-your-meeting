@@ -1,45 +1,28 @@
-# The fly
+# The Hemibrain opponent
 
-> Steered by a simulation of a fruit fly's wiring map, plus a small trained layer.
+The player races recorded controls. The offline driver uses a graph filter built from the [Janelia FlyEM Hemibrain v1.2 export](https://www.janelia.org/project-team/flyem/hemibrain) and a trained classifier. This is a game adaptation, not a physiological simulation. See [attribution and changes](../../NOTICES.txt).
 
-That sentence is exact, and it is all we claim. This is not a fly's brain and nothing here learned to be late for a meeting on its own.
+## Reproduce the training
 
-- **The wiring map** is the FlyWire connectome, version 630: 127,400 neurons and 14.7 million links, with their strengths and signs.
-- **The simulation** is the leaky integrate-and-fire model of Shiu et al., rewritten in C (`brain.c`) so that it keeps up with the game.
-  Check: driving the 21 sugar neurons at 150 Hz makes the feeding neuron MN9 fire at 83.2 Hz (sd 4.3, 30 trials). The original code gave
-  84.0 Hz (sd 4.9) on the same machine. The map itself never changes.
-- **What it is told** (`body.js`): twelve signals a player could see, such as ice ahead or a corner on the left, each sent to a group of
-  sensory neurons. Which signal goes to which group is our choice. A fly has no sidewalk.
-- **The small trained layer** (`fit.py`): one linear map from the activity of 600 other neurons to six moves. It is taught by a plain
-  rule-based player that marks what it would have done. During a race the fly drives alone.
+Run from the repository root with Node 22 and Python 3 with NumPy (tested with 2.3.5). Set PYTHON to the interpreter path if necessary.
 
-## Does the wiring matter?
+    mkdir -p .fly/hemibrain
+    curl -fLsS https://storage.googleapis.com/hemibrain/v1.2/exported-traced-adjacencies-v1.2.tar.gz -o .fly/hemibrain/source.tar.gz
+    python3 tools/fly/export.py
+    node tools/fly/train.js real 6
+    node tools/fly/train.js scrambled 6
+    node tools/fly/train.js none 6
+    node tools/fly/publish.js
+    node --test tools/test_replay.js
 
-Not in this test. A scrambled map (the same neurons and strengths, linked at random) was trained in exactly the same way, on the same
-streets, for the same six runs, and did at least as well:
+The exporter checks SHA-256 against the pinned archive. The traced table contains 21,739 nodes, 3,550,403 directed rows and 14,329,229 synapses. Each sender's weights sum to one. A seeded mapping assigns 32 distinct nodes per game channel. The twelve channels represent visible conditions such as ice, speed and turns. This assignment is artificial.
 
-| 6 runs each | Race finished | Best race | Falls in the race | New streets finished |
-|---|---|---|---|---|
-| Real wiring | 4 of 6 | 31.22 s | 1 | 11 of 36 |
-| Scrambled wiring | 4 of 6 | 26.67 s | 11 | 23 of 36 |
-| No map, layer alone | 5 of 6 | 25.45 s | 5 | 24 of 36 |
+The exporter computes responses over one, two and three connections with weights 1, 0.7 and 0.49. It excludes input nodes and selects 144 downstream outputs. The driver applies the resulting projection and a tanh activation every tick. No synapse signs, spike model or other dataset are used. The teacher labels actions on six practice courses and the race course per round. The first round uses teacher controls. Subsequent rounds use the fitted classifier for driving and aggregate labels for the next fit. Waiting during unavailable moves is handled by the game.
 
-So the skill is in the small trained layer, and the wiring map is something it has to see through. The real map spreads each signal much
-further (9,209 neurons answer, against 490 in the scrambled one), which may be why it is harder to read. It did fall least often, but it
-also ran slowest. One training session of six runs each is far too little to call any of these differences solid.
+| Input to classifier | Race finishes | Best | New practice courses finished |
+|---|---:|---:|---:|
+| Hemibrain | 6/6 | 25.32 s | 26/36 |
+| Shuffled destinations | 6/6 | 25.25 s | 22/36 |
+| Direct signals | 5/6 | 25.43 s | 24/36 |
 
-## Run it
-
-Needs the fly-brain project next to this one, and clang. Everything it makes goes to `.fly/`, which stays off GitHub.
-
-    ../fly-brain/external/venv-pilot/bin/python -B tools/fly/export.py ../fly-brain .fly
-    clang -O3 -ffast-math -march=native tools/fly/brain.c -o .fly/brain
-    node tools/fly/train.js real 6         # or scrambled, or none
-    node tools/fly/publish.js              # puts the runs into the game as fly.js
-
-## Credits and terms
-
-- FlyWire connectome: Dorkenwald et al. and the FlyWire community, flywire.ai, CC BY-NC 4.0. EM data: Zheng et al. 2018.
-- Model: Shiu et al., github.com/philshiu/Drosophila_brain_model, MIT license.
-- The map is **non-commercial**. It is not in this repository, but the recorded runs in `fly.js` come from it. Leave that file out of any
-  version that makes money unless FlyWire agrees.
+One deterministic training series per condition. The race itself is in training. These measurements do not establish a performance advantage. The game offers the slowest, middle and fastest distinct winning times from the real graph. The chart preserves training order. The exporter and trainer use only the isolated .fly/hemibrain directory. Distribute fly.js and NOTICES.txt with the game, never the training directory.

@@ -250,19 +250,17 @@ chain. A missed checkpoint deadline or zero HP ends the run and submits its high
 
 ### The fly and the scoreboards (Ben, 31 Dec 2026)
 
-- **"Are you smarter than a fly?"** A race against recorded training runs, shown with every run, the current one and the best. The only
-  claim made: "Steered by a simulation of a fruit fly's wiring map, plus a small trained layer." Details and open questions: tools/fly/README.md.
+- **"Are you smarter than a fly?"** A race against recorded training runs, shown with every run, the current one and the best. The controller
+  uses a projection through Hemibrain connections. Details and comparisons are in tools/fly/README.md.
 - **Scoreboards:** Arcade, best payday, top earners (all checked runs of a player together) and errands. Three letters, sent only when
   the player asks. The run is sent as its input and played again (replay.js), so a made up number does not count.
 
 
-### On the list for later (Ben)
+### Fly opponent (Ben, 31 Dec 2026)
 
-- **Retrain the fly on Janelia's male fly map**, after the iPhone testing and before the game charges for anything. FlyWire's map is
-  CC BY-NC (non-commercial). Janelia's download page, male-cns.janelia.org/download, says CC-BY, which allows commercial use with credit.
-  To do: confirm the exact license version, match up the sensory neurons, check the simulation against something known (the 84 Hz check
-  is FlyWire's and does not carry over), train again, compare with a scrambled map, and change the credits. Until then `fly.js` stays
-  out of any version that makes money.
+Use Janelia FlyEM Hemibrain v1.2. Rebuild all race recordings from this graph and the game's own teacher.
+Keep the source attribution, transformation details and license in NOTICES.txt. See tools/fly/README.md for the controls.
+The new ladder has independent progress. Existing currency and completed legacy races remain in the save.
 
 ### Mix and match, packs and raises (Ben, 31 Dec 2026)
 
